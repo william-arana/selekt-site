@@ -38,14 +38,14 @@ const top = picks.slice(0, 6);
 <style>
   .split { display: flex; flex-wrap: wrap; align-items: flex-start; --mark-h: min(520px, 60vh); --bar: calc(var(--mark-h) * 0.03); }
   /* The left panel stays put while the picks scroll, so the mark and both bars hold the middle of the screen. */
-  .left { flex: 1 1 420px; position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--ox); color: #EAD2CF; padding: 40px 44px; }
+  .left { position: fixed; top: 0; left: 0; bottom: 0; width: 42vw; overflow: hidden; background: var(--ox); color: #EAD2CF; padding: 40px 44px; }
   .vbar { position: absolute; top: 0; bottom: 0; left: 50%; width: var(--bar); transform: translateX(-50%); background: #000; z-index: 1; }
   .hbar { position: absolute; left: 0; right: 0; top: 50%; height: var(--bar); transform: translateY(-50%); background: #000; z-index: 1; }
   .mark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 2; pointer-events: none; }
   .mark img { height: var(--mark-h); width: auto; }
   .left-foot { position: absolute; left: 44px; bottom: 40px; z-index: 3; }
   .word { font-size: 44px; font-weight: 800; letter-spacing: -0.02em; line-height: 0.95; }
-  .right { flex: 1.35 1 560px; padding: 110px 56px 48px; display: flex; flex-direction: column; gap: 24px; position: relative; z-index: 3; background: var(--bg); }
+  .right { margin-left: 42vw; width: 58vw; min-height: 100vh; padding: 110px 56px 48px; display: flex; flex-direction: column; gap: 24px; position: relative; z-index: 3; background: var(--bg); }
   h1 { margin: 0; font-size: clamp(48px, 6vw, 72px); font-weight: 800; letter-spacing: -0.03em; line-height: 0.92; color: var(--text-strong); }
   .picks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .picks li { display: grid; grid-template-columns: 112px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
@@ -55,7 +55,8 @@ const top = picks.slice(0, 6);
   .more { align-self: flex-start; font-size: 14px; color: var(--text-strong); border-bottom: 2px solid var(--ox); padding-bottom: 4px; }
   @media (max-width: 700px) {
     .split { --mark-h: 300px; }
-    .left { position: relative; height: 440px; flex-basis: 100%; }
+    .left { position: relative; height: 440px; width: 100%; }
+    .right { margin-left: 0; width: 100%; }
     .left-foot { left: 24px; bottom: 24px; }
     .right { padding: 32px 20px; } .picks li { grid-template-columns: 1fr; gap: 6px; }
   }

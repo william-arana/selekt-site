@@ -70,4 +70,5 @@ img { max-width: 100%; }
 body.home .site-head { position: fixed; top: 0; left: 0; right: 0; z-index: 20; color: #EAD2CF; }
 body.home .site-head nav, body.home .theme-toggle { background: var(--bg); padding: 6px 10px; }
 body.home .site-head .brand img { filter: none; }
-@media (max-width: 700px) { body.home .site-head { position: static; } }
+body.home .site-foot { margin-left: 42vw; }
+@media (max-width: 700px) { body.home .site-head { position: static; } body.home .site-foot { margin-left: 0; } }
