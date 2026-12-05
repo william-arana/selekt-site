@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+# private data never goes in this repo
+*thesaurus*.csv
+*Thesaurus*.xlsx

@@ -1,0 +1,47 @@
+name: Weekly LA picks
+
+# Mondays 8:13am Los Angeles time. Reads 19hz once, matches it against the Selekt list,
+# and opens a pull request with this week's picks. Merge it to publish.
+on:
+  schedule:
+    - cron: '13 16 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  picks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Match 19hz against the Selekt list
+        id: match
+        run: |
+          python scripts/weekly_19hz.py 9 | tee picks.txt
+          echo "summary<<EOF" >> "$GITHUB_OUTPUT"
+          cat picks.txt >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+          rm picks.txt
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: weekly-picks
+          delete-branch: true
+          commit-message: "This week in LA: new picks from 19hz"
+          title: "This week in LA — picks for review"
+          body: |
+            New listings from 19hz.info, matched against the Selekt list.
+
+            ```
+            ${{ steps.match.outputs.summary }}
+            ```
+
+            Before merging:
+            - Anything marked CHECK is a common-word name. Make sure it's the right person.
+            - Change `"pick": true/false` in `src/data/this-week.json` if a pick is wrong.
+            - Merge to publish.

@@ -1,0 +1,22 @@
+---
+interface Props { heading: string; blurb?: string; options?: string[]; button?: string; id: string; }
+const { heading, blurb, options = [], button = 'JOIN', id } = Astro.props;
+---
+<form class="signup" data-signup>
+  <div class="eyebrow">{heading}</div>
+  {blurb && <p style="margin: 0; font-size: 15px; line-height: 1.5">{blurb}</p>}
+  <label for={id} class="mono muted" style="font-size: 12px">Email</label>
+  <div class="row">
+    <input id={id} class="input" type="email" name="email" placeholder="you@email.com" required />
+    <button class="btn" type="submit">{button}</button>
+  </div>
+  {options.map((o, i) => (
+    <label class="opt"><input type="checkbox" checked={i < 2} style="accent-color: #4B1013; width: 18px; height: 18px" /> {o}</label>
+  ))}
+  <p class="note" data-note hidden>Signups open with the newsletter launch. Nothing was saved yet.</p>
+</form>
+<script is:inline>
+  document.querySelectorAll('[data-signup]').forEach(function (f) {
+    f.addEventListener('submit', function (e) { e.preventDefault(); f.querySelector('[data-note]').hidden = false; });
+  });
+</script>

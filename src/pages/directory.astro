@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import Signup from '../components/Signup.astro';
+import people from '../data/directory.json';
+import { getCollection } from 'astro:content';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const showcases = new Set((await getCollection('showcases')).map((s) => s.id));
+const letter = (n: string) => { const c = n.normalize('NFKD').replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
+const group = (type: string) => {
+  const m = new Map<string, typeof people>();
+  for (const p of people.filter((x) => x.type === type)) { const l = letter(p.name); if (!m.has(l)) m.set(l, []); m.get(l)!.push(p); }
+  return [...m.entries()].sort((a, b) => (a[0] === '#' ? 1 : b[0] === '#' ? -1 : a[0].localeCompare(b[0])));
+};
+const cols = [
+  { title: 'Artists', key: 'a', groups: group('artist'), count: people.filter((p) => p.type === 'artist').length },
+  { title: 'Labels', key: 'l', groups: group('label'), count: people.filter((p) => p.type === 'label').length },
+];
+const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('');
+const meta = (p: (typeof people)[number]) => [p.location.split(',')[0], ...(p.labels || []).slice(0, 1), p.genre].filter(Boolean).join(' · ');
+---
+<Base title="Artists + labels · Selekt Collection" current="directory">
+  <header class="wrap head">
+    <div class="intro">
+      <div class="eyebrow">THE SELEKT LIST</div>
+      <h1>Artists<span style="color: var(--ox)"> / </span>Labels</h1>
+      <p>Everyone we follow, in one place. Follow anyone and we’ll email you when they play LA or show up in a new post.</p>
+    </div>
+    <div class="form"><Signup id="dir-email" heading="THE SLKT LETTER" options={["SLKT’s Top Picks, every Monday", 'Alerts for artists and labels I follow', 'New label showcases']} /></div>
+  </header>
+  <div class="bar" style="margin-top: 32px"></div>
+  <nav class="letters wrap" aria-label="Jump to letter">
+    {letters.map((l) => <a href={`#a-${l}`}>{l}</a>)}
+  </nav>
+  <div class="cols">
+    {cols.map((c) => (
+      <section class="col">
+        <div class="col-head"><h2>{c.title}</h2><span class="mono muted">{c.count.toLocaleString()}</span></div>
+        {c.groups.map(([l, list]) => (
+          <div>
+            <div class="letter pixel" id={`${c.key}-${l}`}>{l}</div>
+            <ul>
+              {list.map((p) => (
+                <li id={p.slug}>
+                  <div>
+                    {showcases.has(p.slug)
+                      ? <a class="name" href={`${base}/labels/${p.slug}/`}>{p.name} <span class="pick-tag">SHOWCASE</span></a>
+                      : <span class="name">{p.name}</span>}
+                    <div class="mono muted sub">{meta(p)}</div>
+                  </div>
+                  <button class="follow pixel" type="button" aria-label={`Follow ${p.name}`} data-follow>+ FOLLOW</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between; padding-top: 24px; }
+  .intro { flex: 1 1 480px; display: flex; flex-direction: column; gap: 12px; }
+  .intro p { margin: 0; font-size: 18px; line-height: 1.5; max-width: 560px; }
+  .form { flex: 0 1 420px; }
+  h1 { margin: 0; font-size: clamp(56px, 8vw, 96px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.88; color: var(--text-strong); }
+  .letters { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 16px; padding-bottom: 16px; font-family: var(--pixel); font-size: 15px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 5; }
+  .letters a { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
+  .letters a:hover { background: #EAD2CF; color: var(--ox); }
+  .cols { display: flex; flex-wrap: wrap; }
+  .col { flex: 1 1 520px; min-width: 0; padding: 28px 40px 40px; border-right: 1px solid var(--line); }
+  .col-head { display: flex; justify-content: space-between; align-items: baseline; }
+  h2 { margin: 0 0 12px; font-size: 40px; font-weight: 900; letter-spacing: -0.03em; color: var(--text-strong); }
+  .letter { font-size: 22px; color: var(--rose); padding: 18px 0 6px; border-bottom: 2px solid var(--ox); scroll-margin-top: 70px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
+  li:target { background: var(--panel); }
+  .name { font-size: 19px; font-weight: 700; color: var(--text-strong); }
+  .sub { font-size: 12px; margin-top: 3px; }
+  .follow { font-size: 11px; background: transparent; color: var(--text); border: 1px solid var(--ox); padding: 9px 12px; min-height: 44px; cursor: pointer; white-space: nowrap; }
+  .follow.on { background: #EAD2CF; color: var(--ox); }
+  @media (max-width: 700px) { .col { padding: 20px; } }
+</style>
+<script is:inline>
+  document.querySelectorAll('[data-follow]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.classList.toggle('on'); b.textContent = on ? 'FOLLOWING ✓' : '+ FOLLOW';
+    });
+  });
+  document.querySelectorAll('.letters a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var l = a.textContent; var t = document.getElementById('a-' + l) || document.getElementById('l-' + l);
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>

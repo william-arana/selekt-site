@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { picks, shortDay, rangeLabel, range } from '../lib/week';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const top = picks.slice(0, 6);
+---
+<Base title="Selekt Collection" current="">
+  <div class="split">
+    <div class="split-bar" aria-hidden="true"></div>
+    <section class="left">
+      <div class="mark"><img src={`${base}/brand/slkt-mark-vertical.png`} alt="Selekt Collection mark: an S above a C in Norse lettering, crossed by a bar" /></div>
+      <div class="left-foot">
+        <div class="word">SELEKT<br />COLLECTION</div>
+        <div class="mono" style="font-size: 13px; margin-top: 12px">Independent label · Los Angeles</div>
+      </div>
+    </section>
+    <section class="right">
+      <div class="eyebrow">LA / THIS WEEK / {rangeLabel()}</div>
+      <h1>SLKT’s<br />Top Picks</h1>
+      <p class="mono muted" style="font-size: 13px; max-width: 520px; margin: 0">Hand-picked from {range.read} LA listings this week: the artists and labels we follow, in rooms worth the drive.</p>
+      <ol class="picks">
+        {top.map((e) => (
+          <li>
+            <div class="mono muted when">{shortDay(e.date)}<br />{e.venue}</div>
+            <div>
+              <div class="lineup">{e.title}</div>
+              <div class="mono meta">{e.tags} · {e.price}</div>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <a class="pixel more" href={`${base}/this-week/`}>FULL LIST →</a>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .split { display: flex; flex-wrap: wrap; position: relative; min-height: calc(100vh - 80px); }
+  .split-bar { position: absolute; left: 0; right: 0; top: 44%; height: 14px; background: #000; z-index: 2; }
+  .left { flex: 1 1 420px; background: var(--ox); color: #EAD2CF; display: flex; flex-direction: column; justify-content: space-between; padding: 40px 44px; min-height: 640px; }
+  .mark { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; z-index: 3; }
+  .mark img { height: min(520px, 60vh); width: auto; }
+  .left-foot { position: relative; z-index: 3; }
+  .word { font-size: 44px; font-weight: 800; letter-spacing: -0.02em; line-height: 0.95; }
+  .right { flex: 1.35 1 560px; padding: 40px 56px 48px; display: flex; flex-direction: column; gap: 24px; position: relative; z-index: 3; background: var(--bg); }
+  h1 { margin: 0; font-size: clamp(48px, 6vw, 72px); font-weight: 800; letter-spacing: -0.03em; line-height: 0.92; color: var(--text-strong); }
+  .picks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .picks li { display: grid; grid-template-columns: 112px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .when { font-size: 12px; line-height: 1.4; }
+  .lineup { font-size: 22px; font-weight: 700; color: var(--text-strong); line-height: 1.15; }
+  .meta { font-size: 12px; color: var(--rose); margin-top: 4px; }
+  .more { align-self: flex-start; font-size: 14px; color: var(--text-strong); border-bottom: 2px solid var(--ox); padding-bottom: 4px; }
+  @media (max-width: 700px) {
+    .left { min-height: 420px; padding: 24px; } .mark img { height: 300px; }
+    .right { padding: 32px 20px; } .picks li { grid-template-columns: 1fr; gap: 6px; }
+    .split-bar { top: 240px; }
+  }
+</style>

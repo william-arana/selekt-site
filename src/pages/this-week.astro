@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Signup from '../components/Signup.astro';
+import { events, picks, byDay, longDay, dotDate, rangeLabel, range } from '../lib/week';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const days = byDay(events);
+---
+<Base title="This week in LA · Selekt Collection" current="week">
+  <div class="layout">
+    <aside>
+      <div class="eyebrow">SHOW</div>
+      <div class="filters">
+        <button class="btn light" data-filter="picks" type="button">SLKT’s Top Picks ({picks.length})</button>
+        <button class="btn ghost" data-filter="all" type="button">Everything on the radar ({events.length})</button>
+      </div>
+      <Signup id="tw-email" heading="GET THIS EVERY MONDAY" button="SUBSCRIBE" />
+      <p class="mono muted" style="font-size: 12px; line-height: 1.6">Read from {range.read} listings on <a href="https://19hz.info/eventlisting_LosAngeles.php" style="text-decoration: underline">19hz.info</a>. Credited and linked every week.</p>
+    </aside>
+    <main>
+      <div class="eyebrow">LOS ANGELES · {rangeLabel()}</div>
+      <h1>This week in LA</h1>
+      <div class="bar" style="margin: 14px 0 32px"></div>
+      {days.map(([date, list]) => (
+        <section class="day" data-day>
+          <div class="day-head"><span class="dow">{longDay(date)}</span><span class="mono muted">{dotDate(date)}</span></div>
+          {list.map((e) => (
+            <article class={e.pick ? 'ev pick' : 'ev'} data-pick={e.pick ? '1' : '0'}>
+              <div class="top">{e.pick && <span class="pick-tag">SLKT PICK</span>}<span class="mono when">{e.time} · {e.venue}</span></div>
+              <a class="lineup" href={e.url} target="_blank" rel="noopener">{e.title}</a>
+              <div class="mono muted meta">{e.tags} · {e.price}{e.orgs ? ` · ${e.orgs}` : ''}</div>
+              <div class="onlist"><span class="mono muted">On our list:</span>{e.on_list.map((p) => <a class="chip" href={`${base}/directory/#${p.slug}`}>{p.name} →</a>)}</div>
+            </article>
+          ))}
+        </section>
+      ))}
+    </main>
+  </div>
+</Base>
+
+<style>
+  .layout { display: flex; flex-wrap: wrap; }
+  aside { flex: 1 1 240px; max-width: 300px; padding: 32px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 22px; }
+  .filters { display: flex; flex-direction: column; gap: 8px; margin-top: -12px; }
+  .filters .btn { text-align: left; font-family: var(--mono); font-size: 13px; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line-strong); }
+  main { flex: 999 1 600px; min-width: 0; padding: 32px 56px 0; }
+  h1 { margin: 8px 0 0; font-size: clamp(48px, 7vw, 80px); font-weight: 800; letter-spacing: -0.035em; line-height: 0.9; color: var(--text-strong); }
+  .day { margin-bottom: 36px; }
+  .day-head { display: flex; gap: 16px; align-items: baseline; padding-bottom: 12px; border-bottom: 2px solid var(--ox); }
+  .dow { font-size: 30px; font-weight: 800; color: var(--text-strong); }
+  .ev { display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .ev.pick { border-left: 4px solid var(--ox); padding-left: 20px; }
+  .top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .when { font-size: 13px; color: var(--rose); }
+  .lineup { font-size: 28px; font-weight: 800; line-height: 1.12; color: var(--text-strong); }
+  .meta { font-size: 13px; }
+  .onlist { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 12px; }
+  :global(.hide-rest) .ev[data-pick='0'] { display: none; }
+  @media (max-width: 700px) { aside { max-width: none; border-right: 0; padding: 24px 20px; } main { padding: 24px 20px 0; } .lineup { font-size: 22px; } }
+</style>
+<script is:inline>
+  document.querySelectorAll('[data-filter]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var picksOnly = b.dataset.filter === 'picks';
+      document.body.classList.toggle('hide-rest', picksOnly);
+      document.querySelectorAll('[data-day]').forEach(function (d) {
+        d.hidden = picksOnly && !d.querySelector('[data-pick="1"]');
+      });
+      document.querySelectorAll('[data-filter]').forEach(function (x) {
+        x.classList.toggle('light', x === b); x.classList.toggle('ghost', x !== b);
+      });
+    });
+  });
+</script>

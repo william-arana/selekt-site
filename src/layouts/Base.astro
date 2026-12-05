@@ -1,0 +1,47 @@
+---
+import '../styles/site.css';
+interface Props { title: string; description?: string; current?: string; }
+const { title, description = 'Selekt Collection: LA shows, label showcases and the artists and labels we follow.', current = '' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const nav = [
+  { href: `${base}/this-week/`, label: 'This week', key: 'week' },
+  { href: `${base}/labels/`, label: 'Labels', key: 'labels' },
+  { href: `${base}/directory/`, label: 'Artists + labels', key: 'directory' },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" href={`${base}/favicon.png`} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Silkscreen&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <script is:inline>
+    try { const t = localStorage.getItem('slkt-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="brand" href={`${base}/`}><img src={`${base}/brand/slkt-mark.png`} alt="" />SLKT</a>
+    <nav aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label.toUpperCase()}</a>)}
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button">Light / dark</button>
+  </header>
+  <slot />
+  <footer class="site-foot">
+    <span>Selekt Collection · Los Angeles</span>
+    <span>Listings via <a href="https://19hz.info/eventlisting_LosAngeles.php" style="text-decoration: underline">19hz.info</a> · photos from official press kits, credited</span>
+  </footer>
+  <script is:inline>
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      var r = document.documentElement; var next = r.dataset.theme === 'light' ? 'dark' : 'light';
+      r.dataset.theme = next; try { localStorage.setItem('slkt-theme', next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
