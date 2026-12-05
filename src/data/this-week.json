@@ -1,28 +1,8 @@
 {
- "from": "2026-12-04",
- "to": "2026-12-13",
- "listings_read": 202,
+ "from": "2026-12-05",
+ "to": "2026-12-14",
+ "listings_read": 165,
  "events": [
-  {
-   "date": "2026-12-04",
-   "time": "10pm-3am",
-   "title": "Mika Heggemann, Davyboi, and Casska",
-   "venue": "Academy Nightclub",
-   "city": "Los Angeles",
-   "tags": "hard techno",
-   "price": "$10+ | 21+",
-   "orgs": "Polyamor",
-   "url": "https://www.tixr.com/groups/academy/events/polyamor-presents-mika-heggemann-davyboi-and-casska-212503",
-   "on_list": [
-    {
-     "name": "Mika Heggemann",
-     "slug": "mika-heggemann",
-     "type": "artist"
-    }
-   ],
-   "check": [],
-   "pick": true
-  },
   {
    "date": "2026-12-05",
    "time": "11pm-6am",
@@ -126,7 +106,7 @@
     }
    ],
    "check": [],
-   "pick": false
+   "pick": true
   },
   {
    "date": "2026-12-11",
