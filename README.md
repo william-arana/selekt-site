@@ -31,8 +31,7 @@ npm install
 npm run dev
 ```
 
-## Custom domain (later)
+## Domain
 
-1. Add `public/CNAME` with the domain.
-2. In `astro.config.mjs`, set `site` to the domain and `base` to `'/'`.
-3. Point the domain's DNS at GitHub Pages and turn on HTTPS in Settings → Pages.
+Live at https://selektcollection.com (GitHub Pages, custom domain set in Settings → Pages, DNS on Cloudflare).
+`public/CNAME` holds the domain; `astro.config.mjs` has `site` set to it and `base: '/'`.
