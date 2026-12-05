@@ -36,10 +36,10 @@ const top = picks.slice(0, 6);
 </Base>
 
 <style>
-  .split { display: flex; flex-wrap: wrap; align-items: flex-start; --mark-h: min(520px, 60vh); --bar: calc(var(--mark-h) * 0.03); }
+  .split { display: flex; flex-wrap: wrap; align-items: flex-start; --mark-h: min(520px, 60vh); --bar: calc(var(--mark-h) * 0.031); }
   /* The left panel stays put while the picks scroll, so the mark and both bars hold the middle of the screen. */
   .left { position: fixed; top: 0; left: 0; bottom: 0; width: 42vw; overflow: hidden; background: var(--ox); color: #EAD2CF; padding: 40px 44px; }
-  .vbar { position: absolute; top: 0; bottom: 0; left: 50%; width: var(--bar); transform: translateX(-50%); background: #000; z-index: 1; }
+  .vbar { position: absolute; top: 0; bottom: 0; left: calc(50% + var(--mark-h) * 0.0037); width: var(--bar); transform: translateX(-50%); background: #000; z-index: 1; }
   .hbar { position: absolute; left: 0; right: 0; top: 50%; height: var(--bar); transform: translateY(-50%); background: #000; z-index: 1; }
   .mark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 2; pointer-events: none; }
   .mark img { height: var(--mark-h); width: auto; }
