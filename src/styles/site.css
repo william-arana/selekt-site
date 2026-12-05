@@ -65,3 +65,9 @@ img { max-width: 100%; }
 
 /* footer */
 .site-foot { margin-top: 80px; border-top: 6px solid var(--ox); padding: 28px 40px 48px; font-family: var(--mono); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+/* home: the header floats over the split so the pinned panel fills the screen from the top */
+body.home .site-head { position: fixed; top: 0; left: 0; right: 0; z-index: 20; color: #EAD2CF; }
+body.home .site-head nav, body.home .theme-toggle { background: var(--bg); padding: 6px 10px; }
+body.home .site-head .brand img { filter: none; }
+@media (max-width: 700px) { body.home .site-head { position: static; } }
