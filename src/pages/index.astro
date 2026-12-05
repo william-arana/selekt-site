@@ -6,9 +6,10 @@ const top = picks.slice(0, 6);
 ---
 <Base title="Selekt Collection" current="">
   <div class="split">
-    <div class="split-bar" aria-hidden="true"></div>
     <section class="left">
-      <div class="mark"><img src={`${base}/brand/slkt-mark-vertical.png`} alt="Selekt Collection mark: an S above a C in Norse lettering, crossed by a bar" /></div>
+      <div class="vbar" aria-hidden="true"></div>
+      <div class="hbar" aria-hidden="true"></div>
+      <div class="mark"><img src={`${base}/brand/slkt-zigzag.png`} alt="Selekt Collection mark: an S above a C in Norse lettering, crossed by a bar" /></div>
       <div class="left-foot">
         <div class="word">SELEKT<br />COLLECTION</div>
         <div class="mono" style="font-size: 13px; margin-top: 12px">Independent label · Los Angeles</div>
@@ -35,12 +36,14 @@ const top = picks.slice(0, 6);
 </Base>
 
 <style>
-  .split { display: flex; flex-wrap: wrap; position: relative; min-height: calc(100vh - 80px); }
-  .split-bar { position: absolute; left: 0; right: 0; top: 44%; height: 14px; background: #000; z-index: 2; }
-  .left { flex: 1 1 420px; background: var(--ox); color: #EAD2CF; display: flex; flex-direction: column; justify-content: space-between; padding: 40px 44px; min-height: 640px; }
-  .mark { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; z-index: 3; }
-  .mark img { height: min(520px, 60vh); width: auto; }
-  .left-foot { position: relative; z-index: 3; }
+  .split { display: flex; flex-wrap: wrap; align-items: flex-start; --mark-h: min(520px, 60vh); --bar: calc(var(--mark-h) * 0.03); }
+  /* The left panel stays put while the picks scroll, so the mark and both bars hold the middle of the screen. */
+  .left { flex: 1 1 420px; position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--ox); color: #EAD2CF; padding: 40px 44px; }
+  .vbar { position: absolute; top: 0; bottom: 0; left: 50%; width: var(--bar); transform: translateX(-50%); background: #000; z-index: 1; }
+  .hbar { position: absolute; left: 0; right: 0; top: 50%; height: var(--bar); transform: translateY(-50%); background: #000; z-index: 1; }
+  .mark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 2; pointer-events: none; }
+  .mark img { height: var(--mark-h); width: auto; }
+  .left-foot { position: absolute; left: 44px; bottom: 40px; z-index: 3; }
   .word { font-size: 44px; font-weight: 800; letter-spacing: -0.02em; line-height: 0.95; }
   .right { flex: 1.35 1 560px; padding: 40px 56px 48px; display: flex; flex-direction: column; gap: 24px; position: relative; z-index: 3; background: var(--bg); }
   h1 { margin: 0; font-size: clamp(48px, 6vw, 72px); font-weight: 800; letter-spacing: -0.03em; line-height: 0.92; color: var(--text-strong); }
@@ -51,8 +54,9 @@ const top = picks.slice(0, 6);
   .meta { font-size: 12px; color: var(--rose); margin-top: 4px; }
   .more { align-self: flex-start; font-size: 14px; color: var(--text-strong); border-bottom: 2px solid var(--ox); padding-bottom: 4px; }
   @media (max-width: 700px) {
-    .left { min-height: 420px; padding: 24px; } .mark img { height: 300px; }
+    .split { --mark-h: 300px; }
+    .left { position: relative; height: 440px; flex-basis: 100%; }
+    .left-foot { left: 24px; bottom: 24px; }
     .right { padding: 32px 20px; } .picks li { grid-template-columns: 1fr; gap: 6px; }
-    .split-bar { top: 240px; }
   }
 </style>
