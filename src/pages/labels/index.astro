@@ -14,7 +14,7 @@ const all = (await getCollection('showcases')).sort((a, b) => b.data.number - a.
         <li>
           <a href={`${base}/labels/${s.id}/`}>
             <span class="pixel no">{String(s.data.number).padStart(2, '0')}</span>
-            <span class="t">{s.data.title}</span>
+            <span class="t">{s.data.title}{s.data.code && <span class="code pixel">[{s.data.code}]</span>}</span>
             <span class="sf">{s.data.standfirst}</span>
           </a>
         </li>
@@ -28,5 +28,6 @@ const all = (await getCollection('showcases')).sort((a, b) => b.data.number - a.
   li a { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 4px 20px; padding: 24px 0; border-bottom: 1px solid var(--line); }
   .no { color: var(--rose); font-size: 18px; grid-row: span 2; }
   .t { font-size: 48px; font-weight: 900; letter-spacing: -0.03em; color: var(--text-strong); }
+  .code { font-size: 20px; color: var(--rose); margin-left: 16px; vertical-align: middle; letter-spacing: 0; }
   .sf { font-size: 17px; line-height: 1.5; max-width: 720px; }
 </style>

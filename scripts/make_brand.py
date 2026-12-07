@@ -92,7 +92,7 @@ win = [icon(s, 0.91 if s >= 64 else 0.98, small=s < 64) for s in (16, 24, 32, 48
 win[-1].save(OUT_ICONS / 'slkt-windows.ico', sizes=[(i.width, i.height) for i in win], append_images=win[:-1])
 
 # ---- link-preview images ----
-def og(path, eyebrow, title, sub, w=1200, h=630):
+def og(path, eyebrow, title, sub, w=1200, h=630, code=''):
     im = Image.new('RGBA', (w, h), BG + (255,))
     lw = round(w * 0.42)
     im.alpha_composite(mark_panel(lw, h, h * 0.72), (0, 0))
@@ -105,6 +105,12 @@ def og(path, eyebrow, title, sub, w=1200, h=630):
     y += 58
     for line in title.split('\n'):
         d.text((x, y), line, font=SANS(size), fill=(255, 255, 255)); y += round(size * 0.98)
+    if code:
+        tag = f'[{code}]'; f = PIXEL(34); tw = d.textlength(tag, font=f)
+        y += 24
+        d.rectangle([x, y, x + tw + 28, y + 58], fill=BLUSH)
+        d.text((x + 14, y + 9), tag, font=f, fill=OX)
+        y += 58
     y += 18
     for line in wrap(sub, MONO(22), w - x - 56, d):
         d.text((x, y), line, font=MONO(22), fill=MUTED); y += 32
@@ -129,6 +135,7 @@ for md in sorted((ROOT / 'src' / 'content' / 'showcases').glob('*.md')):
     t = re.search(r'^title:\s*"?(.*?)"?\s*$', fm, re.M).group(1)
     n = int(re.search(r'^number:\s*(\d+)', fm, re.M).group(1))
     sf = re.search(r'^standfirst:\s*"(.*)"\s*$', fm, re.M).group(1)
-    og(OUT_OG / f'labels-{md.stem}.png', f'LABEL SHOWCASE {n:02d}', t, sf.split('.')[0] + '.')
+    cm = re.search(r'^code:\s*"?([^"\n]*)"?\s*$', fm, re.M)
+    og(OUT_OG / f'labels-{md.stem}.png', f'LABEL SHOWCASE {n:02d}', t, sf.split('.')[0] + '.', code=cm.group(1).strip() if cm else '')
 og(PUB / 'brand' / 'github-social-preview.png', 'SLKT / LOS ANGELES', 'Selekt\nCollection', 'LA shows, label showcases, and the artists and labels we follow.', 1280, 640)
 print('done')

@@ -5,6 +5,7 @@ const showcases = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/showcases' }),
   schema: z.object({
     title: z.string(),
+    code: z.string().default(''),
     number: z.number(),
     date: z.string(),
     route: z.string().optional(),

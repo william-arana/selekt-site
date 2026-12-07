@@ -15,6 +15,7 @@ Built with [Astro](https://astro.build). Deploys to GitHub Pages on every push t
 ## Writing a label showcase
 
 Copy `src/content/showcases/transition.md`, rename it to the label's slug, and fill in the frontmatter and body.
+Set `code` to the label's catalog prefix (`TRSN` for Transition). It shows as `[TRSN]` on the page, in the labels list and on the link preview.
 The folder opens fine as an Obsidian vault.
 
 ## Rules
