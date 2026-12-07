@@ -18,7 +18,15 @@ const fam = genreOf(p);
 let list: (Release & { artist?: string })[] = [];
 if (isLabel) {
   for (const [slug, rs] of Object.entries(releases)) {
-    for (const r of rs) if (findLabel(r.label)?.slug === p.slug) list.push({ ...r, artist: all.find((x) => x.type === 'artist' && x.slug === slug)?.name });
+    for (const r of rs) {
+      if (findLabel(r.label)?.slug !== p.slug) continue;
+      const name = all.find((x) => x.type === 'artist' && x.slug === slug)?.name || '';
+      const key = r.links.deezer || r.title.toLowerCase();
+      const have = list.find((x) => (x.links.deezer || x.title.toLowerCase()) === key);
+      // One row per release; several of our artists on it share the row.
+      if (have) { if (name && !have.artist!.split(', ').includes(name)) have.artist = have.artist ? `${have.artist}, ${name}` : name; }
+      else list.push({ ...r, label: '', artist: name });
+    }
   }
   list.sort((a, b) => b.date.localeCompare(a.date));
   list = list.slice(0, 8);
