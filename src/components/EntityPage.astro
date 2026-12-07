@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import Signup from './Signup.astro';
+import Releases from './Releases.astro';
+import { events } from '../lib/week';
+import { releases, findLabel, pageUrl, genreOf, artistsOnLabel, all, type Person, type Release } from '../lib/people';
+import { slugify } from '../lib/genre';
+
+interface Props { person: Person; }
+const { person: p } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const isLabel = p.type === 'label';
+const kind = isLabel ? 'label' : 'artist';
+const fam = genreOf(p);
+
+let list: (Release & { artist?: string })[] = [];
+if (isLabel) {
+  for (const [slug, rs] of Object.entries(releases)) {
+    for (const r of rs) if (findLabel(r.label)?.slug === p.slug) list.push({ ...r, artist: all.find((x) => x.slug === slug)?.name });
+  }
+  list.sort((a, b) => b.date.localeCompare(a.date));
+  list = list.slice(0, 8);
+} else {
+  list = (releases[p.slug] || []).slice(0, 5);
+}
+const roster = isLabel ? artistsOnLabel(p) : [];
+const shows = events.filter((e) => e.on_list.some((x) => x.slug === p.slug));
+---
+<Base title={`${p.name} · ${isLabel ? 'Label' : 'Artist'} · Selekt Collection`} description={`${p.name} on Selekt Collection: releases, LA dates and alerts.`} current="directory" ogImage="directory">
+  <section class="hero">
+    <div class="wrap">
+      <a class="pixel back" href={`${base}/directory/?show=${isLabel ? 'labels' : 'artists'}`}>← ARTISTS + LABELS</a>
+      <div class="eyebrow" style="color: #EAD2CF; margin-top: 28px">{isLabel ? 'LABEL' : 'ARTIST'}</div>
+      <h1>{p.name}</h1>
+      <div class="chips">
+        {p.location && <span class="chip-h mono">{p.location}</span>}
+        {fam && <a class="chip-h mono" href={`${base}/directory/?genre=${slugify(fam)}`}>{fam}</a>}
+        {!isLabel && (p.labels || []).map((l) => { const lp = findLabel(l); return lp ? <a class="chip-h mono" href={pageUrl(lp)}>{l} →</a> : <span class="chip-h mono">{l}</span>; })}
+      </div>
+    </div>
+  </section>
+  <div class="bar black"></div>
+
+  <div class="wrap body">
+    <div class="main">
+      <section>
+        <h2 class="eyebrow">{isLabel ? 'LATEST ON THE LABEL' : 'LATEST RELEASES'}</h2>
+        {list.length
+          ? <Releases items={list} showArtist={isLabel} />
+          : <p class="muted soon">{isLabel ? 'Recent releases from this label land here soon.' : 'Their latest five releases land here soon.'}</p>}
+      </section>
+
+      {isLabel && roster.length > 0 && (
+        <section>
+          <h2 class="eyebrow">ARTISTS ON THE LABEL</h2>
+          <div class="roster">{roster.map((a) => <a href={pageUrl(a)}>{a.name}</a>)}</div>
+        </section>
+      )}
+
+      <section class="coming">
+        <div class="pixel" style="font-size: 12px; color: var(--rose)">COMING SOON</div>
+        <p>This {kind} page is still being filled out: background, press-kit photos and the SLKT take are on the way. Follow to hear when it’s up, or when {p.name} lands on an LA lineup.</p>
+      </section>
+    </div>
+
+    <aside>
+      <Signup id={`f-${p.slug}`} heading={`FOLLOW ${p.name.toUpperCase()}`} blurb={`Email when ${p.name} plays LA or shows up in a new post.`} button="FOLLOW" />
+      <div class="inla mono">
+        <div class="eyebrow" style="margin-bottom: 6px">IN LA?</div>
+        {shows.length
+          ? shows.map((e) => <div><a href={e.url} target="_blank" rel="noopener">{e.date.slice(5).replace('-', '.')} · {e.title}</a></div>)
+          : <span>Not on an LA lineup right now. Followers hear first.</span>}
+      </div>
+      {p.bandcamp && <a class="mono ext" href={p.bandcamp} target="_blank" rel="noopener">Bandcamp ↗</a>}
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .hero { background: var(--ox); color: #EAD2CF; padding: 28px 0 40px; }
+  .back { font-size: 12px; color: #EAD2CF; }
+  h1 { margin: 6px 0 0; font-size: clamp(52px, 9vw, 120px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.9; color: #fff; overflow-wrap: anywhere; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .chip-h { font-size: 12px; background: #120A0A; color: #EAD2CF; padding: 6px 10px; }
+  a.chip-h:hover { background: #EAD2CF; color: var(--ox); }
+  .body { display: flex; flex-wrap: wrap; gap: 56px; padding-top: 40px; }
+  .main { flex: 1.6 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 36px; }
+  aside { flex: 1 1 280px; display: flex; flex-direction: column; gap: 22px; }
+  h2.eyebrow { margin: 0 0 12px; font-weight: 400; }
+  .soon { margin: 0; font-size: 16px; }
+  .roster { display: flex; flex-wrap: wrap; gap: 6px; }
+  .roster a { font-size: 15px; font-weight: 700; padding: 6px 10px; background: var(--panel); }
+  .roster a:hover { background: var(--ox); color: #fff; }
+  .coming { border-top: 2px solid var(--ox); padding-top: 16px; }
+  .coming p { margin: 8px 0 0; font-size: 17px; line-height: 1.6; max-width: 640px; }
+  .inla { font-size: 13px; line-height: 1.7; background: var(--panel); padding: 18px 20px; }
+  .ext { font-size: 13px; text-decoration: underline; }
+</style>

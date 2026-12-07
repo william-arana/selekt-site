@@ -1,139 +1,17 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Signup from '../../components/Signup.astro';
-import { getCollection, render } from 'astro:content';
-import people from '../../data/directory.json';
-import { events } from '../../lib/week';
+import EntityPage from '../../components/EntityPage.astro';
+import Showcase from '../../components/Showcase.astro';
+import { getCollection } from 'astro:content';
+import { all } from '../../lib/people';
 
+// Every label on the list gets a page here. A label with a showcase post shows the showcase.
 export async function getStaticPaths() {
-  const all = await getCollection('showcases');
-  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  const shows = await getCollection('showcases');
+  const byId = new Map(shows.map((s) => [s.id, s]));
+  const paths = all.filter((p) => p.type === 'label').map((p) => ({ params: { slug: p.slug }, props: { person: p, entry: byId.get(p.slug) } }));
+  for (const s of shows) if (!paths.some((x) => x.params.slug === s.id)) paths.push({ params: { slug: s.id }, props: { person: undefined, entry: s } });
+  return paths;
 }
-const { entry } = Astro.props;
-const { Content } = await render(entry);
-const d = entry.data;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const slugOf = (n: string) => people.find((p) => p.name.toLowerCase() === n.toLowerCase() || p.aliases.some((a) => a.toLowerCase() === n.toLowerCase()))?.slug;
-const rosterSet = new Set(d.roster.map((r) => r.toLowerCase()).concat([d.title.toLowerCase()]));
-const inLA = events.filter((e) => e.on_list.some((p) => rosterSet.has(p.name.toLowerCase())));
-const pos = [
-  'left: 4%; top: 60px; width: 34%; height: 280px; background: #120A0A; transform: rotate(-3deg)',
-  'left: 30%; top: 140px; width: 30%; height: 340px; background: #2A0B0D; transform: rotate(4deg)',
-  'right: 5%; top: 40px; width: 30%; height: 250px; background: #000; transform: rotate(-1.5deg)',
-  'right: 12%; bottom: 40px; width: 26%; height: 200px; background: #EAD2CF; transform: rotate(2.5deg)',
-];
-const tagPos = [
-  'left: 6%; top: 90px; background: #EAD2CF; color: #2A0B0D; transform: rotate(-3deg)',
-  'left: 33%; top: 180px; background: #fff; color: #2A0B0D; transform: rotate(4deg)',
-  'right: 8%; top: 70px; background: #4B1013; color: #fff; transform: rotate(-1.5deg)',
-  'right: 15%; bottom: 190px; background: #120A0A; color: #EAD2CF; transform: rotate(2.5deg)',
-];
+const { person, entry } = Astro.props;
 ---
-<Base title={`${d.title} · Label showcase · Selekt Collection`} description={d.standfirst} current="labels" ogImage={`labels-${entry.id}`}>
-  <section class="collage" aria-label={`${d.title} catalog collage`}>
-    {pos.map((s) => <div class="blk" style={s}></div>)}
-    <div class="cbar"></div>
-    {d.collage.map((t, i) => <span class="tag pixel" style={tagPos[i % 4]}>{t}</span>)}
-    {d.route && <span class="route mono">{d.route}</span>}
-    <div class="title">
-      <div class="pixel kicker">LABEL SHOWCASE {String(d.number).padStart(2, '0')} · {d.date}</div>
-      <h1>{d.title}</h1>
-      {d.code && <div class="code pixel">[{d.code}]</div>}
-    </div>
-  </section>
-
-  <article class="wrap body">
-    <div class="main">
-      <p class="standfirst">{d.standfirst}</p>
-      <div class="prose"><Content /></div>
-      {d.agency.length > 0 && <p class="prose-p">The agency side represents {d.agency.map((a, i) => <><b>{a}</b>{i < d.agency.length - 2 ? ', ' : i === d.agency.length - 2 ? ' and ' : ''}</>)}.</p>}
-
-      <figure class="photo">
-        {d.photo.src
-          ? <img src={d.photo.src} alt={`${d.title} press photo`} />
-          : <div class="ph mono">[ Press photo from the {d.title} / artist press kit ]</div>}
-        <figcaption class="mono muted">Photo: {d.photo.credit || '[ photographer ]'} for {d.title} press kit</figcaption>
-      </figure>
-
-      <section>
-        <h2 class="eyebrow">TEN TO START WITH</h2>
-        <ol class="tracks">
-          {d.tracks.map((t, i) => (
-            <li><span class="mono n">{String(i + 1).padStart(2, '0')}</span><span><b>{t.title}</b> — {t.artist}</span><span class="mono muted g">{t.genre}</span></li>
-          ))}
-        </ol>
-        <p class="mono muted" style="font-size: 12px">Previews play through the official Bandcamp / Beatport embeds.</p>
-      </section>
-
-      <section class="take">
-        <h2 class="eyebrow">SLKT TAKE</h2>
-        <p class="serif">{d.take || '[ Two or three lines in your voice. ]'}</p>
-      </section>
-
-      <section class="sources mono muted">
-        Sources: {d.sources.map((s, i) => <><a href={s.url} target="_blank" rel="noopener" style="text-decoration: underline">{s.label}</a>{i < d.sources.length - 1 ? ' · ' : ''}</>)}
-      </section>
-    </div>
-
-    <aside>
-      <Signup id="ls-email" heading={`FOLLOW ${d.title.toUpperCase()}`} blurb={`Get an email when a ${d.title} artist lands on an LA lineup or a new post goes up.`} button="FOLLOW" />
-      <div>
-        <div class="eyebrow">ARTISTS ON THE LABEL</div>
-        <div class="roster">
-          {d.roster.map((n, i) => {
-            const s = slugOf(n);
-            const cls = i < 3 ? 'r r1' : i < 8 ? 'r r2' : 'r r3';
-            return s ? <a class={cls} href={`${base}/directory/#${s}`}>{n}</a> : <span class={cls}>{n}</span>;
-          })}
-        </div>
-      </div>
-      <div>
-        <div class="eyebrow">LATEST CATALOG</div>
-        {d.catalog.map((c) => <div class="cat mono"><span class="no">{c.no}</span><span><b>{c.title}</b> · {c.artist}</span></div>)}
-      </div>
-      <div class="inla mono">
-        <div class="eyebrow" style="margin-bottom: 6px">IN LA?</div>
-        {inLA.length
-          ? inLA.map((e) => <div><a href={`${base}/this-week/`}>{e.date.slice(5).replace('-', '.')} · {e.title}</a></div>)
-          : <span>No {d.title} artists on LA lineups right now. Followers hear first.</span>}
-      </div>
-    </aside>
-  </article>
-</Base>
-
-<style>
-  .collage { position: relative; height: 600px; overflow: hidden; background: var(--ox); }
-  .blk { position: absolute; }
-  .cbar { position: absolute; left: 0; right: 0; top: 300px; height: 22px; background: #000; }
-  .tag { position: absolute; font-size: 15px; padding: 6px 10px; }
-  .route { position: absolute; right: 30%; top: 26px; font-size: 13px; color: #EAD2CF; }
-  .title { position: absolute; left: 40px; bottom: 44px; display: flex; flex-direction: column; gap: 6px; }
-  .code { font-size: clamp(20px, 2.4vw, 30px); color: var(--ox); background: #EAD2CF; padding: 6px 12px; align-self: flex-start; margin-top: 6px; }
-  .kicker { font-size: 14px; color: #fff; background: #000; padding: 4px 8px; align-self: flex-start; }
-  h1 { margin: 0; font-size: clamp(72px, 12vw, 150px); font-weight: 900; letter-spacing: -0.05em; line-height: 0.85; color: #fff; }
-  .body { display: flex; flex-wrap: wrap; gap: 64px; padding-top: 56px; }
-  .main { flex: 1.5 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
-  aside { flex: 1 1 300px; display: flex; flex-direction: column; gap: 28px; }
-  .standfirst { margin: 0; font-family: var(--serif); font-size: 30px; line-height: 1.35; color: var(--text-strong); }
-  .prose :global(h2) { font-family: var(--pixel); font-size: 14px; font-weight: 400; color: var(--rose); margin: 28px 0 12px; }
-  .prose :global(p), .prose-p { font-size: 18px; line-height: 1.65; margin: 0 0 14px; }
-  .prose-p b { color: var(--text-strong); }
-  .photo { margin: 0; display: flex; flex-direction: column; gap: 8px; }
-  .ph { height: 360px; background: var(--panel); border: 1px dashed var(--line-strong); display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--muted); text-align: center; padding: 20px; }
-  figcaption { font-size: 12px; }
-  h2.eyebrow { margin: 0 0 12px; font-weight: 400; }
-  .tracks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .tracks li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
-  .tracks b { font-size: 19px; color: var(--text-strong); }
-  .n { color: var(--rose); font-size: 13px; } .g { font-size: 12px; }
-  .take { border-top: 2px solid var(--ox); padding-top: 18px; }
-  .serif { font-family: var(--serif); font-size: 22px; line-height: 1.5; color: var(--muted); font-style: italic; margin: 0; }
-  .sources { font-size: 12px; line-height: 1.7; }
-  .roster { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .r { font-size: 15px; font-weight: 700; padding: 6px 10px; }
-  .r1 { background: #EAD2CF; color: #2A0B0D; } .r2 { background: var(--ox); color: #fff; } .r3 { background: var(--panel); color: var(--text); }
-  .cat { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; font-size: 13px; padding: 7px 0; border-bottom: 1px solid var(--line); }
-  .cat .no { color: var(--rose); } .cat b { color: var(--text-strong); font-weight: 400; }
-  .inla { font-size: 13px; line-height: 1.7; background: var(--panel); padding: 18px 20px; }
-  @media (max-width: 700px) { .collage { height: 460px; } .tag { font-size: 12px; } .standfirst { font-size: 24px; } .tracks li { grid-template-columns: 32px 1fr; } .g { display: none; } }
-</style>
+{entry ? <Showcase entry={entry} /> : <EntityPage person={person!} />}

@@ -1,0 +1,40 @@
+import people from '../data/directory.json';
+import releasesRaw from '../data/releases.json';
+import { family } from './genre';
+
+export type Person = (typeof people)[number];
+export type Release = {
+  title: string; date: string; label: string; type?: string; cover?: string;
+  links: { apple?: string; spotify?: string; beatport?: string; bandcamp?: string; deezer?: string };
+};
+
+export const all = people as Person[];
+export const releases = releasesRaw as Record<string, Release[]>;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+export const pageUrl = (p: { slug: string; type: string }) => `${base}/${p.type === 'label' ? 'labels' : 'artists'}/${p.slug}/`;
+export const bySlug = new Map(all.map((p) => [p.slug, p]));
+
+// Label names in tags and on stores rarely match exactly ("Dolma Records" vs "Dolma"), so match loosely.
+const norm = (s: string) => s.toLowerCase()
+  .replace(/\(.*?\)/g, ' ')
+  .replace(/\b(records?|recordings?|music|rec|recs|rcrds|limited|ltd|imprint|label)\b/g, ' ')
+  .replace(/[^a-z0-9]+/g, '');
+const labelIndex = new Map<string, Person>();
+for (const p of all) {
+  if (p.type !== 'label') continue;
+  for (const n of [p.name, ...p.aliases]) { const k = norm(n); if (k && !labelIndex.has(k)) labelIndex.set(k, p); }
+}
+export const findLabel = (name: string) => labelIndex.get(norm(name));
+
+export const genreOf = (p: Person) => family(p.genre);
+
+/** Artists on the list whose own tags put them on this label. */
+export const artistsOnLabel = (label: Person) => {
+  const keys = new Set([label.name, ...label.aliases].map(norm));
+  return all.filter((p) => p.type === 'artist' && (p.labels || []).some((l) => keys.has(norm(l))));
+};
+
+const nameIndex = new Map<string, Person>();
+for (const p of all) for (const n of [p.name, ...p.aliases]) { const k = n.toLowerCase(); if (!nameIndex.has(k)) nameIndex.set(k, p); }
+export const findByName = (n: string) => nameIndex.get(n.toLowerCase());

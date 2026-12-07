@@ -1,0 +1,9 @@
+---
+import EntityPage from '../../components/EntityPage.astro';
+import { all } from '../../lib/people';
+export function getStaticPaths() {
+  return all.filter((p) => p.type === 'artist').map((p) => ({ params: { slug: p.slug }, props: { person: p } }));
+}
+const { person } = Astro.props;
+---
+<EntityPage person={person} />
