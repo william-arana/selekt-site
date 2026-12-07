@@ -35,3 +35,21 @@ npm run dev
 
 Live at https://selektcollection.com (GitHub Pages, custom domain set in Settings → Pages, DNS on Cloudflare).
 `public/CNAME` holds the domain; `astro.config.mjs` has `site` set to it and `base: '/'`.
+
+## Brand assets
+
+`scripts/make_brand.py` draws every icon and link-preview image from the mark (`public/brand/slkt-zigzag.png`):
+
+| File | Used for |
+|---|---|
+| `public/favicon.ico`, `public/favicon.png` | Browser tab |
+| `public/icons/apple-touch-icon.png` | iPhone / iPad home screen |
+| `public/icons/icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Android home screen (`site.webmanifest`) |
+| `public/icons/icon-1024.png` | App Store / master icon |
+| `public/icons/macos-1024.png`, `slkt.icns` | Mac app |
+| `public/icons/slkt-windows.ico` | Windows app |
+| `public/og/*.png` | Link previews (iMessage, Instagram DMs, X, Slack). One per page; showcases get their own |
+| `public/brand/github-social-preview.png` | GitHub repo preview (Settings → Social preview) |
+
+New showcase? Re-run the script and it makes that page's preview too:
+`python3 scripts/make_brand.py FONT_DIR` (fonts from npm `@fontsource/inter-tight`, `@fontsource/silkscreen`, `@fontsource/ibm-plex-mono`).

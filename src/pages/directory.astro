@@ -18,7 +18,7 @@ const cols = [
 const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('');
 const meta = (p: (typeof people)[number]) => [p.location.split(',')[0], ...(p.labels || []).slice(0, 1), p.genre].filter(Boolean).join(' · ');
 ---
-<Base title="Artists + labels · Selekt Collection" current="directory">
+<Base title="Artists + labels · Selekt Collection" ogImage="directory" current="directory">
   <header class="wrap head">
     <div class="intro">
       <div class="eyebrow">THE SELEKT LIST</div>

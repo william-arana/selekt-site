@@ -29,7 +29,7 @@ const tagPos = [
   'right: 15%; bottom: 190px; background: #120A0A; color: #EAD2CF; transform: rotate(2.5deg)',
 ];
 ---
-<Base title={`${d.title} · Label showcase · Selekt Collection`} description={d.standfirst} current="labels">
+<Base title={`${d.title} · Label showcase · Selekt Collection`} description={d.standfirst} current="labels" ogImage={`labels-${entry.id}`}>
   <section class="collage" aria-label={`${d.title} catalog collage`}>
     {pos.map((s) => <div class="blk" style={s}></div>)}
     <div class="cbar"></div>

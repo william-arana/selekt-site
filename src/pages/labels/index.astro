@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const all = (await getCollection('showcases')).sort((a, b) => b.data.number - a.data.number);
 ---
-<Base title="Label showcases · Selekt Collection" current="labels">
+<Base title="Label showcases · Selekt Collection" ogImage="labels" current="labels">
   <div class="wrap" style="padding-top: 24px">
     <div class="eyebrow">LABEL SHOWCASES</div>
     <h1>Labels</h1>
