@@ -88,7 +88,7 @@ const meta = (p: (typeof people)[number]) => [p.location.split(',')[0], ...(p.la
   .cols.single .col { border-right: 0; }
   .cols.single .col ul { columns: 2 340px; column-gap: 40px; }
   .cols.single .col li { break-inside: avoid; }
-  @media (max-width: 700px) { .seg { align-self: stretch; } .seg button { flex: 1; padding: 0 8px; font-size: 12px; } .letters a { width: 28px !important; height: 28px !important; } }
+  @media (max-width: 700px) { .seg { align-self: stretch; } .seg button { flex: 1; padding: 6px 8px; font-size: 12px; } .seg button span { display: block; margin: 2px 0 0; } .letters a { width: 28px !important; height: 28px !important; } }
   .letters a { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
   .letters a:hover { background: #EAD2CF; color: var(--ox); }
   .cols { display: flex; flex-wrap: wrap; }
