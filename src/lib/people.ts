@@ -13,7 +13,7 @@ export const releases = releasesRaw as Record<string, Release[]>;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const pageUrl = (p: { slug: string; type: string }) => `${base}/${p.type === 'label' ? 'labels' : 'artists'}/${p.slug}/`;
-export const bySlug = new Map(all.map((p) => [p.slug, p]));
+export const bySlug = new Map(all.map((p) => [`${p.type}:${p.slug}`, p]));  // key: 'artist:slug' / 'label:slug'
 
 // Label names in tags and on stores rarely match exactly ("Dolma Records" vs "Dolma"), so match loosely.
 const norm = (s: string) => s.toLowerCase()
@@ -36,5 +36,9 @@ export const artistsOnLabel = (label: Person) => {
 };
 
 const nameIndex = new Map<string, Person>();
-for (const p of all) for (const n of [p.name, ...p.aliases]) { const k = n.toLowerCase(); if (!nameIndex.has(k)) nameIndex.set(k, p); }
-export const findByName = (n: string) => nameIndex.get(n.toLowerCase());
+for (const p of all) for (const n of [p.name, ...p.aliases]) { const k = `${p.type}:${n.toLowerCase()}`; if (!nameIndex.has(k)) nameIndex.set(k, p); }
+/** Look a name up; prefers the given type (artist by default) and falls back to the other. */
+export const findByName = (n: string, prefer: 'artist' | 'label' = 'artist') => {
+  const k = n.trim().toLowerCase();
+  return nameIndex.get(`${prefer}:${k}`) || nameIndex.get(`${prefer === 'artist' ? 'label' : 'artist'}:${k}`);
+};

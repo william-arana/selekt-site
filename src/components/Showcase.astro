@@ -16,7 +16,7 @@ const covers = d.catalog.map((c) => c.cover).filter(Boolean);
 const q = (c) => encodeURIComponent(`${c.artist === 'Various Artists' ? '' : c.artist + ' '}${c.title}`);
 const catalog = d.catalog.map((c) => ({
   title: c.title, date: c.date, label: '', type: c.no, cover: c.cover, artist: c.artist,
-  links: { apple: c.links.apple || `https://music.apple.com/us/search?term=${q(c)}`, spotify: c.links.spotify || `https://open.spotify.com/search/${q(c)}`, beatport: c.links.beatport || `https://www.beatport.com/search?q=${q(c)}`, bandcamp: c.links.bandcamp },
+  links: { apple: c.links.apple, spotify: c.links.spotify || `https://open.spotify.com/search/${q(c)}`, beatport: c.links.beatport || `https://www.beatport.com/search?q=${q(c)}`, bandcamp: c.links.bandcamp },
 }));
 const pos = [
   'left: 4%; top: 60px; width: 34%; height: 280px; background: #120A0A; transform: rotate(-3deg)',
@@ -61,7 +61,7 @@ const tagPos = [
         <h2 class="eyebrow">TEN TO START WITH</h2>
         <ol class="tracks">
           {d.tracks.map((t, i) => (
-            <li><span class="mono n">{String(i + 1).padStart(2, '0')}</span><span><b>{t.title}</b> — {t.artist}</span><span class="mono muted g">{t.genre}</span></li>
+            <li><span class="mono n">{String(i + 1).padStart(2, '0')}</span><span><b>{t.title}</b> — {t.artist.split(/, | & | x /).map((n, j) => { const a = findByName(n); return <>{j > 0 && ', '}{a ? <a class="al" href={pageUrl(a)}>{n}</a> : n}</>; })}</span><span class="mono muted g">{t.genre}</span></li>
           ))}
         </ol>
         <p class="mono muted" style="font-size: 12px">Previews play through the official Bandcamp / Beatport embeds.</p>
@@ -110,6 +110,7 @@ const tagPos = [
 <style>
   .collage { position: relative; height: 600px; overflow: hidden; background: var(--ox); }
   .blk { position: absolute; }
+  .al { text-decoration: underline; text-underline-offset: 2px; }
   .blk.art { height: auto !important; aspect-ratio: 1; object-fit: cover; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
   @media (max-width: 700px) { .blk.art { width: 44% !important; } }
   .cbar { position: absolute; left: 0; right: 0; top: 300px; height: 22px; background: #000; }

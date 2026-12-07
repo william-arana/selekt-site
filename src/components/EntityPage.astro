@@ -18,7 +18,7 @@ const fam = genreOf(p);
 let list: (Release & { artist?: string })[] = [];
 if (isLabel) {
   for (const [slug, rs] of Object.entries(releases)) {
-    for (const r of rs) if (findLabel(r.label)?.slug === p.slug) list.push({ ...r, artist: all.find((x) => x.slug === slug)?.name });
+    for (const r of rs) if (findLabel(r.label)?.slug === p.slug) list.push({ ...r, artist: all.find((x) => x.type === 'artist' && x.slug === slug)?.name });
   }
   list.sort((a, b) => b.date.localeCompare(a.date));
   list = list.slice(0, 8);
@@ -26,11 +26,11 @@ if (isLabel) {
   list = (releases[p.slug] || []).slice(0, 5);
 }
 const roster = isLabel ? artistsOnLabel(p) : [];
-const bio = (await getCollection('bios')).find((b) => b.id === p.slug);
+const bio = isLabel ? undefined : (await getCollection('bios')).find((b) => b.id === p.slug);
 const Content = bio ? (await render(bio)).Content : null;
 const la = bio?.data.la;
 const fmtDate = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-const shows = events.filter((e) => e.on_list.some((x) => x.slug === p.slug));
+const shows = events.filter((e) => e.on_list.some((x) => x.slug === p.slug && x.type === p.type));
 ---
 <Base title={`${p.name} · ${isLabel ? 'Label' : 'Artist'} · Selekt Collection`} description={`${p.name} on Selekt Collection: releases, LA dates and alerts.`} current="directory" ogImage="directory">
   <section class="hero">
@@ -66,7 +66,7 @@ const shows = events.filter((e) => e.on_list.some((x) => x.slug === p.slug));
       <section>
         <h2 class="eyebrow">{isLabel ? 'LATEST ON THE LABEL' : 'LATEST RELEASES'}</h2>
         {list.length
-          ? <Releases items={list} showArtist={isLabel} />
+          ? <Releases items={list} showArtist={isLabel} linkArtist />
           : <p class="muted soon">{isLabel ? 'Recent releases from this label land here soon.' : 'Their latest five releases land here soon.'}</p>}
       </section>
 
@@ -104,7 +104,7 @@ const shows = events.filter((e) => e.on_list.some((x) => x.slug === p.slug));
           <div class="chk mono">From RA plus press and ticket listings. Checked {fmtDate(la.checked)}.</div>
         </div>
       )}
-      <Signup id={`f-${p.slug}`} heading={`FOLLOW ${p.name.toUpperCase()}`} blurb={`Email when ${p.name} plays LA or shows up in a new post.`} button="FOLLOW" />
+      <Signup id={`f-${p.type}-${p.slug}`} heading={`FOLLOW ${p.name.toUpperCase()}`} blurb={`Email when ${p.name} plays LA or shows up in a new post.`} button="FOLLOW" />
       <div class="inla mono">
         <div class="eyebrow" style="margin-bottom: 6px">IN LA?</div>
         {shows.length

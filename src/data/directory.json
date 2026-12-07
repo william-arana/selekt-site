@@ -2367,7 +2367,7 @@
 },
 {
 "name": "BEAU",
-"slug": "beau-2",
+"slug": "beau",
 "type": "label",
 "tier": "followed",
 "aliases": [],
@@ -5286,22 +5286,9 @@
 "slug": "dimo-bg",
 "type": "artist",
 "tier": "followed",
-"aliases": [],
-"location": "",
-"genre": "afro house",
-"labels": [
-"Make The Girls Dance Records",
-"SwitchLab",
-"Grind City Recordings"
+"aliases": [
+"Dimo BG"
 ],
-"bandcamp": ""
-},
-{
-"name": "Dimo BG",
-"slug": "dimo-bg-2",
-"type": "artist",
-"tier": "followed",
-"aliases": [],
 "location": "",
 "genre": "afro house",
 "labels": [
@@ -9791,7 +9778,7 @@
 },
 {
 "name": "Keinemusik",
-"slug": "keinemusik-2",
+"slug": "keinemusik",
 "type": "artist",
 "tier": "core",
 "aliases": [],
@@ -10471,7 +10458,7 @@
 },
 {
 "name": "LE YORA",
-"slug": "le-yora-2",
+"slug": "le-yora",
 "type": "artist",
 "tier": "core",
 "aliases": [],
@@ -16595,22 +16582,9 @@
 "slug": "sosa-uk",
 "type": "artist",
 "tier": "followed",
-"aliases": [],
-"location": "",
-"genre": "tech house",
-"labels": [
-"Insomniac Records",
-"Eastenderz",
-"Atlantic Records UK"
+"aliases": [
+"Sosa UK"
 ],
-"bandcamp": ""
-},
-{
-"name": "Sosa UK",
-"slug": "sosa-uk-2",
-"type": "artist",
-"tier": "followed",
-"aliases": [],
 "location": "",
 "genre": "tech house",
 "labels": [
@@ -17422,7 +17396,7 @@
 },
 {
 "name": "TELETECH",
-"slug": "teletech-2",
+"slug": "teletech",
 "type": "artist",
 "tier": "core",
 "aliases": [

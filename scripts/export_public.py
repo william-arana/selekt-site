@@ -27,8 +27,11 @@ for r in csv.DictReader(open(src, encoding='utf-8')):
     if r['tier'] not in ('core', 'followed') or r['type'] not in ('artist', 'label'):
         continue
     s = slug(r['name'])
-    while s in seen: s += '-2'
-    seen.add(s)
+    if (r['type'], s) in seen:  # same name twice in one type (e.g. 'SOSA (UK)' and 'Sosa UK'): one entry, the other name as an alias
+        first = next(x for x in rows if x['type'] == r['type'] and x['slug'] == s)
+        if r['name'] not in first['aliases']: first['aliases'].append(r['name'])
+        continue
+    seen.add((r['type'], s))  # artists and labels have separate URL spaces
     rows.append({
         'name': r['name'],
         'slug': s,

@@ -60,7 +60,7 @@ const meta = (p: (typeof people)[number]) => [p.location.split(',')[0], ...(p.la
             <div class="letter pixel" id={`${c.key}-${l}`}>{l}</div>
             <ul>
               {list.map((p) => (
-                <li id={p.slug} data-g={slugify(family(p.genre))}>
+                <li id={`${p.type}-${p.slug}`} data-g={slugify(family(p.genre))}>
                   <div>
                     <a class="name" href={pageUrl(p)}>{p.name}{showcases.has(p.slug) && <span class="pick-tag" style="margin-left: 8px">SHOWCASE</span>}</a>
                     <div class="mono muted sub">{meta(p)}</div>

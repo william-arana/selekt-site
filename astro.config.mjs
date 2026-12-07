@@ -4,5 +4,13 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://selektcollection.com',
   base: '/',
+  redirects: {
+    '/labels/beau-2/': '/labels/beau/',
+    '/artists/keinemusik-2/': '/artists/keinemusik/',
+    '/artists/le-yora-2/': '/artists/le-yora/',
+    '/artists/teletech-2/': '/artists/teletech/',
+    '/artists/dimo-bg-2/': '/artists/dimo-bg/',
+    '/artists/sosa-uk-2/': '/artists/sosa-uk/'
+  },
   trailingSlash: 'ignore',
 });

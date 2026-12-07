@@ -7,3 +7,4 @@ dist/
 *Thesaurus*.xlsx
 .cache/
 data/review/
+__pycache__/

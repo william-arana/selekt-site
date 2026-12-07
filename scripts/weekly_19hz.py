@@ -67,7 +67,7 @@ def main():
         found, check = {}, []
         for p, n, k, strict in pats:
             if k in hay and (not strict or re.search(r'(?<![\w])' + re.escape(n) + r'(?![\w])', raw)):
-                found[p['slug']] = p
+                found[(p['type'], p['slug'])] = p
                 if strict: check.append(p['name'])
         if not found or len(check) == len(found): continue  # common-word-only hits are too often someone else
         score = sum(PTS.get((p['type'], p['tier']), 0) for p in found.values()) + (10 if GENRE.search(e['tags']) else 0)

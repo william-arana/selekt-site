@@ -1,7 +1,8 @@
 name: Weekly LA picks
 
 # Mondays 8:13am Los Angeles time. Reads 19hz once, matches it against the Selekt list,
-# and opens a pull request with this week's picks. Merge it to publish.
+# refreshes every artist's latest releases (Deezer + Apple Music), and opens a pull request.
+# Merge it to publish.
 on:
   schedule:
     - cron: '13 16 * * 1'
@@ -27,12 +28,26 @@ jobs:
           cat picks.txt >> "$GITHUB_OUTPUT"
           echo "EOF" >> "$GITHUB_OUTPUT"
           rm picks.txt
+      - name: Cache release lookups
+        uses: actions/cache@v4
+        with:
+          path: .cache/deezer
+          key: deezer-${{ github.run_id }}
+          restore-keys: deezer-
+      - name: Refresh latest releases
+        id: rel
+        run: |
+          python scripts/fetch_releases.py | tee rel.txt
+          echo "summary<<EOF" >> "$GITHUB_OUTPUT"
+          grep -v '^[0-9]* {' rel.txt >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+          rm rel.txt
       - name: Open pull request
         uses: peter-evans/create-pull-request@v7
         with:
           branch: weekly-picks
           delete-branch: true
-          commit-message: "This week in LA: new picks from 19hz"
+          commit-message: "This week in LA: new picks from 19hz, release refresh"
           title: "This week in LA — picks for review"
           body: |
             New listings from 19hz.info, matched against the Selekt list.
@@ -41,7 +56,14 @@ jobs:
             ${{ steps.match.outputs.summary }}
             ```
 
+            New releases on artist pages:
+
+            ```
+            ${{ steps.rel.outputs.summary }}
+            ```
+
             Before merging:
             - Anything marked CHECK is a common-word name. Make sure it's the right person.
             - Change `"pick": true/false` in `src/data/this-week.json` if a pick is wrong.
+            - Releases only publish when the label or genre checks out; skim the list for anything that looks like the wrong artist.
             - Merge to publish.
