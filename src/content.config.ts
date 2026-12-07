@@ -21,4 +21,15 @@ const showcases = defineCollection({
   }),
 });
 
-export const collections = { showcases };
+const bios = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/bios' }),
+  schema: z.object({
+    name: z.string(),
+    la: z.object({ county: z.number(), long_beach: z.number(), oc: z.number(), last: z.string().nullable(), last_text: z.string(), how_often: z.string().default(''), checked: z.string() }),
+    tracks: z.array(z.object({ id: z.string(), title: z.string(), by: z.string() })).default([]),
+    sources: z.array(z.object({ label: z.string(), url: z.string().default('') })).default([]),
+    take: z.string().default(''),
+  }),
+});
+
+export const collections = { showcases, bios };

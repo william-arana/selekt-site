@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Signup from './Signup.astro';
 import Releases from './Releases.astro';
+import Previews from './Previews.astro';
+import { getCollection, render } from 'astro:content';
 import { events } from '../lib/week';
 import { releases, findLabel, pageUrl, genreOf, artistsOnLabel, all, type Person, type Release } from '../lib/people';
 import { slugify } from '../lib/genre';
@@ -24,6 +26,10 @@ if (isLabel) {
   list = (releases[p.slug] || []).slice(0, 5);
 }
 const roster = isLabel ? artistsOnLabel(p) : [];
+const bio = (await getCollection('bios')).find((b) => b.id === p.slug);
+const Content = bio ? (await render(bio)).Content : null;
+const la = bio?.data.la;
+const fmtDate = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const shows = events.filter((e) => e.on_list.some((x) => x.slug === p.slug));
 ---
 <Base title={`${p.name} · ${isLabel ? 'Label' : 'Artist'} · Selekt Collection`} description={`${p.name} on Selekt Collection: releases, LA dates and alerts.`} current="directory" ogImage="directory">
@@ -43,6 +49,20 @@ const shows = events.filter((e) => e.on_list.some((x) => x.slug === p.slug));
 
   <div class="wrap body">
     <div class="main">
+      {bio && Content && (
+        <section class="bio">
+          <h2 class="eyebrow">ABOUT</h2>
+          <div class="prose"><Content /></div>
+        </section>
+      )}
+
+      {bio && bio.data.tracks.length > 0 && (
+        <section>
+          <h2 class="eyebrow">START HERE</h2>
+          <Previews tracks={bio.data.tracks} artist={p.name} />
+        </section>
+      )}
+
       <section>
         <h2 class="eyebrow">{isLabel ? 'LATEST ON THE LABEL' : 'LATEST RELEASES'}</h2>
         {list.length
@@ -57,13 +77,33 @@ const shows = events.filter((e) => e.on_list.some((x) => x.slug === p.slug));
         </section>
       )}
 
-      <section class="coming">
+      {bio && bio.data.sources.length > 0 && (
+        <section class="sources">
+          <h2 class="eyebrow">SOURCES</h2>
+          <ul class="mono">{bio.data.sources.map((x) => <li>{x.url ? <a href={x.url} target="_blank" rel="noopener">{x.label}</a> : x.label}</li>)}</ul>
+        </section>
+      )}
+
+      {!bio && <section class="coming">
         <div class="pixel" style="font-size: 12px; color: var(--rose)">COMING SOON</div>
         <p>This {kind} page is still being filled out: background, press-kit photos and the SLKT take are on the way. Follow to hear when it’s up, or when {p.name} lands on an LA lineup.</p>
-      </section>
+      </section>}
     </div>
 
     <aside>
+      {la && (
+        <div class="counter">
+          <div class="eyebrow" style="margin-bottom: 10px">LA COUNTER</div>
+          <div class="big">{la.county}<span>{la.county === 0 ? 'LA dates since 2022' : 'LA dates since 2022, at least'}</span></div>
+          <dl class="mono">
+            <dt>Last in LA</dt><dd>{la.last_text}</dd>
+            {la.how_often && <><dt>How often</dt><dd>{la.how_often}</dd></>}
+            <dt>Long Beach</dt><dd>{la.long_beach}</dd>
+            <dt>Orange County</dt><dd>{la.oc}</dd>
+          </dl>
+          <div class="chk mono">From RA plus press and ticket listings. Checked {fmtDate(la.checked)}.</div>
+        </div>
+      )}
       <Signup id={`f-${p.slug}`} heading={`FOLLOW ${p.name.toUpperCase()}`} blurb={`Email when ${p.name} plays LA or shows up in a new post.`} button="FOLLOW" />
       <div class="inla mono">
         <div class="eyebrow" style="margin-bottom: 6px">IN LA?</div>
@@ -95,4 +135,20 @@ const shows = events.filter((e) => e.on_list.some((x) => x.slug === p.slug));
   .coming p { margin: 8px 0 0; font-size: 17px; line-height: 1.6; max-width: 640px; }
   .inla { font-size: 13px; line-height: 1.7; background: var(--panel); padding: 18px 20px; }
   .ext { font-size: 13px; text-decoration: underline; }
+  .prose { font-family: var(--serif); font-size: 19px; line-height: 1.6; max-width: 680px; color: var(--text); }
+  .prose :global(p) { margin: 0 0 14px; }
+  .prose :global(h2) { font-family: var(--pixel); font-size: 13px; color: var(--rose); font-weight: 400; margin: 30px 0 10px; }
+  .prose :global(ul) { padding-left: 18px; margin: 0 0 14px; }
+  .prose :global(li) { margin-bottom: 8px; font-size: 17px; }
+  .prose :global(strong) { color: var(--text-strong); }
+  .counter { background: var(--ox); color: #EAD2CF; padding: 20px; }
+  .counter .eyebrow { color: #EAD2CF; }
+  .counter .big { font-size: 64px; font-weight: 900; line-height: 0.9; color: #fff; letter-spacing: -0.04em; }
+  .counter .big span { display: block; font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0; color: #EAD2CF; margin-top: 8px; }
+  .counter dl { margin: 16px 0 0; font-size: 13px; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
+  .counter dt { color: #C98A8D; }
+  .counter dd { margin: 0; color: #fff; }
+  .counter .chk { font-size: 11px; color: #C98A8D; margin-top: 14px; }
+  .sources ul { margin: 0; padding-left: 18px; font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .sources a { text-decoration: underline; }
 </style>
