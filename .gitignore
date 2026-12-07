@@ -6,3 +6,4 @@ dist/
 *thesaurus*.csv
 *Thesaurus*.xlsx
 .cache/
+data/review/

@@ -6,10 +6,10 @@ date: "2026-12"
 route: "NAARM / MELBOURNE ⟶ AMSTERDAM"
 standfirst: "A label, a party and an agency that started in Naarm and now works out of Europe, with one brief: high-energy club music. About three years in, it sits among the top 15 labels for raw, hypnotic techno on Beatport."
 collage:
+  - "TRSN054 · EVOLUTIONS, VOL. V"
+  - "TRSN053 · INVISIBLE BORDERS"
   - "TRSN052 · THE HOUSE OF WHISPERS"
-  - "TRSN049 · SWEAT ON THE WALLS"
-  - "TRSN047 · HUMAN IN THE LOOP"
-  - "TRSN043 · CONNECT THE CUTS"
+  - "TRSN051 · STEAL THIS"
 agency: ["Aidan Rudd", "Groef", "Josh Heywood"]
 roster: ["Aidan Rudd", "HUJUS", "SERA J", "Blame The Mono", "PŌNKY", "Josh Heywood", "Isaiah", "Derode", "Lucas Boston", "Boy In Nature", "Simone Zino", "Groef", "Disguised", "Vilchezz", "Sons Of Hidden", "DJ SWISHERMAN"]
 tracks:

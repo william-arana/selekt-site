@@ -4,7 +4,7 @@ These apply to every page, post, email and automated draft on the Selekt Collect
 
 ## Images
 1. Artist and label photos come only from official press kits (EPKs), with the photographer credited.
-2. Cover art and audio only through official Bandcamp, Beatport or SoundCloud embeds.
+2. Cover art comes from the official store page of that release (the label's Bandcamp, Apple Music, Deezer), shown next to a link back to it. Audio only through official Bandcamp, Beatport or SoundCloud embeds.
 3. Photos Bill takes himself are fine.
 4. Never use images pulled from Instagram, Google Images, other publications or fan pages.
 5. No press photo? Use type and color blocks. Never fill the slot with a found image.

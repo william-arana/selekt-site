@@ -18,7 +18,7 @@ export const bySlug = new Map(all.map((p) => [p.slug, p]));
 // Label names in tags and on stores rarely match exactly ("Dolma Records" vs "Dolma"), so match loosely.
 const norm = (s: string) => s.toLowerCase()
   .replace(/\(.*?\)/g, ' ')
-  .replace(/\b(records?|recordings?|music|rec|recs|rcrds|limited|ltd|imprint|label)\b/g, ' ')
+  .replace(/\b(records?|recordings?|music|rec|recs|rcrds|limited|ltd|llc|inc|gmbh|imprint|label|uk|us)\b/g, ' ')
   .replace(/[^a-z0-9]+/g, '');
 const labelIndex = new Map<string, Person>();
 for (const p of all) {
