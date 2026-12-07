@@ -21,6 +21,8 @@ OX = (75, 16, 19); BG = (18, 10, 10); BLUSH = (234, 210, 207); ROSE = (201, 138,
 ZZ = Image.open(PUB / 'brand' / 'slkt-zigzag.png').convert('RGBA')  # 163 x 936, vertical, white on clear
 ZW, ZH = ZZ.size
 BAR_X, BAR_W = 85, 29  # where the vertical bar sits in the zigzag image, and how thick it is
+ZH_IMG = Image.open(PUB / 'brand' / 'slkt-zigzag-h.png').convert('RGBA')  # 936 x 163, the original orientation
+HBAR_TOP, HBAR_BOT = 63, 91  # the bar's rows in that image; the bar runs its full width, like the original logo
 
 def font(name, size):
     return ImageFont.truetype(str(FONTS / name), size)
@@ -46,11 +48,25 @@ def mark_panel(w, h, mark_h, bars=True, cx=None, cy=None, grow=0):
     im.alpha_composite(zz, (round(cx - zz.width / 2), round(cy - zz.height / 2)))
     return im
 
-def icon(size, scale=0.78, small=False):
-    """Square icon. Small sizes are drawn 8x bigger with thicker strokes, then scaled down."""
+def icon(size, scale=0.91, small=False):
+    """Square icon in the original orientation: oxblood, horizontal zigzag, one bar across.
+    0.91 matches the 1024px original. Small sizes are drawn 8x bigger with thicker strokes, then scaled down."""
     ss = 8 if small else 1
     s = size * ss
-    im = mark_panel(s, s, s * scale, grow={16: 9, 24: 9, 32: 7, 48: 5}.get(size, 3) if small else 0)
+    im = Image.new('RGBA', (s, s), OX + (255,))
+    k = s * scale / ZH_IMG.width
+    zz = ZH_IMG.resize((round(ZH_IMG.width * k), max(1, round(ZH_IMG.height * k))), Image.LANCZOS)
+    if small:
+        g = {16: 11, 24: 9, 32: 7, 48: 5}.get(size, 3)
+        a = zz.split()[3].filter(ImageFilter.MaxFilter(g))
+        zz = Image.merge('RGBA', (a.point(lambda _: 255),) * 3 + (a,))
+    x0 = round((s - zz.width) / 2); y0 = round((s - zz.height) / 2)
+    top, bot = y0 + HBAR_TOP * k, y0 + (HBAR_BOT + 1) * k
+    if small:
+        mid, half = (top + bot) / 2, max((bot - top) / 2, ss * 0.75)
+        top, bot = mid - half, mid + half
+    ImageDraw.Draw(im).rectangle([x0, top, x0 + zz.width, bot], fill=BLACK)
+    im.alpha_composite(zz, (x0, y0))
     return im.resize((size, size), Image.LANCZOS) if ss > 1 else im
 
 def rounded(im, radius):
@@ -60,19 +76,19 @@ def rounded(im, radius):
     return out
 
 # ---- favicons + app icons ----
-fav = {s: icon(s, 0.9, small=True) for s in (16, 32, 48)}
+fav = {s: icon(s, 0.98, small=True) for s in (16, 32, 48)}
 fav[32].convert('RGB').save(PUB / 'favicon.png')
 fav[48].save(PUB / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)], append_images=[fav[16], fav[32]])
-icon(180, 0.8).convert('RGB').save(OUT_ICONS / 'apple-touch-icon.png')          # iOS rounds the corners itself
+icon(180).convert('RGB').save(OUT_ICONS / 'apple-touch-icon.png')          # iOS rounds the corners itself
 for s in (192, 512):
-    icon(s, 0.8).convert('RGB').save(OUT_ICONS / f'icon-{s}.png')                 # Android / PWA
-icon(512, 0.62).convert('RGB').save(OUT_ICONS / 'icon-maskable-512.png')          # safe inside Android's circle mask
-icon(1024, 0.8).convert('RGB').save(OUT_ICONS / 'icon-1024.png')                  # App Store / master
+    icon(s).convert('RGB').save(OUT_ICONS / f'icon-{s}.png')                 # Android / PWA
+icon(512, 0.7).convert('RGB').save(OUT_ICONS / 'icon-maskable-512.png')          # safe inside Android's circle mask
+icon(1024).convert('RGB').save(OUT_ICONS / 'icon-1024.png')                  # App Store / master
 mac = Image.new('RGBA', (1024, 1024), (0, 0, 0, 0))                               # macOS: 824px squircle on a 1024 grid
-mac.alpha_composite(rounded(icon(824, 0.8), 185), (100, 100))
+mac.alpha_composite(rounded(icon(824, 0.86), 185), (100, 100))
 mac.save(OUT_ICONS / 'macos-1024.png')
 mac.save(OUT_ICONS / 'slkt.icns')
-win = [icon(s, 0.8 if s >= 64 else 0.9, small=s < 64) for s in (16, 24, 32, 48, 64, 128, 256)]
+win = [icon(s, 0.91 if s >= 64 else 0.98, small=s < 64) for s in (16, 24, 32, 48, 64, 128, 256)]
 win[-1].save(OUT_ICONS / 'slkt-windows.ico', sizes=[(i.width, i.height) for i in win], append_images=win[:-1])
 
 # ---- link-preview images ----
