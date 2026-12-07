@@ -5,3 +5,4 @@ dist/
 # private data never goes in this repo
 *thesaurus*.csv
 *Thesaurus*.xlsx
+.cache/

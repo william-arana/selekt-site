@@ -1,7 +1,9 @@
 ---
-import { findLabel, pageUrl, type Release } from '../lib/people';
-interface Props { items: (Release & { artist?: string })[]; showArtist?: boolean; }
-const { items, showArtist = false } = Astro.props;
+import { findLabel, findByName, pageUrl, type Release } from '../lib/people';
+interface Props { items: (Release & { artist?: string })[]; showArtist?: boolean; linkArtist?: boolean; }
+const { items, showArtist = false, linkArtist = false } = Astro.props;
+const today = new Date().toISOString().slice(0, 10);
+const artistUrl = (n: string) => { const p = linkArtist ? findByName(n) : undefined; return p ? pageUrl(p) : ''; };
 const STORES: [keyof Release['links'], string][] = [['apple', 'Apple Music'], ['spotify', 'Spotify'], ['beatport', 'Beatport'], ['bandcamp', 'Bandcamp'], ['deezer', 'Deezer']];
 const fmt = (d: string) => d ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
 ---
@@ -16,9 +18,9 @@ const fmt = (d: string) => d ? new Date(d + 'T12:00:00Z').toLocaleDateString('en
         <div class="info">
           <div class="t">{r.title}{r.type && <span class="typ mono">{r.type}</span>}</div>
           <div class="meta mono">
-            {showArtist && r.artist && <span>{r.artist} · </span>}
-            {lp ? <a href={pageUrl(lp)}>{r.label}</a> : <span>{r.label}</span>}
-            {r.date && <span> · {fmt(r.date)}</span>}
+            {showArtist && r.artist && <>{r.artist.split(/, | & /).map((n, i) => <>{i > 0 && ', '}{artistUrl(n) ? <a href={artistUrl(n)}>{n}</a> : <span>{n}</span>}</>)}</>}
+            {r.label && <>{showArtist && r.artist && ' · '}{lp ? <a href={pageUrl(lp)}>{r.label}</a> : <span>{r.label}</span>}</>}
+            {r.date && <span> · {r.date > today ? `Out ${fmt(r.date)}` : fmt(r.date)}</span>}
           </div>
           <div class="stores">
             {STORES.filter(([k]) => r.links[k]).map(([k, name]) => <a class="mono" href={r.links[k]} target="_blank" rel="noopener">{name}</a>)}

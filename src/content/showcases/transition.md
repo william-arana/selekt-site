@@ -24,12 +24,14 @@ tracks:
   - { title: "Cycle Per Second", artist: "Boy In Nature", genre: "raw / hypnotic techno" }
   - { title: "Whippin", artist: "Vilchezz", genre: "raw / hypnotic techno" }
 catalog:
-  - { no: "TRSN052", title: "The House Of Whispers", artist: "Simone Zino" }
-  - { no: "TRSN051", title: "Steal This", artist: "DJ HÖRDE" }
-  - { no: "TRSN050", title: "Delirium, Vol. IV", artist: "Various" }
-  - { no: "TRSN049", title: "Sweat On The Walls", artist: "Lucas Boston" }
-  - { no: "TRSN048", title: "Akin To Analog", artist: "Blame The Mono" }
-  - { no: "TRSN047", title: "Human In The Loop", artist: "SERA J" }
+  - { no: "TRSN054", title: "Evolutions, Vol. V", artist: "Various Artists", date: "2026-12-18", cover: "/covers/trsn/trsn054.jpg", links: { bandcamp: "https://transitionofc.bandcamp.com/album/trsn054-evolutions-vol-v" } }
+  - { no: "TRSN053", title: "Invisible Borders", artist: "SLV", date: "2026-11-20", cover: "/covers/trsn/trsn053.jpg", links: { bandcamp: "https://transitionofc.bandcamp.com/album/trsn053-invisible-borders", apple: "https://music.apple.com/us/album/invisible-borders-ep/6819457582" } }
+  - { no: "TRSN052", title: "The House Of Whispers", artist: "Simone Zino", date: "2026-10-23", cover: "/covers/trsn/trsn052.jpg", links: { bandcamp: "https://transitionofc.bandcamp.com/album/trsn052-the-house-of-whispers", apple: "https://music.apple.com/us/album/the-house-of-whispers/6817138354" } }
+  - { no: "TRSN051", title: "Steal This", artist: "DJ HÖRDE", date: "2026-10-02", cover: "/covers/trsn/trsn051.jpg", links: { bandcamp: "https://transitionofc.bandcamp.com/album/trsn051-steal-this", apple: "https://music.apple.com/us/album/steal-this-ep/6816151579" } }
+  - { no: "TRSN050", title: "Delirium, Vol. IV", artist: "Various Artists", date: "2026-08-28", cover: "/covers/trsn/trsn050.jpg", links: { bandcamp: "https://transitionofc.bandcamp.com/album/trsn050-delirium-vol-iv", apple: "https://music.apple.com/us/album/delirium-vol-iv/6784443934" } }
+  - { no: "TRSN049", title: "Sweat On The Walls", artist: "Lucas Boston", date: "2026-07-24", cover: "/covers/trsn/trsn049.jpg", links: { bandcamp: "https://transitionofc.bandcamp.com/album/trsn049-sweat-on-the-walls", apple: "https://music.apple.com/us/album/sweat-on-the-walls-ep/6783551758" } }
+  - { no: "TRSN048", title: "Akin To Analog", artist: "Blame The Mono", date: "2026-06-26", cover: "/covers/trsn/trsn048.jpg", links: { bandcamp: "https://transitionofc.bandcamp.com/album/trsn048-akin-to-analog", apple: "https://music.apple.com/us/album/akin-to-analog-ep/6767712680" } }
+  - { no: "TRSN047", title: "Human In The Loop", artist: "SERA J", date: "2026-05-29", cover: "/covers/trsn/trsn047.jpg", links: { bandcamp: "https://transitionofc.bandcamp.com/album/trsn047-human-in-the-loop", apple: "https://music.apple.com/us/album/human-in-the-loop-ep/1891745204" } }
 photo: { src: "", credit: "" }
 take: ""
 sources:

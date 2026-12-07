@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Signup from './Signup.astro';
+import Releases from './Releases.astro';
 import { render } from 'astro:content';
 import { findByName, pageUrl } from '../lib/people';
 import { events } from '../lib/week';
@@ -11,6 +12,12 @@ const d = entry.data;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const rosterSet = new Set(d.roster.map((r) => r.toLowerCase()).concat([d.title.toLowerCase()]));
 const inLA = events.filter((e) => e.on_list.some((p) => rosterSet.has(p.name.toLowerCase())));
+const covers = d.catalog.map((c) => c.cover).filter(Boolean);
+const q = (c) => encodeURIComponent(`${c.artist === 'Various Artists' ? '' : c.artist + ' '}${c.title}`);
+const catalog = d.catalog.map((c) => ({
+  title: c.title, date: c.date, label: '', type: c.no, cover: c.cover, artist: c.artist,
+  links: { apple: c.links.apple || `https://music.apple.com/us/search?term=${q(c)}`, spotify: c.links.spotify || `https://open.spotify.com/search/${q(c)}`, beatport: c.links.beatport || `https://www.beatport.com/search?q=${q(c)}`, bandcamp: c.links.bandcamp },
+}));
 const pos = [
   'left: 4%; top: 60px; width: 34%; height: 280px; background: #120A0A; transform: rotate(-3deg)',
   'left: 30%; top: 140px; width: 30%; height: 340px; background: #2A0B0D; transform: rotate(4deg)',
@@ -26,7 +33,7 @@ const tagPos = [
 ---
 <Base title={`${d.title} · Label showcase · Selekt Collection`} description={d.standfirst} current="labels" ogImage={`labels-${entry.id}`}>
   <section class="collage" aria-label={`${d.title} catalog collage`}>
-    {pos.map((s) => <div class="blk" style={s}></div>)}
+    {pos.map((s, i) => covers[i] ? <img class="blk art" src={covers[i]} alt="" style={s} /> : <div class="blk" style={s}></div>)}
     <div class="cbar"></div>
     {d.collage.map((t, i) => <span class="tag pixel" style={tagPos[i % 4]}>{t}</span>)}
     {d.route && <span class="route mono">{d.route}</span>}
@@ -60,6 +67,14 @@ const tagPos = [
         <p class="mono muted" style="font-size: 12px">Previews play through the official Bandcamp / Beatport embeds.</p>
       </section>
 
+      {catalog.length > 0 && (
+        <section>
+          <h2 class="eyebrow">LATEST CATALOG</h2>
+          <Releases items={catalog} showArtist linkArtist />
+          <p class="mono muted" style="font-size: 12px">Art and links from the label’s Bandcamp and Apple Music. Spotify and Beatport open a search for the release.</p>
+        </section>
+      )}
+
       <section class="take">
         <h2 class="eyebrow">SLKT TAKE</h2>
         <p class="serif">{d.take || '[ Two or three lines in your voice. ]'}</p>
@@ -82,10 +97,6 @@ const tagPos = [
           })}
         </div>
       </div>
-      <div>
-        <div class="eyebrow">LATEST CATALOG</div>
-        {d.catalog.map((c) => <div class="cat mono"><span class="no">{c.no}</span><span><b>{c.title}</b> · {c.artist}</span></div>)}
-      </div>
       <div class="inla mono">
         <div class="eyebrow" style="margin-bottom: 6px">IN LA?</div>
         {inLA.length
@@ -99,6 +110,8 @@ const tagPos = [
 <style>
   .collage { position: relative; height: 600px; overflow: hidden; background: var(--ox); }
   .blk { position: absolute; }
+  .blk.art { height: auto !important; aspect-ratio: 1; object-fit: cover; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  @media (max-width: 700px) { .blk.art { width: 44% !important; } }
   .cbar { position: absolute; left: 0; right: 0; top: 300px; height: 22px; background: #000; }
   .tag { position: absolute; font-size: 15px; padding: 6px 10px; }
   .route { position: absolute; right: 30%; top: 26px; font-size: 13px; color: #EAD2CF; }
