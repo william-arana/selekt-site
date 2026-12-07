@@ -16,6 +16,8 @@ const cols = [
   { title: 'Labels', key: 'l', groups: group('label'), count: people.filter((p) => p.type === 'label').length },
 ];
 const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('');
+const has = { a: new Set(cols[0].groups.map(([l]) => l)), l: new Set(cols[1].groups.map(([l]) => l)) };
+const total = cols[0].count + cols[1].count;
 const meta = (p: (typeof people)[number]) => [p.location.split(',')[0], ...(p.labels || []).slice(0, 1), p.genre].filter(Boolean).join(' · ');
 ---
 <Base title="Artists + labels · Selekt Collection" ogImage="directory" current="directory">
@@ -28,12 +30,21 @@ const meta = (p: (typeof people)[number]) => [p.location.split(',')[0], ...(p.la
     <div class="form"><Signup id="dir-email" heading="THE SLKT LETTER" options={["SLKT’s Top Picks, every Monday", 'Alerts for artists and labels I follow', 'New label showcases']} /></div>
   </header>
   <div class="bar" style="margin-top: 32px"></div>
-  <nav class="letters wrap" aria-label="Jump to letter">
-    {letters.map((l) => <a href={`#a-${l}`}>{l}</a>)}
-  </nav>
-  <div class="cols">
+  <div class="toolbar">
+    <div class="wrap tools">
+      <div class="seg" role="group" aria-label="Show">
+        <button type="button" class="pixel" data-show="all" aria-pressed="true">ALL <span>{total.toLocaleString()}</span></button>
+        <button type="button" class="pixel" data-show="artists" aria-pressed="false">ARTISTS <span>{cols[0].count.toLocaleString()}</span></button>
+        <button type="button" class="pixel" data-show="labels" aria-pressed="false">LABELS <span>{cols[1].count.toLocaleString()}</span></button>
+      </div>
+      <nav class="letters" aria-label="Jump to letter">
+        {letters.map((l) => <a href={`#a-${l}`} data-l={l} data-a={has.a.has(l) ? '1' : '0'} data-lb={has.l.has(l) ? '1' : '0'}>{l}</a>)}
+      </nav>
+    </div>
+  </div>
+  <div class="cols" id="list">
     {cols.map((c) => (
-      <section class="col">
+      <section class="col" data-col={c.key === 'a' ? 'artists' : 'labels'}>
         <div class="col-head"><h2>{c.title}</h2><span class="mono muted">{c.count.toLocaleString()}</span></div>
         {c.groups.map(([l, list]) => (
           <div>
@@ -64,14 +75,27 @@ const meta = (p: (typeof people)[number]) => [p.location.split(',')[0], ...(p.la
   .intro p { margin: 0; font-size: 18px; line-height: 1.5; max-width: 560px; }
   .form { flex: 0 1 420px; }
   h1 { margin: 0; font-size: clamp(56px, 8vw, 96px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.88; color: var(--text-strong); }
-  .letters { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 16px; padding-bottom: 16px; font-family: var(--pixel); font-size: 15px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 5; }
+  .toolbar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .tools { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; padding-bottom: 12px; }
+  .seg { display: flex; align-self: flex-start; border: 1px solid var(--ox); }
+  .seg button { font-size: 13px; background: transparent; color: var(--text); border: 0; padding: 0 16px; min-height: 44px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--ox); }
+  .seg button span { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 6px; }
+  .seg button[aria-pressed='true'] { background: #EAD2CF; color: var(--ox); }
+  .seg button[aria-pressed='true'] span { color: var(--ox); }
+  .letters { display: flex; flex-wrap: wrap; gap: 4px; font-family: var(--pixel); font-size: 15px; }
+  .letters a.off { opacity: 0.25; pointer-events: none; }
+  .cols.single .col { border-right: 0; }
+  .cols.single .col ul { columns: 2 340px; column-gap: 40px; }
+  .cols.single .col li { break-inside: avoid; }
+  @media (max-width: 700px) { .seg { align-self: stretch; } .seg button { flex: 1; padding: 0 8px; font-size: 12px; } .letters a { width: 28px !important; height: 28px !important; } }
   .letters a { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
   .letters a:hover { background: #EAD2CF; color: var(--ox); }
   .cols { display: flex; flex-wrap: wrap; }
   .col { flex: 1 1 520px; min-width: 0; padding: 28px 40px 40px; border-right: 1px solid var(--line); }
   .col-head { display: flex; justify-content: space-between; align-items: baseline; }
   h2 { margin: 0 0 12px; font-size: 40px; font-weight: 900; letter-spacing: -0.03em; color: var(--text-strong); }
-  .letter { font-size: 22px; color: var(--rose); padding: 18px 0 6px; border-bottom: 2px solid var(--ox); scroll-margin-top: 70px; }
+  .letter { font-size: 22px; color: var(--rose); padding: 18px 0 6px; border-bottom: 2px solid var(--ox); scroll-margin-top: 150px; }
   ul { list-style: none; margin: 0; padding: 0; }
   li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
   li:target { background: var(--panel); }
@@ -87,10 +111,39 @@ const meta = (p: (typeof people)[number]) => [p.location.split(',')[0], ...(p.la
       var on = b.classList.toggle('on'); b.textContent = on ? 'FOLLOWING ✓' : '+ FOLLOW';
     });
   });
+  var show = 'all';
+  function setShow(v, scroll) {
+    show = v;
+    document.querySelectorAll('[data-show]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.show === v ? 'true' : 'false'); });
+    document.querySelectorAll('[data-col]').forEach(function (c) { c.hidden = v !== 'all' && c.dataset.col !== v; });
+    document.getElementById('list').classList.toggle('single', v !== 'all');
+    document.querySelectorAll('.letters a').forEach(function (a) {
+      var ok = v === 'artists' ? a.dataset.a === '1' : v === 'labels' ? a.dataset.lb === '1' : (a.dataset.a === '1' || a.dataset.lb === '1');
+      a.classList.toggle('off', !ok);
+      a.setAttribute('href', '#' + (v === 'labels' ? 'l-' : 'a-') + a.dataset.l);
+    });
+    var u = new URL(location.href);
+    if (v === 'all') u.searchParams.delete('show'); else u.searchParams.set('show', v);
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
+    if (scroll) {
+      var list = document.getElementById('list'), bar = document.querySelector('.toolbar');
+      var y = list.getBoundingClientRect().top + window.scrollY - bar.offsetHeight + 1;
+      if (window.scrollY > y || window.innerWidth < 700) window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  }
+  document.querySelectorAll('[data-show]').forEach(function (b) {
+    b.addEventListener('click', function () { setShow(b.dataset.show, true); });
+  });
   document.querySelectorAll('.letters a').forEach(function (a) {
     a.addEventListener('click', function (e) {
-      var l = a.textContent; var t = document.getElementById('a-' + l) || document.getElementById('l-' + l);
-      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+      var l = a.dataset.l;
+      var order = show === 'labels' ? ['l-'] : show === 'artists' ? ['a-'] : ['a-', 'l-'];
+      for (var i = 0; i < order.length; i++) {
+        var t = document.getElementById(order[i] + l);
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); return; }
+      }
     });
   });
+  var start = new URLSearchParams(location.search).get('show');
+  setShow(start === 'artists' || start === 'labels' ? start : 'all', false);
 </script>
