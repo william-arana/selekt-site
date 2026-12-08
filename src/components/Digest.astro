@@ -30,7 +30,7 @@ const cols = [['artist', 'Artists'], ['label', 'Labels'], ['promoter', 'Promoter
 
 {picks.length > 0 && (
   <section>
-    <h2 class="eyebrow">SLKT’S TOP PICKS</h2>
+    <h2 class="eyebrow">[SLKT] TOP PICKS</h2>
     {picks.map((e) => <EventCard e={e} showDate={`${longDay(e.date).toUpperCase().slice(0, 3)} ${dotDate(e.date)}`} />)}
   </section>
 )}
