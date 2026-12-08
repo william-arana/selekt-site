@@ -11,7 +11,7 @@ These apply to every page, post, email and automated draft on the Selekt Collect
 
 ## What stays private
 6. Library and crate counts (tracks owned per artist or label) are never shown. They are used only to rank.
-7. The internal match score is never shown. The public label is "SLKT Pick" / "[SLKT] Top Picks".
+7. The internal match score is never shown. The public label is "SLKT Pick" / "[SLKT] Picks".
 8. Track lists mix the label's or artist's best-known tracks with picks from the library, and never say which came from where.
 
 ## Facts

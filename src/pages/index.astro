@@ -20,7 +20,7 @@ const top = picks.slice(0, 6);
     </section>
     <section class="right">
       <div class="eyebrow">LA / THIS WEEK / {rangeLabel()}</div>
-      <h1>[SLKT]<br />Top Picks</h1>
+      <h1>[SLKT] Picks</h1>
       <p class="mono muted" style="font-size: 13px; max-width: 520px; margin: 0">Hand-picked from {range.read} LA listings this week: the artists and labels we follow, in rooms worth the drive.</p>
       <ol class="picks">
         {top.map((e) => (
@@ -56,7 +56,7 @@ const top = picks.slice(0, 6);
   .left-foot { position: absolute; left: 44px; bottom: 40px; z-index: 3; }
   .word { font-size: 44px; font-weight: 800; letter-spacing: -0.02em; line-height: 0.95; }
   .right { margin-left: 42vw; flex: 1 1 auto; min-width: 0; min-height: 100vh; padding: 110px 56px 48px; display: flex; flex-direction: column; gap: 24px; position: relative; z-index: 3; background: var(--bg); }
-  h1 { margin: 0; font-size: clamp(48px, 6vw, 72px); font-weight: 800; letter-spacing: -0.03em; line-height: 0.92; color: var(--text-strong); }
+  h1 { margin: 0; font-size: clamp(48px, 6vw, 72px); font-weight: 800; letter-spacing: -0.03em; line-height: 0.92; color: var(--text-strong); white-space: nowrap; }
   .picks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .picks li { display: grid; grid-template-columns: 112px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .when { font-size: 12px; line-height: 1.4; }
