@@ -3,6 +3,8 @@ import { pageUrl } from '../lib/people';
 import Base from '../layouts/Base.astro';
 import { shortDay, rangeLabel, range } from '../lib/week';
 import { weeks, segments, showUrl } from '../lib/la';
+import Digest from '../components/Digest.astro';
+const issue = weeks[0];
 const picks = weeks[0].events.filter((e) => e.pick);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const top = picks.slice(0, 6);
@@ -36,6 +38,14 @@ const top = picks.slice(0, 6);
         ))}
       </ol>
       <a class="pixel more" href={`${base}/this-week/`}>FULL LIST →</a>
+      <section class="issue" aria-labelledby="nl-head">
+        <div class="bar" aria-hidden="true"></div>
+        <div class="issue-head">
+          <div class="eyebrow" id="nl-head">THIS WEEK’S NEWSLETTER</div>
+          <a class="mono" href={`${base}/newsletters/`}>All newsletters →</a>
+        </div>
+        <Digest w={issue} />
+      </section>
     </section>
   </div>
 </Base>
@@ -62,12 +72,16 @@ const top = picks.slice(0, 6);
   .when { font-size: 12px; line-height: 1.4; }
   .lineup { font-size: 22px; font-weight: 700; color: var(--text-strong); line-height: 1.15; }
   .meta { font-size: 12px; color: var(--rose); margin-top: 4px; }
+  .issue { margin-top: 40px; }
+  .issue .bar { margin: 0 -56px 20px; }
+  .issue-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  .issue-head a { font-size: 13px; text-decoration: underline; text-underline-offset: 2px; }
   .more { align-self: flex-start; font-size: 14px; color: var(--text-strong); border-bottom: 2px solid var(--ox); padding-bottom: 4px; }
   @media (max-width: 700px) {
     .split { --mark-h: 300px; }
     .left { position: relative; height: 440px; width: 100%; }
     .right { margin-left: 0; width: 100%; }
     .left-foot { left: 24px; bottom: 24px; }
-    .right { padding: 32px 20px; } .picks li { grid-template-columns: 1fr; gap: 6px; }
+    .right { padding: 32px 20px; } .issue .bar { margin: 0 -20px 20px; } .picks li { grid-template-columns: 1fr; gap: 6px; }
   }
 </style>

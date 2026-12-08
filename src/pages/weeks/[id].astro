@@ -9,13 +9,13 @@ export function getStaticPaths() {
 const { w, newer, older } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base title={`LA week of ${w.from} · Selekt Collection`} description={`Every show worth knowing in LA, ${w.from} to ${w.to}: lineups, promoters, venues.`} current="week" ogImage="this-week">
+<Base title={`LA week of ${w.from} · Selekt Collection`} description={`Every show worth knowing in LA, ${w.from} to ${w.to}: lineups, promoters, venues.`} current="newsletters" ogImage="this-week">
   <div class="wrap page">
     <main><Digest w={w} /></main>
     <aside>
       <Signup id="dg-email" heading="GET THIS EVERY MONDAY" button="SUBSCRIBE" />
       <nav class="mono pn">
-        <a href={`${base}/weeks/`}>All weeks</a>
+        <a href={`${base}/newsletters/`}>All newsletters</a>
         {newer && <a href={`${base}/weeks/${newer.id}/`}>← Newer: {newer.id}</a>}
         {older && <a href={`${base}/weeks/${older.id}/`}>Older: {older.id} →</a>}
       </nav>
