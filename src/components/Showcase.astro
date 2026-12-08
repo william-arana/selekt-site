@@ -14,10 +14,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const rosterSet = new Set(d.roster.map((r) => r.toLowerCase()).concat([d.title.toLowerCase()]));
 const inLA = events.filter((e) => e.on_list.some((p) => rosterSet.has(p.name.toLowerCase())));
 const covers = d.catalog.map((c) => c.cover).filter(Boolean);
-const q = (c) => encodeURIComponent(`${c.artist === 'Various Artists' ? '' : c.artist + ' '}${c.title}`);
 const catalog = d.catalog.map((c) => ({
   title: c.title, date: c.date, label: '', type: c.no, cover: c.cover, artist: c.artist,
-  links: { apple: c.links.apple, spotify: c.links.spotify || `https://open.spotify.com/search/${q(c)}`, beatport: c.links.beatport || `https://www.beatport.com/search?q=${q(c)}`, bandcamp: c.links.bandcamp },
+  links: { apple: c.links.apple, bandcamp: c.links.bandcamp },
 }));
 // Collage: up to four covers, each with its catalog tag pinned to its top-left corner.
 const tagTone = ['background: #EAD2CF; color: #2A0B0D', 'background: #fff; color: #2A0B0D', 'background: #4B1013; color: #fff', 'background: #120A0A; color: #EAD2CF'];
