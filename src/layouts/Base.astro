@@ -48,7 +48,7 @@ const nav = [
 </head>
 <body class={bodyClass}>
   <header class="site-head">
-    <a class="brand" href={`${base}/`}><img src={`${base}/brand/slkt-mark.png`} alt="" />SLKT</a>
+    <a class="brand" href={`${base}/`}><img class="mk-dark" src={`${base}/brand/slkt-mark-red.png`} alt="" /><img class="mk-light" src={`${base}/brand/slkt-mark.png`} alt="" />SLKT</a>
     <nav aria-label="Main">
       {nav.map((n) => <a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label.toUpperCase()}</a>)}
     </nav>

@@ -49,6 +49,13 @@ img { max-width: 100%; }
 .site-head nav { display: flex; gap: 24px; flex-wrap: wrap; }
 .site-head .brand { display: flex; align-items: center; gap: 12px; }
 .site-head .brand img { height: 18px; width: auto; }
+/* Dark: the bar is oxblood (black vanishes on the dark header). Light: the mark sits on an oxblood tile with its black bar. */
+.site-head .mk-light { display: none; }
+:root[data-theme='light'] .site-head .mk-light { display: block; }
+:root[data-theme='light'] .site-head .mk-dark { display: none; }
+/* Light mode: the home header was forced to pale pink (for the oxblood panel), unreadable on cream */
+:root[data-theme='light'] body.home .site-head { color: var(--text); }
+@media (min-width: 701px) { :root[data-theme='light'] body.home .site-head .brand { color: #EAD2CF; } }
 .site-head a[aria-current='page'] { color: var(--text-strong); border-bottom: 2px solid var(--ox); }
 .theme-toggle { font-family: var(--mono); font-size: 12px; background: transparent; color: var(--text); border: 1px solid var(--line-strong); padding: 7px 11px; cursor: pointer; }
 :root[data-theme='light'] .site-head .brand img { background: var(--ox); padding: 6px 8px; box-sizing: content-box; }
