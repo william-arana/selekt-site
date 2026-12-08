@@ -6,12 +6,15 @@ import EventCard from './EventCard.astro';
 import { pageUrl } from '../lib/people';
 import { eventsFor, split, type Ref } from '../lib/la';
 import { shortDay } from '../lib/week';
+import Profile from './Profile.astro';
+import { getProfile } from '../lib/profiles';
 
 interface Props { org: { name: string; slug: string; type: string } }
 const { org } = Astro.props;
 const isVenue = org.type === 'venue';
 const es = eventsFor(org.type, org.slug);
 const { next, past } = split(es);
+const profile = await getProfile(org.type, org.slug);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Who plays their shows / who throws parties at this venue.
@@ -38,6 +41,7 @@ const partners = isVenue
 
   <div class="wrap body">
     <div class="main">
+      {profile && <Profile profile={profile} part="about" />}
       <section>
         <h2 class="eyebrow">COMING UP</h2>
         {next.length ? next.map((e) => <EventCard e={e} size="small" showDate={shortDay(e.date)} />) : <p class="muted soon">Nothing on the calendar right now. Followers hear first.</p>}
@@ -48,12 +52,14 @@ const partners = isVenue
           {past.map((e) => <EventCard e={e} size="small" showDate={shortDay(e.date)} />)}
         </section>
       )}
-      <section class="coming">
+      {profile && <Profile profile={profile} part="sources" />}
+      {!profile && <section class="coming">
         <div class="pixel" style="font-size: 12px; color: var(--rose)">COMING SOON</div>
         <p>This {isVenue ? 'venue' : 'promoter'} page fills in as we go: who runs it, what the room is like and the SLKT take. Follow to get their next show in your inbox.</p>
-      </section>
+      </section>}
     </div>
     <aside>
+      {profile && <Profile profile={profile} part="aside" />}
       <Signup id={`f-${org.type}-${org.slug}`} heading={`FOLLOW ${org.name.toUpperCase()}`} blurb={`Email when ${org.name} has a show worth the drive.`} button="FOLLOW" />
       {artists.length > 0 && (
         <div class="box">

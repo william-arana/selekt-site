@@ -8,9 +8,10 @@ Built with [Astro](https://astro.build). Deploys to GitHub Pages on every push t
 
 | What | Where | When |
 |---|---|---|
-| This week in LA | `src/data/this-week.json`, written by `scripts/weekly_19hz.py` | Every Monday, a GitHub Action opens a pull request. Review it, merge it, and it publishes. |
+| This week in LA + newsletter | `src/data/this-week.json`, archived in `src/data/weeks/` (each issue at `/weeks/<id>/`, listed on `/newsletters/`, newest on the homepage), written by `scripts/weekly_19hz.py` | Every Monday, a GitHub Action opens a pull request. Review it, merge it, and it publishes. |
 | Artists + labels | `src/data/directory.json`, written by `scripts/export_public.py` from the private thesaurus | Whenever the thesaurus changes |
 | Label showcases | One Markdown file each in `src/content/showcases/` | Whenever a post is ready |
+| Profiles (about, basics, links) for every artist, label, venue and promoter in the week | `src/content/profiles/<type>/<slug>.md`, see [`PROFILES.md`](PROFILES.md) | Every Monday, a Claude task fills the names the weekly PR lists, then merges |
 
 ## Writing a label showcase
 

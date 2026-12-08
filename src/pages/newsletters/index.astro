@@ -1,0 +1,47 @@
+---
+// Every Monday issue of SLKT Weekly, newest first. Each issue lives at /weeks/<id>/ (the RSS feed links there).
+import Base from '../../layouts/Base.astro';
+import Signup from '../../components/Signup.astro';
+import { weeks } from '../../lib/la';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const nice = (iso: string) => { const [, m, d] = iso.split('-').map(Number); return `${MON[m - 1]} ${d}`; };
+const year = (iso: string) => iso.slice(0, 4);
+---
+<Base title="Newsletters · Selekt Collection" description="SLKT Weekly: every Monday's LA newsletter, kept. Picks, every show, artist, promoter and venue." ogImage="this-week" current="newsletters">
+  <div class="wrap page">
+    <main>
+      <div class="eyebrow">SLKT WEEKLY</div>
+      <h1>Newsletters</h1>
+      <p class="lede">Every Monday’s issue, kept: the picks, every show, and every artist, promoter and venue in it. <a href={`${base}/weeks/rss.xml`}>RSS</a></p>
+      <div class="bar" style="margin: 14px 0 8px"></div>
+      <ol>{weeks.map((w, i) => {
+        const picks = w.events.filter((e) => e.pick);
+        return (
+          <li>
+            <a href={`${base}/weeks/${w.id}/`}>
+              <span class="top mono">{i === 0 && <span class="pick-tag">LATEST</span>}<span class="muted">Issue {weeks.length - i} · {year(w.from)}</span></span>
+              <b>{nice(w.from)} – {nice(w.to)}</b>
+              <span class="mono muted">{w.events.length} shows · {picks.length} picks{(picks.length ? picks : w.events).length > 0 && ` · ${(picks.length ? picks : w.events).slice(0, 3).map((e) => e.title).join(' / ')}`}</span>
+            </a>
+          </li>
+        );
+      })}</ol>
+    </main>
+    <aside>
+      <Signup id="nl-email" heading="GET THIS EVERY MONDAY" button="SUBSCRIBE" />
+    </aside>
+  </div>
+</Base>
+<style>
+  .page { display: flex; flex-wrap: wrap; gap: 56px; padding-top: 24px; }
+  main { flex: 2 1 560px; min-width: 0; }
+  aside { flex: 1 1 260px; }
+  h1 { margin: 8px 0 0; font-size: clamp(56px, 8vw, 96px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.9; color: var(--text-strong); }
+  .lede { font-size: 18px; margin: 14px 0 0; } .lede a { text-decoration: underline; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li a { display: flex; flex-direction: column; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .top { display: flex; gap: 10px; align-items: center; font-size: 12px; }
+  li b { font-size: 26px; color: var(--text-strong); } li a > span:last-child { font-size: 13px; }
+  li a:hover b { text-decoration: underline; text-decoration-color: var(--ox); }
+</style>

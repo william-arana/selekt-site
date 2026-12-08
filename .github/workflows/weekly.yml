@@ -50,6 +50,12 @@ jobs:
           grep -v '^[0-9]* {' rel.txt >> "$GITHUB_OUTPUT"
           echo "EOF" >> "$GITHUB_OUTPUT"
           rm rel.txt
+      - name: Names that need a profile
+        id: prof
+        run: |
+          echo "summary<<EOF" >> "$GITHUB_OUTPUT"
+          python scripts/needs_profile.py >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
       - name: Open pull request
         uses: peter-evans/create-pull-request@v7
         with:
@@ -70,6 +76,12 @@ jobs:
 
             ```
             ${{ steps.rel.outputs.summary }}
+            ```
+
+            Profiles to fill (the Monday Claude task does these, see PROFILES.md):
+
+            ```
+            ${{ steps.prof.outputs.summary }}
             ```
 
             Before merging:
