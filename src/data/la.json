@@ -11,14 +11,6 @@
   "akua": {
    "name": "Akua",
    "first": "2026-12-05"
-  },
-  "frost-children": {
-   "name": "Frost Children",
-   "first": "2026-12-10"
-  },
-  "syzy": {
-   "name": "Syzy",
-   "first": "2026-12-10"
   }
  },
  "promoters": {
@@ -56,10 +48,6 @@
    "name": "Grand Park",
    "first": "2026-12-05"
   },
-  "bardot": {
-   "name": "Bardot",
-   "first": "2026-12-10"
-  },
   "reframe-studios": {
    "name": "Reframe Studios",
    "first": "2026-12-10"
@@ -79,5 +67,10 @@
  ],
  "titles": {
   "Bedouin: sagan": "Bedouin presents SAGA"
+ },
+ "not": {
+  "label:afterlife-records": [
+   "Afterlife Afterparty"
+  ]
  }
 }

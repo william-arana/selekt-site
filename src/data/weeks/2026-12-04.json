@@ -189,47 +189,6 @@
   },
   {
    "date": "2026-12-10",
-   "time": "10pm",
-   "title": "Afterlife Afterparty: Frost Children (DJ Set) w/ Syzy",
-   "venue": "Bardot",
-   "city": "Los Angeles",
-   "tags": "hyperpop",
-   "price": "21+",
-   "orgs": "",
-   "url": "https://www.ticketweb.com/event/afterlife-afterparty-frost-children-dj-bardot-tickets/15052563",
-   "on_list": [
-    {
-     "name": "Afterlife Records",
-     "slug": "afterlife-records",
-     "type": "label"
-    }
-   ],
-   "check": [],
-   "pick": false,
-   "venue_slug": "bardot",
-   "lineup": [
-    {
-     "name": "Afterlife Records",
-     "slug": "afterlife-records",
-     "type": "label"
-    },
-    {
-     "name": "Frost Children",
-     "slug": "frost-children",
-     "type": "artist",
-     "la": true
-    },
-    {
-     "name": "Syzy",
-     "slug": "syzy",
-     "type": "artist",
-     "la": true
-    }
-   ],
-   "promoters": []
-  },
-  {
-   "date": "2026-12-10",
    "time": "10pm-3am",
    "title": "Black Book Records - 'Untitled'",
    "venue": "Reframe Studios Indoors",

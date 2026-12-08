@@ -7,6 +7,8 @@ Also keeps src/data/la.json: every artist, promoter and venue on the shows we li
 gets a page. New names are listed in the PR. To drop a wrong one, move its name into "ignore".
 A listing with a typo or an event name read as an artist ("Bedouin: sagan" is Bedouin's SAGA)
 gets a line in "titles": the corrected title is used from then on.
+A name on our list that matched the wrong show ("Afterlife Afterparty" isn't Afterlife Records)
+gets a line in "not": {"label:afterlife-records": ["Afterlife Afterparty"]}.
 Each week is archived to src/data/weeks/<from>.json (the digest pages read these).
 """
 import html, json, re, sys, unicodedata, urllib.request
@@ -132,6 +134,7 @@ def load_la():
     for k in ('artists', 'promoters', 'venues'): la.setdefault(k, {})
     la.setdefault('ignore', [])
     la.setdefault('titles', {})
+    la.setdefault('not', {})
     return la
 
 def exact_index(people):
@@ -141,6 +144,16 @@ def exact_index(people):
             ex.setdefault(ks(n), p)
     ex['_slugs'] = {(p['type'], p['slug']) for p in people}
     return ex
+
+def prune(la):
+    """Drop artists, promoters and venues no archived show points to any more (a show taken off the list)."""
+    used = set()
+    for f in (ROOT / 'src/data/weeks').glob('*.json'):
+        for e in json.loads(f.read_text())['events']:
+            for r in e.get('lineup', []) + e.get('promoters', []): used.add((r['type'], r['slug']))
+            if e.get('venue_slug'): used.add(('venue', e['venue_slug']))
+    for kind, t in (('artists', 'artist'), ('promoters', 'promoter'), ('venues', 'venue')):
+        for k in [k for k in la[kind] if (t, k) not in used]: del la[kind][k]
 
 def archive(week):
     d = ROOT / 'src/data/weeks'; d.mkdir(parents=True, exist_ok=True)
@@ -157,11 +170,15 @@ def main():
             pats.append((p, n, ks(n), strict))
     today = date.today(); end = today + timedelta(days=DAYS)
     events = [e for e in parse(fetch()) if today.isoformat() <= e['date'] <= end.isoformat() and not any(c in e['city'] for c in ('San Diego', 'Santa Barbara'))]
+    la = load_la()
+    for e in events:
+        e['title'] = la['titles'].get(e['title'], e['title'])
     hits = []
     for e in events:
         hay = ks(e['title'] + ' | ' + e['orgs']); raw = e['title'] + ' | ' + e['orgs']
         found, check = {}, []
         for p, n, k, strict in pats:
+            if any(x.lower() in raw.lower() for x in la['not'].get(f"{p['type']}:{p['slug']}", [])): continue
             if k in hay and (not strict or re.search(r'(?<![\w])' + re.escape(n) + r'(?![\w])', raw)):
                 found[(p['type'], p['slug'])] = p
                 if strict: check.append(p['name'])
@@ -177,15 +194,16 @@ def main():
     for e in hits:
         e['pick'] = id(e) in top
     hits.sort(key=lambda e: (e['date'], e['time']))
-    la, ex, new = load_la(), exact_index(people), []
+    ex, new = exact_index(people), []
     for e in hits:
-        e['title'] = la['titles'].get(e['title'], e['title'])
         new += entities(e, ex, la)
     week = {'from': today.isoformat(), 'to': end.isoformat(), 'listings_read': len(events),
             'events': [{k: v for k, v in e.items() if k != '_s'} for e in hits]}
     (ROOT / 'src/data/this-week.json').write_text(json.dumps(week, ensure_ascii=False, indent=1))
     (ROOT / 'src/data/la.json').write_text(json.dumps(la, ensure_ascii=False, indent=1))
     archive(week)
+    prune(la)
+    (ROOT / 'src/data/la.json').write_text(json.dumps(la, ensure_ascii=False, indent=1))
     print(f"{len(events)} listings, {len(hits)} on the list, {len(top)} picks")
     for e in hits:
         flag = 'PICK ' if e['pick'] else '     '
