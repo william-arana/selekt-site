@@ -52,7 +52,7 @@ const nav = [
     <nav aria-label="Main">
       {nav.map((n) => <a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label.toUpperCase()}</a>)}
     </nav>
-    <button class="theme-toggle" id="theme-toggle" type="button">Light / dark</button>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark"><span class="tt-long">Light / dark</span><span class="tt-short" aria-hidden="true">◐</span></button>
   </header>
   <slot />
   <footer class="site-foot">
