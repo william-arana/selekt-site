@@ -396,7 +396,7 @@
   {
    "date": "2026-12-12",
    "time": "10pm-2am",
-   "title": "Bedouin: sagan",
+   "title": "Bedouin presents SAGA",
    "venue": "Reframe Studios Indoors",
    "city": "Los Angeles",
    "tags": "progressive house, tech house, deep house",
@@ -418,12 +418,6 @@
      "name": "Bedouin",
      "slug": "bedouin",
      "type": "artist"
-    },
-    {
-     "name": "sagan",
-     "slug": "sagan",
-     "type": "artist",
-     "la": true
     }
    ],
    "promoters": [

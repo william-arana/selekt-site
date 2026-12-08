@@ -19,10 +19,6 @@
   "syzy": {
    "name": "Syzy",
    "first": "2026-12-10"
-  },
-  "sagan": {
-   "name": "sagan",
-   "first": "2026-12-12"
   }
  },
  "promoters": {
@@ -77,5 +73,11 @@
    "first": "2026-12-11"
   }
  },
- "ignore": []
+ "ignore": [
+  "sagan",
+  "SAGA"
+ ],
+ "titles": {
+  "Bedouin: sagan": "Bedouin presents SAGA"
+ }
 }

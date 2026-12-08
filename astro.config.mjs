@@ -10,7 +10,8 @@ export default defineConfig({
     '/artists/le-yora-2/': '/artists/le-yora/',
     '/artists/teletech-2/': '/artists/teletech/',
     '/artists/dimo-bg-2/': '/artists/dimo-bg/',
-    '/artists/sosa-uk-2/': '/artists/sosa-uk/'
+    '/artists/sosa-uk-2/': '/artists/sosa-uk/',
+    '/artists/sagan/': '/artists/bedouin/'
   },
   trailingSlash: 'ignore',
 });

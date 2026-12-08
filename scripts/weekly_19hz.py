@@ -5,6 +5,8 @@ Output has no scores and no crate counts (SLKT_RULES.md, rules 6-7).
 
 Also keeps src/data/la.json: every artist, promoter and venue on the shows we list, so each one
 gets a page. New names are listed in the PR. To drop a wrong one, move its name into "ignore".
+A listing with a typo or an event name read as an artist ("Bedouin: sagan" is Bedouin's SAGA)
+gets a line in "titles": the corrected title is used from then on.
 Each week is archived to src/data/weeks/<from>.json (the digest pages read these).
 """
 import html, json, re, sys, unicodedata, urllib.request
@@ -66,6 +68,7 @@ def names_in(title):
     """Artist names in a 19hz title: 'Brand: A, B & C', 'A w/ B', 'A - Tour Name'."""
     t = re.sub(r'\s*\((dj set|live|live set|extended set|all night long|open to close|b2b|hybrid|vinyl)[^)]*\)', '', title, flags=re.I)
     t = re.sub(r'\s+["\'\u2018\u201c][^"\'\u2019\u201d]*["\'\u2019\u201d]\s*$', '', t)
+    t = re.sub(r'\s+presents:?\s+', ': ', t, count=1, flags=re.I)  # 'Polyamor presents A, B' reads like 'Polyamor: A, B'
     prefix, rest = (t.split(': ', 1) + [''])[:2] if ': ' in t else ('', t)
     if ' - ' in rest: rest = rest.split(' - ', 1)[0]
     parts = re.split(r',\s*|\s+w/\s*|\s+with\s+|\s+&\s+|\s+and\s+|\s+b2b\s+|\s+x\s+|\s+\+\s+|\s+vs\.?\s+', rest, flags=re.I)
@@ -128,6 +131,7 @@ def load_la():
     la = json.loads(f.read_text()) if f.exists() else {}
     for k in ('artists', 'promoters', 'venues'): la.setdefault(k, {})
     la.setdefault('ignore', [])
+    la.setdefault('titles', {})
     return la
 
 def exact_index(people):
@@ -175,6 +179,7 @@ def main():
     hits.sort(key=lambda e: (e['date'], e['time']))
     la, ex, new = load_la(), exact_index(people), []
     for e in hits:
+        e['title'] = la['titles'].get(e['title'], e['title'])
         new += entities(e, ex, la)
     week = {'from': today.isoformat(), 'to': end.isoformat(), 'listings_read': len(events),
             'events': [{k: v for k, v in e.items() if k != '_s'} for e in hits]}
