@@ -1,11 +1,13 @@
 ---
 // One week, written like the Monday email: picks, every show by day, then every name in it.
 import EventCard from './EventCard.astro';
+import Listen from './Listen.astro';
 import { pageUrl } from '../lib/people';
 import { byDay, longDay, dotDate } from '../lib/week';
 import type { Week, Ref } from '../lib/la';
-interface Props { w: Week }
-const { w } = Astro.props;
+// compact: for the homepage, which already lists the date range and the picks above it.
+interface Props { w: Week; compact?: boolean }
+const { w, compact = false } = Astro.props;
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const nice = (iso: string) => { const [, m, d] = iso.split('-').map(Number); return `${MON[m - 1]} ${d}`; };
 const picks = w.events.filter((e) => e.pick);
@@ -21,19 +23,23 @@ const cols = [['artist', 'Artists'], ['label', 'Labels'], ['promoter', 'Promoter
   .map(([k, t]) => ({ t, items: [...groups[k].values()].sort((a, b) => a.name.localeCompare(b.name)) }))
   .filter((c) => c.items.length);
 ---
+{!compact && <>
 <header class="dh">
   <div class="eyebrow">SLKT WEEKLY · LOS ANGELES</div>
   <h1>{nice(w.from)} – {nice(w.to)}</h1>
   <p class="mono muted">{w.listings_read} listings read on <a href="https://19hz.info/eventlisting_LosAngeles.php">19hz.info</a> · {w.events.length} with artists or labels we follow · {picks.length} SLKT picks</p>
 </header>
 <div class="bar" style="margin: 14px 0 28px"></div>
+</>}
 
-{picks.length > 0 && (
+{!compact && picks.length > 0 && (
   <section>
     <h2 class="eyebrow">[SLKT] PICKS</h2>
     {picks.map((e) => <EventCard e={e} showDate={`${longDay(e.date).toUpperCase().slice(0, 3)} ${dotDate(e.date)}`} />)}
   </section>
 )}
+
+<Listen w={w} />
 
 {rest.length > 0 && (
   <section>
