@@ -1,6 +1,6 @@
 ---
 import { pageUrl } from '../lib/people';
-import { segments, type LaEv } from '../lib/la';
+import { segments, showUrl, type LaEv } from '../lib/la';
 import { slugify, family } from '../lib/genre';
 interface Props { e: LaEv; size?: 'big' | 'small'; showDate?: string; }
 const { e, size = 'big', showDate } = Astro.props;
@@ -8,6 +8,7 @@ const segs = segments(e, pageUrl);
 const venue = e.venue_slug ? pageUrl({ type: 'venue', slug: e.venue_slug }) : '';
 ---
 <article class={`ev ${size}${e.pick ? ' pick' : ''}`} data-pick={e.pick ? '1' : '0'} data-g={slugify(family(e.tags))}>
+  <a class="stretch" href={showUrl(e)} aria-label={`${e.title}: show details`}></a>
   <div class="top">
     {e.pick && <span class="pick-tag">SLKT PICK</span>}
     <span class="mono when">{showDate && `${showDate} · `}{e.time}{e.time && ' · '}{venue ? <a href={venue}>{e.venue}</a> : e.venue}{e.city && e.city !== 'Los Angeles' && `, ${e.city}`}</span>
@@ -15,11 +16,15 @@ const venue = e.venue_slug ? pageUrl({ type: 'venue', slug: e.venue_slug }) : ''
   <h3 class="lineup">{segs.map((s) => s.href ? <a href={s.href}>{s.text}</a> : s.text)}</h3>
   <div class="mono muted meta">
     {e.promoters && e.promoters.length > 0 && <span>Presented by {e.promoters.map((p, i) => <>{i > 0 && ', '}<a href={pageUrl(p)}>{p.name}</a></>)} · </span>}
-    {e.tags}{e.price && ` · ${e.price}`} · <a class="tix" href={e.url} target="_blank" rel="noopener">Tickets / info ↗</a>
+    {e.tags}{e.price && ` · ${e.price}`} · <a class="tix" href={e.url} target="_blank" rel="noopener">Tickets ↗</a> · <a href={showUrl(e)}>Lineup, tracks + labels →</a>
   </div>
   {size === 'big' && e.on_list.length > 0 && <div class="onlist"><span class="mono muted">On our list:</span>{e.on_list.map((p) => <a class="chip" href={pageUrl(p)}>{p.name} →</a>)}</div>}
 </article>
 <style>
+  .ev { position: relative; }
+  .stretch { position: absolute; inset: 0; z-index: 1; }
+  .ev a:not(.stretch) { position: relative; z-index: 2; }
+  .ev:hover .lineup { color: var(--text-strong); } .ev:hover { background: linear-gradient(90deg, var(--panel), transparent 70%); }
   .ev { display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-bottom: 1px solid var(--line); }
   .ev.pick { border-left: 4px solid var(--ox); padding-left: 20px; }
   .top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }

@@ -64,3 +64,8 @@ export function segments(e: LaEv, url: (r: Ref) => string) {
   if (pos < e.title.length) out.push({ text: e.title.slice(pos) });
   return out;
 }
+
+const slug = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** Each show's page: /shows/2026-12-12-bedouin-presents-saga/ */
+export const showId = (e: LaEv) => `${e.date}-${slug(e.title)}`.slice(0, 90).replace(/-$/, '');
+export const showUrl = (e: LaEv) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/shows/${showId(e)}/`;

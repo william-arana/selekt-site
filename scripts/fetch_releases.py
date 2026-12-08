@@ -99,44 +99,49 @@ def apple_links(out):
             if len(hits) == 1 and hits[0].get('collectionViewUrl'):
                 r['links']['apple'] = hits[0]['collectionViewUrl'].split('?')[0]
 
+def match(p, dir_labels, loose=False):
+    """Find p on Deezer. loose=True (artists only seen on LA lineups, no tags to check against):
+    the most-followed exact-name match whose releases are filed as electronic/dance."""
+    names = {norm(n) for n in [p['name']] + p['aliases'] if norm(n)}
+    res = get('search/artist?q=' + urllib.parse.quote(p['name']) + '&limit=10').get('data', [])
+    cands = [c for c in res if norm(c.get('name', '')) in names]
+    mine = {lnorm(l) for l in p.get('labels', [])}
+    best, how = None, ''
+    for c in sorted(cands, key=lambda c: -c.get('nb_fan', 0)):
+        albums = get(f"artist/{c['id']}/albums?limit=50").get('data', [])
+        albums.sort(key=lambda a: a.get('release_date', ''), reverse=True)
+        top = albums[:5]
+        details = [get(f"album/{a['id']}") for a in top]
+        labels = {lnorm(d.get('label', '')) for d in details if d.get('label')}
+        if labels & mine or labels & dir_labels:
+            best, how = (c, details), 'verified'; break
+        genres = [g['id'] for d in details for g in d.get('genres', {}).get('data', [])]
+        if (len(cands) == 1 or loose) and details and (p.get('genre') or loose) and sum(g in ELECTRONIC for g in genres) >= max(1, len(details) // 2):
+            best, how = (c, details), 'likely'
+            if loose: break
+    if not best:
+        return p, None, [p['name'], p['slug'], str(len(cands)), '; '.join(p.get('labels', []))], None
+    c, details = best
+    rel = []
+    for d in details:
+        if not d.get('title'): continue
+        links = search_links(p['name'], d['title'])
+        links['deezer'] = d.get('link', '')
+        if p.get('bandcamp'): links['bandcamp'] = p['bandcamp']
+        rel.append({'title': d['title'], 'date': d.get('release_date', ''), 'label': clean_label(d.get('label', '')),
+                    'type': {'single': 'Single', 'ep': 'EP', 'album': 'Album', 'compile': 'Comp'}.get(d.get('record_type', ''), ''),
+                    'cover': d.get('cover_medium', ''), 'links': links, 'match': how, 'upc': d.get('upc', '')})
+    return p, (how, rel), None, c
+
 def main():
     people = json.loads((ROOT / 'src/data/directory.json').read_text())
     dir_labels = {lnorm(n) for p in people if p['type'] == 'label' for n in [p['name']] + p['aliases']}
     artists = [p for p in people if p['type'] == 'artist']
     if LIMIT: artists = artists[:LIMIT]
     out, unmatched, stats = {}, [], {'verified': 0, 'likely': 0, 'skipped': 0}
-    def one(p):
-        names = {norm(n) for n in [p['name']] + p['aliases'] if norm(n)}
-        res = get('search/artist?q=' + urllib.parse.quote(p['name']) + '&limit=10').get('data', [])
-        cands = [c for c in res if norm(c.get('name', '')) in names]
-        mine = {lnorm(l) for l in p.get('labels', [])}
-        best, how = None, ''
-        for c in sorted(cands, key=lambda c: -c.get('nb_fan', 0)):
-            albums = get(f"artist/{c['id']}/albums?limit=50").get('data', [])
-            albums.sort(key=lambda a: a.get('release_date', ''), reverse=True)
-            top = albums[:5]
-            details = [get(f"album/{a['id']}") for a in top]
-            labels = {lnorm(d.get('label', '')) for d in details if d.get('label')}
-            if labels & mine or labels & dir_labels:
-                best, how = (c, details), 'verified'; break
-            genres = [g['id'] for d in details for g in d.get('genres', {}).get('data', [])]
-            if len(cands) == 1 and details and p.get('genre') and sum(g in ELECTRONIC for g in genres) >= max(1, len(details) // 2):
-                best, how = (c, details), 'likely'
-        if not best:
-            return p, None, [p['name'], p['slug'], str(len(cands)), '; '.join(p.get('labels', []))]
-        c, details = best
-        rel = []
-        for d in details:
-            if not d.get('title'): continue
-            links = search_links(p['name'], d['title'])
-            links['deezer'] = d.get('link', '')
-            if p.get('bandcamp'): links['bandcamp'] = p['bandcamp']
-            rel.append({'title': d['title'], 'date': d.get('release_date', ''), 'label': clean_label(d.get('label', '')),
-                        'type': {'single': 'Single', 'ep': 'EP', 'album': 'Album', 'compile': 'Comp'}.get(d.get('record_type', ''), ''),
-                        'cover': d.get('cover_medium', ''), 'links': links, 'match': how, 'upc': d.get('upc', '')})
-        return p, (how, rel), None
+    one = lambda p: match(p, dir_labels)
     with ThreadPoolExecutor(6) as ex:
-        for i, (p, got, miss) in enumerate(ex.map(one, artists), 1):
+        for i, (p, got, miss, _) in enumerate(ex.map(one, artists), 1):
             if miss: stats['skipped'] += 1; unmatched.append(miss)
             else: stats[got[0]] += 1; out[p['slug']] = got[1]
             if i % 100 == 0: print(i, stats, flush=True)

@@ -2,7 +2,7 @@
 import { pageUrl } from '../lib/people';
 import Base from '../layouts/Base.astro';
 import { shortDay, rangeLabel, range } from '../lib/week';
-import { weeks, segments } from '../lib/la';
+import { weeks, segments, showUrl } from '../lib/la';
 const picks = weeks[0].events.filter((e) => e.pick);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const top = picks.slice(0, 6);
@@ -24,7 +24,8 @@ const top = picks.slice(0, 6);
       <p class="mono muted" style="font-size: 13px; max-width: 520px; margin: 0">Hand-picked from {range.read} LA listings this week: the artists and labels we follow, in rooms worth the drive.</p>
       <ol class="picks">
         {top.map((e) => (
-          <li>
+          <li class="pk">
+            <a class="stretch" href={showUrl(e)} aria-label={`${e.title}: show details`}></a>
             <div class="mono muted when">{shortDay(e.date)}<br />{e.venue_slug ? <a href={pageUrl({ type: 'venue', slug: e.venue_slug })}>{e.venue}</a> : e.venue}</div>
             <div>
               <div class="lineup">{segments(e, pageUrl).map((s) => s.href ? <a href={s.href}>{s.text}</a> : s.text)}</div>
@@ -40,6 +41,8 @@ const top = picks.slice(0, 6);
 </Base>
 
 <style>
+  .pk { position: relative; } .pk .stretch { position: absolute; inset: 0; z-index: 1; } .pk a:not(.stretch) { position: relative; z-index: 2; }
+  .pk:hover { background: var(--panel); }
   .who { font-size: 12px; margin-top: 6px; } .who a, .when a { text-decoration: underline; text-underline-offset: 2px; }
   .lineup a { text-decoration: underline; text-decoration-color: var(--rose); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .lineup a:hover { background: var(--ox); color: #fff; text-decoration: none; }

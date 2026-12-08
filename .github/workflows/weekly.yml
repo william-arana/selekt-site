@@ -34,6 +34,14 @@ jobs:
           path: .cache/deezer
           key: deezer-${{ github.run_id }}
           restore-keys: deezer-
+      - name: Tracks for this week's show pages
+        id: shows
+        run: |
+          python scripts/fetch_show_data.py | tee shows.txt
+          echo "summary<<EOF" >> "$GITHUB_OUTPUT"
+          tail -1 shows.txt >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+          rm shows.txt
       - name: Refresh latest releases
         id: rel
         run: |
@@ -55,6 +63,8 @@ jobs:
             ```
             ${{ steps.match.outputs.summary }}
             ```
+
+            ${{ steps.shows.outputs.summary }}
 
             New releases on artist pages:
 
