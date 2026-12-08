@@ -18,7 +18,7 @@ PICKS = 6
 
 # Names that are everyday words or too short: only count on an exact, case-sensitive hit,
 # and the weekly PR still asks for a human check (rule 12).
-COMMON = set('push sian regal void hills realize south trick relief exhale ultra trym jam era mood sola anna bec beau vii slash cult kiki colle noir rossi hyden schak samm maz tom omri kream disco exos cid rafael inez anne genesi on martin raw crowd vod sofia saved tidy synthatic andata area isaiah malone friends ede subculture disorder'.split())
+COMMON = set('push sian regal void hills realize south trick relief exhale ultra trym jam era mood sola anna bec beau vii slash cult kiki colle noir rossi hyden schak samm maz tom omri kream disco exos cid rafael inez anne genesi on martin raw crowd vod sofia saved tidy synthatic andata area isaiah malone friends ede subculture disorder'.split()) | {'and friends'}
 GENRE = re.compile(r'techno|house|trance|hard|acid|minimal|progressive|melodic|afro|groove', re.I)
 PTS = {('artist', 'core'): 40, ('artist', 'followed'): 22, ('label', 'core'): 30, ('label', 'followed'): 15}
 
