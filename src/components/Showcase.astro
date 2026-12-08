@@ -19,24 +19,20 @@ const catalog = d.catalog.map((c) => ({
   title: c.title, date: c.date, label: '', type: c.no, cover: c.cover, artist: c.artist,
   links: { apple: c.links.apple, spotify: c.links.spotify || `https://open.spotify.com/search/${q(c)}`, beatport: c.links.beatport || `https://www.beatport.com/search?q=${q(c)}`, bandcamp: c.links.bandcamp },
 }));
-const pos = [
-  'left: 4%; top: 60px; width: 34%; height: 280px; background: #120A0A; transform: rotate(-3deg)',
-  'left: 30%; top: 140px; width: 30%; height: 340px; background: #2A0B0D; transform: rotate(4deg)',
-  'right: 5%; top: 40px; width: 30%; height: 250px; background: #000; transform: rotate(-1.5deg)',
-  'right: 12%; bottom: 40px; width: 26%; height: 200px; background: #EAD2CF; transform: rotate(2.5deg)',
-];
-const tagPos = [
-  'left: 6%; top: 90px; background: #EAD2CF; color: #2A0B0D; transform: rotate(-3deg)',
-  'left: 33%; top: 180px; background: #fff; color: #2A0B0D; transform: rotate(4deg)',
-  'right: 8%; top: 70px; background: #4B1013; color: #fff; transform: rotate(-1.5deg)',
-  'right: 15%; bottom: 190px; background: #120A0A; color: #EAD2CF; transform: rotate(2.5deg)',
-];
+// Collage: up to four covers, each with its catalog tag pinned to its top-left corner.
+const tagTone = ['background: #EAD2CF; color: #2A0B0D', 'background: #fff; color: #2A0B0D', 'background: #4B1013; color: #fff', 'background: #120A0A; color: #EAD2CF'];
+const cards = covers.slice(0, 4).map((src, i) => ({ src, tag: d.collage[i] || '', tone: tagTone[i % 4] }));
 ---
 <Base title={`${d.title} · ${isPromoter ? 'Promoter' : 'Label'} showcase · Selekt Collection`} description={d.standfirst} current={isPromoter ? 'promoters' : 'labels'} ogImage={isPromoter ? 'this-week' : `labels-${entry.id}`}>
   <section class="collage" aria-label={`${d.title} catalog collage`}>
-    {pos.map((s, i) => covers[i] ? <img class="blk art" src={covers[i]} alt="" style={s} /> : <div class="blk" style={s}></div>)}
     <div class="cbar"></div>
-    {d.collage.map((t, i) => <span class="tag pixel" style={tagPos[i % 4]}>{t}</span>)}
+    {cards.map((c, i) => (
+      <figure class={`card c${i + 1}`}>
+        <img src={c.src} alt="" loading={i < 2 ? 'eager' : 'lazy'} />
+        {c.tag && <figcaption class="tag pixel" style={c.tone}>{c.tag}</figcaption>}
+      </figure>
+    ))}
+    <div class="fade" aria-hidden="true"></div>
     {d.route && <span class="route mono">{d.route}</span>}
     <div class="title">
       <div class="pixel kicker">{isPromoter ? 'PROMOTER' : 'LABEL'} SHOWCASE {String(d.number).padStart(2, '0')} · {d.date}</div>
@@ -110,14 +106,21 @@ const tagPos = [
 
 <style>
   .collage { position: relative; height: 600px; overflow: hidden; background: var(--ox); }
-  .blk { position: absolute; }
+  /* the brand bar runs behind the covers, never through the title */
+  .cbar { position: absolute; left: 0; right: 0; top: 210px; height: 18px; background: #000; z-index: 0; }
+  .card { position: absolute; margin: 0; width: clamp(150px, 16vw, 230px); z-index: 1; }
+  .card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+  .card .tag { position: absolute; top: -10px; left: -10px; white-space: nowrap; font-size: 11px; line-height: 1.35; padding: 5px 8px; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+  .c1 { left: 5%; top: 64px; transform: rotate(-4deg); }
+  .c2 { left: 29%; top: 128px; transform: rotate(3deg); }
+  .c3 { left: 54%; top: 54px; transform: rotate(-2deg); }
+  .c4 { left: 78%; top: 132px; transform: rotate(4deg); }
+  /* black fade under the title so it reads over any cover */
+  .fade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, rgba(0,0,0,.82) 0%, rgba(0,0,0,.55) 32%, rgba(0,0,0,0) 62%); pointer-events: none; }
+  .route { position: absolute; left: 40px; top: 22px; font-size: 13px; color: #EAD2CF; z-index: 3; }
+  .title { position: absolute; left: 40px; right: 40px; bottom: 40px; display: flex; flex-direction: column; gap: 6px; z-index: 3; }
+  h1 { text-shadow: 0 2px 24px rgba(0,0,0,.45); }
   .al { text-decoration: underline; text-underline-offset: 2px; }
-  .blk.art { height: auto !important; aspect-ratio: 1; object-fit: cover; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
-  @media (max-width: 700px) { .blk.art { width: 44% !important; } }
-  .cbar { position: absolute; left: 0; right: 0; top: 300px; height: 22px; background: #000; }
-  .tag { position: absolute; font-size: 15px; padding: 6px 10px; }
-  .route { position: absolute; right: 30%; top: 26px; font-size: 13px; color: #EAD2CF; }
-  .title { position: absolute; left: 40px; bottom: 44px; display: flex; flex-direction: column; gap: 6px; }
   .code { font-size: clamp(20px, 2.4vw, 30px); color: var(--ox); background: #EAD2CF; padding: 6px 12px; align-self: flex-start; margin-top: 6px; }
   .kicker { font-size: 14px; color: #fff; background: #000; padding: 4px 8px; align-self: flex-start; }
   h1 { margin: 0; font-size: clamp(72px, 12vw, 150px); font-weight: 900; letter-spacing: -0.05em; line-height: 0.85; color: #fff; }
@@ -145,5 +148,14 @@ const tagPos = [
   .cat { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; font-size: 13px; padding: 7px 0; border-bottom: 1px solid var(--line); }
   .cat .no { color: var(--rose); } .cat b { color: var(--text-strong); font-weight: 400; }
   .inla { font-size: 13px; line-height: 1.7; background: var(--panel); padding: 18px 20px; }
-  @media (max-width: 700px) { .collage { height: 460px; } .tag { font-size: 12px; } .standfirst { font-size: 24px; } .tracks li { grid-template-columns: 32px 1fr; } .g { display: none; } }
+  @media (max-width: 700px) {
+    .collage { height: 470px; }
+    .cbar { top: 150px; height: 14px; }
+    .card { width: 32vw; }
+    .card .tag { font-size: 9px; padding: 4px 6px; top: -8px; left: -6px; white-space: normal; max-width: calc(100% + 2px); }
+    .c1 { left: 4%; top: 58px; } .c2 { left: 35%; top: 96px; } .c3 { left: 65%; top: 48px; } .c4 { display: none; }
+    .route { left: 20px; top: 16px; font-size: 11px; }
+    .title { left: 20px; right: 20px; bottom: 28px; }
+  }
+  @media (max-width: 700px) { .standfirst { font-size: 24px; } .tracks li { grid-template-columns: 32px 1fr; } .g { display: none; } }
 </style>
