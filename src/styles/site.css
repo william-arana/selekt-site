@@ -80,3 +80,9 @@ body.home .site-head nav, body.home .theme-toggle { background: var(--bg); paddi
 
 body.home .site-foot { margin-left: 42vw; }
 @media (max-width: 700px) { body.home .site-head { position: static; } body.home .site-foot { margin-left: 0; } }
+/* Desktop homepage: the mark sits on the oxblood panel, so it keeps its black bar and needs no tile. */
+@media (min-width: 701px) {
+  body.home .site-head .mk-dark { display: none; }
+  body.home .site-head .mk-light { display: block; }
+  :root[data-theme='light'] body.home .site-head .brand img { background: none; padding: 0; }
+}
