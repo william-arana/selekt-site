@@ -127,7 +127,7 @@ def wrap(text, f, width, d):
     return lines + [cur] if cur else lines
 
 og(OUT_OG / 'home.png', 'SLKT / LOS ANGELES', 'Selekt\nCollection', 'LA shows, label showcases, and the artists and labels we follow.')
-og(OUT_OG / 'this-week.png', 'LA / THIS WEEK', '[SLKT]\nTop Picks', 'The shows worth leaving the house for, picked every Monday.')
+og(OUT_OG / 'this-week.png', 'LA / THIS WEEK', '[SLKT] Picks', 'The shows worth leaving the house for, picked every Monday.')
 og(OUT_OG / 'labels.png', 'LABEL SHOWCASES', 'Labels', 'Who runs them, who’s on them, and ten tracks to start with.')
 og(OUT_OG / 'directory.png', 'THE SELEKT LIST', 'Artists /\nLabels', 'Everyone we follow, in one place. Follow anyone for LA alerts.')
 for md in sorted((ROOT / 'src' / 'content' / 'showcases').glob('*.md')):
