@@ -9,6 +9,8 @@ import showData from '../data/shows.json';
 import { shortDay } from '../lib/week';
 import { releases, findLabel, pageUrl, genreOf, artistsOnLabel, all, type Person, type Release } from '../lib/people';
 import { slugify } from '../lib/genre';
+import Profile from './Profile.astro';
+import { getProfile } from '../lib/profiles';
 
 interface Props { person: Person; }
 const { person: p } = Astro.props;
@@ -41,7 +43,8 @@ const Content = bio ? (await render(bio)).Content : null;
 const la = bio?.data.la;
 const fmtDate = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const { next: shows, past: played } = split(eventsFor(p.type, p.slug));
-const onlyLA = p.tier === 'la';  // seen on an LA lineup, not on our list (yet)
+const onlyLA = p.tier === 'la';
+const profile = await getProfile(p.type, p.slug);  // seen on an LA lineup, not on our list (yet)
 ---
 <Base title={`${p.name} · ${isLabel ? 'Label' : 'Artist'} · Selekt Collection`} description={`${p.name} on Selekt Collection: releases, LA dates and alerts.`} current="directory" ogImage="directory">
   <section class="hero">
@@ -66,6 +69,8 @@ const onlyLA = p.tier === 'la';  // seen on an LA lineup, not on our list (yet)
           <div class="prose"><Content /></div>
         </section>
       )}
+
+      {!bio && profile && <Profile profile={profile} part="about" />}
 
       {bio && bio.data.tracks.length > 0 && (
         <section>
@@ -95,7 +100,9 @@ const onlyLA = p.tier === 'la';  // seen on an LA lineup, not on our list (yet)
         </section>
       )}
 
-      {!bio && <section class="coming">
+      {!bio && profile && <Profile profile={profile} part="sources" />}
+
+      {!bio && !profile && <section class="coming">
         <div class="pixel" style="font-size: 12px; color: var(--rose)">COMING SOON</div>
         {onlyLA
           ? <p>{p.name} isn’t on our list yet. They showed up on an LA lineup we covered, so they get a page. Follow to hear when they’re back in town.</p>
@@ -117,6 +124,7 @@ const onlyLA = p.tier === 'la';  // seen on an LA lineup, not on our list (yet)
           <div class="chk mono">From RA plus press and ticket listings. Checked {fmtDate(la.checked)}.</div>
         </div>
       )}
+      {profile && <Profile profile={profile} part="aside" />}
       <Signup id={`f-${p.type}-${p.slug}`} heading={`FOLLOW ${p.name.toUpperCase()}`} blurb={`Email when ${p.name} plays LA or shows up in a new post.`} button="FOLLOW" />
       <div class="inla mono">
         <div class="eyebrow" style="margin-bottom: 6px">IN LA?</div>

@@ -1,0 +1,47 @@
+---
+// About text, key facts, links and sources from src/content/profiles/<type>/<slug>.md
+import { render, type CollectionEntry } from 'astro:content';
+interface Props { profile: CollectionEntry<'profiles'>; part: 'about' | 'sources' | 'aside' }
+const { profile, part } = Astro.props;
+const d = profile.data;
+const { Content } = await render(profile);
+const hasBody = (profile.body || '').trim().length > 0;
+const facts: [string, string][] = ([
+  [d.type === 'venue' ? 'Neighborhood' : 'Based in', d.type === 'venue' ? d.neighborhood : d.location],
+  ['Address', d.address], ['Capacity', d.capacity], ['Founded', d.founded], ['Run by', d.run_by],
+] as [string, string][]).filter(([, v]) => v);
+const map = d.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.address)}` : '';
+const fmt = (x: string) => new Date(x + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+---
+{part === 'about' ? hasBody && (
+    <section class="pf">
+      <h2 class="eyebrow">ABOUT</h2>
+      <div class="prose"><Content /></div>
+    </section>
+) : part === 'sources' ? d.sources.length > 0 && (
+    <section class="pf-src">
+      <h2 class="eyebrow">SOURCES</h2>
+      <ul class="mono">{d.sources.map((x) => <li>{x.url ? <a href={x.url} target="_blank" rel="noopener">{x.label}</a> : x.label}</li>)}</ul>
+      <p class="mono muted">Checked {fmt(d.checked)}.</p>
+    </section>
+) : (facts.length > 0 || d.links.length > 0) && (
+  <div class="pf-box">
+    <div class="eyebrow">THE BASICS</div>
+    {facts.length > 0 && <dl class="mono">{facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>}
+    {map && <a class="mono lk" href={map} target="_blank" rel="noopener">Map ↗</a>}
+    {d.links.length > 0 && <div class="lks">{d.links.map((l) => <a class="mono lk" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</div>}
+  </div>
+)}
+<style>
+  .pf .prose { font-family: 'Newsreader', Georgia, serif; font-size: 19px; line-height: 1.6; max-width: 680px; }
+  .pf .prose :global(p) { margin: 10px 0 0; }
+  .pf .prose :global(a) { text-decoration: underline; text-decoration-color: var(--ox); }
+  h2.eyebrow { margin: 0 0 4px; font-weight: 400; }
+  .pf-src ul { list-style: none; margin: 8px 0 0; padding: 0; font-size: 12px; line-height: 1.7; }
+  .pf-src a { text-decoration: underline; } .pf-src p { font-size: 12px; margin: 8px 0 0; }
+  .pf-box { background: var(--panel); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; font-size: 13px; }
+  dt { color: var(--muted); } dd { margin: 0; color: var(--text-strong); }
+  .lks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .lk { font-size: 12px; text-decoration: underline; text-underline-offset: 2px; }
+</style>

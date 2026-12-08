@@ -33,4 +33,25 @@ const bios = defineCollection({
   }),
 });
 
-export const collections = { showcases, bios };
+// One file per artist, label, venue or promoter: src/content/profiles/<type>/<slug>.md
+// Filled every Monday for each name in that week's shows (see PROFILES.md). Body = the About text.
+const link = z.object({ label: z.string(), url: z.string() });
+const profiles = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/profiles' }),
+  schema: z.object({
+    name: z.string(),
+    type: z.enum(['artist', 'label', 'venue', 'promoter']),
+    checked: z.string(),
+    location: z.string().default(''),
+    founded: z.string().default(''),
+    run_by: z.string().default(''),
+    address: z.string().default(''),
+    neighborhood: z.string().default(''),
+    capacity: z.string().default(''),
+    links: z.array(link).default([]),
+    sources: z.array(z.object({ label: z.string(), url: z.string().default('') })).default([]),
+    missing: z.array(z.string()).default([]),  // facts we couldn't source; never shown on the page
+  }),
+});
+
+export const collections = { showcases, bios, profiles };
