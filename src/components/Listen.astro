@@ -1,0 +1,101 @@
+---
+// "Listen before you go": the music behind this week's names on our list.
+// Artists: top tracks (Deezer, from shows.json) + latest release. Labels: newest releases by our artists on that label.
+import { pageUrl, releases, findLabel, bySlug, type Release } from '../lib/people';
+import { shortDay } from '../lib/week';
+import type { Week } from '../lib/la';
+import showData from '../data/shows.json';
+interface Props { w: Week }
+const { w } = Astro.props;
+type Track = { title: string; link: string; album: string; cover: string; with: string[] };
+const data = showData as Record<string, { deezer?: string; top?: Track[]; releases?: Release[] }>;
+const today = new Date().toISOString().slice(0, 10);
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmt = (d: string) => { if (!d) return ''; const [y, m, dd] = d.split('-').map(Number); return `${d > today ? 'Out ' : ''}${MON[m - 1]} ${dd}, ${y}`; };
+const storeLink = (r: Release) => r.links.apple || r.links.deezer || r.links.bandcamp || r.links.spotify || r.links.beatport || '';
+const byDate = (a: Release, b: Release) => (b.date || '').localeCompare(a.date || '');
+
+// Each on-list name once, in show order (picks first), with the first show they play.
+const order = [...w.events.filter((e) => e.pick), ...w.events.filter((e) => !e.pick)];
+const seen = new Set<string>();
+const items: { type: string; slug: string; name: string; when: string; venue: string; tracks: Track[]; rel: (Release & { by?: string })[]; deezer: string }[] = [];
+for (const e of order) for (const r of e.on_list || []) {
+  const key = `${r.type}:${r.slug}`;
+  if (seen.has(key)) continue; seen.add(key);
+  if (r.type === 'artist') {
+    const own = [...(releases[r.slug] || data[r.slug]?.releases || [])].sort(byDate);
+    const tracks = (data[r.slug]?.top || []).slice(0, 3);
+    if (!tracks.length && !own.length) continue;
+    items.push({ ...r, when: shortDay(e.date), venue: e.venue, tracks, rel: own.slice(0, 1), deezer: data[r.slug]?.deezer || '' });
+  } else if (r.type === 'label') {
+    const lp = bySlug.get(key);
+    if (!lp) continue;
+    const rel: (Release & { by?: string })[] = [];
+    for (const [slug, list] of Object.entries(releases)) for (const x of list) {
+      if (findLabel(x.label)?.slug === lp.slug && !rel.some((q) => q.title === x.title)) rel.push({ ...x, by: bySlug.get(`artist:${slug}`)?.name });
+    }
+    rel.sort(byDate);
+    if (!rel.length) continue;
+    items.push({ ...r, when: shortDay(e.date), venue: e.venue, tracks: [], rel: rel.slice(0, 3), deezer: '' });
+  }
+}
+---
+{items.length > 0 && (
+  <section class="listen">
+    <h2 class="eyebrow">LISTEN BEFORE YOU GO</h2>
+    <p class="mono muted note">The music behind the names on our list this week. Covers and links from the official stores.</p>
+    <div class="grid">
+      {items.map((it) => (
+        <article class="card">
+          <div class="head">
+            <a class="nm" href={pageUrl(it)}>{it.name}</a>
+            <span class="mono muted">{it.type === 'label' ? 'Label' : 'Artist'} · {it.when} · {it.venue}</span>
+          </div>
+          {it.tracks.length > 0 && (
+            <ol class="tr">
+              {it.tracks.map((t) => (
+                <li><a href={t.link} target="_blank" rel="noopener">
+                  {t.cover && <img src={t.cover} alt={`${t.album} cover`} width="40" height="40" loading="lazy" />}
+                  <span><b>{t.title}</b>{t.with.length > 0 && <span class="mono muted sub">with {t.with.join(', ')}</span>}</span>
+                  <span class="mono go">Deezer ↗</span>
+                </a></li>
+              ))}
+            </ol>
+          )}
+          {it.rel.length > 0 && (
+            <div class="rl">
+              <div class="pixel lbl">{it.type === 'label' ? 'LATEST RELEASES' : 'LATEST RELEASE'}</div>
+              {it.rel.map((r) => (
+                <a class="rr" href={storeLink(r) || pageUrl(it)} target={storeLink(r) ? '_blank' : undefined} rel="noopener">
+                  {r.cover && <img src={r.cover} alt={`${r.title} cover`} width="40" height="40" loading="lazy" />}
+                  <span><b>{r.title}</b><span class="mono muted sub">{[r.by, r.type, it.type === 'artist' ? r.label : '', fmt(r.date)].filter(Boolean).join(' · ')}</span></span>
+                </a>
+              ))}
+            </div>
+          )}
+          <a class="mono more" href={pageUrl(it)}>{it.type === 'label' ? 'Label page' : 'Artist page'} →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+<style>
+  .listen { margin-bottom: 44px; }
+  h2.eyebrow { font-weight: 400; margin: 0 0 4px; }
+  .note { font-size: 12px; margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; border-top: 3px solid var(--ox); }
+  .head { display: flex; flex-direction: column; gap: 2px; } .head .mono { font-size: 11px; }
+  .nm { font-size: 22px; font-weight: 800; color: var(--text-strong); letter-spacing: -0.01em; }
+  .nm:hover { text-decoration: underline; text-decoration-color: var(--ox); }
+  ol { list-style: none; margin: 0; padding: 0; }
+  .tr a, .rr { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding: 6px 0; font-size: 14px; line-height: 1.3; }
+  .rr { grid-template-columns: 40px 1fr; }
+  .tr li + li { border-top: 1px solid var(--line); }
+  img { width: 40px; height: 40px; object-fit: cover; display: block; }
+  b { display: block; color: var(--text-strong); font-weight: 700; } .muted { font-size: 11px; } .sub { display: block; margin-top: 2px; }
+  .go { font-size: 11px; color: var(--rose); }
+  .tr a:hover b, .rr:hover b { text-decoration: underline; }
+  .lbl { font-size: 11px; color: var(--rose); }
+  .more { font-size: 12px; text-decoration: underline; text-underline-offset: 2px; align-self: flex-start; }
+</style>

@@ -44,7 +44,8 @@ const top = picks.slice(0, 6);
           <div class="eyebrow" id="nl-head">THIS WEEK’S NEWSLETTER</div>
           <a class="mono" href={`${base}/newsletters/`}>All newsletters →</a>
         </div>
-        <Digest w={issue} />
+        <p class="mono muted" style="font-size: 12px; margin: -6px 0 22px">The picks are above. Here's the rest of this week's issue. <a href={`${base}/weeks/${issue.id}/`} style="text-decoration: underline">Read it in full →</a></p>
+        <Digest w={issue} compact />
       </section>
     </section>
   </div>
