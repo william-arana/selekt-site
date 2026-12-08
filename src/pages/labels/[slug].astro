@@ -6,7 +6,7 @@ import { all } from '../../lib/people';
 
 // Every label on the list gets a page here. A label with a showcase post shows the showcase.
 export async function getStaticPaths() {
-  const shows = await getCollection('showcases');
+  const shows = (await getCollection('showcases')).filter((s) => s.data.kind === 'label');
   const byId = new Map(shows.map((s) => [s.id, s]));
   const paths = all.filter((p) => p.type === 'label').map((p) => ({ params: { slug: p.slug }, props: { person: p, entry: byId.get(p.slug) } }));
   for (const s of shows) if (!paths.some((x) => x.params.slug === s.id)) paths.push({ params: { slug: s.id }, props: { person: undefined, entry: s } });

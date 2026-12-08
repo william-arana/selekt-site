@@ -43,6 +43,12 @@ for r in csv.DictReader(open(src, encoding='utf-8')):
         'labels': [x.strip() for x in r['labels_or_label_head'].split(',') if x.strip()][:3] if r['type'] == 'artist' else [],
         'bandcamp': r['bandcamp'],
     })
+ov = json.load(open(Path(__file__).resolve().parent.parent / 'data' / 'overrides.json'))
+for key, names in ov.get('aliases', {}).items():
+    t, sl = key.split(':', 1)
+    for x in rows:
+        if x['type'] == t and x['slug'] == sl:
+            x['aliases'] += [n for n in names if n not in x['aliases']]
 rows.sort(key=lambda x: x['name'].lower())
 out.parent.mkdir(parents=True, exist_ok=True)
 json.dump(rows, open(out, 'w'), ensure_ascii=False, indent=0)

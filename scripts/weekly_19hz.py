@@ -2,6 +2,10 @@
 
 Runs from .github/workflows/weekly.yml every Monday and opens a pull request.
 Output has no scores and no crate counts (SLKT_RULES.md, rules 6-7).
+
+Also keeps src/data/la.json: every artist, promoter and venue on the shows we list, so each one
+gets a page. New names are listed in the PR. To drop a wrong one, move its name into "ignore".
+Each week is archived to src/data/weeks/<from>.json (the digest pages read these).
 """
 import html, json, re, sys, unicodedata, urllib.request
 from datetime import date, datetime, timedelta
@@ -50,6 +54,94 @@ def parse(s):
                         tags=text(tds[2]), price=text(tds[3]), orgs=text(tds[4]), url=link.group(1) if link else ''))
     return out
 
+JUNK = re.compile(r"\b(tour|presents?|party|afterparty|after party|festival|nights?|rave|nye|new years?|edition|vol|showcase|special guests?|guests?|friends|tba|tbd|more|residency|launch|takeover|open air|brunch|weekend|halloween|christmas|release|birthday|anniversary|day|sessions|experience|live from|series|music|records)\b", re.I)
+NO_VENUE = re.compile(r'^(tba|tbd|secret|undisclosed|location tba)', re.I)
+
+def slugify(s):
+    s = unicodedata.normalize('NFKD', s.replace('ø', 'o').replace('Ø', 'O'))
+    s = ''.join(c for c in s if not unicodedata.combining(c)).lower().replace('&', 'and')
+    return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+
+def names_in(title):
+    """Artist names in a 19hz title: 'Brand: A, B & C', 'A w/ B', 'A - Tour Name'."""
+    t = re.sub(r'\s*\((dj set|live|live set|extended set|all night long|open to close|b2b|hybrid|vinyl)[^)]*\)', '', title, flags=re.I)
+    t = re.sub(r'\s+["\'\u2018\u201c][^"\'\u2019\u201d]*["\'\u2019\u201d]\s*$', '', t)
+    prefix, rest = (t.split(': ', 1) + [''])[:2] if ': ' in t else ('', t)
+    if ' - ' in rest: rest = rest.split(' - ', 1)[0]
+    parts = re.split(r',\s*|\s+w/\s*|\s+with\s+|\s+&\s+|\s+and\s+|\s+b2b\s+|\s+x\s+|\s+\+\s+|\s+vs\.?\s+', rest, flags=re.I)
+    out = []
+    for n in [prefix] + parts:
+        n = re.sub(r'^(and|&)\s+', '', n.strip(' -–—"\'')).strip()
+        if not n or len(n) > 40 or len(n.split()) > 4: continue  # JUNK is checked later, after known names
+        out.append(n)
+    if not prefix and len(parts) == 1 and out and len(out[0].split()) > 3: return []
+    return out
+
+def entities(e, exact, la):
+    """Fill e['lineup'] (names in the title), e['promoters'] and e['venue_slug']; add new names to la."""
+    new = []
+    def known(n):
+        return exact.get(ks(n))
+    def add(kind, n):
+        if n in la['ignore']: return None
+        k = slugify(n)
+        if not k: return None
+        book = la[kind]
+        hit = next((s for s, v in book.items() if v['name'].lower() == n.lower()), None)
+        if hit: return hit
+        while k in book or (kind == 'artists' and ('artist', k) in exact.get('_slugs', set())): k += '-la'
+        book[k] = {'name': n, 'first': e['date']}; new.append((kind, n))
+        return k
+    lineup = []
+    for p in e.get('on_list', []):
+        lineup.append(dict(p))
+    for n in names_in(e['title']):
+        p = known(n)
+        if p:
+            if not any(x['slug'] == p['slug'] and x['type'] == p['type'] for x in lineup):
+                lineup.append({'name': p['name'], 'slug': p['slug'], 'type': p['type'], 'as': n})
+            else:
+                for x in lineup:
+                    if x['slug'] == p['slug'] and x['type'] == p['type'] and n != x['name']: x['as'] = n
+            continue
+        if JUNK.search(n): continue
+        k = add('artists', n)
+        if k: lineup.append({'name': n, 'slug': k, 'type': 'artist', 'la': True})
+    promoters = []
+    for o in [x.strip() for x in e['orgs'].split(',') if x.strip()]:
+        p = known(o)
+        if p:
+            promoters.append({'name': o, 'slug': p['slug'], 'type': p['type']})
+            if not any(x['slug'] == p['slug'] and x['type'] == p['type'] for x in e.get('on_list', [])):
+                e.setdefault('on_list', []).append({'name': p['name'], 'slug': p['slug'], 'type': p['type']})
+        else:
+            k = add('promoters', o)
+            if k: promoters.append({'name': o, 'slug': k, 'type': 'promoter'})
+    v = re.sub(r'\s+(indoors|outdoors|inside|outside)$', '', e['venue'].strip(), flags=re.I)  # one page per venue, not per room
+    e['venue_slug'] = '' if not v or NO_VENUE.match(v) else add('venues', v) or ''
+    e['lineup'] = lineup
+    e['promoters'] = promoters
+    return new
+
+def load_la():
+    f = ROOT / 'src/data/la.json'
+    la = json.loads(f.read_text()) if f.exists() else {}
+    for k in ('artists', 'promoters', 'venues'): la.setdefault(k, {})
+    la.setdefault('ignore', [])
+    return la
+
+def exact_index(people):
+    ex = {}
+    for p in people:
+        for n in [p['name']] + p['aliases']:
+            ex.setdefault(ks(n), p)
+    ex['_slugs'] = {(p['type'], p['slug']) for p in people}
+    return ex
+
+def archive(week):
+    d = ROOT / 'src/data/weeks'; d.mkdir(parents=True, exist_ok=True)
+    (d / f"{week['from']}.json").write_text(json.dumps(week, ensure_ascii=False, indent=1))
+
 def main():
     people = json.load(open(ROOT / 'src/data/directory.json'))
     pats = []
@@ -81,13 +173,21 @@ def main():
     for e in hits:
         e['pick'] = id(e) in top
     hits.sort(key=lambda e: (e['date'], e['time']))
+    la, ex, new = load_la(), exact_index(people), []
+    for e in hits:
+        new += entities(e, ex, la)
     week = {'from': today.isoformat(), 'to': end.isoformat(), 'listings_read': len(events),
             'events': [{k: v for k, v in e.items() if k != '_s'} for e in hits]}
     (ROOT / 'src/data/this-week.json').write_text(json.dumps(week, ensure_ascii=False, indent=1))
+    (ROOT / 'src/data/la.json').write_text(json.dumps(la, ensure_ascii=False, indent=1))
+    archive(week)
     print(f"{len(events)} listings, {len(hits)} on the list, {len(top)} picks")
     for e in hits:
         flag = 'PICK ' if e['pick'] else '     '
         print(flag, e['date'], e['title'][:60], '->', ', '.join(x['name'] for x in e['on_list']), ('CHECK: ' + ', '.join(e['check'])) if e['check'] else '')
+    if new:
+        print(f"\nNew pages ({len(new)}). Wrong one? Move its name into \"ignore\" in src/data/la.json:")
+        for kind, n in new: print(f"  {kind[:-1]:9} {n}")
 
 if __name__ == '__main__':
     main()

@@ -6,6 +6,7 @@ const showcases = defineCollection({
   schema: z.object({
     title: z.string(),
     code: z.string().default(''),
+    kind: z.enum(['label', 'promoter']).default('label'),
     number: z.number(),
     date: z.string(),
     route: z.string().optional(),

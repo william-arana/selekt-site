@@ -1,0 +1,89 @@
+---
+// A promoter or venue we've seen on the LA shows we list.
+import Base from '../layouts/Base.astro';
+import Signup from './Signup.astro';
+import EventCard from './EventCard.astro';
+import { pageUrl } from '../lib/people';
+import { eventsFor, split, type Ref } from '../lib/la';
+import { shortDay } from '../lib/week';
+
+interface Props { org: { name: string; slug: string; type: string } }
+const { org } = Astro.props;
+const isVenue = org.type === 'venue';
+const es = eventsFor(org.type, org.slug);
+const { next, past } = split(es);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Who plays their shows / who throws parties at this venue.
+const tally = (pick: (e: (typeof es)[number]) => Ref[]) => {
+  const m = new Map<string, Ref & { n: number }>();
+  for (const e of es) for (const r of pick(e)) { const k = `${r.type}:${r.slug}`; const x = m.get(k); x ? x.n++ : m.set(k, { ...r, n: 1 }); }
+  return [...m.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+};
+const artists = tally((e) => (e.lineup || []).concat(e.on_list || []).filter((r) => r.type !== 'promoter'));
+const partners = isVenue
+  ? tally((e) => e.promoters || [])
+  : tally((e) => (e.venue_slug ? [{ name: e.venue, slug: e.venue_slug, type: 'venue' }] : []));
+---
+<Base title={`${org.name} · LA ${isVenue ? 'venue' : 'promoter'} · Selekt Collection`} description={`${org.name}: LA shows, lineups and alerts on Selekt Collection.`} current="promoters" ogImage="this-week">
+  <section class="hero">
+    <div class="wrap">
+      <a class="pixel back" href={`${base}/promoters/${isVenue ? '#venues' : ''}`}>← PROMOTERS + VENUES</a>
+      <div class="eyebrow" style="color: #EAD2CF; margin-top: 28px">{isVenue ? 'LA VENUE' : 'LA PROMOTER'}</div>
+      <h1>{org.name}</h1>
+      <div class="mono sub">{es.length} {es.length === 1 ? 'show' : 'shows'} in our weekly lists{es.length ? ` since ${shortDay(es[0].date)}` : ''}</div>
+    </div>
+  </section>
+  <div class="bar black"></div>
+
+  <div class="wrap body">
+    <div class="main">
+      <section>
+        <h2 class="eyebrow">COMING UP</h2>
+        {next.length ? next.map((e) => <EventCard e={e} size="small" showDate={shortDay(e.date)} />) : <p class="muted soon">Nothing on the calendar right now. Followers hear first.</p>}
+      </section>
+      {past.length > 0 && (
+        <section>
+          <h2 class="eyebrow">PAST SHOWS WE COVERED</h2>
+          {past.map((e) => <EventCard e={e} size="small" showDate={shortDay(e.date)} />)}
+        </section>
+      )}
+      <section class="coming">
+        <div class="pixel" style="font-size: 12px; color: var(--rose)">COMING SOON</div>
+        <p>This {isVenue ? 'venue' : 'promoter'} page fills in as we go: who runs it, what the room is like and the SLKT take. Follow to get their next show in your inbox.</p>
+      </section>
+    </div>
+    <aside>
+      <Signup id={`f-${org.type}-${org.slug}`} heading={`FOLLOW ${org.name.toUpperCase()}`} blurb={`Email when ${org.name} has a show worth the drive.`} button="FOLLOW" />
+      {artists.length > 0 && (
+        <div class="box">
+          <div class="eyebrow">{isVenue ? 'WHO’S PLAYED HERE' : 'WHO THEY BOOK'}</div>
+          <div class="roster">{artists.map((a) => <a href={pageUrl(a)}>{a.name}</a>)}</div>
+        </div>
+      )}
+      {partners.length > 0 && (
+        <div class="box">
+          <div class="eyebrow">{isVenue ? 'PROMOTERS HERE' : 'WHERE THEY THROW'}</div>
+          <div class="roster">{partners.map((a) => <a href={pageUrl(a)}>{a.name}</a>)}</div>
+        </div>
+      )}
+    </aside>
+  </div>
+</Base>
+<style>
+  .hero { background: var(--ox); color: #EAD2CF; padding: 28px 0 40px; }
+  .back { font-size: 12px; color: #EAD2CF; }
+  h1 { margin: 6px 0 0; font-size: clamp(52px, 9vw, 120px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.9; color: #fff; overflow-wrap: anywhere; }
+  .sub { font-size: 13px; margin-top: 18px; }
+  .body { display: flex; flex-wrap: wrap; gap: 56px; padding-top: 40px; }
+  .main { flex: 1.6 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 36px; }
+  aside { flex: 1 1 280px; display: flex; flex-direction: column; gap: 22px; }
+  h2.eyebrow { margin: 0 0 4px; font-weight: 400; }
+  .soon { margin: 12px 0 0; font-size: 16px; }
+  .coming { border-top: 2px solid var(--ox); padding-top: 16px; }
+  .coming p { margin: 8px 0 0; font-size: 17px; line-height: 1.6; max-width: 640px; }
+  .box { background: var(--panel); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .roster { display: flex; flex-wrap: wrap; gap: 6px; }
+  .roster a { font-size: 14px; font-weight: 700; padding: 5px 9px; background: var(--bg); }
+  .roster a:hover { background: var(--ox); color: #fff; }
+</style>

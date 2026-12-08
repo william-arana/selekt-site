@@ -4,7 +4,8 @@ import Signup from './Signup.astro';
 import Releases from './Releases.astro';
 import Previews from './Previews.astro';
 import { getCollection, render } from 'astro:content';
-import { events } from '../lib/week';
+import { eventsFor, split } from '../lib/la';
+import { shortDay } from '../lib/week';
 import { releases, findLabel, pageUrl, genreOf, artistsOnLabel, all, type Person, type Release } from '../lib/people';
 import { slugify } from '../lib/genre';
 
@@ -38,13 +39,14 @@ const bio = isLabel ? undefined : (await getCollection('bios')).find((b) => b.id
 const Content = bio ? (await render(bio)).Content : null;
 const la = bio?.data.la;
 const fmtDate = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-const shows = events.filter((e) => e.on_list.some((x) => x.slug === p.slug && x.type === p.type));
+const { next: shows, past: played } = split(eventsFor(p.type, p.slug));
+const onlyLA = p.tier === 'la';  // seen on an LA lineup, not on our list (yet)
 ---
 <Base title={`${p.name} · ${isLabel ? 'Label' : 'Artist'} · Selekt Collection`} description={`${p.name} on Selekt Collection: releases, LA dates and alerts.`} current="directory" ogImage="directory">
   <section class="hero">
     <div class="wrap">
       <a class="pixel back" href={`${base}/directory/?show=${isLabel ? 'labels' : 'artists'}`}>← ARTISTS + LABELS</a>
-      <div class="eyebrow" style="color: #EAD2CF; margin-top: 28px">{isLabel ? 'LABEL' : 'ARTIST'}</div>
+      <div class="eyebrow" style="color: #EAD2CF; margin-top: 28px">{isLabel ? 'LABEL' : 'ARTIST'}{onlyLA && ' · ON AN LA LINEUP'}</div>
       <h1>{p.name}</h1>
       <div class="chips">
         {p.location && <span class="chip-h mono">{p.location}</span>}
@@ -94,7 +96,9 @@ const shows = events.filter((e) => e.on_list.some((x) => x.slug === p.slug && x.
 
       {!bio && <section class="coming">
         <div class="pixel" style="font-size: 12px; color: var(--rose)">COMING SOON</div>
-        <p>This {kind} page is still being filled out: background, press-kit photos and the SLKT take are on the way. Follow to hear when it’s up, or when {p.name} lands on an LA lineup.</p>
+        {onlyLA
+          ? <p>{p.name} isn’t on our list yet. They showed up on an LA lineup we covered, so they get a page. Follow to hear when they’re back in town.</p>
+          : <p>This {kind} page is still being filled out: background, press-kit photos and the SLKT take are on the way. Follow to hear when it’s up, or when {p.name} lands on an LA lineup.</p>}
       </section>}
     </div>
 
@@ -116,8 +120,12 @@ const shows = events.filter((e) => e.on_list.some((x) => x.slug === p.slug && x.
       <div class="inla mono">
         <div class="eyebrow" style="margin-bottom: 6px">IN LA?</div>
         {shows.length
-          ? shows.map((e) => <div><a href={e.url} target="_blank" rel="noopener">{e.date.slice(5).replace('-', '.')} · {e.title}</a></div>)
+          ? shows.map((e) => <div class="d"><b>{shortDay(e.date)}</b> · {e.venue_slug ? <a href={pageUrl({ type: 'venue', slug: e.venue_slug })}>{e.venue}</a> : e.venue}{e.promoters && e.promoters.length > 0 && <> · {e.promoters.map((x, i) => <>{i > 0 && ', '}<a href={pageUrl(x)}>{x.name}</a></>)}</>} · <a href={e.url} target="_blank" rel="noopener">tickets ↗</a></div>)
           : <span>Not on an LA lineup right now. Followers hear first.</span>}
+        {played.length > 0 && <>
+          <div class="eyebrow" style="margin: 14px 0 6px">PLAYED LA (SINCE WE STARTED LISTING)</div>
+          {played.map((e) => <div class="d">{shortDay(e.date)} · {e.venue_slug ? <a href={pageUrl({ type: 'venue', slug: e.venue_slug })}>{e.venue}</a> : e.venue}{e.promoters && e.promoters.length > 0 && <> · {e.promoters.map((x, i) => <>{i > 0 && ', '}<a href={pageUrl(x)}>{x.name}</a></>)}</>}</div>)}
+        </>}
       </div>
       {p.bandcamp && <a class="mono ext" href={p.bandcamp} target="_blank" rel="noopener">Bandcamp ↗</a>}
     </aside>
@@ -142,6 +150,7 @@ const shows = events.filter((e) => e.on_list.some((x) => x.slug === p.slug && x.
   .coming { border-top: 2px solid var(--ox); padding-top: 16px; }
   .coming p { margin: 8px 0 0; font-size: 17px; line-height: 1.6; max-width: 640px; }
   .inla { font-size: 13px; line-height: 1.7; background: var(--panel); padding: 18px 20px; }
+  .inla .d { padding: 3px 0; } .inla a { text-decoration: underline; text-underline-offset: 2px; }
   .ext { font-size: 13px; text-decoration: underline; }
   .prose { font-family: var(--serif); font-size: 19px; line-height: 1.6; max-width: 680px; color: var(--text); }
   .prose :global(p) { margin: 0 0 14px; }

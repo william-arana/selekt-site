@@ -1,6 +1,7 @@
 import people from '../data/directory.json';
 import releasesRaw from '../data/releases.json';
 import { family } from './genre';
+import la from '../data/la.json';
 
 export type Person = (typeof people)[number];
 export type Release = {
@@ -8,11 +9,16 @@ export type Release = {
   links: { apple?: string; spotify?: string; beatport?: string; bandcamp?: string; deezer?: string };
 };
 
-export const all = people as Person[];
+// Our list, plus artists we've only seen on LA lineups (tier 'la'): they get pages too.
+const laPeople = Object.entries(la.artists as Record<string, { name: string }>).map(([slug, v]) => ({
+  name: v.name, slug, type: 'artist', tier: 'la', aliases: [] as string[], location: '', genre: '', labels: [] as string[], bandcamp: '',
+}));
+export const all = [...(people as Person[]), ...(laPeople as Person[])];
 export const releases = releasesRaw as Record<string, Release[]>;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-export const pageUrl = (p: { slug: string; type: string }) => `${base}/${p.type === 'label' ? 'labels' : 'artists'}/${p.slug}/`;
+const DIR: Record<string, string> = { label: 'labels', artist: 'artists', promoter: 'promoters', venue: 'venues' };
+export const pageUrl = (p: { slug: string; type: string }) => `${base}/${DIR[p.type] || 'artists'}/${p.slug}/`;
 export const bySlug = new Map(all.map((p) => [`${p.type}:${p.slug}`, p]));  // key: 'artist:slug' / 'label:slug'
 
 // Label names in tags and on stores rarely match exactly ("Dolma Records" vs "Dolma"), so match loosely.

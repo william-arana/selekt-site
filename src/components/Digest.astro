@@ -1,0 +1,72 @@
+---
+// One week, written like the Monday email: picks, every show by day, then every name in it.
+import EventCard from './EventCard.astro';
+import { pageUrl } from '../lib/people';
+import { byDay, longDay, dotDate } from '../lib/week';
+import type { Week, Ref } from '../lib/la';
+interface Props { w: Week }
+const { w } = Astro.props;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const nice = (iso: string) => { const [, m, d] = iso.split('-').map(Number); return `${MON[m - 1]} ${d}`; };
+const picks = w.events.filter((e) => e.pick);
+const rest = w.events.filter((e) => !e.pick);
+
+const groups: Record<string, Map<string, Ref & { ours: boolean }>> = { artist: new Map(), label: new Map(), promoter: new Map(), venue: new Map() };
+for (const e of w.events) {
+  for (const r of e.on_list || []) groups[r.type]?.set(r.slug, { ...r, ours: true });
+  for (const r of [...(e.lineup || []), ...(e.promoters || [])]) if (!groups[r.type]?.has(r.slug)) groups[r.type]?.set(r.slug, { ...r, ours: !r.la && r.type !== 'promoter' });
+  if (e.venue_slug && !groups.venue.has(e.venue_slug)) groups.venue.set(e.venue_slug, { name: e.venue, slug: e.venue_slug, type: 'venue', ours: false });
+}
+const cols = [['artist', 'Artists'], ['label', 'Labels'], ['promoter', 'Promoters'], ['venue', 'Venues']]
+  .map(([k, t]) => ({ t, items: [...groups[k].values()].sort((a, b) => a.name.localeCompare(b.name)) }))
+  .filter((c) => c.items.length);
+---
+<header class="dh">
+  <div class="eyebrow">SLKT WEEKLY · LOS ANGELES</div>
+  <h1>{nice(w.from)} – {nice(w.to)}</h1>
+  <p class="mono muted">{w.listings_read} listings read on <a href="https://19hz.info/eventlisting_LosAngeles.php">19hz.info</a> · {w.events.length} with artists or labels we follow · {picks.length} SLKT picks</p>
+</header>
+<div class="bar" style="margin: 14px 0 28px"></div>
+
+{picks.length > 0 && (
+  <section>
+    <h2 class="eyebrow">SLKT’S TOP PICKS</h2>
+    {picks.map((e) => <EventCard e={e} showDate={`${longDay(e.date).toUpperCase().slice(0, 3)} ${dotDate(e.date)}`} />)}
+  </section>
+)}
+
+{rest.length > 0 && (
+  <section>
+    <h2 class="eyebrow">ALSO ON THE RADAR</h2>
+    {byDay(rest).map(([d, list]) => <>
+      <div class="day mono">{longDay(d)} {dotDate(d)}</div>
+      {list.map((e) => <EventCard e={e} size="small" />)}
+    </>)}
+  </section>
+)}
+
+<section class="names">
+  <h2 class="eyebrow">EVERYONE IN THIS WEEK</h2>
+  <p class="mono muted" style="font-size: 12px; margin: 0 0 14px">Bold = on our list. Every name has a page; follow any of them for alerts.</p>
+  <div class="cols">
+    {cols.map((c) => (
+      <div>
+        <div class="pixel ct">{c.t.toUpperCase()} ({c.items.length})</div>
+        <ul>{c.items.map((r) => <li><a class={r.ours ? 'ours' : ''} href={pageUrl(r)}>{r.name}</a></li>)}</ul>
+      </div>
+    ))}
+  </div>
+</section>
+<style>
+  .dh h1 { margin: 8px 0 0; font-size: clamp(48px, 7vw, 84px); font-weight: 900; letter-spacing: -0.04em; line-height: 0.9; color: var(--text-strong); }
+  .dh p { font-size: 13px; margin: 14px 0 0; } .dh a { text-decoration: underline; }
+  section { margin-bottom: 44px; }
+  h2.eyebrow { font-weight: 400; margin: 0 0 4px; }
+  .day { margin: 22px 0 0; padding-bottom: 6px; border-bottom: 2px solid var(--ox); font-size: 13px; color: var(--rose); text-transform: uppercase; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
+  .ct { font-size: 12px; color: var(--rose); margin-bottom: 8px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 3px 0; font-size: 15px; }
+  li a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  li a.ours { font-weight: 800; color: var(--text-strong); text-decoration-color: var(--ox); }
+</style>

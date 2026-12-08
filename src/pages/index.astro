@@ -1,7 +1,9 @@
 ---
 import { pageUrl } from '../lib/people';
 import Base from '../layouts/Base.astro';
-import { picks, shortDay, rangeLabel, range } from '../lib/week';
+import { shortDay, rangeLabel, range } from '../lib/week';
+import { weeks, segments } from '../lib/la';
+const picks = weeks[0].events.filter((e) => e.pick);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const top = picks.slice(0, 6);
 ---
@@ -23,11 +25,11 @@ const top = picks.slice(0, 6);
       <ol class="picks">
         {top.map((e) => (
           <li>
-            <div class="mono muted when">{shortDay(e.date)}<br />{e.venue}</div>
+            <div class="mono muted when">{shortDay(e.date)}<br />{e.venue_slug ? <a href={pageUrl({ type: 'venue', slug: e.venue_slug })}>{e.venue}</a> : e.venue}</div>
             <div>
-              <div class="lineup">{e.title}</div>
+              <div class="lineup">{segments(e, pageUrl).map((s) => s.href ? <a href={s.href}>{s.text}</a> : s.text)}</div>
               <div class="mono meta">{e.tags} · {e.price}</div>
-              {e.on_list.length > 0 && <div class="mono who">{e.on_list.map((p, i) => <>{i > 0 && ' · '}<a href={pageUrl(p)}>{p.name}</a></>)}</div>}
+              {e.promoters && e.promoters.length > 0 && <div class="mono who">Presented by {e.promoters.map((p, i) => <>{i > 0 && ', '}<a href={pageUrl(p)}>{p.name}</a></>)}</div>}
             </div>
           </li>
         ))}
@@ -38,7 +40,9 @@ const top = picks.slice(0, 6);
 </Base>
 
 <style>
-  .who { font-size: 12px; margin-top: 6px; } .who a { text-decoration: underline; text-underline-offset: 2px; }
+  .who { font-size: 12px; margin-top: 6px; } .who a, .when a { text-decoration: underline; text-underline-offset: 2px; }
+  .lineup a { text-decoration: underline; text-decoration-color: var(--ox); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .lineup a:hover { background: var(--ox); color: #fff; text-decoration: none; }
   .split { display: flex; flex-wrap: wrap; align-items: flex-start; --mark-h: min(520px, 60vh); --bar: calc(var(--mark-h) * 0.031); }
   /* The left panel stays put while the picks scroll, so the mark and both bars hold the middle of the screen. */
   .left { position: fixed; top: 0; left: 0; bottom: 0; width: 42vw; overflow: hidden; background: var(--ox); color: #EAD2CF; padding: 40px 44px; }

@@ -1,93 +1,8 @@
 {
- "from": "2026-12-04",
- "to": "2026-12-13",
- "listings_read": 202,
+ "from": "2026-12-07",
+ "to": "2026-12-16",
+ "listings_read": 114,
  "events": [
-  {
-   "date": "2026-12-04",
-   "time": "10pm-3am",
-   "title": "Mika Heggemann, Davyboi, and Casska",
-   "venue": "Academy Nightclub",
-   "city": "Los Angeles",
-   "tags": "hard techno",
-   "price": "$10+ | 21+",
-   "orgs": "Polyamor",
-   "url": "https://www.tixr.com/groups/academy/events/polyamor-presents-mika-heggemann-davyboi-and-casska-212503",
-   "on_list": [
-    {
-     "name": "Mika Heggemann",
-     "slug": "mika-heggemann",
-     "type": "artist"
-    }
-   ],
-   "check": [],
-   "pick": true
-  },
-  {
-   "date": "2026-12-05",
-   "time": "11pm-6am",
-   "title": "Akua, O [Phase], & Selective Response",
-   "venue": "TBA",
-   "city": "Los Angeles",
-   "tags": "techno",
-   "price": "$25 b4 12 / $29-35 | 21+",
-   "orgs": "6AM Group, Synthetik Minds, Work",
-   "url": "https://ra.co/events/2572429",
-   "on_list": [
-    {
-     "name": "Selective Response",
-     "slug": "selective-response",
-     "type": "artist"
-    },
-    {
-     "name": "Ø [Phase]",
-     "slug": "o-phase",
-     "type": "artist"
-    }
-   ],
-   "check": [],
-   "pick": true
-  },
-  {
-   "date": "2026-12-05",
-   "time": "5pm",
-   "title": "Deorro Botas Y Rave",
-   "venue": "Grand Park",
-   "city": "Los Angeles",
-   "tags": "latin club, big room house, pop EDM",
-   "price": "$74+ | 18+",
-   "orgs": "Insomniac",
-   "url": "https://insomniac.frontgatetickets.com/event/zue8vpc11kfkfz5n/?utm_source=promoters&utm_medium=19hz&utm_campaign=deorrola1205",
-   "on_list": [
-    {
-     "name": "Deorro",
-     "slug": "deorro",
-     "type": "artist"
-    }
-   ],
-   "check": [],
-   "pick": false
-  },
-  {
-   "date": "2026-12-06",
-   "time": "5pm",
-   "title": "Deorro Botas Y Rave",
-   "venue": "Grand Park",
-   "city": "Los Angeles",
-   "tags": "latin club, big room house, pop EDM",
-   "price": "$69+ | 18+",
-   "orgs": "Insomniac",
-   "url": "https://insomniac.frontgatetickets.com/event/frrkqbio7rs8xcit//?utm_source=promoters&utm_medium=19hz&utm_campaign=deorrola1206",
-   "on_list": [
-    {
-     "name": "Deorro",
-     "slug": "deorro",
-     "type": "artist"
-    }
-   ],
-   "check": [],
-   "pick": false
-  },
   {
    "date": "2026-12-10",
    "time": "10pm",
@@ -106,7 +21,28 @@
     }
    ],
    "check": [],
-   "pick": false
+   "pick": false,
+   "venue_slug": "bardot",
+   "lineup": [
+    {
+     "name": "Afterlife Records",
+     "slug": "afterlife-records",
+     "type": "label"
+    },
+    {
+     "name": "Frost Children",
+     "slug": "frost-children",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Syzy",
+     "slug": "syzy",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": []
   },
   {
    "date": "2026-12-10",
@@ -126,7 +62,22 @@
     }
    ],
    "check": [],
-   "pick": false
+   "pick": true,
+   "venue_slug": "reframe-studios",
+   "lineup": [
+    {
+     "name": "Black Book Records",
+     "slug": "black-book-records",
+     "type": "label"
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Framework",
+     "slug": "framework",
+     "type": "promoter"
+    }
+   ]
   },
   {
    "date": "2026-12-11",
@@ -161,7 +112,38 @@
     }
    ],
    "check": [],
-   "pick": true
+   "pick": true,
+   "venue_slug": "reframe-studios",
+   "lineup": [
+    {
+     "name": "Adam Beyer",
+     "slug": "adam-beyer",
+     "type": "artist"
+    },
+    {
+     "name": "Drumcode",
+     "slug": "drumcode",
+     "type": "label"
+    },
+    {
+     "name": "DREYA V",
+     "slug": "dreya-v",
+     "type": "artist",
+     "as": "Dreya V"
+    },
+    {
+     "name": "Marco Faraone",
+     "slug": "marco-faraone",
+     "type": "artist"
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Framework",
+     "slug": "framework",
+     "type": "promoter"
+    }
+   ]
   },
   {
    "date": "2026-12-11",
@@ -181,7 +163,16 @@
     }
    ],
    "check": [],
-   "pick": true
+   "pick": true,
+   "venue_slug": "los-angeles-memorial-coliseum",
+   "lineup": [
+    {
+     "name": "John Summit",
+     "slug": "john-summit",
+     "type": "artist"
+    }
+   ],
+   "promoters": []
   },
   {
    "date": "2026-12-11",
@@ -201,7 +192,22 @@
     }
    ],
    "check": [],
-   "pick": false
+   "pick": false,
+   "venue_slug": "pluto-rooftop",
+   "lineup": [
+    {
+     "name": "Jonathan Kaspar",
+     "slug": "jonathan-kaspar",
+     "type": "artist"
+    }
+   ],
+   "promoters": [
+    {
+     "name": "We Are Definition",
+     "slug": "we-are-definition",
+     "type": "promoter"
+    }
+   ]
   },
   {
    "date": "2026-12-12",
@@ -221,7 +227,28 @@
     }
    ],
    "check": [],
-   "pick": true
+   "pick": true,
+   "venue_slug": "reframe-studios",
+   "lineup": [
+    {
+     "name": "Bedouin",
+     "slug": "bedouin",
+     "type": "artist"
+    },
+    {
+     "name": "sagan",
+     "slug": "sagan",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Framework",
+     "slug": "framework",
+     "type": "promoter"
+    }
+   ]
   },
   {
    "date": "2026-12-12",
@@ -241,7 +268,16 @@
     }
    ],
    "check": [],
-   "pick": true
+   "pick": true,
+   "venue_slug": "los-angeles-memorial-coliseum",
+   "lineup": [
+    {
+     "name": "John Summit",
+     "slug": "john-summit",
+     "type": "artist"
+    }
+   ],
+   "promoters": []
   }
  ]
 }

@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Signup from '../../components/Signup.astro';
+import Digest from '../../components/Digest.astro';
+import { weeks } from '../../lib/la';
+export function getStaticPaths() {
+  return weeks.map((w, i) => ({ params: { id: w.id }, props: { w, newer: weeks[i - 1], older: weeks[i + 1] } }));
+}
+const { w, newer, older } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title={`LA week of ${w.from} · Selekt Collection`} description={`Every show worth knowing in LA, ${w.from} to ${w.to}: lineups, promoters, venues.`} current="week" ogImage="this-week">
+  <div class="wrap page">
+    <main><Digest w={w} /></main>
+    <aside>
+      <Signup id="dg-email" heading="GET THIS EVERY MONDAY" button="SUBSCRIBE" />
+      <nav class="mono pn">
+        <a href={`${base}/weeks/`}>All weeks</a>
+        {newer && <a href={`${base}/weeks/${newer.id}/`}>← Newer: {newer.id}</a>}
+        {older && <a href={`${base}/weeks/${older.id}/`}>Older: {older.id} →</a>}
+      </nav>
+    </aside>
+  </div>
+</Base>
+<style>
+  .page { display: flex; flex-wrap: wrap; gap: 56px; padding-top: 28px; }
+  main { flex: 2 1 560px; min-width: 0; }
+  aside { flex: 1 1 260px; display: flex; flex-direction: column; gap: 20px; }
+  .pn { display: flex; flex-direction: column; gap: 8px; font-size: 13px; } .pn a { text-decoration: underline; }
+</style>

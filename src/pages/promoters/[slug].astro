@@ -1,0 +1,15 @@
+---
+import OrgPage from '../../components/OrgPage.astro';
+import Showcase from '../../components/Showcase.astro';
+import { getCollection } from 'astro:content';
+import { promoters } from '../../lib/la';
+// Every promoter on a show we've listed gets a page. One with a showcase post shows the showcase.
+export async function getStaticPaths() {
+  const shows = (await getCollection('showcases')).filter((s) => s.data.kind === 'promoter');
+  const paths = promoters.map((p) => ({ params: { slug: p.slug }, props: { org: p, entry: shows.find((s) => s.id === p.slug) } }));
+  for (const s of shows) if (!paths.some((x) => x.params.slug === s.id)) paths.push({ params: { slug: s.id }, props: { org: { name: s.data.title, slug: s.id, type: 'promoter' }, entry: s } });
+  return paths;
+}
+const { org, entry } = Astro.props;
+---
+{entry ? <Showcase entry={entry} /> : <OrgPage org={org} />}

@@ -1,0 +1,66 @@
+// Everything we've seen on the LA shows we list: artists not on our list yet, promoters, venues,
+// and every archived week (src/data/weeks/*.json, written by scripts/weekly_19hz.py).
+import la from '../data/la.json';
+import type { Ev } from './week';
+
+export type Ref = { name: string; slug: string; type: string; as?: string; la?: boolean };
+export type LaEv = Ev & { lineup?: Ref[]; promoters?: Ref[]; venue_slug?: string };
+export type Week = { id: string; from: string; to: string; listings_read: number; events: LaEv[] };
+
+const files = import.meta.glob('../data/weeks/*.json', { eager: true, import: 'default' }) as Record<string, Omit<Week, 'id'>>;
+export const weeks: Week[] = Object.entries(files)
+  .map(([p, w]) => ({ id: p.split('/').pop()!.replace('.json', ''), ...w }))
+  .sort((a, b) => b.id.localeCompare(a.id));
+
+// Each show once (a show can appear in two overlapping weeks; the newer week wins).
+const seen = new Set<string>();
+export const allEvents: LaEv[] = [];
+for (const w of weeks) for (const e of w.events) {
+  const k = `${e.date}|${e.title}|${e.venue}`;
+  if (!seen.has(k)) { seen.add(k); allEvents.push(e); }
+}
+allEvents.sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+
+type Book = Record<string, { name: string; first: string }>;
+const list = (b: Book, type: string) => Object.entries(b).map(([slug, v]) => ({ slug, name: v.name, type, first: v.first }));
+export const promoters = list(la.promoters as Book, 'promoter').sort((a, b) => a.name.localeCompare(b.name));
+export const venues = list(la.venues as Book, 'venue').sort((a, b) => a.name.localeCompare(b.name));
+export const laArtists = list(la.artists as Book, 'artist');
+
+export const refsOf = (e: LaEv): Ref[] => [...(e.lineup || []), ...(e.on_list || []), ...(e.promoters || [])];
+export const eventsFor = (type: string, slug: string) => allEvents.filter((e) =>
+  type === 'venue' ? e.venue_slug === slug : refsOf(e).some((x) => x.type === type && x.slug === slug));
+
+export const today = new Date().toISOString().slice(0, 10);
+export const split = (es: LaEv[]) => ({ next: es.filter((e) => e.date >= today), past: es.filter((e) => e.date < today).reverse() });
+
+/** Split a show title into text and linked names: "Drumcode: [Adam Beyer], [Dreya V]". */
+export function segments(e: LaEv, url: (r: Ref) => string) {
+  const refs = [...(e.lineup || []), ...(e.on_list || [])];
+  const marks: { at: number; end: number; href: string }[] = [];
+  const low = e.title.toLowerCase();
+  const tried = new Set<string>();
+  for (const r of refs.sort((a, b) => (b.as || b.name).length - (a.as || a.name).length)) {
+    for (const n of [r.as, r.name].filter(Boolean) as string[]) {
+      const k = n.toLowerCase();
+      if (tried.has(k + r.slug)) continue; tried.add(k + r.slug);
+      let i = low.indexOf(k);
+      while (i >= 0) {
+        const end = i + k.length;
+        const word = (c: string | undefined) => !!c && /[\p{L}\p{N}]/u.test(c);
+        if (!word(low[i - 1]) && !word(low[end]) && !marks.some((m) => i < m.end && end > m.at)) { marks.push({ at: i, end, href: url(r) }); break; }
+        i = low.indexOf(k, i + 1);
+      }
+    }
+  }
+  marks.sort((a, b) => a.at - b.at);
+  const out: { text: string; href?: string }[] = [];
+  let pos = 0;
+  for (const m of marks) {
+    if (m.at > pos) out.push({ text: e.title.slice(pos, m.at) });
+    out.push({ text: e.title.slice(m.at, m.end), href: m.href });
+    pos = m.end;
+  }
+  if (pos < e.title.length) out.push({ text: e.title.slice(pos) });
+  return out;
+}

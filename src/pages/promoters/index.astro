@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { promoters, venues, eventsFor, split } from '../../lib/la';
+import { pageUrl } from '../../lib/people';
+const showcases = (await getCollection('showcases')).filter((s) => s.data.kind === 'promoter').sort((a, b) => b.data.number - a.data.number);
+const withCounts = (xs: { name: string; slug: string; type: string }[]) => xs.map((x) => {
+  const es = eventsFor(x.type, x.slug); return { ...x, n: es.length, next: split(es).next[0] };
+}).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+const ps = withCounts(promoters), vs = withCounts(venues);
+const shortD = (iso: string) => iso.slice(5).replace('-', '.');
+---
+<Base title="LA promoters + venues · Selekt Collection" ogImage="this-week" current="promoters">
+  <div class="wrap" style="padding-top: 24px">
+    <div class="eyebrow">LOS ANGELES</div>
+    <h1>Promoters</h1>
+    <p class="lede">The crews and rooms behind the shows we list each week. Every one gets a page that fills in as they keep showing up.</p>
+    <div class="bar" style="margin: 14px -40px 28px"></div>
+
+    {showcases.length > 0 && (
+      <section>
+        <h2 class="eyebrow">PROMOTER SHOWCASES</h2>
+        <ul class="sc">{showcases.map((s) => <li><a href={pageUrl({ type: 'promoter', slug: s.id })}><span class="pixel no">{String(s.data.number).padStart(2, '0')}</span><span class="t">{s.data.title}</span><span class="sf">{s.data.standfirst}</span></a></li>)}</ul>
+      </section>
+    )}
+
+    <section>
+      <h2 class="eyebrow">PROMOTERS ({ps.length})</h2>
+      <ul class="grid">{ps.map((p) => <li><a href={pageUrl(p)}><b>{p.name}</b><span class="mono muted">{p.n} {p.n === 1 ? 'show' : 'shows'}{p.next && ` · next ${shortD(p.next.date)}`}</span></a></li>)}</ul>
+    </section>
+
+    <section id="venues">
+      <h2 class="eyebrow">VENUES ({vs.length})</h2>
+      <ul class="grid">{vs.map((p) => <li><a href={pageUrl(p)}><b>{p.name}</b><span class="mono muted">{p.n} {p.n === 1 ? 'show' : 'shows'}{p.next && ` · next ${shortD(p.next.date)}`}</span></a></li>)}</ul>
+    </section>
+  </div>
+</Base>
+<style>
+  h1 { margin: 8px 0 0; font-size: clamp(56px, 8vw, 96px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.9; color: var(--text-strong); }
+  .lede { font-size: 18px; line-height: 1.5; max-width: 640px; margin: 14px 0 0; }
+  section { margin-bottom: 40px; }
+  h2.eyebrow { font-weight: 400; margin: 0 0 12px; scroll-margin-top: 80px; }
+  #venues { scroll-margin-top: 80px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+  .grid a { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; background: var(--panel); height: 100%; }
+  .grid a:hover { background: var(--ox); color: #fff; }
+  .grid b { font-size: 19px; color: var(--text-strong); }
+  .grid a:hover b, .grid a:hover span { color: #fff; }
+  .grid span { font-size: 12px; }
+  .sc a { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 4px 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .sc .no { color: var(--rose); font-size: 18px; grid-row: span 2; }
+  .sc .t { font-size: 40px; font-weight: 900; letter-spacing: -0.03em; color: var(--text-strong); }
+  .sc .sf { font-size: 16px; line-height: 1.5; }
+</style>

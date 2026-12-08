@@ -1,0 +1,36 @@
+---
+import { pageUrl } from '../lib/people';
+import { segments, type LaEv } from '../lib/la';
+import { slugify, family } from '../lib/genre';
+interface Props { e: LaEv; size?: 'big' | 'small'; showDate?: string; }
+const { e, size = 'big', showDate } = Astro.props;
+const segs = segments(e, pageUrl);
+const venue = e.venue_slug ? pageUrl({ type: 'venue', slug: e.venue_slug }) : '';
+---
+<article class={`ev ${size}${e.pick ? ' pick' : ''}`} data-pick={e.pick ? '1' : '0'} data-g={slugify(family(e.tags))}>
+  <div class="top">
+    {e.pick && <span class="pick-tag">SLKT PICK</span>}
+    <span class="mono when">{showDate && `${showDate} · `}{e.time}{e.time && ' · '}{venue ? <a href={venue}>{e.venue}</a> : e.venue}{e.city && e.city !== 'Los Angeles' && `, ${e.city}`}</span>
+  </div>
+  <h3 class="lineup">{segs.map((s) => s.href ? <a href={s.href}>{s.text}</a> : s.text)}</h3>
+  <div class="mono muted meta">
+    {e.promoters && e.promoters.length > 0 && <span>Presented by {e.promoters.map((p, i) => <>{i > 0 && ', '}<a href={pageUrl(p)}>{p.name}</a></>)} · </span>}
+    {e.tags}{e.price && ` · ${e.price}`} · <a class="tix" href={e.url} target="_blank" rel="noopener">Tickets / info ↗</a>
+  </div>
+  {size === 'big' && e.on_list.length > 0 && <div class="onlist"><span class="mono muted">On our list:</span>{e.on_list.map((p) => <a class="chip" href={pageUrl(p)}>{p.name} →</a>)}</div>}
+</article>
+<style>
+  .ev { display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .ev.pick { border-left: 4px solid var(--ox); padding-left: 20px; }
+  .top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .when { font-size: 13px; color: var(--rose); }
+  .when a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .lineup { margin: 0; font-size: 28px; font-weight: 800; line-height: 1.12; color: var(--text-strong); }
+  .small .lineup { font-size: 20px; }
+  .lineup a { color: inherit; text-decoration: underline; text-decoration-color: var(--ox); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .lineup a:hover { background: var(--ox); color: #fff; text-decoration: none; }
+  .meta { font-size: 13px; line-height: 1.6; }
+  .meta a { text-decoration: underline; text-underline-offset: 2px; color: var(--text); }
+  .onlist { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 12px; }
+  @media (max-width: 700px) { .lineup { font-size: 22px; } .small .lineup { font-size: 18px; } }
+</style>

@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Signup from '../components/Signup.astro';
-import { events, picks, byDay, longDay, dotDate, rangeLabel, range } from '../lib/week';
+import EventCard from '../components/EventCard.astro';
+import { picks, byDay, longDay, dotDate, rangeLabel, range } from '../lib/week';
+import { weeks, type LaEv } from '../lib/la';
+const events = weeks[0].events as LaEv[];
 import { pageUrl } from '../lib/people';
 import { family, FAMILIES, slugify } from '../lib/genre';
 const fams = FAMILIES.filter((f) => events.some((e) => family(e.tags) === f));
@@ -22,6 +25,7 @@ const days = byDay(events);
         {fams.map((f) => <button class="btn ghost gbtn" data-g={slugify(f)} type="button">{f}</button>)}
       </div>
       <Signup id="tw-email" heading="GET THIS EVERY MONDAY" button="SUBSCRIBE" />
+      <a class="mono past" href={`${base}/weeks/`}>Past weeks: every show, artist, promoter and venue →</a>
       <p class="mono muted" style="font-size: 12px; line-height: 1.6">Read from {range.read} listings on <a href="https://19hz.info/eventlisting_LosAngeles.php" style="text-decoration: underline">19hz.info</a>. Credited and linked every week.</p>
     </aside>
     <main>
@@ -31,14 +35,7 @@ const days = byDay(events);
       {days.map(([date, list]) => (
         <section class="day" data-day>
           <div class="day-head"><span class="dow">{longDay(date)}</span><span class="mono muted">{dotDate(date)}</span></div>
-          {list.map((e) => (
-            <article class={e.pick ? 'ev pick' : 'ev'} data-pick={e.pick ? '1' : '0'} data-g={slugify(family(e.tags))}>
-              <div class="top">{e.pick && <span class="pick-tag">SLKT PICK</span>}<span class="mono when">{e.time} · {e.venue}</span></div>
-              <a class="lineup" href={e.url} target="_blank" rel="noopener">{e.title}</a>
-              <div class="mono muted meta">{e.tags} · {e.price}{e.orgs ? ` · ${e.orgs}` : ''}</div>
-              <div class="onlist"><span class="mono muted">On our list:</span>{e.on_list.map((p) => <a class="chip" href={pageUrl(p)}>{p.name} →</a>)}</div>
-            </article>
-          ))}
+          {list.map((e) => <EventCard e={e} />)}
         </section>
       ))}
     </main>
@@ -56,22 +53,16 @@ const days = byDay(events);
   .day { margin-bottom: 36px; }
   .day-head { display: flex; gap: 16px; align-items: baseline; padding-bottom: 12px; border-bottom: 2px solid var(--ox); }
   .dow { font-size: 30px; font-weight: 800; color: var(--text-strong); }
-  .ev { display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-bottom: 1px solid var(--line); }
-  .ev.pick { border-left: 4px solid var(--ox); padding-left: 20px; }
-  .top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  .when { font-size: 13px; color: var(--rose); }
-  .lineup { font-size: 28px; font-weight: 800; line-height: 1.12; color: var(--text-strong); }
-  .meta { font-size: 13px; }
-  .onlist { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 12px; }
+  .past { font-size: 13px; text-decoration: underline; text-underline-offset: 2px; }
   .gf { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -12px; }
   .gf .btn { font-family: var(--mono); font-size: 12px; min-height: 36px; padding: 7px 10px; }
   @media (max-width: 700px) { .gf { flex-wrap: nowrap; overflow-x: auto; } .gf .btn { flex: none; } }
-  @media (max-width: 700px) { aside { max-width: none; border-right: 0; padding: 24px 20px; } main { padding: 24px 20px 0; } .lineup { font-size: 22px; } }
+  @media (max-width: 700px) { aside { max-width: none; border-right: 0; padding: 24px 20px; } main { padding: 24px 20px 0; } }
 </style>
 <script is:inline>
   var picksOnly = false, g = 'all';
   function apply() {
-    document.querySelectorAll('.ev').forEach(function (e) {
+    document.querySelectorAll('article.ev').forEach(function (e) {
       e.hidden = (picksOnly && e.dataset.pick !== '1') || (g !== 'all' && e.dataset.g !== g);
     });
     document.querySelectorAll('[data-day]').forEach(function (d) { d.hidden = !d.querySelector('.ev:not([hidden])'); });

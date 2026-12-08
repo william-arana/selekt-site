@@ -65,5 +65,6 @@ jobs:
             Before merging:
             - Anything marked CHECK is a common-word name. Make sure it's the right person.
             - Change `"pick": true/false` in `src/data/this-week.json` if a pick is wrong.
+            - New artist / promoter / venue pages are listed above. A wrong one (an event name read as an artist)? Move its name into `"ignore"` in `src/data/la.json`.
             - Releases only publish when the label or genre checks out; skim the list for anything that looks like the wrong artist.
             - Merge to publish.

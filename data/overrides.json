@@ -1,0 +1,8 @@
+{
+ "_note": "Public fixes applied on top of the private list by export_public.py. key = type:slug",
+ "aliases": {
+  "label:polyamor-berlin": [
+   "Polyamor"
+  ]
+ }
+}

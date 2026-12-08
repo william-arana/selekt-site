@@ -1,0 +1,81 @@
+{
+ "artists": {
+  "davyboi": {
+   "name": "Davyboi",
+   "first": "2026-12-04"
+  },
+  "casska": {
+   "name": "Casska",
+   "first": "2026-12-04"
+  },
+  "akua": {
+   "name": "Akua",
+   "first": "2026-12-05"
+  },
+  "frost-children": {
+   "name": "Frost Children",
+   "first": "2026-12-10"
+  },
+  "syzy": {
+   "name": "Syzy",
+   "first": "2026-12-10"
+  },
+  "sagan": {
+   "name": "sagan",
+   "first": "2026-12-12"
+  }
+ },
+ "promoters": {
+  "6am-group": {
+   "name": "6AM Group",
+   "first": "2026-12-05"
+  },
+  "synthetik-minds": {
+   "name": "Synthetik Minds",
+   "first": "2026-12-05"
+  },
+  "work": {
+   "name": "Work",
+   "first": "2026-12-05"
+  },
+  "insomniac": {
+   "name": "Insomniac",
+   "first": "2026-12-05"
+  },
+  "framework": {
+   "name": "Framework",
+   "first": "2026-12-10"
+  },
+  "we-are-definition": {
+   "name": "We Are Definition",
+   "first": "2026-12-11"
+  }
+ },
+ "venues": {
+  "academy-nightclub": {
+   "name": "Academy Nightclub",
+   "first": "2026-12-04"
+  },
+  "grand-park": {
+   "name": "Grand Park",
+   "first": "2026-12-05"
+  },
+  "bardot": {
+   "name": "Bardot",
+   "first": "2026-12-10"
+  },
+  "reframe-studios": {
+   "name": "Reframe Studios",
+   "first": "2026-12-10"
+  },
+  "los-angeles-memorial-coliseum": {
+   "name": "Los Angeles Memorial Coliseum",
+   "first": "2026-12-11"
+  },
+  "pluto-rooftop": {
+   "name": "Pluto Rooftop",
+   "first": "2026-12-11"
+  }
+ },
+ "ignore": []
+}

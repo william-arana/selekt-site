@@ -1,0 +1,467 @@
+{
+ "from": "2026-12-04",
+ "to": "2026-12-13",
+ "listings_read": 202,
+ "events": [
+  {
+   "date": "2026-12-04",
+   "time": "10pm-3am",
+   "title": "Mika Heggemann, Davyboi, and Casska",
+   "venue": "Academy Nightclub",
+   "city": "Los Angeles",
+   "tags": "hard techno",
+   "price": "$10+ | 21+",
+   "orgs": "Polyamor",
+   "url": "https://www.tixr.com/groups/academy/events/polyamor-presents-mika-heggemann-davyboi-and-casska-212503",
+   "on_list": [
+    {
+     "name": "Mika Heggemann",
+     "slug": "mika-heggemann",
+     "type": "artist"
+    },
+    {
+     "name": "Polyamor Berlin",
+     "slug": "polyamor-berlin",
+     "type": "label"
+    }
+   ],
+   "check": [],
+   "pick": true,
+   "venue_slug": "academy-nightclub",
+   "lineup": [
+    {
+     "name": "Mika Heggemann",
+     "slug": "mika-heggemann",
+     "type": "artist"
+    },
+    {
+     "name": "Davyboi",
+     "slug": "davyboi",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Casska",
+     "slug": "casska",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Polyamor",
+     "slug": "polyamor-berlin",
+     "type": "label"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "time": "11pm-6am",
+   "title": "Akua, O [Phase], & Selective Response",
+   "venue": "TBA",
+   "city": "Los Angeles",
+   "tags": "techno",
+   "price": "$25 b4 12 / $29-35 | 21+",
+   "orgs": "6AM Group, Synthetik Minds, Work",
+   "url": "https://ra.co/events/2572429",
+   "on_list": [
+    {
+     "name": "Selective Response",
+     "slug": "selective-response",
+     "type": "artist"
+    },
+    {
+     "name": "Ø [Phase]",
+     "slug": "o-phase",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": true,
+   "venue_slug": "",
+   "lineup": [
+    {
+     "name": "Selective Response",
+     "slug": "selective-response",
+     "type": "artist"
+    },
+    {
+     "name": "Ø [Phase]",
+     "slug": "o-phase",
+     "type": "artist",
+     "as": "O [Phase]"
+    },
+    {
+     "name": "Akua",
+     "slug": "akua",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": [
+    {
+     "name": "6AM Group",
+     "slug": "6am-group",
+     "type": "promoter"
+    },
+    {
+     "name": "Synthetik Minds",
+     "slug": "synthetik-minds",
+     "type": "promoter"
+    },
+    {
+     "name": "Work",
+     "slug": "work",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "time": "5pm",
+   "title": "Deorro Botas Y Rave",
+   "venue": "Grand Park",
+   "city": "Los Angeles",
+   "tags": "latin club, big room house, pop EDM",
+   "price": "$74+ | 18+",
+   "orgs": "Insomniac",
+   "url": "https://insomniac.frontgatetickets.com/event/zue8vpc11kfkfz5n/?utm_source=promoters&utm_medium=19hz&utm_campaign=deorrola1205",
+   "on_list": [
+    {
+     "name": "Deorro",
+     "slug": "deorro",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "grand-park",
+   "lineup": [
+    {
+     "name": "Deorro",
+     "slug": "deorro",
+     "type": "artist"
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Insomniac",
+     "slug": "insomniac",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "time": "5pm",
+   "title": "Deorro Botas Y Rave",
+   "venue": "Grand Park",
+   "city": "Los Angeles",
+   "tags": "latin club, big room house, pop EDM",
+   "price": "$69+ | 18+",
+   "orgs": "Insomniac",
+   "url": "https://insomniac.frontgatetickets.com/event/frrkqbio7rs8xcit//?utm_source=promoters&utm_medium=19hz&utm_campaign=deorrola1206",
+   "on_list": [
+    {
+     "name": "Deorro",
+     "slug": "deorro",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "grand-park",
+   "lineup": [
+    {
+     "name": "Deorro",
+     "slug": "deorro",
+     "type": "artist"
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Insomniac",
+     "slug": "insomniac",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "time": "10pm",
+   "title": "Afterlife Afterparty: Frost Children (DJ Set) w/ Syzy",
+   "venue": "Bardot",
+   "city": "Los Angeles",
+   "tags": "hyperpop",
+   "price": "21+",
+   "orgs": "",
+   "url": "https://www.ticketweb.com/event/afterlife-afterparty-frost-children-dj-bardot-tickets/15052563",
+   "on_list": [
+    {
+     "name": "Afterlife Records",
+     "slug": "afterlife-records",
+     "type": "label"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "bardot",
+   "lineup": [
+    {
+     "name": "Afterlife Records",
+     "slug": "afterlife-records",
+     "type": "label"
+    },
+    {
+     "name": "Frost Children",
+     "slug": "frost-children",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Syzy",
+     "slug": "syzy",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": []
+  },
+  {
+   "date": "2026-12-10",
+   "time": "10pm-3am",
+   "title": "Black Book Records - 'Untitled'",
+   "venue": "Reframe Studios Indoors",
+   "city": "Los Angeles",
+   "tags": "tech house",
+   "price": "$56+ | 21+",
+   "orgs": "Framework",
+   "url": "https://dice.fm/event/6dg8nb-black-book-records-presents-untitled-10th-dec-reframe-studios-indoors-los-angeles-tickets",
+   "on_list": [
+    {
+     "name": "Black Book Records",
+     "slug": "black-book-records",
+     "type": "label"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "reframe-studios",
+   "lineup": [
+    {
+     "name": "Black Book Records",
+     "slug": "black-book-records",
+     "type": "label"
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Framework",
+     "slug": "framework",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "time": "10pm-3am",
+   "title": "Drumcode: Adam Beyer, Dreya V, Marco Faraone",
+   "venue": "Reframe Studios Indoors",
+   "city": "Los Angeles",
+   "tags": "techno",
+   "price": "$68+ | 21+",
+   "orgs": "Framework",
+   "url": "https://dice.fm/event/mxyk5l-drumcode-la-11th-dec-reframe-studios-indoors-los-angeles-tickets",
+   "on_list": [
+    {
+     "name": "Adam Beyer",
+     "slug": "adam-beyer",
+     "type": "artist"
+    },
+    {
+     "name": "Drumcode",
+     "slug": "drumcode",
+     "type": "label"
+    },
+    {
+     "name": "DREYA V",
+     "slug": "dreya-v",
+     "type": "artist"
+    },
+    {
+     "name": "Marco Faraone",
+     "slug": "marco-faraone",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": true,
+   "venue_slug": "reframe-studios",
+   "lineup": [
+    {
+     "name": "Adam Beyer",
+     "slug": "adam-beyer",
+     "type": "artist"
+    },
+    {
+     "name": "Drumcode",
+     "slug": "drumcode",
+     "type": "label"
+    },
+    {
+     "name": "DREYA V",
+     "slug": "dreya-v",
+     "type": "artist",
+     "as": "Dreya V"
+    },
+    {
+     "name": "Marco Faraone",
+     "slug": "marco-faraone",
+     "type": "artist"
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Framework",
+     "slug": "framework",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "time": "8pm",
+   "title": "John Summit - Ctrl Escape Tour",
+   "venue": "Los Angeles Memorial Coliseum",
+   "city": "Los Angeles",
+   "tags": "tech house",
+   "price": "$52-276 | All ages",
+   "orgs": "",
+   "url": "https://www.ticketmaster.com/event/0A00651177664037",
+   "on_list": [
+    {
+     "name": "John Summit",
+     "slug": "john-summit",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": true,
+   "venue_slug": "los-angeles-memorial-coliseum",
+   "lineup": [
+    {
+     "name": "John Summit",
+     "slug": "john-summit",
+     "type": "artist"
+    }
+   ],
+   "promoters": []
+  },
+  {
+   "date": "2026-12-11",
+   "time": "9pm-3am",
+   "title": "Jonathan Kaspar",
+   "venue": "Pluto Rooftop",
+   "city": "Los Angeles",
+   "tags": "house, techno, deep house, electro",
+   "price": "$40 | 21+",
+   "orgs": "We Are Definition",
+   "url": "https://dice.fm/event/kxpra8-definition-presents-jonathan-kaspar-11th-dec-pluto-rooftop-los-angeles-tickets",
+   "on_list": [
+    {
+     "name": "Jonathan Kaspar",
+     "slug": "jonathan-kaspar",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "pluto-rooftop",
+   "lineup": [
+    {
+     "name": "Jonathan Kaspar",
+     "slug": "jonathan-kaspar",
+     "type": "artist"
+    }
+   ],
+   "promoters": [
+    {
+     "name": "We Are Definition",
+     "slug": "we-are-definition",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "10pm-2am",
+   "title": "Bedouin: sagan",
+   "venue": "Reframe Studios Indoors",
+   "city": "Los Angeles",
+   "tags": "progressive house, tech house, deep house",
+   "price": "$68+ | 21+",
+   "orgs": "Framework",
+   "url": "https://dice.fm/event/v3lm7d-bedouin-presents-saga-12th-dec-reframe-studios-indoors-los-angeles-tickets",
+   "on_list": [
+    {
+     "name": "Bedouin",
+     "slug": "bedouin",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": true,
+   "venue_slug": "reframe-studios",
+   "lineup": [
+    {
+     "name": "Bedouin",
+     "slug": "bedouin",
+     "type": "artist"
+    },
+    {
+     "name": "sagan",
+     "slug": "sagan",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Framework",
+     "slug": "framework",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "7pm",
+   "title": "John Summit - Ctrl Escape Tour",
+   "venue": "Los Angeles Memorial Coliseum",
+   "city": "Los Angeles",
+   "tags": "tech house",
+   "price": "$166-309 | All ages",
+   "orgs": "",
+   "url": "https://www.ticketmaster.com/event/0A0064FFC2CDF6B7",
+   "on_list": [
+    {
+     "name": "John Summit",
+     "slug": "john-summit",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": true,
+   "venue_slug": "los-angeles-memorial-coliseum",
+   "lineup": [
+    {
+     "name": "John Summit",
+     "slug": "john-summit",
+     "type": "artist"
+    }
+   ],
+   "promoters": []
+  }
+ ]
+}

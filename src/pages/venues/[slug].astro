@@ -1,0 +1,7 @@
+---
+import OrgPage from '../../components/OrgPage.astro';
+import { venues } from '../../lib/la';
+export function getStaticPaths() { return venues.map((v) => ({ params: { slug: v.slug }, props: { org: v } })); }
+const { org } = Astro.props;
+---
+<OrgPage org={org} />
