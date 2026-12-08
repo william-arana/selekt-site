@@ -5,6 +5,7 @@ export default defineConfig({
   site: 'https://selektcollection.com',
   base: '/',
   redirects: {
+    '/weeks/': '/newsletters/',
     '/labels/beau-2/': '/labels/beau/',
     '/artists/keinemusik-2/': '/artists/keinemusik/',
     '/artists/le-yora-2/': '/artists/le-yora/',
