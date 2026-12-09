@@ -1,7 +1,7 @@
 ---
 name: "Black Book Records"
 type: label
-weeks: ["2026-12-08"]
+weeks: ["2026-12-07"]
 standfirst: "Chris Lake's house label takes over Reframe Studios on Thursday, Dec 10, for a night it calls 'Untitled'."
 sources:
   - { label: "19hz.info: Los Angeles event listings", url: "https://19hz.info/eventlisting_LosAngeles.php" }

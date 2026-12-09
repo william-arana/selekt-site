@@ -1,7 +1,7 @@
 ---
 name: "DREYA V"
 type: artist
-weeks: ["2026-12-08"]
+weeks: ["2026-12-07"]
 standfirst: "The house and tech house producer, who recorded as MISS DRE until 2025, joins Adam Beyer and Marco Faraone at Drumcode's Reframe Studios night on Friday, Dec 11."
 sources:
   - { label: "19hz.info: Los Angeles event listings", url: "https://19hz.info/eventlisting_LosAngeles.php" }

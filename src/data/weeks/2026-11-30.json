@@ -1,0 +1,191 @@
+{
+ "from": "2026-11-30",
+ "to": "2026-12-06",
+ "listings_read": 202,
+ "events": [
+  {
+   "date": "2026-12-04",
+   "time": "10pm-3am",
+   "title": "Mika Heggemann, Davyboi, and Casska",
+   "venue": "Academy Nightclub",
+   "city": "Los Angeles",
+   "tags": "hard techno",
+   "price": "$10+ | 21+",
+   "orgs": "Polyamor",
+   "url": "https://www.tixr.com/groups/academy/events/polyamor-presents-mika-heggemann-davyboi-and-casska-212503",
+   "on_list": [
+    {
+     "name": "Mika Heggemann",
+     "slug": "mika-heggemann",
+     "type": "artist"
+    },
+    {
+     "name": "Polyamor Berlin",
+     "slug": "polyamor-berlin",
+     "type": "label"
+    }
+   ],
+   "check": [],
+   "pick": true,
+   "venue_slug": "academy-nightclub",
+   "lineup": [
+    {
+     "name": "Mika Heggemann",
+     "slug": "mika-heggemann",
+     "type": "artist"
+    },
+    {
+     "name": "Davyboi",
+     "slug": "davyboi",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Casska",
+     "slug": "casska",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Polyamor",
+     "slug": "polyamor-berlin",
+     "type": "label"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "time": "11pm-6am",
+   "title": "Akua, O [Phase], & Selective Response",
+   "venue": "TBA",
+   "city": "Los Angeles",
+   "tags": "techno",
+   "price": "$25 b4 12 / $29-35 | 21+",
+   "orgs": "6AM Group, Synthetik Minds, Work",
+   "url": "https://ra.co/events/2572429",
+   "on_list": [
+    {
+     "name": "Selective Response",
+     "slug": "selective-response",
+     "type": "artist"
+    },
+    {
+     "name": "Ø [Phase]",
+     "slug": "o-phase",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": true,
+   "venue_slug": "",
+   "lineup": [
+    {
+     "name": "Selective Response",
+     "slug": "selective-response",
+     "type": "artist"
+    },
+    {
+     "name": "Ø [Phase]",
+     "slug": "o-phase",
+     "type": "artist",
+     "as": "O [Phase]"
+    },
+    {
+     "name": "Akua",
+     "slug": "akua",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": [
+    {
+     "name": "6AM Group",
+     "slug": "6am-group",
+     "type": "promoter"
+    },
+    {
+     "name": "Synthetik Minds",
+     "slug": "synthetik-minds",
+     "type": "promoter"
+    },
+    {
+     "name": "Work",
+     "slug": "work",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "time": "5pm",
+   "title": "Deorro Botas Y Rave",
+   "venue": "Grand Park",
+   "city": "Los Angeles",
+   "tags": "latin club, big room house, pop EDM",
+   "price": "$74+ | 18+",
+   "orgs": "Insomniac",
+   "url": "https://insomniac.frontgatetickets.com/event/zue8vpc11kfkfz5n/?utm_source=promoters&utm_medium=19hz&utm_campaign=deorrola1205",
+   "on_list": [
+    {
+     "name": "Deorro",
+     "slug": "deorro",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "grand-park",
+   "lineup": [
+    {
+     "name": "Deorro",
+     "slug": "deorro",
+     "type": "artist"
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Insomniac",
+     "slug": "insomniac",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "time": "5pm",
+   "title": "Deorro Botas Y Rave",
+   "venue": "Grand Park",
+   "city": "Los Angeles",
+   "tags": "latin club, big room house, pop EDM",
+   "price": "$69+ | 18+",
+   "orgs": "Insomniac",
+   "url": "https://insomniac.frontgatetickets.com/event/frrkqbio7rs8xcit//?utm_source=promoters&utm_medium=19hz&utm_campaign=deorrola1206",
+   "on_list": [
+    {
+     "name": "Deorro",
+     "slug": "deorro",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "grand-park",
+   "lineup": [
+    {
+     "name": "Deorro",
+     "slug": "deorro",
+     "type": "artist"
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Insomniac",
+     "slug": "insomniac",
+     "type": "promoter"
+    }
+   ]
+  }
+ ]
+}

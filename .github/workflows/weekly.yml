@@ -23,7 +23,7 @@ jobs:
       - name: Match 19hz against the Selekt list
         id: match
         run: |
-          python scripts/weekly_19hz.py 9 | tee picks.txt
+          python scripts/weekly_19hz.py | tee picks.txt
           echo "summary<<EOF" >> "$GITHUB_OUTPUT"
           cat picks.txt >> "$GITHUB_OUTPUT"
           echo "EOF" >> "$GITHUB_OUTPUT"

@@ -1,7 +1,7 @@
 ---
 name: "Jonathan Kaspar"
 type: artist
-weeks: ["2026-12-08"]
+weeks: ["2026-12-07"]
 standfirst: "The Cologne DJ, a resident at Gewölbe since 2014, plays the Pluto rooftop on Wilshire for Definition on Friday, Dec 11."
 sources:
   - { label: "19hz.info: Los Angeles event listings", url: "https://19hz.info/eventlisting_LosAngeles.php" }

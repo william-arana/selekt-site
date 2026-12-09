@@ -57,7 +57,7 @@ kind label / artist / promoter). The Monday run never writes features.
 ---
 name: "Bedouin"
 type: artist
-weeks: ["2026-12-08"]     # the week's "from" date in src/data/this-week.json; add to the list when they come back
+weeks: ["2026-12-07"]     # the week's Monday ("from" in src/data/this-week.json); add to the list when they come back
 standfirst: "One or two plain sentences: who they are and what the LA show is (day, date, venue)."
 sources:
   - { label: "19hz.info: Los Angeles event listings", url: "https://19hz.info/eventlisting_LosAngeles.php" }
