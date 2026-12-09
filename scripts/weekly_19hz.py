@@ -27,7 +27,9 @@ PICKS = 6
 # and the weekly PR still asks for a human check (rule 12).
 COMMON = set('push sian regal void hills realize south trick relief exhale ultra trym jam era mood sola anna bec beau vii slash cult kiki colle noir rossi hyden schak samm maz tom omri kream disco exos cid rafael inez anne genesi on martin raw crowd vod sofia saved tidy synthatic andata area isaiah malone friends ede subculture disorder'.split()) | {'and friends'}
 GENRE = re.compile(r'techno|house|trance|hard|acid|minimal|progressive|melodic|afro|groove', re.I)
-PTS = {('artist', 'core'): 40, ('artist', 'followed'): 22, ('label', 'core'): 30, ('label', 'followed'): 15}
+# archive = names only in old Replays / old playlists: low enough that archive names alone never make a pick
+PTS = {('artist', 'core'): 40, ('artist', 'followed'): 22, ('artist', 'archive'): 5,
+       ('label', 'core'): 30, ('label', 'followed'): 15, ('label', 'archive'): 3}
 
 def ks(x):
     x = x.replace('д', 'a').replace('ø', 'o').replace('Ø', 'O')
@@ -149,14 +151,15 @@ def exact_index(people):
     return ex
 
 def prune(la):
-    """Drop artists, promoters and venues no archived show points to any more (a show taken off the list)."""
+    """Drop artists, promoters and venues no archived show points to any more (a show taken off the list).
+    Promoters and venues marked "watch" (ones Bill follows) stay, so their pages wait for their next show."""
     used = set()
     for f in (ROOT / 'src/data/weeks').glob('*.json'):
         for e in json.loads(f.read_text())['events']:
             for r in e.get('lineup', []) + e.get('promoters', []): used.add((r['type'], r['slug']))
             if e.get('venue_slug'): used.add(('venue', e['venue_slug']))
     for kind, t in (('artists', 'artist'), ('promoters', 'promoter'), ('venues', 'venue')):
-        for k in [k for k in la[kind] if (t, k) not in used]: del la[kind][k]
+        for k in [k for k in la[kind] if (t, k) not in used and not la[kind][k].get('watch')]: del la[kind][k]
 
 def archive(week):
     d = ROOT / 'src/data/weeks'; d.mkdir(parents=True, exist_ok=True)
