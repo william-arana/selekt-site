@@ -6,7 +6,7 @@ const showcases = defineCollection({
   schema: z.object({
     title: z.string(),
     code: z.string().default(''),
-    kind: z.enum(['label', 'promoter']).default('label'),
+    kind: z.enum(['label', 'promoter', 'artist']).default('label'),
     number: z.number(),
     date: z.string(),
     route: z.string().optional(),
@@ -54,4 +54,17 @@ const profiles = defineCollection({
   }),
 });
 
-export const collections = { showcases, bios, profiles };
+// Spotlight: one per artist or label, made by the Monday run when they're in an LA show that week.
+// src/content/spotlights/<type>/<slug>.md. `weeks` lists every week they were spotlighted (newest last).
+const spotlights = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/spotlights' }),
+  schema: z.object({
+    name: z.string(),
+    type: z.enum(['artist', 'label']),
+    weeks: z.array(z.string()).min(1),
+    standfirst: z.string(),
+    sources: z.array(z.object({ label: z.string(), url: z.string().default('') })).default([]),
+  }),
+});
+
+export const collections = { showcases, bios, profiles, spotlights };

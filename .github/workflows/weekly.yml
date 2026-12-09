@@ -50,7 +50,7 @@ jobs:
           grep -v '^[0-9]* {' rel.txt >> "$GITHUB_OUTPUT"
           echo "EOF" >> "$GITHUB_OUTPUT"
           rm rel.txt
-      - name: Names that need a profile
+      - name: Names that need a profile or a spotlight
         id: prof
         run: |
           echo "summary<<EOF" >> "$GITHUB_OUTPUT"
@@ -78,7 +78,7 @@ jobs:
             ${{ steps.rel.outputs.summary }}
             ```
 
-            Profiles to fill (the Monday Claude task does these, see PROFILES.md):
+            Profiles and spotlights to fill (the Monday Claude task does these, see PROFILES.md):
 
             ```
             ${{ steps.prof.outputs.summary }}

@@ -1,0 +1,28 @@
+---
+// Artists tab: this week's spotlights, features, earlier spotlights, then every artist A–Z.
+import Base from '../../layouts/Base.astro';
+import AZ from '../../components/AZ.astro';
+import SpotlightRow from '../../components/SpotlightRow.astro';
+import FeatureList from '../../components/FeatureList.astro';
+import { spotlights } from '../../lib/spotlights';
+const spots = await spotlights('artist');
+---
+<Base title="Artists · Selekt Collection" ogImage="directory" current="artists">
+  <div class="wrap top">
+    <div class="eyebrow">ARTIST SPOTLIGHTS + FEATURES</div>
+    <h1>Artists</h1>
+    <p class="lede">Every artist playing an LA show we list gets a spotlight that week: who they are, the show, and where to listen. Features are the longer, hand-made deep dives.</p>
+    <div class="bar" style="margin: 14px -40px 28px"></div>
+    <SpotlightRow items={spots.filter((s) => s.current)} heading="IN LA THIS WEEK" />
+    <FeatureList kind="artist" />
+    <SpotlightRow items={spots.filter((s) => !s.current)} heading="EARLIER SPOTLIGHTS" compact />
+  </div>
+  <div class="bar" style="margin-top: 40px"></div>
+  <AZ types={['artist']} />
+</Base>
+<style>
+  .top { padding-top: 24px; display: flex; flex-direction: column; gap: 28px; }
+  .top > .bar { margin-bottom: 0 !important; }
+  h1 { margin: -20px 0 0; font-size: clamp(56px, 8vw, 96px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.9; color: var(--text-strong); }
+  .lede { margin: -12px 0 0; font-size: 18px; line-height: 1.5; max-width: 640px; }
+</style>

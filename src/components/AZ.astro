@@ -1,0 +1,199 @@
+---
+// The A–Z list. Index shows every type; Artists and Labels show one each.
+import people from '../data/directory.json';
+import { getCollection } from 'astro:content';
+import { pageUrl } from '../lib/people';
+import { promoters, venues } from '../lib/la';
+import { family, FAMILIES, slugify } from '../lib/genre';
+import { spotlights } from '../lib/spotlights';
+
+type T = 'artist' | 'label' | 'promoter' | 'venue';
+interface Props { types: T[] }
+const { types } = Astro.props;
+const single = types.length === 1;
+
+const features = new Set((await getCollection('showcases')).map((s) => `${s.data.kind}:${s.id}`));
+const spots = new Set((await spotlights()).map((s) => `${s.data.type}:${s.slug}`));
+const profiles = new Map((await getCollection('profiles')).map((x) => [x.id, x.data]));
+
+type Row = { name: string; slug: string; type: T; genre: string; meta: string };
+const META: Record<T, { title: string; key: string; pre: string }> = {
+  artist: { title: 'Artists', key: 'artists', pre: 'a-' },
+  label: { title: 'Labels', key: 'labels', pre: 'l-' },
+  promoter: { title: 'Promoters', key: 'promoters', pre: 'p-' },
+  venue: { title: 'Venues', key: 'venues', pre: 'v-' },
+};
+const rowsFor = (t: T): Row[] => {
+  if (t === 'artist' || t === 'label') return people.filter((p) => p.type === t).map((p) => ({
+    name: p.name, slug: p.slug, type: t, genre: p.genre,
+    meta: [p.location.split(',')[0], ...(p.labels || []).slice(0, 1), p.genre].filter(Boolean).join(' · '),
+  }));
+  return (t === 'promoter' ? promoters : venues).map((o) => {
+    const pf = profiles.get(`${t}/${o.slug}`);
+    return { name: o.name, slug: o.slug, type: t, genre: '', meta: (t === 'venue' ? pf?.neighborhood : pf?.location) || '' };
+  });
+};
+const letter = (n: string) => { const c = n.normalize('NFKD').replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
+const group = (rows: Row[]) => {
+  const m = new Map<string, Row[]>();
+  for (const r of rows) { const l = letter(r.name); if (!m.has(l)) m.set(l, []); m.get(l)!.push(r); }
+  for (const v of m.values()) v.sort((a, b) => a.name.localeCompare(b.name));
+  return [...m.entries()].sort((a, b) => (a[0] === '#' ? 1 : b[0] === '#' ? -1 : a[0].localeCompare(b[0])));
+};
+const cols = types.map((t) => { const rows = rowsFor(t); return { ...META[t], type: t, rows, groups: group(rows) }; });
+const total = cols.reduce((n, c) => n + c.rows.length, 0);
+const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('');
+const gcount = new Map<string, number>();
+for (const c of cols) for (const r of c.rows) { const f = family(r.genre); if (f) gcount.set(f, (gcount.get(f) || 0) + 1); }
+const genres = FAMILIES.filter((f) => gcount.get(f)).map((f) => ({ name: f, slug: slugify(f), n: gcount.get(f) }));
+const followable = (t: T) => t === 'artist' || t === 'label';
+---
+<div class="toolbar">
+  <div class="wrap tools">
+    {!single && (
+      <div class="seg" role="group" aria-label="Show">
+        <button type="button" class="pixel" data-show="all" aria-pressed="true">ALL <span>{total.toLocaleString()}</span></button>
+        {cols.map((c) => <button type="button" class="pixel" data-show={c.key} aria-pressed="false">{c.title.toUpperCase()} <span>{c.rows.length.toLocaleString()}</span></button>)}
+      </div>
+    )}
+    {genres.length > 0 && (
+      <div class="genres" role="group" aria-label="Genre">
+        <button type="button" class="mono" data-genre="all" aria-pressed="true">All genres</button>
+        {genres.map((g) => <button type="button" class="mono" data-genre={g.slug} aria-pressed="false">{g.name} <span>{g.n}</span></button>)}
+      </div>
+    )}
+    <nav class="letters" aria-label="Jump to letter">
+      {letters.map((l) => <a href={`#${cols[0].pre}${l}`} data-l={l}>{l}</a>)}
+    </nav>
+  </div>
+</div>
+<div class={`cols${single ? ' single' : ''}`} id="list" data-pres={cols.map((c) => c.pre).join(',')}>
+  {cols.map((c) => (
+    <section class="col" data-col={c.key} data-pre={c.pre}>
+      <div class="col-head"><h2>{c.title}</h2><span class="mono muted">{c.rows.length.toLocaleString()}</span></div>
+      {c.groups.map(([l, list]) => (
+        <div class="grp" data-l={l}>
+          <div class="letter pixel" id={`${c.pre}${l}`}>{l}</div>
+          <ul>
+            {list.map((p) => (
+              <li id={`${p.type}-${p.slug}`} data-g={slugify(family(p.genre))}>
+                <div>
+                  <a class="name" href={pageUrl(p)}>{p.name}
+                    {spots.has(`${p.type}:${p.slug}`) && <span class="pick-tag" style="margin-left: 8px">SPOTLIGHT</span>}
+                    {features.has(`${p.type}:${p.slug}`) && <span class="pick-tag" style="margin-left: 8px">FEATURE</span>}
+                  </a>
+                  {p.meta && <div class="mono muted sub">{p.meta}</div>}
+                </div>
+                {followable(p.type) && <button class="follow pixel" type="button" aria-label={`Follow ${p.name}`} data-follow>+ FOLLOW</button>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  ))}
+</div>
+
+<style>
+  .toolbar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .tools { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; padding-bottom: 12px; }
+  .seg { display: flex; flex-wrap: wrap; align-self: flex-start; border: 1px solid var(--ox); }
+  .seg button { font-size: 13px; background: transparent; color: var(--text); border: 0; padding: 0 16px; min-height: 44px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--ox); }
+  .seg button span { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 6px; }
+  .seg button[aria-pressed='true'] { background: #EAD2CF; color: var(--ox); }
+  .seg button[aria-pressed='true'] span { color: var(--ox); }
+  .letters { display: flex; flex-wrap: wrap; gap: 4px; font-family: var(--pixel); font-size: 15px; }
+  .letters a { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
+  .letters a:hover { background: #EAD2CF; color: var(--ox); }
+  .letters a.off { opacity: 0.25; pointer-events: none; }
+  .genres { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .genres button { flex: none; font-size: 12px; background: transparent; color: var(--text); border: 1px solid var(--line-strong); padding: 7px 10px; min-height: 36px; cursor: pointer; white-space: nowrap; }
+  .genres button span { color: var(--muted); margin-left: 4px; }
+  .genres button[aria-pressed='true'] { background: var(--ox); color: #fff; border-color: var(--ox); }
+  .genres button[aria-pressed='true'] span { color: #EAD2CF; }
+  .cols :global(.empty) { font-family: var(--mono); font-size: 13px; color: var(--muted); padding: 16px 0; }
+  a.name:hover { text-decoration: underline; }
+  .cols { display: flex; flex-wrap: wrap; }
+  .col { flex: 1 1 520px; min-width: 0; padding: 28px 40px 40px; border-right: 1px solid var(--line); }
+  .cols.single .col { border-right: 0; }
+  .cols.single .col ul { columns: 2 340px; column-gap: 40px; }
+  .cols.single .col li { break-inside: avoid; }
+  .col-head { display: flex; justify-content: space-between; align-items: baseline; }
+  h2 { margin: 0 0 12px; font-size: 40px; font-weight: 900; letter-spacing: -0.03em; color: var(--text-strong); }
+  .letter { font-size: 22px; color: var(--rose); padding: 18px 0 6px; border-bottom: 2px solid var(--ox); scroll-margin-top: 150px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
+  li:target { background: var(--panel); }
+  .name { font-size: 19px; font-weight: 700; color: var(--text-strong); }
+  .sub { font-size: 12px; margin-top: 3px; }
+  .follow { font-size: 11px; background: transparent; color: var(--text); border: 1px solid var(--ox); padding: 9px 12px; min-height: 44px; cursor: pointer; white-space: nowrap; }
+  .follow.on { background: #EAD2CF; color: var(--ox); }
+  @media (max-width: 700px) {
+    .col { padding: 20px; }
+    .seg { align-self: stretch; } .seg button { flex: 1; padding: 6px 8px; font-size: 12px; } .seg button span { display: block; margin: 2px 0 0; }
+    .letters a { width: 28px; height: 28px; }
+  }
+</style>
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-follow]').forEach(function (b) {
+      b.addEventListener('click', function () { var on = b.classList.toggle('on'); b.textContent = on ? 'FOLLOWING ✓' : '+ FOLLOW'; });
+    });
+    var list = document.getElementById('list');
+    var cols = [].slice.call(document.querySelectorAll('[data-col]'));
+    var show = 'all', genre = 'all';
+    function visibleCols() { return cols.filter(function (c) { return !c.hidden; }); }
+    function applyGenre() {
+      cols.forEach(function (col) {
+        var any = false;
+        col.querySelectorAll('.grp').forEach(function (g) {
+          var vis = 0;
+          g.querySelectorAll('li').forEach(function (li) { var ok = genre === 'all' || li.dataset.g === genre; li.hidden = !ok; if (ok) vis++; });
+          g.hidden = vis === 0; if (vis) any = true;
+        });
+        var e = col.querySelector('.empty');
+        if (!any && !e) { e = document.createElement('p'); e.className = 'empty'; e.textContent = 'Nothing in this genre yet.'; col.appendChild(e); }
+        if (e) e.hidden = any;
+      });
+    }
+    function target(l) {
+      var vc = visibleCols();
+      for (var i = 0; i < vc.length; i++) { var t = document.getElementById(vc[i].dataset.pre + l); if (t && !t.parentElement.hidden) return t; }
+      return null;
+    }
+    function setShow(v, scroll) {
+      show = v;
+      document.querySelectorAll('[data-show]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.show === v ? 'true' : 'false'); });
+      cols.forEach(function (c) { c.hidden = v !== 'all' && c.dataset.col !== v; });
+      list.classList.toggle('single', cols.length === 1 || v !== 'all');
+      document.querySelectorAll('.letters a').forEach(function (a) {
+        var t = target(a.dataset.l);
+        a.classList.toggle('off', !t);
+        if (t) a.setAttribute('href', '#' + t.id);
+      });
+      var u = new URL(location.href);
+      if (v === 'all') u.searchParams.delete('show'); else u.searchParams.set('show', v);
+      if (genre === 'all') u.searchParams.delete('genre'); else u.searchParams.set('genre', genre);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+      if (scroll) {
+        var bar = document.querySelector('.toolbar');
+        var y = list.getBoundingClientRect().top + window.scrollY - bar.offsetHeight + 1;
+        if (window.scrollY > y || window.innerWidth < 700) window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+    function setGenre(g, scroll) {
+      genre = g;
+      document.querySelectorAll('[data-genre]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.genre === g ? 'true' : 'false'); });
+      applyGenre(); setShow(show, scroll);
+    }
+    document.querySelectorAll('[data-show]').forEach(function (b) { b.addEventListener('click', function () { setShow(b.dataset.show, true); }); });
+    document.querySelectorAll('[data-genre]').forEach(function (b) { b.addEventListener('click', function () { setGenre(b.dataset.genre, true); }); });
+    document.querySelectorAll('.letters a').forEach(function (a) {
+      a.addEventListener('click', function (e) { var t = target(a.dataset.l); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); } });
+    });
+    var q = new URLSearchParams(location.search), start = q.get('show'), g0 = q.get('genre');
+    show = cols.some(function (c) { return c.dataset.col === start; }) ? start : 'all';
+    setGenre(g0 && document.querySelector('[data-genre="' + g0 + '"]') ? g0 : 'all', false);
+  })();
+</script>

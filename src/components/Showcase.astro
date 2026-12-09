@@ -10,6 +10,8 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
 const isPromoter = d.kind === 'promoter';
+const kindName = d.kind === 'promoter' ? 'Promoter' : d.kind === 'artist' ? 'Artist' : 'Label';
+const tab = d.kind === 'promoter' ? 'promoters' : d.kind === 'artist' ? 'artists' : 'labels';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const rosterSet = new Set(d.roster.map((r) => r.toLowerCase()).concat([d.title.toLowerCase()]));
 const inLA = events.filter((e) => e.on_list.some((p) => rosterSet.has(p.name.toLowerCase())));
@@ -22,7 +24,7 @@ const catalog = d.catalog.map((c) => ({
 const tagTone = ['background: #EAD2CF; color: #2A0B0D', 'background: #fff; color: #2A0B0D', 'background: #4B1013; color: #fff', 'background: #120A0A; color: #EAD2CF'];
 const cards = covers.slice(0, 4).map((src, i) => ({ src, tag: d.collage[i] || '', tone: tagTone[i % 4] }));
 ---
-<Base title={`${d.title} · ${isPromoter ? 'Promoter' : 'Label'} showcase · Selekt Collection`} description={d.standfirst} current={isPromoter ? 'promoters' : 'labels'} ogImage={isPromoter ? 'this-week' : `labels-${entry.id}`}>
+<Base title={`${d.title} · ${kindName} feature · Selekt Collection`} description={d.standfirst} current={tab} ogImage={isPromoter ? 'this-week' : `labels-${entry.id}`}>
   <section class="collage" aria-label={`${d.title} catalog collage`}>
     <div class="cbar"></div>
     {cards.map((c, i) => (
@@ -34,7 +36,7 @@ const cards = covers.slice(0, 4).map((src, i) => ({ src, tag: d.collage[i] || ''
     <div class="fade" aria-hidden="true"></div>
     {d.route && <span class="route mono">{d.route}</span>}
     <div class="title">
-      <div class="pixel kicker">{isPromoter ? 'PROMOTER' : 'LABEL'} SHOWCASE {String(d.number).padStart(2, '0')} · {d.date}</div>
+      <div class="pixel kicker">{kindName.toUpperCase()} FEATURE {String(d.number).padStart(2, '0')} · {d.date}</div>
       <h1>{d.title}</h1>
       {d.code && <div class="code pixel">[{d.code}]</div>}
     </div>
@@ -84,7 +86,7 @@ const cards = covers.slice(0, 4).map((src, i) => ({ src, tag: d.collage[i] || ''
     <aside>
       <Signup id="ls-email" heading={`FOLLOW ${d.title.toUpperCase()}`} blurb={`Get an email when a ${d.title} artist lands on an LA lineup or a new post goes up.`} button="FOLLOW" />
       <div>
-        <div class="eyebrow">{isPromoter ? 'WHO THEY BOOK' : 'ARTISTS ON THE LABEL'}</div>
+        <div class="eyebrow">{isPromoter ? 'WHO THEY BOOK' : d.kind === 'artist' ? 'PLAYS WITH' : 'ARTISTS ON THE LABEL'}</div>
         <div class="roster">
           {d.roster.map((n, i) => {
             const p = findByName(n);

@@ -19,7 +19,7 @@ const shortD = (iso: string) => iso.slice(5).replace('-', '.');
 
     {showcases.length > 0 && (
       <section>
-        <h2 class="eyebrow">PROMOTER SHOWCASES</h2>
+        <h2 class="eyebrow">PROMOTER FEATURES</h2>
         <ul class="sc">{showcases.map((s) => <li><a href={pageUrl({ type: 'promoter', slug: s.id })}><span class="pixel no">{String(s.data.number).padStart(2, '0')}</span><span class="t">{s.data.title}</span><span class="sf">{s.data.standfirst}</span></a></li>)}</ul>
       </section>
     )}

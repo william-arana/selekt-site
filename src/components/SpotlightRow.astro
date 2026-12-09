@@ -1,0 +1,43 @@
+---
+// A row of spotlight cards: used on Index, Artists, Labels and This week.
+import { pageUrl } from '../lib/people';
+import { shortDay } from '../lib/week';
+import type { Spot } from '../lib/spotlights';
+interface Props { items: Spot[]; heading: string; note?: string; compact?: boolean }
+const { items, heading, note, compact = false } = Astro.props;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const md = (d: string) => { const [, m, dd] = d.split('-').map(Number); return `${MON[m - 1]} ${dd}`; };
+const venue = (e: { venue: string }) => e.venue.replace(/\s+(indoors|outdoors|inside|outside)$/i, '');
+---
+{items.length > 0 && (
+  <section class="spots">
+    <h2 class="eyebrow">{heading}</h2>
+    {note && <p class="mono muted note">{note}</p>}
+    <div class={`grid${compact ? ' compact' : ''}`}>
+      {items.map((s) => (
+        <a class="card" href={pageUrl({ type: s.data.type, slug: s.slug })}>
+          <span class="pixel k">{s.data.type === 'label' ? 'LABEL' : 'ARTIST'} SPOTLIGHT</span>
+          <span class="nm">{s.data.name}</span>
+          {!compact && <span class="sf">{s.data.standfirst}</span>}
+          <span class="mono when">
+            {s.next ? <>{shortDay(s.next.date)} · {venue(s.next)}</> : s.last ? <>Last in LA: {md(s.last.date)}</> : <>Week of {md(s.latest)}</>}
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
+<style>
+  .spots h2.eyebrow { margin: 0 0 6px; font-weight: 400; }
+  .note { font-size: 12px; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .grid.compact { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .card { display: flex; flex-direction: column; gap: 8px; background: var(--panel); padding: 18px 20px; border-top: 4px solid var(--ox); }
+  .card:hover { background: var(--ox); color: #EAD2CF; }
+  .card:hover .nm { color: #fff; } .card:hover .k, .card:hover .when { color: #EAD2CF; }
+  .k { font-size: 11px; color: var(--rose); }
+  .nm { font-size: 28px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; color: var(--text-strong); overflow-wrap: anywhere; }
+  .compact .nm { font-size: 22px; }
+  .sf { font-family: var(--serif); font-size: 16px; line-height: 1.45; }
+  .when { font-size: 12px; color: var(--muted); margin-top: auto; }
+</style>

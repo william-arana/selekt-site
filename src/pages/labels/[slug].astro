@@ -4,7 +4,7 @@ import Showcase from '../../components/Showcase.astro';
 import { getCollection } from 'astro:content';
 import { all } from '../../lib/people';
 
-// Every label on the list gets a page here. A label with a showcase post shows the showcase.
+// Every label on the list gets a page here. A label with a feature (showcases collection) shows the feature.
 export async function getStaticPaths() {
   const shows = (await getCollection('showcases')).filter((s) => s.data.kind === 'label');
   const byId = new Map(shows.map((s) => [s.id, s]));
