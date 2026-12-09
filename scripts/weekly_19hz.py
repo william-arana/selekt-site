@@ -186,6 +186,7 @@ def main():
         found, check = {}, []
         for p, n, k, strict in pats:
             if any(x.lower() in raw.lower() for x in la['not'].get(f"{p['type']}:{p['slug']}", [])): continue
+            if re.search(re.escape(n) + r'[\s-]*(inspired|tribute|themed|style)\b', raw, re.I): continue  # a nod to them, not their show
             if k in hay and (not strict or re.search(r'(?<![\w])' + re.escape(n) + r'(?![\w])', raw)):
                 found[(p['type'], p['slug'])] = p
                 if strict: check.append(p['name'])
