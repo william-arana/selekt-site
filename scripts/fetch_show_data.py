@@ -6,7 +6,7 @@ plus latest releases for artists who aren't on our list yet (ours come from rele
 Writes src/data/shows.json. Runs after weekly_19hz.py in the Monday job.
 Artists we can't match with confidence are left out (the page just shows their name).
 """
-import json, sys
+import json, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -15,12 +15,44 @@ import fetch_releases as fr  # same Deezer client, cache and matching rules
 ROOT = fr.ROOT
 OUT = ROOT / 'src/data/shows.json'
 
-def top_tracks(artist_id, n=5):
+# Words that describe a version, not a person: "Extended Mix", "Radio Edit", "Percussion Edit" stay.
+VERSION_WORDS = {'extended', 'original', 'radio', 'club', 'short', 'long', 'vip', 'instrumental', 'dub', 'acapella',
+                 'a', 'cappella', 'mixed', 'percussion', 'edit', 'version', 'mix', 'remix', 'remixed', 'rework',
+                 'reprise', 'live', 'remaster', 'remastered', 'mono', 'stereo', 'deluxe', 'special', 'alternate',
+                 'alt', 'single', 'album', 'full', 'length', 'piano', 'acoustic', 'techno', 'house', 'peak', 'time',
+                 'afterhours', 'after', 'hours', 'night', 'day', 'sunrise', 'sunset', 'beat', 'tool', 'the', 'and'}
+REMIX_RE = re.compile(r'^(.*?)\s*\b(remix|rmx|re-?edit|edit|rework|re-?work|bootleg|flip|dub|version|mix|remode)\b', re.I)
+
+def remixer(title):
+    """The name credited for a remix in the title, e.g. 'Aeroplane' in 'Armaghetton (Aeroplane Remix)', else None."""
+    parts = re.findall(r'[\(\[]([^\)\]]+)[\)\]]', title)
+    if ' - ' in title: parts.append(title.split(' - ', 1)[1])
+    for part in parts:
+        m = REMIX_RE.match(part.strip())
+        if not m or not re.search(r'remix|rmx|re-?edit|rework|re-?work|bootleg|flip|remode', part, re.I):
+            continue
+        who = re.sub(r'\b(extended|original|radio|club|vip|dub|instrumental)\b', ' ', m.group(1), flags=re.I).strip(' -,&')
+        words = [w for w in re.findall(r"[A-Za-z0-9']+", who.lower())]
+        if who and any(w not in VERSION_WORDS for w in words):
+            return who
+    return None
+
+def own_track(title, names):
+    """SLKT rule: only the artist's own tracks, their remixes, or versions of their tracks.
+    Someone else's remix belongs on the remixer's page."""
+    who = remixer(title)
+    if not who: return True
+    w = fr.norm(who)
+    return any(n and n in w for n in map(fr.norm, names))
+
+def top_tracks(artist_id, names, n=5):
     out = []
-    for t in fr.get(f'artist/{artist_id}/top?limit={n}').get('data', [])[:n]:
+    for t in fr.get(f'artist/{artist_id}/top?limit=25').get('data', []):
+        if not own_track(t.get('title', ''), names): continue
         out.append({'title': t.get('title', ''), 'link': t.get('link', ''), 'album': t.get('album', {}).get('title', ''),
                     'cover': t.get('album', {}).get('cover_medium', ''),
                     'with': [c['name'] for c in t.get('contributors', []) if c.get('id') != artist_id][:3]})
+        if len(out) == n: break
     return out
 
 def main():
@@ -44,7 +76,7 @@ def main():
             if slug in old: out[slug] = old[slug]  # keep what we had
             continue
         how, rel = got
-        entry = {'deezer': c.get('link', ''), 'match': how, 'top': top_tracks(c['id'])}
+        entry = {'deezer': c.get('link', ''), 'match': how, 'top': top_tracks(c['id'], [p['name']] + p.get('aliases', []))}
         if loose:
             for x in rel: x.pop('upc', None)
             entry['releases'] = rel
