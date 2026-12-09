@@ -1,7 +1,7 @@
 ---
 name: "Adam Beyer"
 type: artist
-weeks: ["2026-12-08"]
+weeks: ["2026-12-07"]
 standfirst: "The Swedish techno DJ who started Drumcode in 1996 headlines his label's LA night at Reframe Studios on Friday, Dec 11, with DREYA V and Marco Faraone."
 sources:
   - { label: "19hz.info: Los Angeles event listings", url: "https://19hz.info/eventlisting_LosAngeles.php" }

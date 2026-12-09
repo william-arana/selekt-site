@@ -9,15 +9,18 @@ A listing with a typo or an event name read as an artist ("Bedouin: sagan" is Be
 gets a line in "titles": the corrected title is used from then on.
 A name on our list that matched the wrong show ("Afterlife Afterparty" isn't Afterlife Records)
 gets a line in "not": {"label:afterlife-records": ["Afterlife Afterparty"]}.
-Each week is archived to src/data/weeks/<from>.json (the digest pages read these).
+Weeks run Monday to Sunday, Los Angeles time. Each week is archived to src/data/weeks/<monday>.json
+(the newsletter pages read these). Running again in the same week overwrites that week's file and keeps
+the shows from days already past, so an edit or a re-run never starts a new issue.
 """
 import html, json, re, sys, unicodedata, urllib.request
 from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 URL = 'https://19hz.info/eventlisting_LosAngeles.php'
-DAYS = int(sys.argv[1]) if len(sys.argv) > 1 else 9
+# The week is always Monday to Sunday (Los Angeles time). An old day-count argument is ignored.
 PICKS = 6
 
 # Names that are everyday words or too short: only count on an exact, case-sensitive hit,
@@ -168,7 +171,8 @@ def main():
             if len(core) < 3: continue
             strict = len(core) <= 5 or core in COMMON or core.split()[0] in COMMON
             pats.append((p, n, ks(n), strict))
-    today = date.today(); end = today + timedelta(days=DAYS)
+    today = datetime.now(ZoneInfo('America/Los_Angeles')).date()
+    monday = today - timedelta(days=today.weekday()); end = monday + timedelta(days=6)
     events = [e for e in parse(fetch()) if today.isoformat() <= e['date'] <= end.isoformat() and not any(c in e['city'] for c in ('San Diego', 'Santa Barbara'))]
     la = load_la()
     for e in events:
@@ -197,8 +201,11 @@ def main():
     ex, new = exact_index(people), []
     for e in hits:
         new += entities(e, ex, la)
-    week = {'from': today.isoformat(), 'to': end.isoformat(), 'listings_read': len(events),
-            'events': [{k: v for k, v in e.items() if k != '_s'} for e in hits]}
+    # Same week already archived (a re-run or an edit)? Keep its shows from days already past; 19hz drops those.
+    old = ROOT / 'src/data/weeks' / f"{monday.isoformat()}.json"
+    past = [e for e in json.loads(old.read_text())['events'] if e['date'] < today.isoformat()] if old.exists() else []
+    week = {'from': monday.isoformat(), 'to': end.isoformat(), 'listings_read': len(events),
+            'events': past + [{k: v for k, v in e.items() if k != '_s'} for e in hits]}
     (ROOT / 'src/data/this-week.json').write_text(json.dumps(week, ensure_ascii=False, indent=1))
     (ROOT / 'src/data/la.json').write_text(json.dumps(la, ensure_ascii=False, indent=1))
     archive(week)

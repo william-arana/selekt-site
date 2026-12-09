@@ -1,7 +1,7 @@
 ---
 name: "John Summit"
 type: artist
-weeks: ["2026-12-08"]
+weeks: ["2026-12-07"]
 standfirst: "Two nights at the LA Memorial Coliseum on Friday, Dec 11 and Saturday, Dec 12 are the biggest headline shows of his career so far, on his CTRL ESCAPE tour."
 sources:
   - { label: "19hz.info: Los Angeles event listings", url: "https://19hz.info/eventlisting_LosAngeles.php" }

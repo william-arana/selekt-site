@@ -1,7 +1,7 @@
 ---
 name: "Bedouin"
 type: artist
-weeks: ["2026-12-08"]
+weeks: ["2026-12-07"]
 standfirst: "The duo bring SAGA, the party they started as a weekly Ibiza residency in 2017, to Reframe Studios on Saturday, Dec 12."
 sources:
   - { label: "19hz.info: Los Angeles event listings", url: "https://19hz.info/eventlisting_LosAngeles.php" }

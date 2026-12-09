@@ -1,7 +1,7 @@
 ---
 name: "Drumcode"
 type: label
-weeks: ["2026-12-08"]
+weeks: ["2026-12-07"]
 standfirst: "Adam Beyer's Stockholm techno label brings Drumcode LA to Reframe Studios on Friday, Dec 11, with Beyer, DREYA V and Marco Faraone."
 sources:
   - { label: "19hz.info: Los Angeles event listings", url: "https://19hz.info/eventlisting_LosAngeles.php" }
