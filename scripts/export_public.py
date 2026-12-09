@@ -4,6 +4,15 @@ Run locally:  python3 scripts/export_public.py "/path/to/SLKT 2026/data/selekt_t
 
 Crate counts and your-top-tracks never leave this script (SLKT_RULES.md, rule 6).
 Tier is kept only so the weekly matcher can rank; it is never shown on the site.
+
+Tiers (set in the private thesaurus; the method is in SCORING.md next to it):
+  core      strongest: lots of saved / owned tracks, recent Apple Music Replays, or a follow plus a deep crate
+  followed  anything else saved, owned or in a recent Replay
+  archive   only in old Replays or old playlists. Weighted so low in scripts/weekly_19hz.py (PTS) that
+            archive names alone never make a pick.
+
+If the thesaurus would drop names that are on the site now, this stops and lists them
+(the thesaurus is out of date). Pass --force to export anyway.
 """
 import csv, json, re, sys, unicodedata
 from pathlib import Path
@@ -24,7 +33,7 @@ def short_genre(g):
 rows = []
 seen = set()
 for r in csv.DictReader(open(src, encoding='utf-8')):
-    if r['tier'] not in ('core', 'followed') or r['type'] not in ('artist', 'label'):
+    if r['tier'] not in ('core', 'followed', 'archive') or r['type'] not in ('artist', 'label'):
         continue
     s = slug(r['name'])
     if (r['type'], s) in seen:  # same name twice in one type (e.g. 'SOSA (UK)' and 'Sosa UK'): one entry, the other name as an alias
@@ -50,6 +59,12 @@ for key, names in ov.get('aliases', {}).items():
         if x['type'] == t and x['slug'] == sl:
             x['aliases'] += [n for n in names if n not in x['aliases']]
 rows.sort(key=lambda x: x['name'].lower())
+if out.exists() and '--force' not in sys.argv:
+    now = {(x['type'], x['slug']) for x in rows}
+    gone = [f"{x['type']}: {x['name']}" for x in json.load(open(out)) if (x['type'], x['slug']) not in now]
+    if gone:
+        sys.exit(f"Stopped: the thesaurus would drop {len(gone)} names that are on the site now, e.g. " + ', '.join(gone[:10]) +
+                 ". Update the thesaurus first, or pass --force.")
 out.parent.mkdir(parents=True, exist_ok=True)
 json.dump(rows, open(out, 'w'), ensure_ascii=False, indent=0)
 print(len(rows), 'entries ->', out)

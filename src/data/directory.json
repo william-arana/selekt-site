@@ -77,6 +77,45 @@
 "bandcamp": ""
 },
 {
+"name": "240 KM/H",
+"slug": "240-km-h",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"240 KM/H"
+],
+"bandcamp": ""
+},
+{
+"name": "2Aurora",
+"slug": "2aurora",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "2bit2bi",
+"slug": "2bit2bi",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "2DIY4",
 "slug": "2diy4",
 "type": "label",
@@ -85,6 +124,19 @@
 "location": "Hamburg, Germany",
 "genre": "",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "2high",
+"slug": "2high",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
 "bandcamp": ""
 },
 {
@@ -138,6 +190,19 @@
 "bandcamp": ""
 },
 {
+"name": "4B",
+"slug": "4b",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Dim Mak Records"
+],
+"bandcamp": ""
+},
+{
 "name": "83",
 "slug": "83",
 "type": "label",
@@ -183,6 +248,17 @@
 "aliases": [],
 "location": "",
 "genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "[ Wex 10 ]",
+"slug": "wex-10",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
 "labels": [],
 "bandcamp": ""
 },
@@ -249,6 +325,19 @@
 "bandcamp": ""
 },
 {
+"name": "A-Trak",
+"slug": "a-trak",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"DFTD"
+],
+"bandcamp": ""
+},
+{
 "name": "A.30",
 "slug": "a-30",
 "type": "artist",
@@ -265,7 +354,7 @@
 "name": "A.D.H.S.",
 "slug": "a-d-h-s",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "Berlin, Germany",
 "genre": "techno · peak time",
@@ -283,7 +372,7 @@
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "trance · main floor",
 "labels": [],
 "bandcamp": ""
 },
@@ -297,6 +386,19 @@
 "genre": "trance · raw",
 "labels": [
 "Bpitch Control"
+],
+"bandcamp": ""
+},
+{
+"name": "Aaron Hibell",
+"slug": "aaron-hibell",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [
+"Astralwerks"
 ],
 "bandcamp": ""
 },
@@ -318,12 +420,25 @@
 "name": "Abel Balder",
 "slug": "abel-balder",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "tech house",
 "labels": [
 "Black Book Records"
+],
+"bandcamp": ""
+},
+{
+"name": "Above & Beyond",
+"slug": "above-and-beyond",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Anjunadeep"
 ],
 "bandcamp": ""
 },
@@ -367,7 +482,7 @@
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "trance",
 "labels": [],
 "bandcamp": ""
 },
@@ -375,7 +490,7 @@
 "name": "Acid Asian",
 "slug": "acid-asian",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "hard techno",
@@ -384,6 +499,17 @@
 "KNTXT",
 "Illusion Recordings"
 ],
+"bandcamp": ""
+},
+{
+"name": "Across Boundaries",
+"slug": "across-boundaries",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -418,7 +544,7 @@
 "name": "Adam Sellouk",
 "slug": "adam-sellouk",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "latin tech",
@@ -459,7 +585,7 @@
 "name": "Adapter",
 "slug": "adapter",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "indie dance",
@@ -476,7 +602,7 @@
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "techno",
 "labels": [],
 "bandcamp": ""
 },
@@ -521,6 +647,34 @@
 "bandcamp": ""
 },
 {
+"name": "AEMN",
+"slug": "aemn",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"Molekül",
+"Wangan Club"
+],
+"bandcamp": ""
+},
+{
+"name": "Aeska",
+"slug": "aeska",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "AETERNA Records",
 "slug": "aeterna-records",
 "type": "label",
@@ -556,6 +710,19 @@
 "location": "",
 "genre": "melodic house & techno",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Afro Medusa",
+"slug": "afro-medusa",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [
+"Armada Music"
+],
 "bandcamp": ""
 },
 {
@@ -595,6 +762,20 @@
 "genre": "melodic techno",
 "labels": [],
 "bandcamp": "https://afterlifeofc.bandcamp.com/"
+},
+{
+"name": "Agent Orange DJ",
+"slug": "agent-orange-dj",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [
+"Sway",
+"Tronic"
+],
+"bandcamp": ""
 },
 {
 "name": "Agora Records",
@@ -640,9 +821,9 @@
 "location": "",
 "genre": "techno · raw",
 "labels": [
+"BCCO",
 "TRSN",
-"Duplicity Records",
-"Mood Supplier Records"
+"Duplicity Records"
 ],
 "bandcamp": ""
 },
@@ -680,6 +861,17 @@
 "aliases": [],
 "location": "",
 "genre": "trance · raw",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Airwolf Paradise",
+"slug": "airwolf-paradise",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
 "labels": [],
 "bandcamp": ""
 },
@@ -757,7 +949,7 @@
 "name": "Alan Dixon",
 "slug": "alan-dixon",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "melodic house & techno",
@@ -771,7 +963,7 @@
 "name": "Alan Fitzpatrick",
 "slug": "alan-fitzpatrick",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno · mainstage",
@@ -849,6 +1041,17 @@
 "bandcamp": ""
 },
 {
+"name": "Alchimyst",
+"slug": "alchimyst",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Alessandro Basile",
 "slug": "alessandro-basile",
 "type": "artist",
@@ -878,6 +1081,19 @@
 "bandcamp": ""
 },
 {
+"name": "Alex Gordiy",
+"slug": "alex-gordiy",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Alex Lentini",
 "slug": "alex-lentini",
 "type": "artist",
@@ -896,7 +1112,7 @@
 "name": "Alex M.O.R.P.H.",
 "slug": "alex-m-o-r-p-h",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "trance",
@@ -930,6 +1146,19 @@
 "Black Book Records",
 "White Label",
 "Positiva"
+],
+"bandcamp": ""
+},
+{
+"name": "Alexander Robledo",
+"slug": "alexander-robledo",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [
+"Armada Music"
 ],
 "bandcamp": ""
 },
@@ -972,6 +1201,17 @@
 "name": "Alignment",
 "slug": "alignment",
 "type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Alison Wonderland",
+"slug": "alison-wonderland",
+"type": "artist",
 "tier": "followed",
 "aliases": [],
 "location": "",
@@ -1002,6 +1242,32 @@
 "bandcamp": ""
 },
 {
+"name": "Allan Piziano",
+"slug": "allan-piziano",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Toolroom Trax"
+],
+"bandcamp": ""
+},
+{
+"name": "Allen Watts",
+"slug": "allen-watts",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [
+"Dreamstate"
+],
+"bandcamp": ""
+},
+{
 "name": "Alok",
 "slug": "alok",
 "type": "artist",
@@ -1024,6 +1290,19 @@
 "location": "",
 "genre": "techno · raw",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Alphatrax",
+"slug": "alphatrax",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
 "bandcamp": ""
 },
 {
@@ -1051,6 +1330,17 @@
 "bandcamp": ""
 },
 {
+"name": "Aly & Fila",
+"slug": "aly-and-fila",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Amazingblaze",
 "slug": "amazingblaze",
 "type": "artist",
@@ -1069,7 +1359,7 @@
 "name": "Amelie Lens",
 "slug": "amelie-lens",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "trance · raw",
@@ -1082,7 +1372,7 @@
 "name": "AMEME",
 "slug": "ameme",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [
 "AMÉMÉ"
 ],
@@ -1115,7 +1405,7 @@
 "tier": "followed",
 "aliases": [],
 "location": "London, UK",
-"genre": "",
+"genre": "techno",
 "labels": [],
 "bandcamp": "https://ammara.bandcamp.com/"
 },
@@ -1124,6 +1414,17 @@
 "slug": "amyelle",
 "type": "artist",
 "tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Anabel Englund",
+"slug": "anabel-englund",
+"type": "artist",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "",
@@ -1152,6 +1453,20 @@
 "location": "",
 "genre": "",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "AnD",
+"slug": "and",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"TELETECH",
+"RAW."
+],
 "bandcamp": ""
 },
 {
@@ -1196,6 +1511,17 @@
 "bandcamp": ""
 },
 {
+"name": "Andre Salmon",
+"slug": "andre-salmon",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Andrea Oliva",
 "slug": "andrea-oliva",
 "type": "artist",
@@ -1213,6 +1539,17 @@
 "bandcamp": ""
 },
 {
+"name": "Andres Campo",
+"slug": "andres-campo",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Andres Koller",
 "slug": "andres-koller",
 "type": "artist",
@@ -1223,6 +1560,28 @@
 "labels": [
 "Chromatic Records"
 ],
+"bandcamp": ""
+},
+{
+"name": "Andrew Bayer",
+"slug": "andrew-bayer",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Andrew Rayel",
+"slug": "andrew-rayel",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -1242,7 +1601,7 @@
 "name": "Anetha",
 "slug": "anetha",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "Paris, France",
 "genre": "trance · raw / raw trance",
@@ -1283,6 +1642,17 @@
 "bandcamp": ""
 },
 {
+"name": "Angy Kore",
+"slug": "angy-kore",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Anjunabeats",
 "slug": "anjunabeats",
 "type": "label",
@@ -1290,6 +1660,17 @@
 "aliases": [],
 "location": "",
 "genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Anjunadeep",
+"slug": "anjunadeep",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
 "labels": [],
 "bandcamp": ""
 },
@@ -1351,7 +1732,7 @@
 "name": "Anna Reusch",
 "slug": "anna-reusch",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno · peak time",
@@ -1373,9 +1754,22 @@
 "location": "",
 "genre": "techno · raw",
 "labels": [
+"Vault Records",
 "Vault Records (NL)",
-"Mutual Rytm",
-"BLIND HARMONIES"
+"Mutual Rytm"
+],
+"bandcamp": ""
+},
+{
+"name": "ANNĒ (GR)",
+"slug": "anne-gr",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Vault Records (NL)"
 ],
 "bandcamp": ""
 },
@@ -1383,7 +1777,7 @@
 "name": "ANOTR",
 "slug": "anotr",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "house",
@@ -1408,13 +1802,26 @@
 "bandcamp": ""
 },
 {
+"name": "Anthony Attalla",
+"slug": "anthony-attalla",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Incorrect"
+],
+"bandcamp": ""
+},
+{
 "name": "Anthony Godfather",
 "slug": "anthony-godfather",
 "type": "artist",
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "house",
 "labels": [],
 "bandcamp": ""
 },
@@ -1459,6 +1866,19 @@
 "One Seven Music",
 "SPINNIN' DEEP",
 "Higher Ground"
+],
+"bandcamp": ""
+},
+{
+"name": "Antâgonite",
+"slug": "antagonite",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [
+"Unreleased Records"
 ],
 "bandcamp": ""
 },
@@ -1641,9 +2061,9 @@
 "location": "",
 "genre": "hard dance / hardcore / neo rave",
 "labels": [
+"240 KM/H",
 "ELEKTRA Music",
-"RAW.",
-"Hot Meal Records"
+"RAW."
 ],
 "bandcamp": ""
 },
@@ -1651,7 +2071,7 @@
 "name": "Armin van Buuren",
 "slug": "armin-van-buuren",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [
 "Armin Van Buuren"
 ],
@@ -1733,6 +2153,19 @@
 "bandcamp": ""
 },
 {
+"name": "art.ic",
+"slug": "art-ic",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "ARTBAT",
 "slug": "artbat",
 "type": "artist",
@@ -1778,6 +2211,19 @@
 "bandcamp": ""
 },
 {
+"name": "ARTY",
+"slug": "arty",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [
+"Armada Music"
+],
+"bandcamp": ""
+},
+{
 "name": "ary:eh",
 "slug": "ary-eh",
 "type": "artist",
@@ -1805,6 +2251,21 @@
 "genre": "afro house",
 "labels": [
 "Som Livre"
+],
+"bandcamp": ""
+},
+{
+"name": "As Ide",
+"slug": "as-ide",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "melodic house & techno",
+"labels": [
+"SPRMCY",
+"Codex Recordings",
+"Captive Soul"
 ],
 "bandcamp": ""
 },
@@ -1873,6 +2334,17 @@
 "bandcamp": ""
 },
 {
+"name": "Astrix",
+"slug": "astrix",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Asylum Recordings",
 "slug": "asylum-recordings",
 "type": "label",
@@ -1886,6 +2358,17 @@
 "bandcamp": "https://asylumrecordings.bandcamp.com/"
 },
 {
+"name": "ATB",
+"slug": "atb",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Atlanthes",
 "slug": "atlanthes",
 "type": "artist",
@@ -1897,6 +2380,19 @@
 "The Acid Mind Recordings",
 "Codein Music",
 "RIFT"
+],
+"bandcamp": ""
+},
+{
+"name": "Atonal Rytm",
+"slug": "atonal-rytm",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"OECUS"
 ],
 "bandcamp": ""
 },
@@ -1937,6 +2433,43 @@
 "aliases": [],
 "location": "UK",
 "genre": "uk garage / bassline",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Até",
+"slug": "ate",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "Audio Units",
+"slug": "audio-units",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "Audiomatic",
+"slug": "audiomatic",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
 "labels": [],
 "bandcamp": ""
 },
@@ -2075,6 +2608,17 @@
 "bandcamp": ""
 },
 {
+"name": "AVISION",
+"slug": "avision",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Awesome Soundwave",
 "slug": "awesome-soundwave",
 "type": "label",
@@ -2185,6 +2729,20 @@
 "bandcamp": ""
 },
 {
+"name": "Bailey Ibbs",
+"slug": "bailey-ibbs",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"Clergy",
+"Maison Close"
+],
+"bandcamp": ""
+},
+{
 "name": "BAKKA (BR)",
 "slug": "bakka-br",
 "type": "artist",
@@ -2204,7 +2762,7 @@
 "name": "Ballarak",
 "slug": "ballarak",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno",
@@ -2257,6 +2815,19 @@
 "bandcamp": ""
 },
 {
+"name": "Barbuto",
+"slug": "barbuto",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Codex Recordings"
+],
+"bandcamp": ""
+},
+{
 "name": "Baron (FR)",
 "slug": "baron-fr",
 "type": "artist",
@@ -2274,7 +2845,7 @@
 "name": "Bart Skils",
 "slug": "bart-skils",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno · peak time",
@@ -2323,6 +2894,31 @@
 "bandcamp": ""
 },
 {
+"name": "Bastian Bux",
+"slug": "bastian-bux",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "BAUGRUPPE90",
+"slug": "baugruppe90",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"HARD Recs",
+"Molekül"
+],
+"bandcamp": ""
+},
+{
 "name": "BCCO",
 "slug": "bcco",
 "type": "label",
@@ -2333,6 +2929,19 @@
 "location": "Berlin, Germany",
 "genre": "techno · raw",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "BCCO",
+"slug": "bcco",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO"
+],
 "bandcamp": ""
 },
 {
@@ -2385,9 +2994,9 @@
 "location": "",
 "genre": "techno · peak time",
 "labels": [
+"Vault Records",
 "BEAU",
-"Vault Records (NL)",
-"Selected (Berlin)"
+"Vault Records (NL)"
 ],
 "bandcamp": ""
 },
@@ -2418,6 +3027,17 @@
 "bandcamp": ""
 },
 {
+"name": "Becky Hill",
+"slug": "becky-hill",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Bedouin",
 "slug": "bedouin",
 "type": "artist",
@@ -2441,6 +3061,19 @@
 "location": "UK",
 "genre": "progressive house",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Before Dawn",
+"slug": "before-dawn",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · peak time",
+"labels": [
+"Arcane Music"
+],
 "bandcamp": ""
 },
 {
@@ -2472,7 +3105,7 @@
 "name": "Ben Böhmer",
 "slug": "ben-bohmer",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "melodic house & techno",
@@ -2485,7 +3118,7 @@
 "name": "Ben Gold",
 "slug": "ben-gold",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "trance · main floor",
@@ -2523,12 +3156,25 @@
 "name": "Ben Nicky",
 "slug": "ben-nicky",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "trance · main floor",
 "labels": [
 "Armada Music"
+],
+"bandcamp": ""
+},
+{
+"name": "Ben Reymann",
+"slug": "ben-reymann",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
 ],
 "bandcamp": ""
 },
@@ -2594,9 +3240,9 @@
 "location": "",
 "genre": "techno · raw",
 "labels": [
+"Vault Records",
 "Vault Records (NL)",
-"KOVA",
-"Molekül"
+"KOVA"
 ],
 "bandcamp": ""
 },
@@ -2623,6 +3269,19 @@
 "bandcamp": ""
 },
 {
+"name": "Bexi",
+"slug": "bexi",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Bianca Lif",
 "slug": "bianca-lif",
 "type": "artist",
@@ -2642,6 +3301,32 @@
 "location": "",
 "genre": "",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Bichi",
+"slug": "bichi",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "Bidoben",
+"slug": "bidoben",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
 "bandcamp": ""
 },
 {
@@ -2686,11 +3371,24 @@
 "name": "Billy Gillies",
 "slug": "billy-gillies",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Binary Finary",
+"slug": "binary-finary",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Armada Music"
+],
 "bandcamp": ""
 },
 {
@@ -2706,6 +3404,17 @@
 "SOLOTOKO",
 "Selected."
 ],
+"bandcamp": ""
+},
+{
+"name": "Bjarki",
+"slug": "bjarki",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -2841,7 +3550,7 @@
 "name": "Blastoyz",
 "slug": "blastoyz",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "psy-trance",
@@ -2881,10 +3590,21 @@
 "bandcamp": ""
 },
 {
+"name": "Block & Crown",
+"slug": "block-and-crown",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "BLOND:ISH",
 "slug": "blond-ish",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [
 "BLOND_ISH",
 "Blond:ish",
@@ -2924,6 +3644,33 @@
 "labels": [
 "The Moment",
 "[PIAS] ÉLECTRONIQUE"
+],
+"bandcamp": ""
+},
+{
+"name": "Blue Skies 86",
+"slug": "blue-skies-86",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "BLZS",
+"slug": "blzs",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"OECUS"
 ],
 "bandcamp": ""
 },
@@ -2993,15 +3740,40 @@
 "bandcamp": ""
 },
 {
+"name": "Borai",
+"slug": "borai",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Boris Brejcha",
 "slug": "boris-brejcha",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno · peak time",
 "labels": [
 "Harthouse"
+],
+"bandcamp": ""
+},
+{
+"name": "Boston 168",
+"slug": "boston-168",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Galactica Music",
+"NSDA"
 ],
 "bandcamp": ""
 },
@@ -3134,13 +3906,48 @@
 "bandcamp": ""
 },
 {
+"name": "Brina Knauss",
+"slug": "brina-knauss",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "BRONSON",
+"slug": "bronson",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Brtinzz",
+"slug": "brtinzz",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Brutalismus 3000",
 "slug": "brutalismus-3000",
 "type": "artist",
 "tier": "followed",
 "aliases": [],
 "location": "Berlin, Germany",
-"genre": "",
+"genre": "techno",
 "labels": [],
 "bandcamp": ""
 },
@@ -3185,6 +3992,31 @@
 "Ópalo Records",
 "Madorasindahouse Records"
 ],
+"bandcamp": ""
+},
+{
+"name": "Burden",
+"slug": "burden",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"Observant"
+],
+"bandcamp": ""
+},
+{
+"name": "Buridan",
+"slug": "buridan",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -3242,6 +4074,19 @@
 "bandcamp": ""
 },
 {
+"name": "B​.​D​Ø​N",
+"slug": "b-d-o-n",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Cabarza",
 "slug": "cabarza",
 "type": "artist",
@@ -3266,6 +4111,19 @@
 "bandcamp": ""
 },
 {
+"name": "Caiiro",
+"slug": "caiiro",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Madorasindahouse Records"
+],
+"bandcamp": ""
+},
+{
 "name": "CAIVA",
 "slug": "caiva",
 "type": "artist",
@@ -3276,6 +4134,30 @@
 "labels": [
 "RAW.",
 "A Million / Groove Attack"
+],
+"bandcamp": ""
+},
+{
+"name": "Cajmere",
+"slug": "cajmere",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Calamar Crew",
+"slug": "calamar-crew",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [
+"Calamar Records"
 ],
 "bandcamp": ""
 },
@@ -3307,7 +4189,7 @@
 "name": "Calussa",
 "slug": "calussa",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "afro house",
@@ -3322,7 +4204,7 @@
 "name": "Calvin Harris",
 "slug": "calvin-harris",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [
 "CALVIN HARRIS"
 ],
@@ -3403,6 +4285,21 @@
 "bandcamp": ""
 },
 {
+"name": "Cardao",
+"slug": "cardao",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"Planet Rhythm",
+"Codein Music"
+],
+"bandcamp": ""
+},
+{
 "name": "Caribou",
 "slug": "caribou",
 "type": "artist",
@@ -3426,6 +4323,17 @@
 "Universal Music Division Polydor France",
 "Factory 93 Records"
 ],
+"bandcamp": ""
+},
+{
+"name": "Carlita",
+"slug": "carlita",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -3493,6 +4401,17 @@
 "bandcamp": ""
 },
 {
+"name": "CAY (DE)",
+"slug": "cay-de",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Cera Khin",
 "slug": "cera-khin",
 "type": "artist",
@@ -3531,7 +4450,7 @@
 "name": "Chambord",
 "slug": "chambord",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "melodic house & techno",
@@ -3539,6 +4458,44 @@
 "VOD",
 "Ed Banger Records Because Music",
 "One Seven Music"
+],
+"bandcamp": ""
+},
+{
+"name": "Chapeleiro",
+"slug": "chapeleiro",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Chapter & Verse",
+"slug": "chapter-and-verse",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Helix Records"
+],
+"bandcamp": ""
+},
+{
+"name": "Charles D (USA)",
+"slug": "charles-d-usa",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Drumcode",
+"1001 Recordings"
 ],
 "bandcamp": ""
 },
@@ -3616,6 +4573,19 @@
 "bandcamp": ""
 },
 {
+"name": "Cheka",
+"slug": "cheka",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Cherry Moon Trax",
 "slug": "cherry-moon-trax",
 "type": "artist",
@@ -3635,8 +4605,21 @@
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "techno",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Chicane",
+"slug": "chicane",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Armada Music"
+],
 "bandcamp": ""
 },
 {
@@ -3689,7 +4672,7 @@
 "name": "Chontane",
 "slug": "chontane",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "Berlin, Germany",
 "genre": "techno · raw",
@@ -3704,7 +4687,7 @@
 "name": "Chris Avantgarde",
 "slug": "chris-avantgarde",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "melodic house & techno",
@@ -3788,6 +4771,28 @@
 "bandcamp": ""
 },
 {
+"name": "Chris Schweizer",
+"slug": "chris-schweizer",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "CHRIS STASSY",
+"slug": "chris-stassy",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Chris Stussy",
 "slug": "chris-stussy",
 "type": "artist",
@@ -3813,7 +4818,7 @@
 "name": "Christian Smith",
 "slug": "christian-smith",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "electro · classic",
@@ -3971,6 +4976,19 @@
 "bandcamp": ""
 },
 {
+"name": "Ciszak",
+"slug": "ciszak",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Terminal Underground"
+],
+"bandcamp": ""
+},
+{
 "name": "Clara Cuvé",
 "slug": "clara-cuve",
 "type": "artist",
@@ -3993,10 +5011,21 @@
 "bandcamp": ""
 },
 {
+"name": "Claude VonStroke",
+"slug": "claude-vonstroke",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Clementine Douglas",
 "slug": "clementine-douglas",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "afro house",
@@ -4138,6 +5167,17 @@
 "bandcamp": ""
 },
 {
+"name": "Clyde P",
+"slug": "clyde-p",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Cocoon Recordings",
 "slug": "cocoon-recordings",
 "type": "label",
@@ -4210,6 +5250,30 @@
 "bandcamp": ""
 },
 {
+"name": "Coming Soon!!!",
+"slug": "coming-soon",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Comrade Winston",
+"slug": "comrade-winston",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Concepto Hipnotico",
 "slug": "concepto-hipnotico",
 "type": "label",
@@ -4229,6 +5293,19 @@
 "location": "",
 "genre": "bass house",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Confusion",
+"slug": "confusion",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
 "bandcamp": ""
 },
 {
@@ -4259,8 +5336,30 @@
 "bandcamp": ""
 },
 {
+"name": "Consequence Of Society Recordings",
+"slug": "consequence-of-society-recordings",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Contrefacon",
 "slug": "contrefacon",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Cosmic Boys",
+"slug": "cosmic-boys",
 "type": "artist",
 "tier": "followed",
 "aliases": [],
@@ -4273,7 +5372,7 @@
 "name": "Cosmic Gate",
 "slug": "cosmic-gate",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "electronica",
@@ -4282,6 +5381,17 @@
 "Armada Music",
 "Wake Your Mind Records"
 ],
+"bandcamp": ""
+},
+{
+"name": "Cosmic Tone",
+"slug": "cosmic-tone",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -4316,7 +5426,7 @@
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "trance",
 "labels": [],
 "bandcamp": ""
 },
@@ -4398,7 +5508,7 @@
 "name": "Cristoph",
 "slug": "cristoph",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "progressive house",
@@ -4454,6 +5564,17 @@
 "bandcamp": ""
 },
 {
+"name": "CRRDR",
+"slug": "crrdr",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Crusy",
 "slug": "crusy",
 "type": "artist",
@@ -4469,6 +5590,17 @@
 "bandcamp": ""
 },
 {
+"name": "Crystal Waters",
+"slug": "crystal-waters",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "CS",
 "slug": "cs",
 "type": "artist",
@@ -4477,6 +5609,19 @@
 "location": "",
 "genre": "",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "CucaRafa",
+"slug": "cucarafa",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO"
+],
 "bandcamp": ""
 },
 {
@@ -4491,6 +5636,19 @@
 "bandcamp": "https://thisiscuff.bandcamp.com/"
 },
 {
+"name": "Cullen Enslin",
+"slug": "cullen-enslin",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Cult",
 "slug": "cult",
 "type": "artist",
@@ -4503,6 +5661,17 @@
 "Molekül",
 "RAW."
 ],
+"bandcamp": ""
+},
+{
+"name": "Cumbiafrica",
+"slug": "cumbiafrica",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -4521,6 +5690,17 @@
 "bandcamp": ""
 },
 {
+"name": "Cut Snake",
+"slug": "cut-snake",
+"type": "artist",
+"tier": "archive",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Cuttin' Headz",
 "slug": "cuttin-headz",
 "type": "label",
@@ -4529,6 +5709,33 @@
 "location": "",
 "genre": "",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "CVNSUMED",
+"slug": "cvnsumed",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"KYSH",
+"Molekül"
+],
+"bandcamp": ""
+},
+{
+"name": "Cvrdwell",
+"slug": "cvrdwell",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
 "bandcamp": ""
 },
 {
@@ -4561,6 +5768,17 @@
 "aliases": [
 "Dave The Drummer"
 ],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Da Hool",
+"slug": "da-hool",
+"type": "artist",
+"tier": "core",
+"aliases": [],
 "location": "",
 "genre": "",
 "labels": [],
@@ -4624,7 +5842,7 @@
 "name": "Damian Lazarus",
 "slug": "damian-lazarus",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "afro house",
@@ -4684,6 +5902,19 @@
 "bandcamp": ""
 },
 {
+"name": "Danny Howard",
+"slug": "danny-howard",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"REALM Records"
+],
+"bandcamp": ""
+},
+{
 "name": "Danny Wabbit",
 "slug": "danny-wabbit",
 "type": "artist",
@@ -4710,6 +5941,28 @@
 "bandcamp": ""
 },
 {
+"name": "Dantiez",
+"slug": "dantiez",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Darius Syrossian",
+"slug": "darius-syrossian",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Dark Heart",
 "slug": "dark-heart",
 "type": "artist",
@@ -4720,6 +5973,17 @@
 "labels": [
 "Nervous Records"
 ],
+"bandcamp": ""
+},
+{
+"name": "Dark Sherry",
+"slug": "dark-sherry",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance · main floor",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -4734,13 +5998,74 @@
 "bandcamp": ""
 },
 {
-"name": "David Forbes",
-"slug": "david-forbes",
+"name": "Darren Styles",
+"slug": "darren-styles",
 "type": "artist",
 "tier": "followed",
 "aliases": [],
 "location": "",
 "genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Daryn Steytler",
+"slug": "daryn-steytler",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "Dash Berlin",
+"slug": "dash-berlin",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Dave Wincent",
+"slug": "dave-wincent",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"DCLTD",
+"BCCO",
+"Soma Records"
+],
+"bandcamp": ""
+},
+{
+"name": "Davey Asprey",
+"slug": "davey-asprey",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance · main floor",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "David Forbes",
+"slug": "david-forbes",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "trance · main floor",
 "labels": [],
 "bandcamp": ""
 },
@@ -4792,6 +6117,19 @@
 "bandcamp": ""
 },
 {
+"name": "David Penn",
+"slug": "david-penn",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Altra Moda"
+],
+"bandcamp": ""
+},
+{
 "name": "David Rust",
 "slug": "david-rust",
 "type": "artist",
@@ -4827,6 +6165,17 @@
 "labels": [
 "Clergy"
 ],
+"bandcamp": ""
+},
+{
+"name": "Day Din",
+"slug": "day-din",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -4952,6 +6301,17 @@
 "bandcamp": ""
 },
 {
+"name": "Deeper Purpose",
+"slug": "deeper-purpose",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Deeperfect Records",
 "slug": "deeperfect-records",
 "type": "label",
@@ -5013,6 +6373,19 @@
 "bandcamp": ""
 },
 {
+"name": "Delum",
+"slug": "delum",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [
+"Armada Music"
+],
+"bandcamp": ""
+},
+{
 "name": "Demayä",
 "slug": "demaya",
 "type": "artist",
@@ -5030,10 +6403,23 @@
 "bandcamp": ""
 },
 {
+"name": "Denham Audio",
+"slug": "denham-audio",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Gudu Records"
+],
+"bandcamp": ""
+},
+{
 "name": "Denis Horvat",
 "slug": "denis-horvat",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "tech house",
@@ -5060,7 +6446,7 @@
 "name": "Dennis Ferrer",
 "slug": "dennis-ferrer",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "house",
@@ -5096,6 +6482,17 @@
 "labels": [
 "Kaoz Theory"
 ],
+"bandcamp": ""
+},
+{
+"name": "Dense & Pika",
+"slug": "dense-and-pika",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -5229,6 +6626,31 @@
 "bandcamp": ""
 },
 {
+"name": "Dillect",
+"slug": "dillect",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [
+"BCCO",
+"LABURNŪM"
+],
+"bandcamp": ""
+},
+{
+"name": "Dillon Nathaniel",
+"slug": "dillon-nathaniel",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Dim Mak Records",
 "slug": "dim-mak-records",
 "type": "label",
@@ -5254,7 +6676,7 @@
 "name": "Dimitri Vegas",
 "slug": "dimitri-vegas",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "hard dance / hardcore / neo rave",
@@ -5310,10 +6732,32 @@
 "bandcamp": ""
 },
 {
+"name": "Dino Maggiorana",
+"slug": "dino-maggiorana",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Diode Eins",
+"slug": "diode-eins",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Diplo",
 "slug": "diplo",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "afro house",
@@ -5350,6 +6794,17 @@
 "bandcamp": ""
 },
 {
+"name": "Disclosure",
+"slug": "disclosure",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Disco Inferno",
 "slug": "disco-inferno",
 "type": "label",
@@ -5358,6 +6813,19 @@
 "location": "Paris, France",
 "genre": "",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Discrete Circuit",
+"slug": "discrete-circuit",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
 "bandcamp": ""
 },
 {
@@ -5370,6 +6838,21 @@
 "genre": "tech house",
 "labels": [
 "REALM Records"
+],
+"bandcamp": ""
+},
+{
+"name": "Disguised",
+"slug": "disguised",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"TRSN",
+"KYSH"
 ],
 "bandcamp": ""
 },
@@ -5394,6 +6877,33 @@
 "genre": "trance · raw",
 "labels": [
 "Maison Close"
+],
+"bandcamp": ""
+},
+{
+"name": "Distorted Dreams",
+"slug": "distorted-dreams",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Autektone Records"
+],
+"bandcamp": ""
+},
+{
+"name": "DIT ZY",
+"slug": "dit-zy",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"ROOMTM",
+"Wangan Club"
 ],
 "bandcamp": ""
 },
@@ -5448,6 +6958,19 @@
 "bandcamp": ""
 },
 {
+"name": "DJ Ali",
+"slug": "dj-ali",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "DJ Bone",
 "slug": "dj-bone",
 "type": "artist",
@@ -5485,6 +7008,17 @@
 "Izil Recordings"
 ],
 "bandcamp": "https://djchus.bandcamp.com/"
+},
+{
+"name": "DJ Deeon",
+"slug": "dj-deeon",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
 },
 {
 "name": "DJ Dextro",
@@ -5560,6 +7094,17 @@
 "bandcamp": ""
 },
 {
+"name": "DJ Jordan",
+"slug": "dj-jordan",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "DJ Minx",
 "slug": "dj-minx",
 "type": "artist",
@@ -5581,6 +7126,7 @@
 "location": "",
 "genre": "techno · raw",
 "labels": [
+"BCCO",
 "Molekül",
 "RAW."
 ],
@@ -5601,6 +7147,17 @@
 "bandcamp": ""
 },
 {
+"name": "DJ S.K.T",
+"slug": "dj-s-k-t",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "DJ Snake",
 "slug": "dj-snake",
 "type": "artist",
@@ -5613,6 +7170,20 @@
 "labels": [
 "DJ Snake Music Productions Limited",
 "Rare Music Store"
+],
+"bandcamp": ""
+},
+{
+"name": "DJ SWISHERMAN",
+"slug": "dj-swisherman",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"TRSN",
+"Suara"
 ],
 "bandcamp": ""
 },
@@ -5656,7 +7227,7 @@
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "house",
 "labels": [],
 "bandcamp": ""
 },
@@ -5694,6 +7265,17 @@
 "aliases": [],
 "location": "",
 "genre": "trance · euro dance",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "DOJAS",
+"slug": "dojas",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
 "labels": [],
 "bandcamp": ""
 },
@@ -5739,7 +7321,7 @@
 "name": "Dom Dolla",
 "slug": "dom-dolla",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "Melbourne, Australia",
 "genre": "tech house",
@@ -5779,6 +7361,30 @@
 "bandcamp": ""
 },
 {
+"name": "Don Woezik",
+"slug": "don-woezik",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance · raw",
+"labels": [
+"RAW."
+],
+"bandcamp": ""
+},
+{
+"name": "DONT BLINK",
+"slug": "dont-blink",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "doof",
 "slug": "doof",
 "type": "label",
@@ -5787,6 +7393,19 @@
 "location": "Scotland, UK",
 "genre": "hard dance / hardcore / neo rave",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "doof",
+"slug": "doof",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "hard dance / hardcore / neo rave",
+"labels": [
+"doof"
+],
 "bandcamp": ""
 },
 {
@@ -5865,6 +7484,17 @@
 "bandcamp": ""
 },
 {
+"name": "DRAMA",
+"slug": "drama",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Dreamstate",
 "slug": "dreamstate",
 "type": "label",
@@ -5916,7 +7546,7 @@
 "name": "Drunken Kong",
 "slug": "drunken-kong",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "",
@@ -5938,6 +7568,17 @@
 "bandcamp": ""
 },
 {
+"name": "Duck Sandoval",
+"slug": "duck-sandoval",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Dudiish",
 "slug": "dudiish",
 "type": "artist",
@@ -5955,7 +7596,7 @@
 "name": "Duke Dumont",
 "slug": "duke-dumont",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [
 "DUKE DUMONT"
 ],
@@ -5966,6 +7607,30 @@
 "Sweat It Out",
 "Rare Music Store"
 ],
+"bandcamp": ""
+},
+{
+"name": "Dum K",
+"slug": "dum-k",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [
+"Nature Recordings"
+],
+"bandcamp": ""
+},
+{
+"name": "Duplicity Records",
+"slug": "duplicity-records",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -5983,13 +7648,40 @@
 "bandcamp": ""
 },
 {
+"name": "DVBBS",
+"slug": "dvbbs",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Cr2 Records"
+],
+"bandcamp": ""
+},
+{
+"name": "DXNBY",
+"slug": "dxnby",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "deep tech",
+"labels": [
+"Factory 93 Records",
+"Heavy House Society"
+],
+"bandcamp": ""
+},
+{
 "name": "DYEN",
 "slug": "dyen",
 "type": "artist",
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "techno",
 "labels": [],
 "bandcamp": ""
 },
@@ -6010,7 +7702,7 @@
 "name": "DYOR atelier",
 "slug": "dyor-atelier",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "",
@@ -6035,7 +7727,7 @@
 "name": "East End Dubs",
 "slug": "east-end-dubs",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "deep tech",
@@ -6059,11 +7751,24 @@
 "name": "Eats Everything",
 "slug": "eats-everything",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "ECZODIA",
+"slug": "eczodia",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "hard techno",
+"labels": [
+"RAW."
+],
 "bandcamp": ""
 },
 {
@@ -6109,6 +7814,32 @@
 "bandcamp": ""
 },
 {
+"name": "Edvvin",
+"slug": "edvvin",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "EJA",
+"slug": "eja",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Ekko",
 "slug": "ekko",
 "type": "artist",
@@ -6119,6 +7850,20 @@
 "labels": [
 "Anjunadeep",
 "Selected."
+],
+"bandcamp": ""
+},
+{
+"name": "Elad Magdasi",
+"slug": "elad-magdasi",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"Selected (Berlin)"
 ],
 "bandcamp": ""
 },
@@ -6174,7 +7919,7 @@
 "name": "Eli & Fur",
 "slug": "eli-and-fur",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "progressive house",
@@ -6199,6 +7944,19 @@
 "bandcamp": ""
 },
 {
+"name": "Eliza Rose",
+"slug": "eliza-rose",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Factory 93 Records"
+],
+"bandcamp": ""
+},
+{
 "name": "Ellen Allien",
 "slug": "ellen-allien",
 "type": "artist",
@@ -6210,6 +7968,17 @@
 "Bpitch Control"
 ],
 "bandcamp": "https://ellenallien.bandcamp.com/"
+},
+{
+"name": "Elliot Adamson",
+"slug": "elliot-adamson",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
 },
 {
 "name": "Elliot Schooling",
@@ -6239,6 +8008,19 @@
 "bandcamp": ""
 },
 {
+"name": "Elzym",
+"slug": "elzym",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Emanuele Esposito",
 "slug": "emanuele-esposito",
 "type": "artist",
@@ -6264,6 +8046,46 @@
 "bandcamp": ""
 },
 {
+"name": "Emma Hewitt",
+"slug": "emma-hewitt",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [
+"Black Hole Recordings"
+],
+"bandcamp": ""
+},
+{
+"name": "Emmanuel Jal",
+"slug": "emmanuel-jal",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [
+"Higher Ground",
+"Nervous Records"
+],
+"bandcamp": ""
+},
+{
+"name": "Emmit Fenn",
+"slug": "emmit-fenn",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"TH3RD BRAIN"
+],
+"bandcamp": ""
+},
+{
 "name": "EMPIRE OF THE SUN",
 "slug": "empire-of-the-sun",
 "type": "artist",
@@ -6279,10 +8101,45 @@
 "bandcamp": ""
 },
 {
+"name": "Enamour",
+"slug": "enamour",
+"type": "artist",
+"tier": "archive",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "End Train",
+"slug": "end-train",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Endor",
 "slug": "endor",
 "type": "artist",
 "tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Enes Çakir",
+"slug": "enes-cakir",
+"type": "artist",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "",
@@ -6305,6 +8162,19 @@
 "bandcamp": ""
 },
 {
+"name": "Engram",
+"slug": "engram",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Enrico & Carmo",
 "slug": "enrico-and-carmo",
 "type": "artist",
@@ -6321,7 +8191,7 @@
 "name": "Enrico Sangiuliano",
 "slug": "enrico-sangiuliano",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno · peak time",
@@ -6367,6 +8237,20 @@
 "location": "",
 "genre": "melodic techno",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Eran Hersh",
+"slug": "eran-hersh",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Make The Girls Dance Records",
+"Soave"
+],
 "bandcamp": ""
 },
 {
@@ -6419,6 +8303,30 @@
 "bandcamp": ""
 },
 {
+"name": "Eskuche",
+"slug": "eskuche",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "ETERA",
+"slug": "etera",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "EvilGroove",
 "slug": "evilgroove",
 "type": "label",
@@ -6444,7 +8352,7 @@
 "name": "Ewan McVicar",
 "slug": "ewan-mcvicar",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "house",
@@ -6470,7 +8378,7 @@
 "name": "Exceed",
 "slug": "exceed",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "trance · main floor",
@@ -6538,6 +8446,20 @@
 "bandcamp": ""
 },
 {
+"name": "Extasina (aka Sina xx)",
+"slug": "extasina-aka-sina-xx",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO",
+"NSDA"
+],
+"bandcamp": ""
+},
+{
 "name": "EXTATIC Records",
 "slug": "extatic-records",
 "type": "label",
@@ -6545,6 +8467,55 @@
 "aliases": [],
 "location": "",
 "genre": "mainstage",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Eynka",
+"slug": "eynka",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Cercle Records",
+"Broke"
+],
+"bandcamp": ""
+},
+{
+"name": "Fabi Hernandez",
+"slug": "fabi-hernandez",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Toolroom Trax"
+],
+"bandcamp": ""
+},
+{
+"name": "Fabio Fusco",
+"slug": "fabio-fusco",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Fabio Neural",
+"slug": "fabio-neural",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
 "labels": [],
 "bandcamp": ""
 },
@@ -6558,6 +8529,17 @@
 ],
 "location": "London, UK",
 "genre": "house",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Factor B",
+"slug": "factor-b",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
 "labels": [],
 "bandcamp": ""
 },
@@ -6625,6 +8607,17 @@
 "bandcamp": ""
 },
 {
+"name": "Farrago",
+"slug": "farrago",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Faster Horses",
 "slug": "faster-horses",
 "type": "artist",
@@ -6659,7 +8652,7 @@
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "techno",
 "labels": [],
 "bandcamp": ""
 },
@@ -6688,6 +8681,19 @@
 "labels": [
 "Ultra",
 "Insomniac Records"
+],
+"bandcamp": ""
+},
+{
+"name": "Faustyna Maciejczuk",
+"slug": "faustyna-maciejczuk",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
 ],
 "bandcamp": ""
 },
@@ -6735,9 +8741,9 @@
 "location": "",
 "genre": "techno · raw",
 "labels": [
+"BCCO",
 "TRSN",
-"RAW.",
-"Molekül"
+"RAW."
 ],
 "bandcamp": ""
 },
@@ -6757,10 +8763,21 @@
 "bandcamp": ""
 },
 {
+"name": "Ferreck Dawn",
+"slug": "ferreck-dawn",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Ferry Corsten",
 "slug": "ferry-corsten",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "trance · main floor",
@@ -6780,6 +8797,32 @@
 "genre": "techno · raw",
 "labels": [
 "AKTIVV"
+],
+"bandcamp": ""
+},
+{
+"name": "Fideles",
+"slug": "fideles",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [
+"Madorasindahouse Records"
+],
+"bandcamp": ""
+},
+{
+"name": "Filterheadz",
+"slug": "filterheadz",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [
+"Stereo Productions"
 ],
 "bandcamp": ""
 },
@@ -6852,6 +8895,19 @@
 "bandcamp": ""
 },
 {
+"name": "FKA twigs",
+"slug": "fka-twigs",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Atlantic Records"
+],
+"bandcamp": ""
+},
+{
 "name": "FLIRT",
 "slug": "flirt",
 "type": "label",
@@ -6861,6 +8917,21 @@
 "genre": "techno · raw",
 "labels": [],
 "bandcamp": "https://flirtt.bandcamp.com/"
+},
+{
+"name": "Flits",
+"slug": "flits",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"Vault Records",
+"Vault Records (NL)",
+"Planet Rhythm"
+],
+"bandcamp": ""
 },
 {
 "name": "Floorplan",
@@ -6905,6 +8976,32 @@
 "bandcamp": ""
 },
 {
+"name": "Flug",
+"slug": "flug",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"ARTCORE RECORDS",
+"Mutual Rytm"
+],
+"bandcamp": ""
+},
+{
+"name": "Flume",
+"slug": "flume",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "FNX OMAR",
 "slug": "fnx-omar",
 "type": "artist",
@@ -6942,6 +9039,21 @@
 "genre": "tech house",
 "labels": [
 "And Dance"
+],
+"bandcamp": ""
+},
+{
+"name": "Fran LF",
+"slug": "fran-lf",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"Maison Close Records",
+"BCCO",
+"RAW."
 ],
 "bandcamp": ""
 },
@@ -7008,6 +9120,21 @@
 "bandcamp": ""
 },
 {
+"name": "Frank Biazzi",
+"slug": "frank-biazzi",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"JAM",
+"MOOD",
+"Tronic"
+],
+"bandcamp": ""
+},
+{
 "name": "Frank Ocean",
 "slug": "frank-ocean",
 "type": "artist",
@@ -7069,7 +9196,7 @@
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "house",
 "labels": [],
 "bandcamp": ""
 },
@@ -7077,7 +9204,7 @@
 "name": "Fred again..",
 "slug": "fred-again",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "dance/electro pop",
@@ -7093,7 +9220,7 @@
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "trance",
 "labels": [],
 "bandcamp": ""
 },
@@ -7106,6 +9233,7 @@
 "location": "",
 "genre": "tech house",
 "labels": [
+"Mood Child",
 "LTF Records",
 "Hellbent Records"
 ],
@@ -7154,7 +9282,7 @@
 "name": "Funk Assault",
 "slug": "funk-assault",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "",
@@ -7170,10 +9298,35 @@
 "location": "Berlin, Germany",
 "genre": "trance · raw",
 "labels": [
+"TELETECH",
 "A Million / Groove Attack",
-"TRIBE rec",
-"A Million  Groove Attack"
+"TRIBE rec"
 ],
+"bandcamp": ""
+},
+{
+"name": "Funkhaus",
+"slug": "funkhaus",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"Molekül"
+],
+"bandcamp": ""
+},
+{
+"name": "Fuse Imprint",
+"slug": "fuse-imprint",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -7224,6 +9377,17 @@
 "bandcamp": ""
 },
 {
+"name": "GAIA",
+"slug": "gaia",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Galactica Music",
 "slug": "galactica-music",
 "type": "label",
@@ -7246,6 +9410,32 @@
 "Exhale",
 "TELETECH"
 ],
+"bandcamp": ""
+},
+{
+"name": "Gannein",
+"slug": "gannein",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"Vault Records (NL)",
+"KYSH",
+"Maison Close"
+],
+"bandcamp": ""
+},
+{
+"name": "Gareth Emery",
+"slug": "gareth-emery",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -7291,6 +9481,30 @@
 "bandcamp": ""
 },
 {
+"name": "Gavin Koolmon",
+"slug": "gavin-koolmon",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Gene Farris",
+"slug": "gene-farris",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Toolroom"
+],
+"bandcamp": ""
+},
+{
 "name": "Genesi",
 "slug": "genesi",
 "type": "artist",
@@ -7315,6 +9529,19 @@
 "labels": [
 "Diynamic",
 "Truesoul"
+],
+"bandcamp": ""
+},
+{
+"name": "Genix",
+"slug": "genix",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [
+"Black Hole Recordings"
 ],
 "bandcamp": ""
 },
@@ -7345,6 +9572,17 @@
 "bandcamp": ""
 },
 {
+"name": "Gesaffelstein",
+"slug": "gesaffelstein",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Get Physical Music",
 "slug": "get-physical-music",
 "type": "label",
@@ -7367,6 +9605,17 @@
 "bandcamp": ""
 },
 {
+"name": "Ghost Rider",
+"slug": "ghost-rider",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Gianni Romano",
 "slug": "gianni-romano",
 "type": "artist",
@@ -7381,6 +9630,17 @@
 "bandcamp": ""
 },
 {
+"name": "Gigi D'Agostino",
+"slug": "gigi-d-agostino",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Giorgio Rusconi",
 "slug": "giorgio-rusconi",
 "type": "artist",
@@ -7389,6 +9649,19 @@
 "location": "",
 "genre": "techno",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Giuseppe Ottaviani",
+"slug": "giuseppe-ottaviani",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [
+"Armada Music"
+],
 "bandcamp": ""
 },
 {
@@ -7406,7 +9679,7 @@
 "name": "Glaskin",
 "slug": "glaskin",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno · raw",
@@ -7472,6 +9745,17 @@
 "bandcamp": ""
 },
 {
+"name": "Golf Clap",
+"slug": "golf-clap",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Gomboc Records",
 "slug": "gomboc-records",
 "type": "label",
@@ -7516,6 +9800,32 @@
 "genre": "afro house",
 "labels": [
 "clubdance"
+],
+"bandcamp": ""
+},
+{
+"name": "Goom Gum",
+"slug": "goom-gum",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Drumcode"
+],
+"bandcamp": ""
+},
+{
+"name": "Gordo",
+"slug": "gordo",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [
+"Rare Music Store"
 ],
 "bandcamp": ""
 },
@@ -7621,6 +9931,58 @@
 "bandcamp": ""
 },
 {
+"name": "Greg Downey",
+"slug": "greg-downey",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [
+"VII"
+],
+"bandcamp": ""
+},
+{
+"name": "Grigoré",
+"slug": "grigore",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Madorasindahouse Records"
+],
+"bandcamp": ""
+},
+{
+"name": "Groef",
+"slug": "groef",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"TRSN"
+],
+"bandcamp": ""
+},
+{
+"name": "GROSSOMODDO",
+"slug": "grossomoddo",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [
+"Make The Girls Dance Records"
+],
+"bandcamp": ""
+},
+{
 "name": "Grotte",
 "slug": "grotte",
 "type": "label",
@@ -7629,6 +9991,43 @@
 "location": "",
 "genre": "hard techno",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Gruber",
+"slug": "gruber",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "Guaved",
+"slug": "guaved",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "GUDFELLA",
+"slug": "gudfella",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"THRIVE MUSIC"
+],
 "bandcamp": ""
 },
 {
@@ -7645,6 +10044,17 @@
 {
 "name": "Guiseppe Ottaviani",
 "slug": "guiseppe-ottaviani",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Guz",
+"slug": "guz",
 "type": "artist",
 "tier": "followed",
 "aliases": [],
@@ -7676,6 +10086,19 @@
 "bandcamp": ""
 },
 {
+"name": "H.Mess",
+"slug": "h-mess",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Habgud",
 "slug": "habgud",
 "type": "artist",
@@ -7703,6 +10126,19 @@
 "bandcamp": ""
 },
 {
+"name": "HACKETT",
+"slug": "hackett",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [
+"TELETECH"
+],
+"bandcamp": ""
+},
+{
 "name": "Hadone",
 "slug": "hadone",
 "type": "artist",
@@ -7714,6 +10150,19 @@
 "Primal Instinct",
 "Clergy",
 "RAW."
+],
+"bandcamp": ""
+},
+{
+"name": "Half Life",
+"slug": "half-life",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO"
 ],
 "bandcamp": ""
 },
@@ -7794,13 +10243,26 @@
 "bandcamp": ""
 },
 {
+"name": "Harlow",
+"slug": "harlow",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Harry Romero",
 "slug": "harry-romero",
 "type": "artist",
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "house",
 "labels": [],
 "bandcamp": ""
 },
@@ -7850,6 +10312,19 @@
 "location": "",
 "genre": "",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Havik",
+"slug": "havik",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
 "bandcamp": ""
 },
 {
@@ -8007,7 +10482,7 @@
 "name": "Helsloot",
 "slug": "helsloot",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "melodic house",
@@ -8053,6 +10528,44 @@
 "location": "",
 "genre": "",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Henriette Ramirez",
+"slug": "henriette-ramirez",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "hers",
+"slug": "hers",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"ROOMTM"
+],
+"bandcamp": ""
+},
+{
+"name": "Hertz",
+"slug": "hertz",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"Sway"
+],
 "bandcamp": ""
 },
 {
@@ -8176,6 +10689,41 @@
 "bandcamp": ""
 },
 {
+"name": "Honey & Badger",
+"slug": "honey-and-badger",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "HoneyLuv",
+"slug": "honeyluv",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Nothing Else Matters"
+],
+"bandcamp": ""
+},
+{
+"name": "Horse Meat Disco",
+"slug": "horse-meat-disco",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Hot Creations",
 "slug": "hot-creations",
 "type": "label",
@@ -8201,7 +10749,7 @@
 "name": "Hot Since 82",
 "slug": "hot-since-82",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "house",
@@ -8246,6 +10794,19 @@
 "genre": "trance · raw",
 "labels": [
 "NSDA"
+],
+"bandcamp": ""
+},
+{
+"name": "HTML",
+"slug": "html",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
 ],
 "bandcamp": ""
 },
@@ -8323,6 +10884,21 @@
 "bandcamp": "https://humanbydefault.bandcamp.com/"
 },
 {
+"name": "Human Safari",
+"slug": "human-safari",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"Mammboh Rhythms Records",
+"Mutual Rytm",
+"Glitch Trax"
+],
+"bandcamp": ""
+},
+{
 "name": "Hunter/Game",
 "slug": "hunter-game",
 "type": "artist",
@@ -8365,6 +10941,17 @@
 "bandcamp": ""
 },
 {
+"name": "Hypaton",
+"slug": "hypaton",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Hypercolour Records",
 "slug": "hypercolour-records",
 "type": "label",
@@ -8402,6 +10989,17 @@
 "bandcamp": ""
 },
 {
+"name": "i_o",
+"slug": "i-o",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "IAMT",
 "slug": "iamt",
 "type": "label",
@@ -8424,6 +11022,20 @@
 "bandcamp": ""
 },
 {
+"name": "Ian O'Donovan",
+"slug": "ian-o-donovan",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [
+"Bedrock Records",
+"Bedrock"
+],
+"bandcamp": ""
+},
+{
 "name": "Iboga Records",
 "slug": "iboga-records",
 "type": "label",
@@ -8442,6 +11054,17 @@
 "aliases": [],
 "location": "",
 "genre": "melodic house & techno",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Ida Engberg",
+"slug": "ida-engberg",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
 "labels": [],
 "bandcamp": ""
 },
@@ -8502,6 +11125,20 @@
 "bandcamp": ""
 },
 {
+"name": "Ilan Bluestone",
+"slug": "ilan-bluestone",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "progressive house",
+"labels": [
+"diviine",
+"Anjunabeats"
+],
+"bandcamp": ""
+},
+{
 "name": "Ilario Alicante",
 "slug": "ilario-alicante",
 "type": "artist",
@@ -8515,6 +11152,28 @@
 "bandcamp": ""
 },
 {
+"name": "Ilija Djokovic",
+"slug": "ilija-djokovic",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Illegal Alien LTD",
+"slug": "illegal-alien-ltd",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Illegal Alien Records",
 "slug": "illegal-alien-records",
 "type": "label",
@@ -8522,6 +11181,17 @@
 "aliases": [],
 "location": "",
 "genre": "techno · raw",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Illegal Music",
+"slug": "illegal-music",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
 "labels": [],
 "bandcamp": ""
 },
@@ -8614,16 +11284,40 @@
 "bandcamp": ""
 },
 {
+"name": "Infected Mushroom",
+"slug": "infected-mushroom",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Innellea",
 "slug": "innellea",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "indie dance",
 "labels": [
 "Experts Only",
 "belonging"
+],
+"bandcamp": ""
+},
+{
+"name": "Inner City",
+"slug": "inner-city",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Armada Music"
 ],
 "bandcamp": ""
 },
@@ -8671,7 +11365,7 @@
 "name": "Inox Traxx",
 "slug": "inox-traxx",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno · raw",
@@ -8709,7 +11403,7 @@
 "tier": "core",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "trance",
 "labels": [],
 "bandcamp": ""
 },
@@ -8753,6 +11447,21 @@
 "bandcamp": ""
 },
 {
+"name": "Introversion",
+"slug": "introversion",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Suara",
+"CROWD (DE)",
+"TRSN"
+],
+"bandcamp": ""
+},
+{
 "name": "Invexis",
 "slug": "invexis",
 "type": "artist",
@@ -8792,6 +11501,19 @@
 "bandcamp": ""
 },
 {
+"name": "J. Blofeld",
+"slug": "j-blofeld",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "J. Worra",
 "slug": "j-worra",
 "type": "artist",
@@ -8806,7 +11528,7 @@
 "name": "Jacidorex",
 "slug": "jacidorex",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno · raw",
@@ -8830,6 +11552,19 @@
 "KNTXT",
 "Terminal M",
 "VOLTA"
+],
+"bandcamp": ""
+},
+{
+"name": "Jacopo Susini",
+"slug": "jacopo-susini",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"JAM"
 ],
 "bandcamp": ""
 },
@@ -8889,7 +11624,7 @@
 "name": "James Hype",
 "slug": "james-hype",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "tech house",
@@ -9009,6 +11744,17 @@
 "bandcamp": ""
 },
 {
+"name": "Jason Cluff",
+"slug": "jason-cluff",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Jastice",
 "slug": "jastice",
 "type": "artist",
@@ -9020,15 +11766,63 @@
 "bandcamp": ""
 },
 {
+"name": "Jauz",
+"slug": "jauz",
+"type": "artist",
+"tier": "archive",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Jax Jones",
+"slug": "jax-jones",
+"type": "artist",
+"tier": "archive",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Jay de Lys",
+"slug": "jay-de-lys",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [
+"elrow Music"
+],
+"bandcamp": ""
+},
+{
 "name": "Jay Lumen",
 "slug": "jay-lumen",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno · peak time",
 "labels": [
 "Footwork"
+],
+"bandcamp": ""
+},
+{
+"name": "Jazzuelle",
+"slug": "jazzuelle",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [
+"Abracadabra Music"
 ],
 "bandcamp": ""
 },
@@ -9065,11 +11859,24 @@
 "name": "Jeff Mills",
 "slug": "jeff-mills",
 "type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Jelena",
+"slug": "jelena",
+"type": "artist",
 "tier": "followed",
 "aliases": [],
 "location": "",
 "genre": "",
-"labels": [],
+"labels": [
+"BCCO"
+],
 "bandcamp": ""
 },
 {
@@ -9113,6 +11920,19 @@
 "bandcamp": ""
 },
 {
+"name": "Jeroen Search",
+"slug": "jeroen-search",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Jerome Isma-Ae",
 "slug": "jerome-isma-ae",
 "type": "artist",
@@ -9136,7 +11956,7 @@
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "house",
 "labels": [],
 "bandcamp": ""
 },
@@ -9144,7 +11964,7 @@
 "name": "Jess Bays",
 "slug": "jess-bays",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "",
@@ -9178,6 +11998,45 @@
 "LE YORA",
 "Knee Deep In Sound",
 "Crib Records"
+],
+"bandcamp": ""
+},
+{
+"name": "Jiho",
+"slug": "jiho",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "Jimi Jules",
+"slug": "jimi-jules",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Innervisions"
+],
+"bandcamp": ""
+},
+{
+"name": "Jin-Su",
+"slug": "jin-su",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
 ],
 "bandcamp": ""
 },
@@ -9223,6 +12082,17 @@
 "Memoro",
 "Autektone Records"
 ],
+"bandcamp": ""
+},
+{
+"name": "Joel Corry",
+"slug": "joel-corry",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -9297,7 +12167,7 @@
 "name": "John O'Callaghan",
 "slug": "john-o-callaghan",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [
 "John O’Callaghan"
 ],
@@ -9326,8 +12196,35 @@
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "trance · main floor",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Jon10",
+"slug": "jon10",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"Molekül"
+],
+"bandcamp": ""
+},
+{
+"name": "Jonas Xenon",
+"slug": "jonas-xenon",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
 "bandcamp": ""
 },
 {
@@ -9351,6 +12248,17 @@
 "aliases": [],
 "location": "",
 "genre": "techno · peak time",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Jordan Suckley",
+"slug": "jordan-suckley",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
 "labels": [],
 "bandcamp": ""
 },
@@ -9404,9 +12312,9 @@
 "location": "",
 "genre": "techno · raw",
 "labels": [
+"Vault Records",
 "TRSN",
-"Molekül",
-"Vault Records (NL)"
+"Molekül"
 ],
 "bandcamp": ""
 },
@@ -9452,6 +12360,42 @@
 "bandcamp": ""
 },
 {
+"name": "JOYRYDE",
+"slug": "joyryde",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "JSPRV35",
+"slug": "jsprv35",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"Vault Records (NL)"
+],
+"bandcamp": ""
+},
+{
+"name": "Juanito",
+"slug": "juanito",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Julian Jeweil",
 "slug": "julian-jeweil",
 "type": "artist",
@@ -9475,6 +12419,41 @@
 "genre": "hard dance / hardcore / neo rave",
 "labels": [
 "TREGAMBE"
+],
+"bandcamp": ""
+},
+{
+"name": "Juliet Sikora",
+"slug": "juliet-sikora",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Junior Jack",
+"slug": "junior-jack",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "JUNKFILE",
+"slug": "junkfile",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
 ],
 "bandcamp": ""
 },
@@ -9518,6 +12497,19 @@
 "bandcamp": ""
 },
 {
+"name": "Justin Jay",
+"slug": "justin-jay",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"RAW."
+],
+"bandcamp": ""
+},
+{
 "name": "JustLuke",
 "slug": "justluke",
 "type": "artist",
@@ -9545,6 +12537,17 @@
 "LABURNUM",
 "BCCO"
 ],
+"bandcamp": ""
+},
+{
+"name": "Jéssica Gaspar",
+"slug": "jessica-gaspar",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -9600,6 +12603,20 @@
 "bandcamp": ""
 },
 {
+"name": "Kaltblume",
+"slug": "kaltblume",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"RAW.",
+"KYSH"
+],
+"bandcamp": ""
+},
+{
 "name": "Kaluki Musik",
 "slug": "kaluki-musik",
 "type": "label",
@@ -9608,6 +12625,21 @@
 "location": "",
 "genre": "tech house",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Kameliia",
+"slug": "kameliia",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"WSNWG",
+"Clergy",
+"Sublunar"
+],
 "bandcamp": ""
 },
 {
@@ -9650,21 +12682,58 @@
 "bandcamp": ""
 },
 {
+"name": "Karenz",
+"slug": "karenz",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Karney",
 "slug": "karney",
 "type": "artist",
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "trance · main floor",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "KAS:ST",
+"slug": "kas-st",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Kasablanca",
+"slug": "kasablanca",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Experts Only"
+],
 "bandcamp": ""
 },
 {
 "name": "Kasango",
 "slug": "kasango",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "afro house",
@@ -9803,6 +12872,17 @@
 "bandcamp": ""
 },
 {
+"name": "Ken Ishii",
+"slug": "ken-ishii",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Kendrick Lamar",
 "slug": "kendrick-lamar",
 "type": "artist",
@@ -9860,6 +12940,19 @@
 "bandcamp": ""
 },
 {
+"name": "Kevin Ferhati",
+"slug": "kevin-ferhati",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Kevin Knapp",
 "slug": "kevin-knapp",
 "type": "artist",
@@ -9888,6 +12981,30 @@
 "bandcamp": ""
 },
 {
+"name": "Kevin Saunderson",
+"slug": "kevin-saunderson",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Armada Music"
+],
+"bandcamp": ""
+},
+{
+"name": "Key4050",
+"slug": "key4050",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Khabiar",
 "slug": "khabiar",
 "type": "artist",
@@ -9899,6 +13016,19 @@
 "X erie",
 "BEK Audio",
 "Bitonal"
+],
+"bandcamp": ""
+},
+{
+"name": "Khas",
+"slug": "khas",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [
+"BCCO"
 ],
 "bandcamp": ""
 },
@@ -9919,6 +13049,17 @@
 "Capitol Records",
 "Disorder"
 ],
+"bandcamp": ""
+},
+{
+"name": "Kiki Solvej",
+"slug": "kiki-solvej",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -9953,6 +13094,17 @@
 "bandcamp": ""
 },
 {
+"name": "Kinnerman",
+"slug": "kinnerman",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Kintar",
 "slug": "kintar",
 "type": "artist",
@@ -9967,6 +13119,17 @@
 "bandcamp": ""
 },
 {
+"name": "Klangkuenstler",
+"slug": "klangkuenstler",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Klint",
 "slug": "klint",
 "type": "artist",
@@ -9978,6 +13141,19 @@
 "Mutual Rytm",
 "Illegal Alien LTD",
 "BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "KLP",
+"slug": "klp",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Insomniac Records"
 ],
 "bandcamp": ""
 },
@@ -10044,6 +13220,20 @@
 "bandcamp": ""
 },
 {
+"name": "Kolombo",
+"slug": "kolombo",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Otherwise Records",
+"Adesso Music"
+],
+"bandcamp": ""
+},
+{
 "name": "Kolter",
 "slug": "kolter",
 "type": "artist",
@@ -10105,6 +13295,19 @@
 "bandcamp": ""
 },
 {
+"name": "Konvex (FR)",
+"slug": "konvex-fr",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [
+"AZZUR"
+],
+"bandcamp": ""
+},
+{
 "name": "Korolova",
 "slug": "korolova",
 "type": "artist",
@@ -10135,6 +13338,19 @@
 "bandcamp": ""
 },
 {
+"name": "Kosaa",
+"slug": "kosaa",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "KREAM",
 "slug": "kream",
 "type": "artist",
@@ -10161,6 +13377,19 @@
 "labels": [
 "Maison Close",
 "RAW."
+],
+"bandcamp": ""
+},
+{
+"name": "KTK",
+"slug": "ktk",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
 ],
 "bandcamp": ""
 },
@@ -10211,6 +13440,20 @@
 "bandcamp": ""
 },
 {
+"name": "Kuuda",
+"slug": "kuuda",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "tech house",
+"labels": [
+"Knee Deep In Sound",
+"Nu Moda"
+],
+"bandcamp": ""
+},
+{
 "name": "Kx5",
 "slug": "kx5",
 "type": "artist",
@@ -10223,6 +13466,17 @@
 "PARADIGM BASS"
 ],
 "bandcamp": "https://kx5music.bandcamp.com/"
+},
+{
+"name": "Kyle Walker",
+"slug": "kyle-walker",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
 },
 {
 "name": "Kyle Watson",
@@ -10264,6 +13518,21 @@
 "genre": "techno · raw",
 "labels": [],
 "bandcamp": "https://kysh.bandcamp.com/"
+},
+{
+"name": "KYSH",
+"slug": "kysh",
+"type": "artist",
+"tier": "core",
+"aliases": [
+"KYSH Records"
+],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"KYSH"
+],
+"bandcamp": ""
 },
 {
 "name": "Kölsch",
@@ -10350,6 +13619,17 @@
 "bandcamp": ""
 },
 {
+"name": "Late Night Stories",
+"slug": "late-night-stories",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Late Replies",
 "slug": "late-replies",
 "type": "artist",
@@ -10375,6 +13655,17 @@
 "labels": [
 "Abracadabra Music"
 ],
+"bandcamp": ""
+},
+{
+"name": "Latmun",
+"slug": "latmun",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -10525,6 +13816,19 @@
 "bandcamp": ""
 },
 {
+"name": "Lehmann",
+"slug": "lehmann",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Len Faki",
 "slug": "len-faki",
 "type": "artist",
@@ -10575,6 +13879,19 @@
 "bandcamp": ""
 },
 {
+"name": "Letícia Fialho",
+"slug": "leticia-fialho",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [
+"Dawn Patrol Records"
+],
+"bandcamp": ""
+},
+{
 "name": "LevyM",
 "slug": "levym",
 "type": "artist",
@@ -10589,6 +13906,30 @@
 "Armada Music",
 "Ópalo Records"
 ],
+"bandcamp": ""
+},
+{
+"name": "Liam Wilson",
+"slug": "liam-wilson",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"doof"
+],
+"bandcamp": ""
+},
+{
+"name": "Like Mike",
+"slug": "like-mike",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -10612,7 +13953,7 @@
 "tier": "followed",
 "aliases": [],
 "location": "Dubai, UAE",
-"genre": "",
+"genre": "techno",
 "labels": [],
 "bandcamp": "https://lilianbilotta.bandcamp.com/"
 },
@@ -10620,7 +13961,7 @@
 "name": "Lilly Palmer",
 "slug": "lilly-palmer",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno · mainstage",
@@ -10772,6 +14113,17 @@
 "bandcamp": ""
 },
 {
+"name": "Locklead",
+"slug": "locklead",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Loco & Jam",
 "slug": "loco-and-jam",
 "type": "artist",
@@ -10796,6 +14148,30 @@
 "bandcamp": ""
 },
 {
+"name": "LOCO13",
+"slug": "loco13",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "hard dance / hardcore / neo rave",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Loofy",
+"slug": "loofy",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Nervous Records"
+],
+"bandcamp": ""
+},
+{
 "name": "Losless",
 "slug": "losless",
 "type": "artist",
@@ -10806,6 +14182,39 @@
 "labels": [
 "REALM Records"
 ],
+"bandcamp": ""
+},
+{
+"name": "LOUD",
+"slug": "loud",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Louie Vega",
+"slug": "louie-vega",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Love Regenerator",
+"slug": "love-regenerator",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -10845,6 +14254,17 @@
 "bandcamp": "https://lsdxoxo.bandcamp.com/"
 },
 {
+"name": "LSR/CITY",
+"slug": "lsr-city",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "LTF Records",
 "slug": "ltf-records",
 "type": "label",
@@ -10882,6 +14302,17 @@
 "bandcamp": ""
 },
 {
+"name": "LUCATI",
+"slug": "lucati",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Lucca Saettone",
 "slug": "lucca-saettone",
 "type": "artist",
@@ -10898,7 +14329,7 @@
 "name": "LUCH",
 "slug": "luch",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [
 "Luch"
 ],
@@ -10927,13 +14358,24 @@
 "bandcamp": ""
 },
 {
+"name": "Luedji Luna",
+"slug": "luedji-luna",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Luigi Rocca",
 "slug": "luigi-rocca",
 "type": "artist",
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "house",
 "labels": [],
 "bandcamp": ""
 },
@@ -10944,7 +14386,7 @@
 "tier": "followed",
 "aliases": [],
 "location": "Armenia, Colombia",
-"genre": "",
+"genre": "hard dance / hardcore / neo rave",
 "labels": [],
 "bandcamp": "https://luixspectrum.bandcamp.com/"
 },
@@ -10963,6 +14405,41 @@
 "bandcamp": "https://luizfribs.bandcamp.com/"
 },
 {
+"name": "LUKA",
+"slug": "luka",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "Lukas Firtzer",
+"slug": "lukas-firtzer",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Luke Bond",
+"slug": "luke-bond",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Luke Dean",
 "slug": "luke-dean",
 "type": "artist",
@@ -10974,6 +14451,19 @@
 "clubdance",
 "Insomniac Records",
 "DX3N"
+],
+"bandcamp": ""
+},
+{
+"name": "Lunarplatz",
+"slug": "lunarplatz",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO"
 ],
 "bandcamp": ""
 },
@@ -11005,7 +14495,7 @@
 "name": "Luuk Van Dijk",
 "slug": "luuk-van-dijk",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "deep house",
@@ -11055,7 +14545,7 @@
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "trance",
 "labels": [],
 "bandcamp": ""
 },
@@ -11100,6 +14590,21 @@
 "bandcamp": ""
 },
 {
+"name": "Maccari",
+"slug": "maccari",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"Planet Rhythm",
+"Mammboh Rhythms Records"
+],
+"bandcamp": ""
+},
+{
 "name": "Maceo Plex",
 "slug": "maceo-plex",
 "type": "artist",
@@ -11125,7 +14630,7 @@
 "name": "Maddix",
 "slug": "maddix",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "mainstage",
@@ -11187,6 +14692,19 @@
 "bandcamp": ""
 },
 {
+"name": "Magoo",
+"slug": "magoo",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Mahmut Orhan",
 "slug": "mahmut-orhan",
 "type": "artist",
@@ -11227,6 +14745,17 @@
 "bandcamp": ""
 },
 {
+"name": "Major Lazer",
+"slug": "major-lazer",
+"type": "artist",
+"tier": "archive",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Make The Girls Dance",
 "slug": "make-the-girls-dance",
 "type": "label",
@@ -11234,6 +14763,28 @@
 "aliases": [],
 "location": "",
 "genre": "afro house",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Make The Girls Dance Records",
+"slug": "make-the-girls-dance-records",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Malaa",
+"slug": "malaa",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
 "labels": [],
 "bandcamp": ""
 },
@@ -11250,6 +14801,17 @@
 "Keinemusik",
 "Stryv"
 ],
+"bandcamp": ""
+},
+{
+"name": "Malandra Jr.",
+"slug": "malandra-jr",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -11275,6 +14837,19 @@
 "ABRACADABRA Music",
 "Watergate Records",
 "Hurry Up Slowly"
+],
+"bandcamp": ""
+},
+{
+"name": "Maloog",
+"slug": "maloog",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
 ],
 "bandcamp": ""
 },
@@ -11330,10 +14905,23 @@
 "bandcamp": ""
 },
 {
+"name": "Manda Moor",
+"slug": "manda-moor",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Mood Child"
+],
+"bandcamp": ""
+},
+{
 "name": "Mandragora",
 "slug": "mandragora",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "psy-trance",
@@ -11355,6 +14943,46 @@
 "labels": [
 "MoBlack Records",
 "Foliage Records"
+],
+"bandcamp": ""
+},
+{
+"name": "Manqo",
+"slug": "manqo",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Magnifik Music",
+"VOD"
+],
+"bandcamp": ""
+},
+{
+"name": "Manrick Stapez",
+"slug": "manrick-stapez",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "Manuel De La Mare",
+"slug": "manuel-de-la-mare",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"303LVRS"
 ],
 "bandcamp": ""
 },
@@ -11387,6 +15015,19 @@
 "bandcamp": ""
 },
 {
+"name": "Marc Möller",
+"slug": "marc-moller",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Marc van Linden",
 "slug": "marc-van-linden",
 "type": "artist",
@@ -11413,6 +15054,19 @@
 "bandcamp": ""
 },
 {
+"name": "Marcelo Demarco",
+"slug": "marcelo-demarco",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Marck D",
 "slug": "marck-d",
 "type": "artist",
@@ -11423,6 +15077,19 @@
 "labels": [
 "The Acid Mind Recordings",
 "RAW Room Recordings"
+],
+"bandcamp": ""
+},
+{
+"name": "Marco Bailey",
+"slug": "marco-bailey",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"Backspin Records"
 ],
 "bandcamp": ""
 },
@@ -11443,7 +15110,7 @@
 "name": "Marco Faraone",
 "slug": "marco-faraone",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno · peak time",
@@ -11465,6 +15132,41 @@
 "labels": [
 "Toolroom"
 ],
+"bandcamp": ""
+},
+{
+"name": "Marcus Santoro",
+"slug": "marcus-santoro",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Marhu",
+"slug": "marhu",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "psy-trance",
+"labels": [
+"ARTCORE RECORDS"
+],
+"bandcamp": ""
+},
+{
+"name": "Maria Minerva",
+"slug": "maria-minerva",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -11503,10 +15205,24 @@
 "bandcamp": ""
 },
 {
+"name": "Maris Shilton",
+"slug": "maris-shilton",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO",
+"RAW."
+],
+"bandcamp": ""
+},
+{
 "name": "Mark Broom",
 "slug": "mark-broom",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno · raw",
@@ -11521,7 +15237,7 @@
 "name": "Mark Knight",
 "slug": "mark-knight",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "tech house",
@@ -11535,7 +15251,7 @@
 "name": "Mark Reeve",
 "slug": "mark-reeve",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno · peak time",
@@ -11549,12 +15265,25 @@
 "name": "Mark Sherry",
 "slug": "mark-sherry",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "trance · main floor",
 "labels": [
 "Outburst Records"
+],
+"bandcamp": ""
+},
+{
+"name": "Mark Sixma",
+"slug": "mark-sixma",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [
+"Dreamstate"
 ],
 "bandcamp": ""
 },
@@ -11565,7 +15294,7 @@
 "tier": "followed",
 "aliases": [],
 "location": "Miami, Florida",
-"genre": "",
+"genre": "trance",
 "labels": [],
 "bandcamp": "https://markusschulz.bandcamp.com/"
 },
@@ -11588,7 +15317,7 @@
 "name": "Marlon Hoffstadt",
 "slug": "marlon-hoffstadt",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "trance · raw",
@@ -11596,6 +15325,19 @@
 "Capitol Underground",
 "Method 808",
 "Capitol Records"
+],
+"bandcamp": ""
+},
+{
+"name": "Marshall Jefferson",
+"slug": "marshall-jefferson",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [
+"Helix Records"
 ],
 "bandcamp": ""
 },
@@ -11632,7 +15374,7 @@
 "name": "Martin Ikin",
 "slug": "martin-ikin",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "tech house",
@@ -11653,6 +15395,17 @@
 "labels": [
 "BMG Rights Mgmt France SARL"
 ],
+"bandcamp": ""
+},
+{
+"name": "Mason Collective",
+"slug": "mason-collective",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -11681,6 +15434,20 @@
 "bandcamp": ""
 },
 {
+"name": "Massuma",
+"slug": "massuma",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [
+"VOD",
+"Places & Spaces"
+],
+"bandcamp": ""
+},
+{
 "name": "Matador",
 "slug": "matador",
 "type": "artist",
@@ -11697,7 +15464,7 @@
 "name": "Mathame",
 "slug": "mathame",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "melodic techno",
@@ -11766,6 +15533,19 @@
 "bandcamp": ""
 },
 {
+"name": "Matthias Geerts",
+"slug": "matthias-geerts",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Mattia Saviolo",
 "slug": "mattia-saviolo",
 "type": "artist",
@@ -11822,10 +15602,25 @@
 "bandcamp": "https://mau5trap.bandcamp.com/"
 },
 {
+"name": "MAURER",
+"slug": "maurer",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"TRSN",
+"Molekül",
+"RAW."
+],
+"bandcamp": ""
+},
+{
 "name": "Mauro Picotto",
 "slug": "mauro-picotto",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "Italy",
 "genre": "melodic house & techno",
@@ -11939,6 +15734,19 @@
 "bandcamp": ""
 },
 {
+"name": "Mäuretti",
+"slug": "mauretti",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "MCR-T",
 "slug": "mcr-t",
 "type": "artist",
@@ -11958,7 +15766,7 @@
 "name": "Meduza",
 "slug": "meduza",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "afro house",
@@ -11981,6 +15789,19 @@
 "Cacao Records",
 "AZZUR",
 "Madorasindahouse Records"
+],
+"bandcamp": ""
+},
+{
+"name": "Melé",
+"slug": "mele",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Club Bad"
 ],
 "bandcamp": ""
 },
@@ -12037,6 +15858,19 @@
 "bandcamp": ""
 },
 {
+"name": "Miane",
+"slug": "miane",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · peak time",
+"labels": [
+"Arcane Music"
+],
+"bandcamp": ""
+},
+{
 "name": "Michael Bibi",
 "slug": "michael-bibi",
 "type": "artist",
@@ -12065,6 +15899,17 @@
 {
 "name": "Michael Mayer",
 "slug": "michael-mayer",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Mihalis Safras",
+"slug": "mihalis-safras",
 "type": "artist",
 "tier": "followed",
 "aliases": [],
@@ -12112,6 +15957,19 @@
 "polyamor",
 "TELETECH",
 "Warner Music Central Europe"
+],
+"bandcamp": ""
+},
+{
+"name": "MIKE DEAN",
+"slug": "mike-dean",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"EMPIRE"
 ],
 "bandcamp": ""
 },
@@ -12193,7 +16051,7 @@
 "name": "Milo Spykers",
 "slug": "milo-spykers",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "Belgium",
 "genre": "trance · hard trance | euro dance",
@@ -12204,6 +16062,17 @@
 "bandcamp": ""
 },
 {
+"name": "Miluhska",
+"slug": "miluhska",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Mind Against",
 "slug": "mind-against",
 "type": "artist",
@@ -12211,6 +16080,30 @@
 "aliases": [],
 "location": "",
 "genre": "melodic house",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "MINNIEMEN",
+"slug": "minniemen",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"Vault Records (NL)"
+],
+"bandcamp": ""
+},
+{
+"name": "Mirko Di Florio",
+"slug": "mirko-di-florio",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
 "labels": [],
 "bandcamp": ""
 },
@@ -12228,6 +16121,47 @@
 "Disorder",
 "Hot Meal Records",
 "polyamor"
+],
+"bandcamp": ""
+},
+{
+"name": "Misha",
+"slug": "misha",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [
+"Magnifik Music",
+"Madorasindahouse Records"
+],
+"bandcamp": ""
+},
+{
+"name": "Mislaw",
+"slug": "mislaw",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"KYSH"
+],
+"bandcamp": ""
+},
+{
+"name": "Miss Monique",
+"slug": "miss-monique",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Siona Records"
 ],
 "bandcamp": ""
 },
@@ -12334,6 +16268,31 @@
 "bandcamp": "https://mochakk.bandcamp.com/"
 },
 {
+"name": "Moderat",
+"slug": "moderat",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Modeā",
+"slug": "modea",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [
+"HILOMATIK",
+"STORIES"
+],
+"bandcamp": ""
+},
+{
 "name": "Modular States",
 "slug": "modular-states",
 "type": "label",
@@ -12341,6 +16300,17 @@
 "aliases": [],
 "location": "",
 "genre": "techno · peak time",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Modus",
+"slug": "modus",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
 "labels": [],
 "bandcamp": ""
 },
@@ -12353,6 +16323,19 @@
 "location": "",
 "genre": "",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Mod​ē​m",
+"slug": "mod-e-m",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO"
+],
 "bandcamp": ""
 },
 {
@@ -12397,6 +16380,20 @@
 "bandcamp": ""
 },
 {
+"name": "Molly Lollen",
+"slug": "molly-lollen",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"Maison Close"
+],
+"bandcamp": ""
+},
+{
 "name": "Monika Kruse",
 "slug": "monika-kruse",
 "type": "artist",
@@ -12437,7 +16434,7 @@
 "name": "Monolink",
 "slug": "monolink",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "melodic house & techno",
@@ -12452,7 +16449,7 @@
 "name": "Mont Rouge",
 "slug": "mont-rouge",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "Geneva, Switzerland",
 "genre": "house",
@@ -12484,6 +16481,19 @@
 "location": "",
 "genre": "tech house",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Mood Child",
+"slug": "mood-child",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "tech house",
+"labels": [
+"Mood Child"
+],
 "bandcamp": ""
 },
 {
@@ -12531,13 +16541,35 @@
 "name": "Moreno Pezzolato",
 "slug": "moreno-pezzolato",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "tech house",
 "labels": [
 "Incorrect"
 ],
+"bandcamp": ""
+},
+{
+"name": "Morgan Cole",
+"slug": "morgan-cole",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Morten Granau",
+"slug": "morten-granau",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -12633,6 +16665,45 @@
 "bandcamp": ""
 },
 {
+"name": "Mozambo",
+"slug": "mozambo",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [
+"Cacao Records",
+"AZZUR",
+"Dawn Patrol Records"
+],
+"bandcamp": ""
+},
+{
+"name": "Mr. Flick",
+"slug": "mr-flick",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [
+"Red Eclipse Recordings"
+],
+"bandcamp": ""
+},
+{
+"name": "Mr.Diamond",
+"slug": "mr-diamond",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Mrak",
 "slug": "mrak",
 "type": "artist",
@@ -12643,6 +16714,17 @@
 "labels": [
 "Afterlife Records"
 ],
+"bandcamp": ""
+},
+{
+"name": "MRPHLNDR",
+"slug": "mrphlndr",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -12724,6 +16806,19 @@
 "bandcamp": ""
 },
 {
+"name": "Mx Cartier",
+"slug": "mx-cartier",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Higher Ground"
+],
+"bandcamp": ""
+},
+{
 "name": "Mython",
 "slug": "mython",
 "type": "artist",
@@ -12732,9 +16827,9 @@
 "location": "",
 "genre": "techno · raw",
 "labels": [
+"Vault Records",
 "BCCO",
-"Vault Records (NL)",
-"TRSN"
+"Vault Records (NL)"
 ],
 "bandcamp": ""
 },
@@ -12742,7 +16837,7 @@
 "name": "MZA",
 "slug": "mza",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "trance · raw",
@@ -12750,6 +16845,19 @@
 "Maison Close",
 "BCCO",
 "Molekül"
+],
+"bandcamp": ""
+},
+{
+"name": "MZR",
+"slug": "mzr",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
 ],
 "bandcamp": ""
 },
@@ -12802,6 +16910,17 @@
 "bandcamp": ""
 },
 {
+"name": "Nasser Baker",
+"slug": "nasser-baker",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Nassh",
 "slug": "nassh",
 "type": "artist",
@@ -12817,6 +16936,20 @@
 "bandcamp": ""
 },
 {
+"name": "Nathan Alexander",
+"slug": "nathan-alexander",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"TRSN"
+],
+"bandcamp": ""
+},
+{
 "name": "Natura Viva",
 "slug": "natura-viva",
 "type": "label",
@@ -12824,6 +16957,17 @@
 "aliases": [],
 "location": "",
 "genre": "techno · peak time",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Naturalize",
+"slug": "naturalize",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
 "labels": [],
 "bandcamp": ""
 },
@@ -13037,7 +17181,7 @@
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "hard dance / hardcore / neo rave",
 "labels": [],
 "bandcamp": ""
 },
@@ -13045,18 +17189,44 @@
 "name": "NightFunk",
 "slug": "nightfunk",
 "type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Nikart",
+"slug": "nikart",
+"type": "artist",
 "tier": "followed",
 "aliases": [],
 "location": "",
 "genre": "",
-"labels": [],
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "Nikos Diamantopoulos",
+"slug": "nikos-diamantopoulos",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [
+"Purple Music"
+],
 "bandcamp": ""
 },
 {
 "name": "Nina Kraviz",
 "slug": "nina-kraviz",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [
 "nina kraviz"
 ],
@@ -13086,6 +17256,17 @@
 "aliases": [],
 "location": "Milan, Italy",
 "genre": "techno · peak time",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "NINL",
+"slug": "ninl",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
 "labels": [],
 "bandcamp": ""
 },
@@ -13129,6 +17310,47 @@
 "bandcamp": "https://nomercymusic.bandcamp.com/"
 },
 {
+"name": "No Valentia",
+"slug": "no-valentia",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"RAW.",
+"Molekül",
+"KYSH"
+],
+"bandcamp": ""
+},
+{
+"name": "Noah Tauber",
+"slug": "noah-tauber",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"Vault Records",
+"Vault Records (NL)"
+],
+"bandcamp": ""
+},
+{
+"name": "Nocow",
+"slug": "nocow",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Noir",
 "slug": "noir",
 "type": "artist",
@@ -13158,7 +17380,7 @@
 "name": "Noizu",
 "slug": "noizu",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "tech house",
@@ -13199,6 +17421,17 @@
 "name": "North of Neptune",
 "slug": "north-of-neptune",
 "type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Nostrum",
+"slug": "nostrum",
+"type": "artist",
 "tier": "followed",
 "aliases": [],
 "location": "",
@@ -13442,6 +17675,33 @@
 "bandcamp": ""
 },
 {
+"name": "Offtrack",
+"slug": "offtrack",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO",
+"AKTIVV"
+],
+"bandcamp": ""
+},
+{
+"name": "ogtrues",
+"slug": "ogtrues",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "OGUZ",
 "slug": "oguz",
 "type": "artist",
@@ -13456,7 +17716,7 @@
 "name": "Oliver Heldens",
 "slug": "oliver-heldens",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "",
@@ -13506,6 +17766,17 @@
 "bandcamp": ""
 },
 {
+"name": "Omnia",
+"slug": "omnia",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "OMNOM",
 "slug": "omnom",
 "type": "artist",
@@ -13516,6 +17787,19 @@
 "labels": [
 "Insomniac Records",
 "Experts Only"
+],
+"bandcamp": ""
+},
+{
+"name": "OMRI.",
+"slug": "omri",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Hot Creations"
 ],
 "bandcamp": ""
 },
@@ -13636,10 +17920,10 @@
 "name": "OTTAGON",
 "slug": "ottagon",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "trance",
 "labels": [],
 "bandcamp": ""
 },
@@ -13652,6 +17936,19 @@
 "location": "",
 "genre": "trance · main floor",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "OUTFLIGHT",
+"slug": "outflight",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
 "bandcamp": ""
 },
 {
@@ -13676,6 +17973,17 @@
 "aliases": [],
 "location": "Berlin, Germany",
 "genre": "europop",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Pablo Caballero",
+"slug": "pablo-caballero",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
 "labels": [],
 "bandcamp": ""
 },
@@ -13740,6 +18048,20 @@
 "labels": [
 "HILOMATIK",
 "KISM Recordings"
+],
+"bandcamp": ""
+},
+{
+"name": "Pakard",
+"slug": "pakard",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"Maison Close Records"
 ],
 "bandcamp": ""
 },
@@ -13909,6 +18231,17 @@
 "bandcamp": ""
 },
 {
+"name": "Paul van Dyk",
+"slug": "paul-van-dyk",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Pawlowski",
 "slug": "pawlowski",
 "type": "artist",
@@ -13924,10 +18257,21 @@
 "bandcamp": "https://pawlowskidj.bandcamp.com/"
 },
 {
+"name": "Pawlowski",
+"slug": "pawlowski",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "PAWSA",
 "slug": "pawsa",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "house",
@@ -14010,6 +18354,32 @@
 "RAW.",
 "Live From Earth",
 "Zeitgeist"
+],
+"bandcamp": ""
+},
+{
+"name": "Peggy Gou",
+"slug": "peggy-gou",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Peppe Amore",
+"slug": "peppe-amore",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO",
+"Planet Rhythm",
+"NSDA"
 ],
 "bandcamp": ""
 },
@@ -14098,8 +18468,21 @@
 "tier": "core",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "trance",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "PHAZER",
+"slug": "phazer",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
 "bandcamp": ""
 },
 {
@@ -14132,6 +18515,35 @@
 "bandcamp": ""
 },
 {
+"name": "Piem",
+"slug": "piem",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Jackies Music Records",
+"Knee Deep In Sound"
+],
+"bandcamp": ""
+},
+{
+"name": "Pierce",
+"slug": "pierce",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"KYSH",
+"Clergy",
+"H-Productions"
+],
+"bandcamp": ""
+},
+{
 "name": "Piero Pirupa",
 "slug": "piero-pirupa",
 "type": "artist",
@@ -14150,7 +18562,7 @@
 "name": "Pig&Dan",
 "slug": "pig-and-dan",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "melodic house & techno",
@@ -14171,6 +18583,19 @@
 "labels": [
 "ABODE Records",
 "MOXY MUZIK"
+],
+"bandcamp": ""
+},
+{
+"name": "Pitch",
+"slug": "pitch",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Subculture"
 ],
 "bandcamp": ""
 },
@@ -14269,6 +18694,32 @@
 "bandcamp": ""
 },
 {
+"name": "Pleasurekraft",
+"slug": "pleasurekraft",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Kraftek"
+],
+"bandcamp": ""
+},
+{
+"name": "Plumb",
+"slug": "plumb",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [
+"Subculture"
+],
+"bandcamp": ""
+},
+{
 "name": "Polyamor Berlin",
 "slug": "polyamor-berlin",
 "type": "label",
@@ -14301,13 +18752,27 @@
 "name": "Popof",
 "slug": "popof",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "France",
 "genre": "peak time",
 "labels": [
 "TAKEOFF",
 "Trick"
+],
+"bandcamp": ""
+},
+{
+"name": "Poppy Baskcomb",
+"slug": "poppy-baskcomb",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Musical Freedom",
+"SOLOTOKO"
 ],
 "bandcamp": ""
 },
@@ -14350,6 +18815,19 @@
 "bandcamp": ""
 },
 {
+"name": "Pres",
+"slug": "pres",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Presi On",
 "slug": "presi-on",
 "type": "artist",
@@ -14361,6 +18839,19 @@
 "Sudam Recordings",
 "Terms & Conditions",
 "Klub Record"
+],
+"bandcamp": ""
+},
+{
+"name": "Preston Harris",
+"slug": "preston-harris",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro melodic",
+"labels": [
+"Make The Girls Dance Records"
 ],
 "bandcamp": ""
 },
@@ -14388,6 +18879,17 @@
 "Tronic",
 "CLR"
 ],
+"bandcamp": ""
+},
+{
+"name": "Prok & Fitch",
+"slug": "prok-and-fitch",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -14441,10 +18943,24 @@
 "bandcamp": ""
 },
 {
+"name": "PS11",
+"slug": "ps11",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"Evilgroove Records"
+],
+"bandcamp": ""
+},
+{
 "name": "Purple Disco Machine",
 "slug": "purple-disco-machine",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "melodic house",
@@ -14465,6 +18981,32 @@
 "bandcamp": ""
 },
 {
+"name": "R417",
+"slug": "r417",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "RADAR",
+"slug": "radar",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Radeckt",
 "slug": "radeckt",
 "type": "artist",
@@ -14475,6 +19017,19 @@
 "labels": [
 "Places & Spaces",
 "Ultra"
+],
+"bandcamp": ""
+},
+{
+"name": "Rafa Barrios",
+"slug": "rafa-barrios",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Mood Child"
 ],
 "bandcamp": ""
 },
@@ -14534,7 +19089,7 @@
 "name": "Ramiro Lopez",
 "slug": "ramiro-lopez",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno · peak time",
@@ -14615,12 +19170,27 @@
 "name": "Rank 1",
 "slug": "rank-1",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "trance",
 "labels": [
 "High Contrast Recordings (Be Yourself Music)"
+],
+"bandcamp": ""
+},
+{
+"name": "Rare Mamba",
+"slug": "rare-mamba",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"TRSN",
+"Molekül",
+"RAW."
 ],
 "bandcamp": ""
 },
@@ -14636,6 +19206,30 @@
 "bandcamp": ""
 },
 {
+"name": "Raul Young",
+"slug": "raul-young",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "Raumakustik",
+"slug": "raumakustik",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Rave Alert",
 "slug": "rave-alert",
 "type": "label",
@@ -14645,6 +19239,17 @@
 ],
 "location": "Belgium",
 "genre": "hard dance / hardcore / neo rave",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "RAW Room Recordings",
+"slug": "raw-room-recordings",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
 "labels": [],
 "bandcamp": ""
 },
@@ -14740,7 +19345,7 @@
 "name": "Rebuke",
 "slug": "rebuke",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "melodic techno",
@@ -14801,6 +19406,21 @@
 "bandcamp": ""
 },
 {
+"name": "Red Rooms",
+"slug": "red-rooms",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"OECUS",
+"Clergy",
+"Mutual Rytm"
+],
+"bandcamp": ""
+},
+{
 "name": "REDOLENT",
 "slug": "redolent",
 "type": "label",
@@ -14811,6 +19431,19 @@
 "location": "Madrid, Spain",
 "genre": "afro house",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Reform",
+"slug": "reform",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
 "bandcamp": ""
 },
 {
@@ -14921,6 +19554,17 @@
 "bandcamp": ""
 },
 {
+"name": "ReOrder",
+"slug": "reorder",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Repopulate Mars",
 "slug": "repopulate-mars",
 "type": "label",
@@ -14929,6 +19573,30 @@
 "location": "",
 "genre": "tech house",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Retrouve",
+"slug": "retrouve",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Return Of The Jaded",
+"slug": "return-of-the-jaded",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Experts Only"
+],
 "bandcamp": ""
 },
 {
@@ -15033,10 +19701,23 @@
 "bandcamp": ""
 },
 {
+"name": "Rigor",
+"slug": "rigor",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Rikhter",
 "slug": "rikhter",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "hard techno",
@@ -15135,6 +19816,17 @@
 "bandcamp": ""
 },
 {
+"name": "Roberto Surace",
+"slug": "roberto-surace",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Robin M",
 "slug": "robin-m",
 "type": "artist",
@@ -15150,6 +19842,17 @@
 "bandcamp": ""
 },
 {
+"name": "ROBPM",
+"slug": "robpm",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Roddy Lima",
 "slug": "roddy-lima",
 "type": "artist",
@@ -15161,6 +19864,34 @@
 "Deeperfect",
 "Truesoul",
 "Experts Only"
+],
+"bandcamp": ""
+},
+{
+"name": "Rodent",
+"slug": "rodent",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"ROOMTM"
+],
+"bandcamp": ""
+},
+{
+"name": "Rodriguez Jr.",
+"slug": "rodriguez-jr",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Disconnected",
+"Bedrock Records"
 ],
 "bandcamp": ""
 },
@@ -15191,6 +19922,21 @@
 "bandcamp": ""
 },
 {
+"name": "Roll Dann",
+"slug": "roll-dann",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"Mutual Rytm",
+"Clergy",
+"KYSH Records"
+],
+"bandcamp": ""
+},
+{
 "name": "Roman Kyn",
 "slug": "roman-kyn",
 "type": "artist",
@@ -15215,6 +19961,17 @@
 "bandcamp": ""
 },
 {
+"name": "Ronnie Spiteri",
+"slug": "ronnie-spiteri",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "ROOMTM",
 "slug": "roomtm",
 "type": "label",
@@ -15223,6 +19980,19 @@
 "location": "",
 "genre": "techno · raw",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Rorschack",
+"slug": "rorschack",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
 "bandcamp": ""
 },
 {
@@ -15280,6 +20050,19 @@
 "bandcamp": ""
 },
 {
+"name": "Rove Ranger",
+"slug": "rove-ranger",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Roy RosenfelD",
 "slug": "roy-rosenfeld",
 "type": "artist",
@@ -15308,6 +20091,17 @@
 "labels": [
 "Dog Triumph Profound Mysteries"
 ],
+"bandcamp": ""
+},
+{
+"name": "Ruben de Ronde",
+"slug": "ruben-de-ronde",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -15406,6 +20200,17 @@
 "bandcamp": ""
 },
 {
+"name": "Sailor & I",
+"slug": "sailor-and-i",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Salif Keita",
 "slug": "salif-keita",
 "type": "artist",
@@ -15443,6 +20248,19 @@
 "genre": "techno · peak time",
 "labels": [
 "JAM"
+],
+"bandcamp": ""
+},
+{
+"name": "Sam Wolfe",
+"slug": "sam-wolfe",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [
+"Experts Only"
 ],
 "bandcamp": ""
 },
@@ -15543,6 +20361,19 @@
 "bandcamp": ""
 },
 {
+"name": "Sante Sansone",
+"slug": "sante-sansone",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [
+"Bamboleo"
+],
+"bandcamp": ""
+},
+{
 "name": "Sapiens",
 "slug": "sapiens",
 "type": "label",
@@ -15554,10 +20385,21 @@
 "bandcamp": ""
 },
 {
+"name": "Sapiens Recordings",
+"slug": "sapiens-recordings",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Sara Landry",
 "slug": "sara-landry",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "Amsterdam, Netherlands",
 "genre": "hard techno",
@@ -15626,7 +20468,7 @@
 "name": "Sasson (FR)",
 "slug": "sasson-fr",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "afro house",
@@ -15659,6 +20501,33 @@
 "labels": [
 "BCCO",
 "ONES AND ZEROS"
+],
+"bandcamp": ""
+},
+{
+"name": "Scheermann",
+"slug": "scheermann",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"Mutual Rytm",
+"Figure"
+],
+"bandcamp": ""
+},
+{
+"name": "Schicktanz",
+"slug": "schicktanz",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
 ],
 "bandcamp": ""
 },
@@ -15725,6 +20594,20 @@
 "bandcamp": ""
 },
 {
+"name": "Script",
+"slug": "script",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO",
+"Insomniac Records"
+],
+"bandcamp": ""
+},
+{
 "name": "Sean Doron",
 "slug": "sean-doron",
 "type": "artist",
@@ -15751,6 +20634,20 @@
 "bandcamp": ""
 },
 {
+"name": "Sebjak",
+"slug": "sebjak",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Magnifik Music",
+"Abracadabra Music"
+],
+"bandcamp": ""
+},
+{
 "name": "Second State Audio",
 "slug": "second-state-audio",
 "type": "label",
@@ -15770,9 +20667,9 @@
 "location": "",
 "genre": "techno · raw",
 "labels": [
+"BCCO",
 "KYSH",
-"Molekül",
-"Maison Close Records"
+"Molekül"
 ],
 "bandcamp": ""
 },
@@ -15861,9 +20758,22 @@
 "location": "",
 "genre": "techno · raw",
 "labels": [
+"BCCO",
 "TRSN",
-"Mutual Rytm",
-"Renegade Methodz"
+"Mutual Rytm"
+],
+"bandcamp": ""
+},
+{
+"name": "Serge André",
+"slug": "serge-andre",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · peak time",
+"labels": [
+"Mammboh Rhythms Records"
 ],
 "bandcamp": ""
 },
@@ -15899,6 +20809,17 @@
 "bandcamp": ""
 },
 {
+"name": "SG Lewis",
+"slug": "sg-lewis",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Shamanic Tales",
 "slug": "shamanic-tales",
 "type": "label",
@@ -15907,6 +20828,19 @@
 "location": "",
 "genre": "psy-trance",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Shapov",
+"slug": "shapov",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [
+"Siamese"
+],
 "bandcamp": ""
 },
 {
@@ -15939,7 +20873,7 @@
 "name": "Shermanology",
 "slug": "shermanology",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "house",
@@ -15953,7 +20887,7 @@
 "name": "Shiba San",
 "slug": "shiba-san",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "",
@@ -16204,6 +21138,19 @@
 "bandcamp": ""
 },
 {
+"name": "Sinergy",
+"slug": "sinergy",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Sinistermind",
 "slug": "sinistermind",
 "type": "artist",
@@ -16283,8 +21230,21 @@
 "skorri"
 ],
 "location": "",
-"genre": "",
+"genre": "techno",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Skrillex",
+"slug": "skrillex",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Major Recordings/FFRR"
+],
 "bandcamp": ""
 },
 {
@@ -16310,6 +21270,32 @@
 "location": "Amsterdam, Netherlands",
 "genre": "trance · main floor",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "SloMo",
+"slug": "slomo",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "SLV",
+"slug": "slv",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"TRSN"
+],
 "bandcamp": ""
 },
 {
@@ -16389,10 +21375,10 @@
 "name": "Sneijder",
 "slug": "sneijder",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "trance · main floor",
 "labels": [],
 "bandcamp": ""
 },
@@ -16408,6 +21394,31 @@
 "bandcamp": ""
 },
 {
+"name": "sober rob",
+"slug": "sober-rob",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "SOFI TUKKER",
+"slug": "sofi-tukker",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"SOFI TUKKER LLC",
+"Ultra"
+],
+"bandcamp": ""
+},
+{
 "name": "Sofia Records",
 "slug": "sofia-records",
 "type": "label",
@@ -16419,6 +21430,35 @@
 "genre": "",
 "labels": [],
 "bandcamp": "https://sofiarec.bandcamp.com/"
+},
+{
+"name": "Sofiya Nzau",
+"slug": "sofiya-nzau",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [
+"TH3RD BRAIN",
+"Cr2 Records",
+"MoBlack Records"
+],
+"bandcamp": ""
+},
+{
+"name": "Sol Ortega",
+"slug": "sol-ortega",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Concepto Hipnotico",
+"RAW."
+],
+"bandcamp": ""
 },
 {
 "name": "Sola",
@@ -16564,6 +21604,30 @@
 "bandcamp": ""
 },
 {
+"name": "Sonny Fodera",
+"slug": "sonny-fodera",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"SOLOTOKO"
+],
+"bandcamp": ""
+},
+{
+"name": "Sons Of Charlie",
+"slug": "sons-of-charlie",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Sons Of Hidden",
 "slug": "sons-of-hidden",
 "type": "artist",
@@ -16576,6 +21640,17 @@
 "Planet X Recordings",
 "BCCO"
 ],
+"bandcamp": ""
+},
+{
+"name": "SOSA",
+"slug": "sosa",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "house",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -16593,6 +21668,17 @@
 "Eastenderz",
 "Atlantic Records UK"
 ],
+"bandcamp": ""
+},
+{
+"name": "Soul Shine",
+"slug": "soul-shine",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -16702,6 +21788,39 @@
 "bandcamp": ""
 },
 {
+"name": "Special M",
+"slug": "special-m",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Spectra Sonics",
+"slug": "spectra-sonics",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Spectro Senses",
+"slug": "spectro-senses",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Spectrum (NL)",
 "slug": "spectrum-nl",
 "type": "label",
@@ -16754,6 +21873,19 @@
 "bandcamp": ""
 },
 {
+"name": "SPFDJ",
+"slug": "spfdj",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · peak time",
+"labels": [
+"Intrepid Skin"
+],
+"bandcamp": ""
+},
+{
 "name": "Spin Twist Records",
 "slug": "spin-twist-records",
 "type": "label",
@@ -16798,6 +21930,20 @@
 "bandcamp": ""
 },
 {
+"name": "Stanz Amor",
+"slug": "stanz-amor",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"Backspin Records",
+"TRSN"
+],
+"bandcamp": ""
+},
+{
 "name": "Starving Yet Full",
 "slug": "starving-yet-full",
 "type": "artist",
@@ -16830,7 +21976,7 @@
 "name": "Stephan Bodzin",
 "slug": "stephan-bodzin",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno",
@@ -16852,6 +21998,17 @@
 "Watergate Records",
 "CONTROVERSIA"
 ],
+"bandcamp": ""
+},
+{
+"name": "Stereo Productions",
+"slug": "stereo-productions",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -17039,6 +22196,33 @@
 "bandcamp": ""
 },
 {
+"name": "SUMIA",
+"slug": "sumia",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO",
+"polyamor"
+],
+"bandcamp": ""
+},
+{
+"name": "Sunnery James & Ryan Marciano",
+"slug": "sunnery-james-and-ryan-marciano",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Armada Music"
+],
+"bandcamp": ""
+},
+{
 "name": "Super Flu",
 "slug": "super-flu",
 "type": "artist",
@@ -17050,6 +22234,30 @@
 "Nervous Records",
 "Magnifik Music",
 "Didschn"
+],
+"bandcamp": ""
+},
+{
+"name": "Super8 & Tab",
+"slug": "super8-and-tab",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Supermode",
+"slug": "supermode",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Axtone Records"
 ],
 "bandcamp": ""
 },
@@ -17076,10 +22284,21 @@
 "bandcamp": ""
 },
 {
+"name": "Sweat It Out",
+"slug": "sweat-it-out",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Swedish House Mafia",
 "slug": "swedish-house-mafia",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "afro house",
@@ -17119,7 +22338,7 @@
 "tier": "core",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "trance",
 "labels": [],
 "bandcamp": ""
 },
@@ -17147,6 +22366,17 @@
 "polyamor",
 "Gomboc Records"
 ],
+"bandcamp": ""
+},
+{
+"name": "T-78",
+"slug": "t-78",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -17203,7 +22433,7 @@
 "name": "Taiki Nulight",
 "slug": "taiki-nulight",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "",
@@ -17270,9 +22500,9 @@
 "location": "",
 "genre": "techno · raw",
 "labels": [
+"BCCO",
 "The Acid Mind Core",
-"The Acid Mind Recordings",
-"TECHNO BIBLIA"
+"The Acid Mind Recordings"
 ],
 "bandcamp": ""
 },
@@ -17285,6 +22515,7 @@
 "location": "",
 "genre": "melodic house",
 "labels": [
+"Keinemusik",
 "clubdance",
 "Genesis (Because)"
 ],
@@ -17335,8 +22566,32 @@
 "bandcamp": ""
 },
 {
+"name": "Tchami",
+"slug": "tchami",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"clubdance"
+],
+"bandcamp": ""
+},
+{
 "name": "Teamwrk Records",
 "slug": "teamwrk-records",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "TECHNO BIBLIA",
+"slug": "techno-biblia",
 "type": "label",
 "tier": "followed",
 "aliases": [],
@@ -17422,6 +22677,52 @@
 "White Label",
 "BMG Rights Management (UK) Limited"
 ],
+"bandcamp": ""
+},
+{
+"name": "Tempo Giusto",
+"slug": "tempo-giusto",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Tennan",
+"slug": "tennan",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Tenser",
+"slug": "tenser",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "Tensnake",
+"slug": "tensnake",
+"type": "artist",
+"tier": "archive",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -17544,7 +22845,7 @@
 "name": "The Martinez Brothers",
 "slug": "the-martinez-brothers",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "tech house",
@@ -17577,6 +22878,19 @@
 "Human By Default",
 "Madorasindahouse Records",
 "Magnifik Music"
+],
+"bandcamp": ""
+},
+{
+"name": "The Sixth Sense",
+"slug": "the-sixth-sense",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
 ],
 "bandcamp": ""
 },
@@ -17621,6 +22935,17 @@
 "bandcamp": ""
 },
 {
+"name": "THEMBA",
+"slug": "themba",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "THEMBA (SA)",
 "slug": "themba-sa",
 "type": "artist",
@@ -17656,8 +22981,20 @@
 "location": "",
 "genre": "house",
 "labels": [
+"Keinemusik",
 "Defected"
 ],
+"bandcamp": ""
+},
+{
+"name": "Thick As Thieves",
+"slug": "thick-as-thieves",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance · main floor",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -17669,6 +23006,32 @@
 "location": "",
 "genre": "",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Thomas Hessler",
+"slug": "thomas-hessler",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "Three Drives",
+"slug": "three-drives",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Armada Music"
+],
 "bandcamp": ""
 },
 {
@@ -17731,6 +23094,32 @@
 "bandcamp": ""
 },
 {
+"name": "Tiem",
+"slug": "tiem",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "Tiemoko Kone",
+"slug": "tiemoko-kone",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Tiesto",
 "slug": "tiesto",
 "type": "artist",
@@ -17785,6 +23174,19 @@
 "Catch & Release",
 "Ultra",
 "Simulate Recordings"
+],
+"bandcamp": ""
+},
+{
+"name": "Tim Baresko",
+"slug": "tim-baresko",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"And Dance"
 ],
 "bandcamp": ""
 },
@@ -17852,7 +23254,7 @@
 "name": "Tini Gessler",
 "slug": "tini-gessler",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "tech house",
@@ -17867,12 +23269,25 @@
 "name": "Tinlicker",
 "slug": "tinlicker",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "melodic house & techno",
 "labels": [
 "[PIAS] ÉLECTRONIQUE"
+],
+"bandcamp": ""
+},
+{
+"name": "Tino Machauer",
+"slug": "tino-machauer",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
 ],
 "bandcamp": ""
 },
@@ -17894,6 +23309,17 @@
 "bandcamp": ""
 },
 {
+"name": "Tipsy Dreamer",
+"slug": "tipsy-dreamer",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Tita Lau",
 "slug": "tita-lau",
 "type": "artist",
@@ -17904,6 +23330,32 @@
 "labels": [
 "STEREOHYPE",
 "Armada Music"
+],
+"bandcamp": ""
+},
+{
+"name": "TMPLE",
+"slug": "tmple",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"LE YORA"
+],
+"bandcamp": ""
+},
+{
+"name": "Tobiahs",
+"slug": "tobiahs",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Mushroom Group"
 ],
 "bandcamp": ""
 },
@@ -17952,7 +23404,7 @@
 "name": "Tom & Collins",
 "slug": "tom-and-collins",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "afro house",
@@ -17960,6 +23412,19 @@
 "Hurry Up Slowly",
 "Good Company",
 "New State Music"
+],
+"bandcamp": ""
+},
+{
+"name": "Tom Ernst",
+"slug": "tom-ernst",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
 ],
 "bandcamp": ""
 },
@@ -18005,6 +23470,17 @@
 "bandcamp": ""
 },
 {
+"name": "Tomo In der Mühlen",
+"slug": "tomo-in-der-muhlen",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Toni Alvarez",
 "slug": "toni-alvarez",
 "type": "artist",
@@ -18037,9 +23513,9 @@
 "location": "",
 "genre": "techno · raw",
 "labels": [
+"Vault Records",
 "Vault Records (NL)",
-"RAW.",
-"KYSH"
+"RAW."
 ],
 "bandcamp": ""
 },
@@ -18066,6 +23542,31 @@
 "bandcamp": ""
 },
 {
+"name": "Topic",
+"slug": "topic",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Virgin",
+"clubdance"
+],
+"bandcamp": ""
+},
+{
+"name": "Torren Foot",
+"slug": "torren-foot",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Tortuga",
 "slug": "tortuga",
 "type": "label",
@@ -18074,6 +23575,33 @@
 "location": "",
 "genre": "afro house",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Total",
+"slug": "total",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "Township Rebellion",
+"slug": "township-rebellion",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"HILOMATIK",
+"Truesoul"
+],
 "bandcamp": ""
 },
 {
@@ -18101,6 +23629,21 @@
 "Armada Music"
 ],
 "bandcamp": "https://trancewax.bandcamp.com/"
+},
+{
+"name": "Trancemaster Krause",
+"slug": "trancemaster-krause",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "hardgroove",
+"labels": [
+"polyamor",
+"Tipsy Dreamer",
+"doof"
+],
+"bandcamp": ""
 },
 {
 "name": "Transition",
@@ -18174,6 +23717,19 @@
 "location": "Berlin, Germany",
 "genre": "techno · raw",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Trey Mirror",
+"slug": "trey-mirror",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "electronica",
+"labels": [
+"Armada Electronic Elements"
+],
 "bandcamp": ""
 },
 {
@@ -18279,6 +23835,17 @@
 "bandcamp": ""
 },
 {
+"name": "Truncate",
+"slug": "truncate",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Trym",
 "slug": "trym",
 "type": "artist",
@@ -18295,7 +23862,7 @@
 "name": "Très Mortimer",
 "slug": "tres-mortimer",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [
 "Trés Mortimer"
 ],
@@ -18305,6 +23872,31 @@
 "Optics",
 "THRIVE MUSIC",
 "tszr"
+],
+"bandcamp": ""
+},
+{
+"name": "TSHA",
+"slug": "tsha",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Tsukuyomi",
+"slug": "tsukuyomi",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO",
+"KYSH"
 ],
 "bandcamp": ""
 },
@@ -18320,6 +23912,42 @@
 "bandcamp": ""
 },
 {
+"name": "Tuff London",
+"slug": "tuff-london",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "turan.",
+"slug": "turan",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"The Acid Mind Recordings"
+],
+"bandcamp": ""
+},
+{
+"name": "TURBO",
+"slug": "turbo",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Turbo Recordings",
 "slug": "turbo-recordings",
 "type": "label",
@@ -18327,6 +23955,56 @@
 "aliases": [],
 "location": "Montreal, Québec",
 "genre": "techno · peak time",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "TWENTY SIX",
+"slug": "twenty-six",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Insomniac Records"
+],
+"bandcamp": ""
+},
+{
+"name": "TWO / THREE",
+"slug": "two-three",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "u.r.trax",
+"slug": "u-r-trax",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [
+"Trip Recordings"
+],
+"bandcamp": ""
+},
+{
+"name": "Uamee",
+"slug": "uamee",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "hard dance / hardcore / neo rave",
 "labels": [],
 "bandcamp": ""
 },
@@ -18437,6 +24115,30 @@
 "bandcamp": ""
 },
 {
+"name": "Unfinished Portraits",
+"slug": "unfinished-portraits",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"NSDA"
+],
+"bandcamp": ""
+},
+{
+"name": "Union Three",
+"slug": "union-three",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "UNREALNUMBERS",
 "slug": "unrealnumbers",
 "type": "artist",
@@ -18488,6 +24190,19 @@
 "location": "",
 "genre": "tech house",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Urquiaga",
+"slug": "urquiaga",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
 "bandcamp": ""
 },
 {
@@ -18558,12 +24273,40 @@
 "bandcamp": ""
 },
 {
+"name": "Vanetty",
+"slug": "vanetty",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "afro house",
+"labels": [
+"Armada Music"
+],
+"bandcamp": ""
+},
+{
+"name": "VANYA VELIN",
+"slug": "vanya-velin",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"Molekül"
+],
+"bandcamp": ""
+},
+{
 "name": "Vault Records",
 "slug": "vault-records",
 "type": "label",
 "tier": "core",
 "aliases": [
-"Vault"
+"Vault",
+"Vault Records (NL)"
 ],
 "location": "Amsterdam, Netherlands",
 "genre": "techno · raw",
@@ -18571,14 +24314,33 @@
 "bandcamp": ""
 },
 {
-"name": "Vault Records (NL)",
-"slug": "vault-records-nl",
-"type": "label",
+"name": "Vault Records",
+"slug": "vault-records",
+"type": "artist",
 "tier": "core",
-"aliases": [],
+"aliases": [
+"Vault"
+],
 "location": "",
 "genre": "techno · raw",
-"labels": [],
+"labels": [
+"Vault Records"
+],
+"bandcamp": ""
+},
+{
+"name": "VEGAS",
+"slug": "vegas",
+"type": "artist",
+"tier": "core",
+"aliases": [
+"Vegas (Brazil)"
+],
+"location": "",
+"genre": "trance",
+"labels": [
+"CROSSOVER"
+],
 "bandcamp": ""
 },
 {
@@ -18638,6 +24400,7 @@
 "location": "",
 "genre": "techno · raw",
 "labels": [
+"BCCO",
 "SNAG"
 ],
 "bandcamp": ""
@@ -18666,6 +24429,21 @@
 "location": "London, UK",
 "genre": "psy-trance",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Vilchezz",
+"slug": "vilchezz",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"TRSN",
+"Molekül",
+"Vault Records (NL)"
+],
 "bandcamp": ""
 },
 {
@@ -18763,10 +24541,23 @@
 "bandcamp": ""
 },
 {
+"name": "Vitorino",
+"slug": "vitorino",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "Vladimir Dubyshkin",
 "slug": "vladimir-dubyshkin",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "dance / pop",
@@ -18802,6 +24593,20 @@
 "bandcamp": ""
 },
 {
+"name": "voicex",
+"slug": "voicex",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"boisha"
+],
+"bandcamp": ""
+},
+{
 "name": "Void",
 "slug": "void",
 "type": "artist",
@@ -18812,6 +24617,33 @@
 "labels": [
 "Get Physical Music",
 "Sola"
+],
+"bandcamp": ""
+},
+{
+"name": "Volkoder",
+"slug": "volkoder",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "tech house",
+"labels": [
+"Metamorfosi Records",
+"Vintage Culture"
+],
+"bandcamp": ""
+},
+{
+"name": "Volpe (ARG)",
+"slug": "volpe-arg",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"Mitsubasa"
 ],
 "bandcamp": ""
 },
@@ -18840,6 +24672,17 @@
 "Siamese",
 "When Stars Align"
 ],
+"bandcamp": ""
+},
+{
+"name": "Von Ekko",
+"slug": "von-ekko",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -18886,7 +24729,7 @@
 "tier": "followed",
 "aliases": [],
 "location": "",
-"genre": "",
+"genre": "techno",
 "labels": [],
 "bandcamp": ""
 },
@@ -18928,6 +24771,17 @@
 "bandcamp": ""
 },
 {
+"name": "W&W",
+"slug": "w-and-w",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Wad",
 "slug": "wad",
 "type": "artist",
@@ -18945,7 +24799,7 @@
 "name": "Wade",
 "slug": "wade",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "tech house",
@@ -18971,10 +24825,37 @@
 "bandcamp": ""
 },
 {
+"name": "Waio",
+"slug": "waio",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [
+"KNTXT",
+"Grotte"
+],
+"bandcamp": ""
+},
+{
+"name": "Wakyin",
+"slug": "wakyin",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Astralwerks"
+],
+"bandcamp": ""
+},
+{
 "name": "Walker & Royce",
 "slug": "walker-and-royce",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "tech house",
@@ -18997,10 +24878,21 @@
 "bandcamp": ""
 },
 {
+"name": "Wangan Club",
+"slug": "wangan-club",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Warnung",
 "slug": "warnung",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "trance · raw",
@@ -19031,6 +24923,17 @@
 "genre": "indie dance",
 "labels": [],
 "bandcamp": "https://watergaterecords.bandcamp.com/"
+},
+{
+"name": "Wax Motif",
+"slug": "wax-motif",
+"type": "artist",
+"tier": "archive",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
 },
 {
 "name": "We Are The Brave",
@@ -19075,13 +24978,28 @@
 "name": "Weska",
 "slug": "weska",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno · peak time",
 "labels": [
 "Drumcode",
 "1001 Recordings"
+],
+"bandcamp": ""
+},
+{
+"name": "West Code",
+"slug": "west-code",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"TRSN",
+"Molekül",
+"RAW."
 ],
 "bandcamp": ""
 },
@@ -19101,6 +25019,19 @@
 "bandcamp": ""
 },
 {
+"name": "WESTFALL",
+"slug": "westfall",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
 "name": "wev",
 "slug": "wev",
 "type": "artist",
@@ -19109,6 +25040,19 @@
 "location": "",
 "genre": "",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Wheats",
+"slug": "wheats",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"Solid Grooves Records"
+],
 "bandcamp": ""
 },
 {
@@ -19130,6 +25074,17 @@
 "aliases": [],
 "location": "",
 "genre": "tech house",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "WHITENO1SE",
+"slug": "whiteno1se",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
 "labels": [],
 "bandcamp": ""
 },
@@ -19175,6 +25130,19 @@
 "bandcamp": ""
 },
 {
+"name": "Wigbert",
+"slug": "wigbert",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"DCLTD"
+],
+"bandcamp": ""
+},
+{
 "name": "Will Atkinson",
 "slug": "will-atkinson",
 "type": "artist",
@@ -19199,10 +25167,23 @@
 "bandcamp": ""
 },
 {
+"name": "Will Rees",
+"slug": "will-rees",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [
+"Outburst Records"
+],
+"bandcamp": ""
+},
+{
 "name": "Will Sparks",
 "slug": "will-sparks",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "hard techno",
@@ -19239,6 +25220,17 @@
 "bandcamp": ""
 },
 {
+"name": "Woo York",
+"slug": "woo-york",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "WRONG.",
 "slug": "wrong",
 "type": "label",
@@ -19271,6 +25263,19 @@
 "location": "",
 "genre": "melodic house",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "X CLUB.",
+"slug": "x-club",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"RAW."
+],
 "bandcamp": ""
 },
 {
@@ -19343,10 +25348,21 @@
 "bandcamp": ""
 },
 {
+"name": "Yaeji",
+"slug": "yaeji",
+"type": "artist",
+"tier": "core",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Yanamaste",
 "slug": "yanamaste",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno · raw",
@@ -19354,6 +25370,19 @@
 "KYSH",
 "The Third Room",
 "Mutual Rytm"
+],
+"bandcamp": ""
+},
+{
+"name": "Yannick Labbé & Dominik Marz",
+"slug": "yannick-labbe-and-dominik-marz",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "indie dance",
+"labels": [
+"VOD"
 ],
 "bandcamp": ""
 },
@@ -19369,6 +25398,20 @@
 "bandcamp": ""
 },
 {
+"name": "Yasmin Regisford",
+"slug": "yasmin-regisford",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [
+"BCCO",
+"RAW."
+],
+"bandcamp": ""
+},
+{
 "name": "Yazmin",
 "slug": "yazmin",
 "type": "artist",
@@ -19379,6 +25422,30 @@
 "labels": [
 "Glitch Trax",
 "RAW."
+],
+"bandcamp": ""
+},
+{
+"name": "Yeiks",
+"slug": "yeiks",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "Yesca",
+"slug": "yesca",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"Suara"
 ],
 "bandcamp": ""
 },
@@ -19422,6 +25489,30 @@
 "ICONYC",
 "Kiosk ID"
 ],
+"bandcamp": ""
+},
+{
+"name": "Young Nazareth",
+"slug": "young-nazareth",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO"
+],
+"bandcamp": ""
+},
+{
+"name": "Yousef",
+"slug": "yousef",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -19522,12 +25613,27 @@
 "name": "ZHU",
 "slug": "zhu",
 "type": "artist",
-"tier": "followed",
+"tier": "core",
 "aliases": [],
 "location": "",
 "genre": "techno · mainstage",
 "labels": [
 "Broke"
+],
+"bandcamp": ""
+},
+{
+"name": "Zisko",
+"slug": "zisko",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "techno · raw",
+"labels": [
+"BCCO",
+"Mammboh Rhythms Records",
+"Clergy"
 ],
 "bandcamp": ""
 },
@@ -19572,6 +25678,17 @@
 "bandcamp": ""
 },
 {
+"name": "Ópalo Records",
+"slug": "opalo-records",
+"type": "label",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "",
+"labels": [],
+"bandcamp": ""
+},
+{
 "name": "Ø [Phase]",
 "slug": "o-phase",
 "type": "artist",
@@ -19593,6 +25710,19 @@
 "location": "",
 "genre": "",
 "labels": [],
+"bandcamp": ""
+},
+{
+"name": "Ørjan Nilsen",
+"slug": "orjan-nilsen",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "",
+"genre": "trance",
+"labels": [
+"Dreamstate"
+],
 "bandcamp": ""
 },
 {

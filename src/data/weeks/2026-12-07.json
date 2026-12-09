@@ -1,7 +1,7 @@
 {
  "from": "2026-12-07",
  "to": "2026-12-13",
- "listings_read": 118,
+ "listings_read": 112,
  "events": [
   {
    "date": "2026-12-10",
@@ -55,6 +55,11 @@
      "type": "artist"
     },
     {
+     "name": "Marco Faraone",
+     "slug": "marco-faraone",
+     "type": "artist"
+    },
+    {
      "name": "Drumcode",
      "slug": "drumcode",
      "type": "label"
@@ -62,11 +67,6 @@
     {
      "name": "DREYA V",
      "slug": "dreya-v",
-     "type": "artist"
-    },
-    {
-     "name": "Marco Faraone",
-     "slug": "marco-faraone",
      "type": "artist"
     }
    ],
@@ -80,6 +80,11 @@
      "type": "artist"
     },
     {
+     "name": "Marco Faraone",
+     "slug": "marco-faraone",
+     "type": "artist"
+    },
+    {
      "name": "Drumcode",
      "slug": "drumcode",
      "type": "label"
@@ -89,11 +94,6 @@
      "slug": "dreya-v",
      "type": "artist",
      "as": "Dreya V"
-    },
-    {
-     "name": "Marco Faraone",
-     "slug": "marco-faraone",
-     "type": "artist"
     }
    ],
    "promoters": [
@@ -135,6 +135,76 @@
   },
   {
    "date": "2026-12-11",
+   "time": "9pm-2am",
+   "title": "Dillon Nathaniel",
+   "venue": "Community Lounge",
+   "city": "Costa Mesa",
+   "tags": "house",
+   "price": "$11-23 | 21+",
+   "orgs": "Loco Disco",
+   "url": "https://shotgun.live/en/events/loco-disco-presents-dillon-nathaniel-community-lounge",
+   "on_list": [
+    {
+     "name": "Dillon Nathaniel",
+     "slug": "dillon-nathaniel",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "community-lounge",
+   "lineup": [
+    {
+     "name": "Dillon Nathaniel",
+     "slug": "dillon-nathaniel",
+     "type": "artist"
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Loco Disco",
+     "slug": "loco-disco",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "time": "9pm-2am",
+   "title": "Will Rees",
+   "venue": "Matriarch LA",
+   "city": "Los Angeles",
+   "tags": "trance",
+   "price": "$15+ | 21+",
+   "orgs": "Bear Cave Events X Tranceformity",
+   "url": "https://posh.vip/e/bear-cave-events-x-tranceformity-present-christopher-lawrence",
+   "on_list": [
+    {
+     "name": "Will Rees",
+     "slug": "will-rees",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "matriarch-la",
+   "lineup": [
+    {
+     "name": "Will Rees",
+     "slug": "will-rees",
+     "type": "artist"
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Bear Cave Events X Tranceformity",
+     "slug": "bear-cave-events-x-tranceformity",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
    "time": "9pm-3am",
    "title": "Jonathan Kaspar",
    "venue": "Pluto Rooftop",
@@ -170,6 +240,36 @@
   },
   {
    "date": "2026-12-12",
+   "time": "10pm-2:30am",
+   "title": "Gudfella",
+   "venue": "Sound Nightclub",
+   "city": "Los Angeles",
+   "tags": "house",
+   "price": "$24.93 | 21+",
+   "orgs": "",
+   "url": "https://dice.fm/event/v35mbl-gudfella-12th-dec-sound-nightclub-los-angeles-tickets",
+   "on_list": [
+    {
+     "name": "GUDFELLA",
+     "slug": "gudfella",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "sound-nightclub",
+   "lineup": [
+    {
+     "name": "GUDFELLA",
+     "slug": "gudfella",
+     "type": "artist",
+     "as": "Gudfella"
+    }
+   ],
+   "promoters": []
+  },
+  {
+   "date": "2026-12-12",
    "time": "10pm-2am",
    "title": "Bedouin presents SAGA",
    "venue": "Reframe Studios Indoors",
@@ -199,6 +299,83 @@
     {
      "name": "Framework",
      "slug": "framework",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "time": "2pm-10pm",
+   "title": "Anjunadeep Inspired Christmas Party: Sylknet, Ok Sterling, Blue Horizon, Jenny N, Jc Beast, DJemel, Vysge",
+   "venue": "1240 Morningside Way",
+   "city": "Venice/Los Angeles",
+   "tags": "afro house, progressive house, melodic house, deep house, open decks",
+   "price": "$20 | 21+",
+   "orgs": "Vanta Viora",
+   "url": "https://posh.vip/e/vanta-viora-presents-anjunadeep-christmas-party-at-the-manor",
+   "on_list": [
+    {
+     "name": "Anjunadeep",
+     "slug": "anjunadeep",
+     "type": "label"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "1240-morningside-way",
+   "lineup": [
+    {
+     "name": "Anjunadeep",
+     "slug": "anjunadeep",
+     "type": "label"
+    },
+    {
+     "name": "Sylknet",
+     "slug": "sylknet",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Ok Sterling",
+     "slug": "ok-sterling",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Blue Horizon",
+     "slug": "blue-horizon",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Jenny N",
+     "slug": "jenny-n",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Jc Beast",
+     "slug": "jc-beast",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "DJemel",
+     "slug": "djemel",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Vysge",
+     "slug": "vysge",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Vanta Viora",
+     "slug": "vanta-viora",
      "type": "promoter"
     }
    ]

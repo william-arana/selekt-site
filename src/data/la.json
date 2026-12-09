@@ -11,20 +11,54 @@
   "akua": {
    "name": "Akua",
    "first": "2026-12-05"
+  },
+  "sylknet": {
+   "name": "Sylknet",
+   "first": "2026-12-12"
+  },
+  "ok-sterling": {
+   "name": "Ok Sterling",
+   "first": "2026-12-12"
+  },
+  "blue-horizon": {
+   "name": "Blue Horizon",
+   "first": "2026-12-12"
+  },
+  "jenny-n": {
+   "name": "Jenny N",
+   "first": "2026-12-12"
+  },
+  "jc-beast": {
+   "name": "Jc Beast",
+   "first": "2026-12-12"
+  },
+  "djemel": {
+   "name": "DJemel",
+   "first": "2026-12-12"
+  },
+  "vysge": {
+   "name": "Vysge",
+   "first": "2026-12-12"
   }
  },
  "promoters": {
   "6am-group": {
    "name": "6AM Group",
-   "first": "2026-12-05"
+   "first": "2026-12-05",
+   "watch": true,
+   "instagram": "https://www.instagram.com/6amgroup/"
   },
   "synthetik-minds": {
    "name": "Synthetik Minds",
-   "first": "2026-12-05"
+   "first": "2026-12-05",
+   "watch": true,
+   "instagram": "https://www.instagram.com/synthetikminds/"
   },
   "work": {
    "name": "Work",
-   "first": "2026-12-05"
+   "first": "2026-12-05",
+   "watch": true,
+   "instagram": "https://www.instagram.com/worklapresents/"
   },
   "insomniac": {
    "name": "Insomniac",
@@ -37,6 +71,102 @@
   "we-are-definition": {
    "name": "We Are Definition",
    "first": "2026-12-11"
+  },
+  "loco-disco": {
+   "name": "Loco Disco",
+   "first": "2026-12-11"
+  },
+  "bear-cave-events-x-tranceformity": {
+   "name": "Bear Cave Events X Tranceformity",
+   "first": "2026-12-11"
+  },
+  "vanta-viora": {
+   "name": "Vanta Viora",
+   "first": "2026-12-12"
+  },
+  "trinity": {
+   "name": "Trinity",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/trinity.presents/"
+  },
+  "mutate": {
+   "name": "Mutate",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/mutate_official/"
+  },
+  "inland-groove": {
+   "name": "Inland Groove",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/inlandgroove/"
+  },
+  "hard-selects": {
+   "name": "Hard Selects",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/hardselects/"
+  },
+  "into-the-woods": {
+   "name": "Into the Woods",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/intothewoodsla/"
+  },
+  "clinic-wednesdays": {
+   "name": "Clinic Wednesdays",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/clinicwednesdays/"
+  },
+  "koncept": {
+   "name": "Koncept",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/koncept__la/"
+  },
+  "stranger-than": {
+   "name": "Stranger Than",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/strangerthan__/"
+  },
+  "system-error": {
+   "name": "System Error",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/systemerrorlive/"
+  },
+  "dirty-epic": {
+   "name": "Dirty Epic",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/dirtyepicla/"
+  },
+  "blind-tiger": {
+   "name": "Blind Tiger",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/blindtiger.la/"
+  },
+  "minimal-effort": {
+   "name": "Minimal Effort",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/minimaleffortla/"
+  },
+  "factory-93": {
+   "name": "Factory 93",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/thefactory93/"
+  },
+  "fngrs-crssd": {
+   "name": "FNGRS CRSSD",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/fngrscrssd/"
   }
  },
  "venues": {
@@ -59,11 +189,61 @@
   "pluto-rooftop": {
    "name": "Pluto Rooftop",
    "first": "2026-12-11"
+  },
+  "community-lounge": {
+   "name": "Community Lounge",
+   "first": "2026-12-11"
+  },
+  "matriarch-la": {
+   "name": "Matriarch LA",
+   "first": "2026-12-11"
+  },
+  "sound-nightclub": {
+   "name": "Sound Nightclub",
+   "first": "2026-12-12",
+   "watch": true,
+   "instagram": "https://www.instagram.com/sound_nightclub/"
+  },
+  "1240-morningside-way": {
+   "name": "1240 Morningside Way",
+   "first": "2026-12-12"
+  },
+  "the-echo": {
+   "name": "The Echo",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/theechola/"
+  },
+  "the-spotlight": {
+   "name": "The Spotlight",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/spotlight.la/"
+  },
+  "spin-nightclub": {
+   "name": "Spin Nightclub",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/spinnightclub/"
+  },
+  "academy-la": {
+   "name": "Academy La",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/academy__la/"
+  },
+  "eos-lounge": {
+   "name": "EOS Lounge",
+   "first": "2026-12-08",
+   "watch": true,
+   "instagram": "https://www.instagram.com/eoslounge/"
   }
  },
  "ignore": [
   "sagan",
-  "SAGA"
+  "SAGA",
+  "SLANDER",
+  "Slander"
  ],
  "titles": {
   "Bedouin: sagan": "Bedouin presents SAGA"
