@@ -57,9 +57,20 @@ const nav = [
   </header>
   <slot />
   <footer class="site-foot">
-    <span>Selekt Collection · Los Angeles</span>
+    <span>Selekt Collection · Los Angeles<span id="mail-slot" hidden> · <a id="mail-link" href="#" style="text-decoration: underline">Email</a></span></span>
     <span>Listings via <a href="https://19hz.info/eventlisting_LosAngeles.php" style="text-decoration: underline">19hz.info</a> · photos from official press kits, credited</span>
   </footer>
+  <script is:inline>
+    // Email address is stored reversed + base64 so it never appears in the page source or the public repo.
+    (function () {
+      try {
+        var a = atob('bW9jLm5vaXRjZWxsb2N0a2VsZXNAbGxpdw==').split('').reverse().join('');
+        var l = document.getElementById('mail-link');
+        l.href = 'mai' + 'lto:' + a; l.title = a;
+        document.getElementById('mail-slot').hidden = false;
+      } catch (e) {}
+    })();
+  </script>
   <script is:inline>
     document.getElementById('theme-toggle').addEventListener('click', function () {
       var r = document.documentElement; var next = r.dataset.theme === 'light' ? 'dark' : 'light';
