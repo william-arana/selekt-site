@@ -1,9 +1,13 @@
 ---
 import EntityPage from '../../components/EntityPage.astro';
+import Showcase from '../../components/Showcase.astro';
+import { getCollection } from 'astro:content';
 import { all } from '../../lib/people';
-export function getStaticPaths() {
-  return all.filter((p) => p.type === 'artist').map((p) => ({ params: { slug: p.slug }, props: { person: p } }));
+// Every artist gets a page. One with a feature (showcases collection, kind: artist) shows the feature.
+export async function getStaticPaths() {
+  const byId = new Map((await getCollection('showcases')).filter((s) => s.data.kind === 'artist').map((s) => [s.id, s]));
+  return all.filter((p) => p.type === 'artist').map((p) => ({ params: { slug: p.slug }, props: { person: p, entry: byId.get(p.slug) } }));
 }
-const { person } = Astro.props;
+const { person, entry } = Astro.props;
 ---
-<EntityPage person={person} />
+{entry ? <Showcase entry={entry} /> : <EntityPage person={person} />}

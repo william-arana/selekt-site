@@ -1,0 +1,75 @@
+---
+// The spotlight block at the top of an artist or label page: their LA show(s) with tickets, then Listen.
+// Audio only through the official SoundCloud widget; track links go to the official store (Deezer).
+import { pageUrl } from '../lib/people';
+import { showUrl, today } from '../lib/la';
+import { longDay } from '../lib/week';
+import type { Spot } from '../lib/spotlights';
+import showData from '../data/shows.json';
+interface Props { spot: Spot; soundcloud?: string }
+const { spot, soundcloud } = Astro.props;
+type Track = { title: string; link: string; album: string; cover: string; with: string[] };
+const top: Track[] = ((showData as Record<string, { top?: Track[] }>)[spot.slug]?.top || []).slice(0, 5);
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const md = (d: string) => { const [, m, dd] = d.split('-').map(Number); return `${MON[m - 1]} ${dd}`; };
+// Shows from the spotlight week on (upcoming first); if they're all past, the most recent one.
+const upcoming = spot.shows.filter((e) => e.date >= today);
+const list = upcoming.length ? upcoming : spot.last ? [spot.last] : [];
+// The widget only accepts bare soundcloud.com profile URLs (no www, no trailing slash).
+const scUrl = soundcloud ? soundcloud.replace(/^http:/, 'https:').replace('//www.soundcloud.com', '//soundcloud.com').replace(/\/$/, '') : '';
+const sc = scUrl ? `https://w.soundcloud.com/player/?url=${encodeURIComponent(scUrl)}&color=%234b1013&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false` : '';
+const venue = (v: string) => v.replace(/\s+(indoors|outdoors|inside|outside)$/i, '');
+---
+{list.length > 0 && (
+  <section class="sp-shows">
+    <h2 class="eyebrow">{upcoming.length ? 'IN LA THIS WEEK' : `LAST IN LA · ${md(list[0].date).toUpperCase()}`}</h2>
+    {list.map((e) => (
+      <article class="show">
+        <div class="day"><span class="dow">{longDay(e.date)}</span><span class="mono muted">{md(e.date)}</span></div>
+        <div class="info">
+          <a class="t" href={showUrl(e)}>{e.title}</a>
+          <div class="mono meta">
+            {e.venue_slug ? <a href={pageUrl({ type: 'venue', slug: e.venue_slug })}>{venue(e.venue)}</a> : venue(e.venue)}
+            {e.promoters && e.promoters.length > 0 && <> · {e.promoters.map((x, i) => <>{i > 0 && ', '}<a href={pageUrl(x)}>{x.name}</a></>)}</>}
+            {e.time && <> · {e.time}</>}{e.price && <> · {e.price}</>}
+          </div>
+        </div>
+        {e.url && e.date >= today && <a class="btn light tix" href={e.url} target="_blank" rel="noopener">Tickets ↗</a>}
+      </article>
+    ))}
+  </section>
+)}
+{(sc || top.length > 0) && (
+  <section class="sp-listen">
+    <h2 class="eyebrow">LISTEN</h2>
+    {sc && <iframe title={`${spot.data.name} on SoundCloud`} src={sc} width="100%" height="300" loading="lazy" allow="autoplay"></iframe>}
+    {top.length > 0 && (
+      <ol class="tr">
+        {top.map((t) => (
+          <li><a href={t.link} target="_blank" rel="noopener">
+            {t.cover && <img src={t.cover} alt={`${t.album} cover`} width="44" height="44" loading="lazy" />}
+            <span><b>{t.title}</b>{t.with.length > 0 && <span class="mono muted sub">with {t.with.join(', ')}</span>}</span>
+            <span class="mono go">Deezer ↗</span>
+          </a></li>
+        ))}
+      </ol>
+    )}
+  </section>
+)}
+<style>
+  h2.eyebrow { margin: 0 0 12px; font-weight: 400; }
+  .show { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .show:first-of-type { border-top: 2px solid var(--ox); }
+  .day { display: flex; flex-direction: column; } .dow { font-weight: 900; font-size: 18px; color: var(--text-strong); }
+  .t { font-size: 20px; font-weight: 700; color: var(--text-strong); text-decoration: underline; text-decoration-color: var(--ox); text-underline-offset: 3px; }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
+  .meta a { text-decoration: underline; text-underline-offset: 2px; }
+  .tix { white-space: nowrap; }
+  @media (max-width: 640px) { .show { grid-template-columns: minmax(0, 1fr); gap: 6px; } .tix { justify-self: start; } }
+  iframe { border: 0; display: block; margin-bottom: 14px; }
+  .tr { list-style: none; margin: 0; padding: 0; }
+  .tr a { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .tr img { display: block; }
+  .tr b { color: var(--text-strong); } .sub { display: block; font-size: 11px; margin-top: 2px; }
+  .go { font-size: 11px; color: var(--muted); }
+</style>

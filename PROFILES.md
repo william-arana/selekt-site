@@ -37,3 +37,35 @@ Two to four plain sentences: what they are, their sound, what they're known for,
 - Not sure it's the right act at all? Skip the file and list the name in the PR comment instead.
 - Write plainly: short sentences, no hype words.
 - Stale profiles (checked over 6 months ago): re-check facts and links, update `checked`.
+
+# Weekly spotlights
+
+Every artist and label on a week's LA lineups gets a spotlight. It sits at the top of their existing page
+(/artists/<slug>/, /labels/<slug>/), with their LA show(s) and tickets, the official SoundCloud player
+(taken from the profile's SoundCloud link) and their top tracks. It also shows up on This week,
+the Artists and Labels tabs, and pinned at the top of the Index. `python3 scripts/needs_profile.py` lists
+the spotlights still to write, after the profiles. Write the profile first: the spotlight uses it.
+
+Spotlight = quick and automatic. Feature = the long, hand-made, numbered deep dive (src/content/showcases/,
+kind label / artist / promoter). The Monday run never writes features.
+
+## File
+
+`src/content/spotlights/<type>/<slug>.md`, type `artist` or `label`, same slug as the page.
+
+```
+---
+name: "Bedouin"
+type: artist
+weeks: ["2026-12-08"]     # the week's "from" date in src/data/this-week.json; add to the list when they come back
+standfirst: "One or two plain sentences: who they are and what the LA show is (day, date, venue)."
+sources:
+  - { label: "19hz.info: Los Angeles event listings", url: "https://19hz.info/eventlisting_LosAngeles.php" }
+  - { label: "DICE: <show>, <date>, <venue>", url: "<ticket link from this-week.json>" }
+  - { label: "<source for the who-they-are fact>", url: "https://..." }
+---
+```
+
+- Already has a spotlight from an earlier week? Add this week to `weeks` and rewrite the standfirst for the new show.
+- Same rules as profiles: every fact sourced, no guessing, no images, no crate counts or scores, plain words.
+- Skipped the profile because you couldn't confirm the act? Skip the spotlight too and say so.
