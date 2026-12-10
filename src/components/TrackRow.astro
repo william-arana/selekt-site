@@ -1,0 +1,29 @@
+---
+// One track: cover, title, "with …", the store link, and a play button on the right when the
+// Deezer preview passed the check (scripts/preview_check.py) and isn't on Bill's blocklist.
+// No good preview: the spot stays empty and the store link remains. Put rows in an <ol data-playlist>.
+export type Track = { id?: number; title: string; link: string; album: string; cover: string; with: string[]; play?: boolean };
+interface Props { t: Track; by: string; size?: number }
+const { t, by, size = 40 } = Astro.props;
+---
+<li class="trk" data-row style={`--cv: ${size}px`}>
+  {t.cover ? <img src={t.cover} alt={`${t.album} cover`} width={size} height={size} loading="lazy" /> : <span class="nc"></span>}
+  <span class="tt">
+    <b>{t.title}</b>
+    {t.with.length > 0 && <span class="mono muted sub">with {t.with.join(', ')}</span>}
+    {t.link && <a class="mono st" href={t.link} target="_blank" rel="noopener">Deezer ↗</a>}
+  </span>
+  {t.play && t.id
+    ? <button class="pl-btn" type="button" data-play data-dz={String(t.id)} data-title={t.title} data-by={by} data-credit="Deezer" data-href={t.link} aria-label={`Play a preview of ${t.title}`}>▶</button>
+    : <span class="pl-slot" aria-hidden="true"></span>}
+  <div class="pl-pg"><i></i></div>
+</li>
+<style>
+  .trk { display: grid; grid-template-columns: var(--cv) minmax(0, 1fr) 36px; gap: 4px 12px; align-items: center; padding: 7px 0; font-size: 14px; line-height: 1.3; }
+  .trk img, .nc { width: var(--cv); height: var(--cv); object-fit: cover; display: block; background: var(--panel); }
+  .tt b { display: block; color: var(--text-strong); font-weight: 700; }
+  .sub { display: block; font-size: 11px; margin-top: 2px; }
+  .st { display: inline-block; font-size: 11px; color: var(--rose); text-decoration: underline; text-underline-offset: 2px; margin-top: 2px; }
+  .st:hover { color: var(--text-strong); }
+  .pl-pg { grid-column: 2 / 4; }
+</style>

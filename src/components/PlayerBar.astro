@@ -1,0 +1,150 @@
+---
+// One player bar for the whole site. Any button with data-play starts it:
+//   data-src="/previews/x.mp3"  our own clip (cut to the drop), or
+//   data-dz="123"               a Deezer 30 s preview, fetched fresh on play (Deezer's links expire after ~15 min)
+//   data-title, data-by          shown in the bar; data-credit + data-href add "via Deezer ↗"
+// The button's [data-row] gets .on, its .pl-pg i fills and its [data-tm] counts down.
+// Ended → the next button in the same [data-playlist]. Arrow keys: right +5 s, left -10 s.
+---
+<div class="pl-bar" aria-live="polite" hidden>
+  <div class="pl-ctl">
+    <button class="pl-sec pl-back" type="button" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(24 0) scale(-1 1)"><path d="M12 5A8 8 0 1 0 20 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M11.5 1.8 15.6 5 11.5 8.2Z" fill="currentColor"/></g><text x="12" y="16.2" text-anchor="middle" font-family="Inter Tight,Arial,sans-serif" font-weight="800" font-size="7.4" fill="currentColor">10</text></svg></button>
+    <button class="pl-tog" type="button" aria-label="Play or pause">⏸</button>
+    <button class="pl-sec pl-fwd" type="button" aria-label="Forward 5 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5A8 8 0 1 0 20 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M11.5 1.8 15.6 5 11.5 8.2Z" fill="currentColor"/><text x="12" y="16.4" text-anchor="middle" font-family="Inter Tight,Arial,sans-serif" font-weight="800" font-size="8.4" fill="currentColor">5</text></svg></button>
+  </div>
+  <div class="pl-info"><div class="pl-t"></div><div class="pl-s mono"></div></div>
+  <div class="pl-seek mono" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="30" tabindex="0"><span class="pl-e">0:00</span><div class="pl-strip"><i></i></div><span class="pl-r">-0:30</span></div>
+  <audio preload="none"></audio>
+</div>
+<style is:global>
+  .pl-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #000; color: #EAD2CF; padding: 12px max(4vw, 16px) calc(12px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; align-items: center; transform: translateY(110%); transition: transform 0.25s; }
+  .pl-bar[hidden] { display: grid !important; visibility: hidden; }
+  .pl-bar.show { transform: none; visibility: visible; }
+  .pl-ctl { display: flex; gap: 6px; align-items: center; }
+  .pl-tog { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ox); color: #fff; font-size: 15px; cursor: pointer; }
+  .pl-sec { width: 44px; height: 44px; border: 0; background: transparent; color: #EAD2CF; display: grid; place-items: center; padding: 0; cursor: pointer; }
+  .pl-sec svg { width: 32px; height: 32px; display: block; }
+  .pl-sec:active { transform: scale(0.92); }
+  .pl-t { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
+  .pl-s { font-size: 12px; color: #B89894; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pl-s a { color: #EAD2CF; text-decoration: underline; text-underline-offset: 2px; }
+  .pl-seek { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 11px; color: #B89894; padding: 8px 0; margin: -6px 0; cursor: pointer; touch-action: none; font-variant-numeric: tabular-nums; }
+  .pl-strip { height: 6px; background: #2A1416; position: relative; border-radius: 3px; }
+  .pl-strip i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #C98A8D; border-radius: 3px; }
+  .pl-strip::after { content: ''; position: absolute; left: var(--p, 0%); top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #EAD2CF; }
+  body:has(.pl-bar.show) { padding-bottom: 120px; }
+  /* play buttons in track rows */
+  .pl-btn { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--ox); color: #fff; font-size: 12px; cursor: pointer; flex: none; }
+  .pl-btn.on { background: #EAD2CF; color: var(--ox); box-shadow: inset 0 0 0 2px var(--ox); }
+  .pl-btn.gone { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line-strong); cursor: default; }
+  .pl-slot { width: 36px; height: 36px; flex: none; }
+  .pl-pg { height: 2px; background: var(--line-strong); display: none; }
+  [data-row].on .pl-pg { display: block; }
+  .pl-pg i { display: block; height: 100%; width: 0; background: var(--ox-mid); }
+  @media (prefers-reduced-motion: reduce) { .pl-bar { transition: none; } }
+</style>
+<script>
+  const SILENT = 'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAACAAAA/oAR0dHR0dHR0dHR0dHYmJiYmJiYmJiYmJifHx8fHx8fHx8fHx8fJaWlpaWlpaWlpaWlrGxsbGxsbGxsbGxsbHLy8vLy8vLy8vLy8vl5eXl5eXl5eXl5eXl////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQC1AAAAAAAAAP6yysejgAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==';
+  const bar = document.querySelector<HTMLElement>('.pl-bar')!;
+  const au = bar.querySelector('audio')!;
+  const tog = bar.querySelector<HTMLButtonElement>('.pl-tog')!;
+  const strip = bar.querySelector<HTMLElement>('.pl-strip')!, fill = strip.querySelector<HTMLElement>('i')!;
+  const seek = bar.querySelector<HTMLElement>('.pl-seek')!;
+  const el = bar.querySelector<HTMLElement>('.pl-e')!, rl = bar.querySelector<HTMLElement>('.pl-r')!;
+  const fmt = (s: number) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const fresh = new Map<string, { url: string; at: number }>();
+  let cur: HTMLButtonElement | null = null, drag = false, token = 0;
+
+  // Deezer previews: JSONP (their API sends no CORS headers), cached for 10 minutes
+  function resolve(id: string): Promise<string> {
+    const c = fresh.get(id);
+    if (c && Date.now() - c.at < 10 * 60e3) return Promise.resolve(c.url);
+    return new Promise((ok, no) => {
+      const cb = 'slktdz' + id + '_' + Date.now();
+      const s = document.createElement('script');
+      const done = () => { delete (window as any)[cb]; s.remove(); clearTimeout(t); };
+      const t = setTimeout(() => { done(); no(new Error('timeout')); }, 8000);
+      (window as any)[cb] = (d: any) => { done(); if (d && d.preview) { fresh.set(id, { url: d.preview, at: Date.now() }); ok(d.preview); } else no(new Error('no preview')); };
+      s.onerror = () => { done(); no(new Error('blocked')); };
+      s.src = `https://api.deezer.com/track/${encodeURIComponent(id)}?output=jsonp&callback=${cb}`;
+      document.head.appendChild(s);
+    });
+  }
+  // Warm up links for buttons coming into view, so a tap can start playback straight away (iPhone needs that)
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; io!.unobserve(e.target);
+    const id = (e.target as HTMLElement).dataset.dz; if (id) resolve(id).catch(() => {});
+  }), { rootMargin: '300px' }) : null;
+  document.querySelectorAll<HTMLElement>('[data-play][data-dz]').forEach((b) => io?.observe(b));
+
+  const rowOf = (b: Element | null) => b?.closest<HTMLElement>('[data-row]') || null;
+  function icons() {
+    document.querySelectorAll<HTMLButtonElement>('[data-play]').forEach((b) => {
+      if (b.classList.contains('gone')) return;
+      const on = b === cur; b.classList.toggle('on', on); b.textContent = on && !au.paused ? '⏸' : '▶';
+      rowOf(b)?.classList.toggle('on', on);
+    });
+    tog.textContent = au.paused ? '▶' : '⏸';
+  }
+  function paint() {
+    const d = au.duration || 30, t = au.currentTime, p = Math.min(100, (t / d) * 100);
+    fill.style.width = p + '%'; strip.style.setProperty('--p', p + '%');
+    el.textContent = fmt(t); rl.textContent = '-' + fmt(Math.max(0, d - t));
+    seek.setAttribute('aria-valuenow', String(Math.round(t)));
+    const r = rowOf(cur);
+    if (r) { const pg = r.querySelector<HTMLElement>('.pl-pg i'); if (pg) pg.style.width = p + '%'; const tm = r.querySelector('[data-tm]'); if (tm) tm.textContent = fmt(Math.max(0, d - t)); }
+  }
+  function show(b: HTMLButtonElement) {
+    bar.querySelector('.pl-t')!.textContent = b.dataset.title || '';
+    const s = bar.querySelector<HTMLElement>('.pl-s')!; s.textContent = b.dataset.by || '';
+    if (b.dataset.credit && b.dataset.href) {
+      s.append(' · ');
+      const a = document.createElement('a'); a.href = b.dataset.href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = `via ${b.dataset.credit} ↗`; s.append(a);
+    }
+    bar.hidden = false; bar.classList.add('show');
+  }
+  function gone(b: HTMLButtonElement) { b.classList.add('gone'); b.classList.remove('on'); b.textContent = '–'; b.title = 'Preview unavailable right now'; b.disabled = true; }
+  async function play(b: HTMLButtonElement) {
+    const prev = rowOf(cur); if (prev) { const tm = prev.querySelector('[data-tm]'); if (tm) tm.textContent = '0:30'; }
+    cur = b; const my = ++token; show(b);
+    if (b.dataset.src) { au.src = b.dataset.src; au.play().catch(() => {}); icons(); return; }
+    const id = b.dataset.dz!, c = fresh.get(id);
+    if (c && Date.now() - c.at < 10 * 60e3) { au.src = c.url; au.play().catch(() => {}); icons(); return; }
+    au.src = SILENT; au.play().catch(() => {});  // keeps the tap's permission to play while the link loads
+    b.textContent = '…';
+    try { const url = await resolve(id); if (my !== token) return; au.src = url; await au.play().catch(() => {}); }
+    catch { if (my === token) { gone(b); au.pause(); } }
+    icons();
+  }
+  const playlist = (b: HTMLButtonElement) => [...(b.closest('[data-playlist]') || document).querySelectorAll<HTMLButtonElement>('[data-play]:not(.gone)')];
+  document.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('[data-play]'); if (!b || b.disabled) return;
+    e.preventDefault();
+    if (b === cur) { au.paused ? au.play().catch(() => {}) : au.pause(); return; }
+    play(b);
+  });
+  tog.addEventListener('click', () => { if (cur) au.paused ? au.play().catch(() => {}) : au.pause(); });
+  const jump = (s: number) => { if (!cur || au.src === SILENT) return; const d = au.duration || 30; au.currentTime = Math.max(0, Math.min(d - 0.05, au.currentTime + s)); paint(); };
+  bar.querySelector('.pl-fwd')!.addEventListener('click', () => jump(5));
+  bar.querySelector('.pl-back')!.addEventListener('click', () => jump(-10));
+  const seekTo = (e: PointerEvent) => { if (!cur) return; const r = strip.getBoundingClientRect(); const f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); au.currentTime = f * (au.duration || 30); paint(); };
+  seek.addEventListener('pointerdown', (e) => { drag = true; try { seek.setPointerCapture(e.pointerId); } catch {} seekTo(e); });
+  seek.addEventListener('pointermove', (e) => { if (drag) seekTo(e); });
+  seek.addEventListener('pointerup', () => { drag = false; });
+  seek.addEventListener('pointercancel', () => { drag = false; });
+  // Arrow keys anywhere once something is loaded; not while typing or with a modifier held
+  document.addEventListener('keydown', (e) => {
+    if (!cur || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    const t = e.target as HTMLElement;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); jump(5); } else if (e.key === 'ArrowLeft') { e.preventDefault(); jump(-10); }
+  });
+  au.addEventListener('play', icons);
+  au.addEventListener('pause', icons);
+  au.addEventListener('timeupdate', () => { if (au.src !== SILENT) paint(); });
+  au.addEventListener('ended', () => {
+    if (au.src === SILENT || !cur) return;
+    const list = playlist(cur), i = list.indexOf(cur);
+    if (i >= 0 && i < list.length - 1) play(list[i + 1]); else { const r = rowOf(cur); cur = null; icons(); r?.classList.remove('on'); }
+  });
+</script>

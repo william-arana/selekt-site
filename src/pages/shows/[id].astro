@@ -13,7 +13,7 @@ export function getStaticPaths() {
     .map((e) => ({ params: { id: showId(e) }, props: { e } }));
 }
 const { e } = Astro.props as { e: LaEv };
-type Track = { title: string; link: string; album: string; cover: string; with: string[] };
+import TrackRow, { type Track } from '../../components/TrackRow.astro';
 const data = showData as Record<string, { deezer: string; top: Track[]; releases?: Release[] }>;
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const [y, m, d] = e.date.split('-').map(Number);
@@ -96,13 +96,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               {a.top.length > 0 && (
                 <div>
                   <div class="sub pixel">TOP TRACKS</div>
-                  <ol class="tracks">
-                    {a.top.map((t) => (
-                      <li>
-                        {t.cover ? <img src={t.cover} alt="" width="40" height="40" loading="lazy" /> : <span class="nc"></span>}
-                        <a href={t.link} target="_blank" rel="noopener"><b>{t.title}</b>{t.with.length > 0 && <span class="muted"> with {t.with.join(', ')}</span>}</a>
-                      </li>
-                    ))}
+                  <ol class="tracks" data-playlist>
+                    {a.top.map((t) => <TrackRow t={t} by={a.r.name} />)}
                   </ol>
                   {a.deezer && <a class="mono more" href={a.deezer} target="_blank" rel="noopener">All on Deezer ↗</a>}
                 </div>
@@ -136,7 +131,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </section>
       )}
 
-      <p class="mono muted src">Listing from <a href="https://19hz.info/eventlisting_LosAngeles.php">19hz.info</a>. Tracks and releases from Deezer and Apple Music.</p>
+      <p class="mono muted src">Listing from <a href="https://19hz.info/eventlisting_LosAngeles.php">19hz.info</a>. Tracks, releases and 30-second previews from Deezer and Apple Music.</p>
     </div>
 
     <aside>
@@ -186,10 +181,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
   .sub { font-size: 11px; color: var(--rose); margin-bottom: 8px; }
   .tracks { list-style: none; margin: 0; padding: 0; }
-  .tracks li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: center; padding: 5px 0; }
-  .tracks img, .nc { width: 40px; height: 40px; object-fit: cover; background: var(--panel); display: block; }
-  .tracks a { font-size: 15px; line-height: 1.3; }
-  .tracks a:hover b { text-decoration: underline; }
   .more { display: inline-block; margin-top: 8px; font-size: 12px; text-decoration: underline; }
   .also { font-size: 12px; } .also a { text-decoration: underline; }
   .why { font-size: 12px; }

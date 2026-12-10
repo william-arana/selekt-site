@@ -20,6 +20,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Tools for the preview check (ffmpeg, numpy)
+        run: |
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -q numpy
       - name: Match 19hz against the Selekt list
         id: match
         run: |
@@ -42,6 +46,12 @@ jobs:
           tail -1 shows.txt >> "$GITHUB_OUTPUT"
           echo "EOF" >> "$GITHUB_OUTPUT"
           rm shows.txt
+      - name: Previews to review
+        id: prev
+        run: |
+          echo "summary<<EOF" >> "$GITHUB_OUTPUT"
+          cat .cache/previews.md >> "$GITHUB_OUTPUT" 2>/dev/null || echo "Previews: nothing new to check." >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
       - name: Refresh latest releases
         id: rel
         run: |
@@ -71,6 +81,10 @@ jobs:
             ```
 
             ${{ steps.shows.outputs.summary }}
+
+            **Listen and veto.** New Deezer previews that passed the check get a play button on the site. Play each one; reply with any that should never play (all build, vocal-led, boring) and they go on the blocklist (`src/data/preview_blocklist.json`).
+
+            ${{ steps.prev.outputs.summary }}
 
             New releases on artist pages:
 

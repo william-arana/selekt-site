@@ -1,0 +1,59 @@
+name: Refresh previews
+
+# Run by hand (Actions tab -> Refresh previews -> Run workflow). Re-reads top tracks for this week's
+# lineup artists, checks any new Deezer previews, applies the blocklist, and opens a pull request.
+# With track ids filled in, it only prints the check for those tracks (nothing is changed).
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Deezer track ids to test, space-separated (leave empty to refresh the site)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  previews:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tools for the preview check (ffmpeg, numpy)
+        run: |
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -q numpy
+      - name: Test specific tracks
+        if: ${{ inputs.ids != '' }}
+        run: python scripts/preview_check.py ${{ inputs.ids }}
+      - name: Cache release lookups
+        if: ${{ inputs.ids == '' }}
+        uses: actions/cache@v4
+        with:
+          path: .cache/deezer
+          key: deezer-${{ github.run_id }}
+          restore-keys: deezer-
+      - name: Check previews for this week's artists
+        if: ${{ inputs.ids == '' }}
+        id: shows
+        run: |
+          python scripts/fetch_show_data.py
+          echo "summary<<EOF" >> "$GITHUB_OUTPUT"
+          cat .cache/previews.md >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+      - name: Open pull request
+        if: ${{ inputs.ids == '' }}
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: previews-refresh
+          delete-branch: true
+          commit-message: "Previews: check this week's Deezer previews"
+          title: "Previews: this week's play buttons for review"
+          body: |
+            **Listen and veto.** These previews passed the check and will get a play button. Reply with any that should never play and they go on the blocklist.
+
+            ${{ steps.shows.outputs.summary }}

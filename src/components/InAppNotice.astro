@@ -1,0 +1,64 @@
+---
+// Opened inside an app's own browser (Instagram bio link, TikTok, Facebook, Radiate...)?
+// Known apps: a box at the top right with an arrow at their ••• menu and the exact steps.
+// Any other in-app browser: a notice across the top with a Copy link button, since we don't know
+// where its "open in browser" button is. Same idea as the Dreamstate companion, in SLKT style.
+// Dismissed = hidden for the rest of the visit. Preview it with ?iab=ig (known app) or ?iab=other.
+---
+<div class="iab" id="iab" role="status" hidden>
+  <div class="iab-txt">
+    <div class="iab-h">OPEN IN YOUR BROWSER</div>
+    <p class="iab-p mono" id="iab-p"></p>
+    <button class="iab-copy mono" id="iab-copy" type="button" hidden>Copy link</button>
+  </div>
+  <span class="iab-arr" id="iab-arr" aria-hidden="true">↗</span>
+  <button class="iab-x" id="iab-x" type="button" aria-label="Dismiss">✕</button>
+</div>
+<style is:global>
+  .iab { position: fixed; z-index: 60; top: calc(8px + env(safe-area-inset-top)); right: 8px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: start; max-width: min(320px, calc(100vw - 16px)); background: #000; color: #EAD2CF; border-top: 4px solid #8E2A30; padding: 12px 10px 12px 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+  .iab[hidden] { display: none; }
+  .iab.wide { left: 8px; right: 8px; max-width: none; }
+  .iab-h { font-family: var(--pixel); font-size: 12px; color: #fff; letter-spacing: 0.02em; }
+  .iab-p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.45; }
+  .iab-p b { color: #fff; font-weight: 500; white-space: nowrap; }
+  .iab-copy { margin-top: 10px; background: #EAD2CF; color: #4B1013; outline: 2px solid #4B1013; border: 0; padding: 8px 12px; font-size: 12px; font-weight: 500; cursor: pointer; }
+  .iab-arr { font-size: 30px; font-weight: 800; line-height: 1; color: #fff; animation: iab-bob 1s ease-in-out infinite; }
+  .iab.wide .iab-arr { display: none; }
+  .iab-x { background: none; border: 0; color: #EAD2CF; font-size: 16px; line-height: 1; padding: 2px 4px; cursor: pointer; }
+  @keyframes iab-bob { 50% { transform: translate(3px, -4px); } }
+  @media (prefers-reduced-motion: reduce) { .iab-arr { animation: none; } }
+</style>
+<script is:inline>
+  (function () {
+    var ua = navigator.userAgent || '', box = document.getElementById('iab');
+    var force = (location.search.match(/[?&]iab=(\w+)/) || [])[1];
+    try { if (!force && sessionStorage.getItem('slkt-iab-x')) return; } catch (e) {}
+    var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var standalone = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    // Apps whose browser has an "open in browser" item in the menu at the top right
+    var apps = [['Instagram', /Instagram/i], ['Threads', /Barcelona/i], ['Facebook', /FBAN|FBAV|FB_IAB|FBIOS/i], ['Messenger', /MessengerForiOS|Orca-Android/i],
+                ['TikTok', /TikTok|musical_ly|BytedanceWebview|trill/i], ['Snapchat', /Snapchat/i], ['LinkedIn', /LinkedInApp/i], ['Pinterest', /Pinterest/i], ['LINE', /\bLine\//i]];
+    var app = null;
+    for (var i = 0; i < apps.length; i++) if (apps[i][1].test(ua)) { app = apps[i][0]; break; }
+    // Any other app's built-in browser: iOS web views leave "Safari/" out of the user agent, Android ones say "; wv)"
+    var other = !app && !standalone && ((ios && /AppleWebKit/.test(ua) && !/Safari\//.test(ua)) || (android && /; wv\)/.test(ua)));
+    if (force === 'ig') { app = 'Instagram'; other = false; } else if (force) { app = null; other = true; }
+    if (!app && !other) return;
+    var p = document.getElementById('iab-p'), menu = android ? '⋮' : '•••', browser = android ? 'Chrome' : 'Safari';
+    if (app) {
+      p.innerHTML = 'You’re in ' + app + '’s browser. For previews and every link to work, tap <b>' + menu + '</b> at the top right, then <b>Open in ' + (app === 'Instagram' || app === 'Threads' ? 'external browser' : 'browser') + '</b>.';
+    } else {
+      box.classList.add('wide');
+      p.innerHTML = 'You’re in an app’s built-in browser, where previews and some links may not work. Use its menu to <b>open in ' + browser + '</b>, or copy the link and paste it there.';
+      var c = document.getElementById('iab-copy'); c.hidden = false;
+      c.onclick = function () {
+        var url = location.href.replace(/[?&]iab=\w+/, '');
+        var done = function () { c.textContent = 'Copied. Paste it in ' + browser; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { c.textContent = url; c.style.userSelect = 'all'; });
+        else { c.textContent = url; c.style.userSelect = 'all'; }
+      };
+    }
+    box.hidden = false;
+    document.getElementById('iab-x').onclick = function () { box.hidden = true; try { sessionStorage.setItem('slkt-iab-x', '1'); } catch (e) {} };
+  })();
+</script>
