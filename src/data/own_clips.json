@@ -1,0 +1,43 @@
+{
+ "_about": "Bill's own 30 s clips (cut from his DJ library, 12 s before the drop) for tracks featured on the site. They play before any Apple or Deezer preview. tracks: by Deezer track id; releases: by release title. Files in public/previews/<clip>.mp3.",
+ "tracks": {
+  "3366864931": {
+   "clip": "dv-up-front",
+   "title": "Up Front",
+   "from": "Up Front (Extended Mix)",
+   "drop": 88.5
+  },
+  "3245121181": {
+   "clip": "mf-open-your-eyes",
+   "title": "Open Your Eyes",
+   "from": "Open Your Eyes (Original Mix)",
+   "drop": 181
+  },
+  "2877072812": {
+   "clip": "js-shiver",
+   "title": "Shiver",
+   "from": "Shiver",
+   "drop": 90.5
+  },
+  "940760952": {
+   "clip": "jk-chi",
+   "title": "CHI",
+   "from": "CHI",
+   "drop": 265
+  },
+  "3207371191": {
+   "clip": "bd-mila-bedouin-remix",
+   "title": "Mila (Bedouin Remix)",
+   "from": "Mila (Bedouin Remix)",
+   "drop": 46.5
+  }
+ },
+ "releases": {
+  "I Need You": {
+   "clip": "apache-i-need-you",
+   "title": "I Need You",
+   "from": "I Need You (Original Mix)",
+   "drop": 125
+  }
+ }
+}
