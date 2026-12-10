@@ -7,6 +7,8 @@ Also keeps src/data/la.json: every artist, promoter and venue on the shows we li
 gets a page. New names are listed in the PR. To drop a wrong one, move its name into "ignore".
 A listing with a typo or an event name read as an artist ("Bedouin: sagan" is Bedouin's SAGA)
 gets a line in "titles": the corrected title is used from then on.
+A co-promoter 19hz leaves off (Goldenvoice on some re:frame nights) gets a line in "add_orgs":
+{"venue": ..., "match": text in the title, "orgs": [...], "until": last date, "source": url}.
 A name on our list that matched the wrong show ("Afterlife Afterparty" isn't Afterlife Records)
 gets a line in "not": {"label:afterlife-records": ["Afterlife Afterparty"]}.
 Weeks run Monday to Sunday, Los Angeles time. Each week is archived to src/data/weeks/<monday>.json
@@ -140,6 +142,7 @@ def load_la():
     la.setdefault('ignore', [])
     la.setdefault('titles', {})
     la.setdefault('not', {})
+    la.setdefault('add_orgs', [])
     return la
 
 def exact_index(people):
@@ -180,6 +183,12 @@ def main():
     la = load_la()
     for e in events:
         e['title'] = la['titles'].get(e['title'], e['title'])
+        for r in la['add_orgs']:
+            if r.get('until') and e['date'] > r['until']: continue
+            if r['venue'].lower() in e['venue'].lower() and r['match'].lower() in e['title'].lower():
+                have = [x.strip().lower() for x in e['orgs'].split(',')]
+                for o in r['orgs']:
+                    if o.lower() not in have: e['orgs'] = f"{e['orgs']}, {o}" if e['orgs'].strip() else o
     hits = []
     for e in events:
         hay = ks(e['title'] + ' | ' + e['orgs']); raw = e['title'] + ' | ' + e['orgs']
