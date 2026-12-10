@@ -44,6 +44,7 @@ jobs:
           python scripts/fetch_show_data.py
           echo "summary<<EOF" >> "$GITHUB_OUTPUT"
           cat .cache/previews.md >> "$GITHUB_OUTPUT"
+          echo >> "$GITHUB_OUTPUT"
           echo "EOF" >> "$GITHUB_OUTPUT"
       - name: Open pull request
         if: ${{ inputs.ids == '' }}

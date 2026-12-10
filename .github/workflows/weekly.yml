@@ -51,6 +51,7 @@ jobs:
         run: |
           echo "summary<<EOF" >> "$GITHUB_OUTPUT"
           cat .cache/previews.md >> "$GITHUB_OUTPUT" 2>/dev/null || echo "Previews: nothing new to check." >> "$GITHUB_OUTPUT"
+          echo >> "$GITHUB_OUTPUT"
           echo "EOF" >> "$GITHUB_OUTPUT"
       - name: Refresh latest releases
         id: rel
