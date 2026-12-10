@@ -98,7 +98,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     seek.addEventListener('pointermove', (e) => { if (drag) seekTo(e); });
     seek.addEventListener('pointerup', () => { drag = false; });
     seek.addEventListener('pointercancel', () => { drag = false; });
-    seek.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); jump(5); } if (e.key === 'ArrowLeft') { e.preventDefault(); jump(-10); } });
+    // Arrow keys work anywhere on the page once a preview is loaded: right = +5 s, left = -10 s.
+    // Skipped while typing in a field or with a modifier held (so browser shortcuts still work).
+    document.addEventListener('keydown', (e) => {
+      if (cur < 0 || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      const t = e.target as HTMLElement;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); jump(5); paint(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); jump(-10); paint(); }
+    });
     au.addEventListener('play', () => { tog.textContent = '⏸'; icons(); });
     au.addEventListener('pause', () => { tog.textContent = '▶'; icons(); });
     au.addEventListener('timeupdate', paint);
