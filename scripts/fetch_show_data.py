@@ -54,6 +54,7 @@ def base_title(title):
     return fr.norm(re.sub(r'[\(\[].*?[\)\]]', ' ', title.split(' - ')[0]))
 
 APPLE = json.loads((ROOT / 'src/data/apple_previews.json').read_text()) if (ROOT / 'src/data/apple_previews.json').exists() else {'tracks': {}}
+OWN = json.loads((ROOT / 'src/data/own_clips.json').read_text()) if (ROOT / 'src/data/own_clips.json').exists() else {'tracks': {}}
 
 def top_tracks(artist_id, names, checker, n=5):
     out = []
@@ -109,6 +110,7 @@ def main():
             k = str(t.get('id'))
             if k in checker.blocked: t['play'] = False
             if k in APPLE['tracks']: t.update(play=True, apple=APPLE['tracks'][k]['preview'], apple_url=APPLE['tracks'][k]['url'])
+            if k in OWN['tracks']: t.update(play=True, clip=OWN['tracks'][k]['clip'])  # Bill's own clip beats both
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=0))
     checker.save()
     (ROOT / '.cache').mkdir(exist_ok=True)

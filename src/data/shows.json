@@ -59,7 +59,8 @@
 "album": "Open Your Eyes",
 "cover": "https://cdn-images.dzcdn.net/images/cover/9b36b5e6ceef4df74613da6257892042/250x250-000000-80-0-0.jpg",
 "with": [],
-"play": false
+"play": true,
+"clip": "mf-open-your-eyes"
 },
 {
 "id": 3875512471,
@@ -123,7 +124,8 @@
 "album": "Up Front",
 "cover": "https://cdn-images.dzcdn.net/images/cover/36a723b581c80f2c45d3715ca0d2103b/250x250-000000-80-0-0.jpg",
 "with": [],
-"play": true
+"play": true,
+"clip": "dv-up-front"
 },
 {
 "id": 3811548352,
@@ -215,7 +217,8 @@
 "with": [
 "HAYLA"
 ],
-"play": true
+"play": true,
+"clip": "js-shiver"
 }
 ]
 },
@@ -335,7 +338,8 @@
 "album": "CHI EP",
 "cover": "https://cdn-images.dzcdn.net/images/cover/7c1c2036b4e8017227a0637105b64f14/250x250-000000-80-0-0.jpg",
 "with": [],
-"play": true
+"play": true,
+"clip": "jk-chi"
 },
 {
 "id": 1459156122,
@@ -483,7 +487,8 @@
 "with": [
 "Rony Seikaly"
 ],
-"play": false
+"play": true,
+"clip": "bd-mila-bedouin-remix"
 },
 {
 "id": 3448825121,

@@ -7,9 +7,17 @@ import type { Week } from '../lib/la';
 import showData from '../data/shows.json';
 import TrackRow, { type Track } from './TrackRow.astro';
 import applePrev from '../data/apple_previews.json';
+import ownClips from '../data/own_clips.json';
+const root = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ownRel = (ownClips as { releases: Record<string, { clip: string; title: string }> }).releases;
 const relPrev = (applePrev as { releases: Record<string, Record<string, { title: string; preview: string; url: string }>> }).releases;
 // An approved preview for a release plays wherever that release shows (label card or the artist's own card)
-const prevFor = (title: string) => { for (const l of Object.values(relPrev)) if (l[title]) return l[title]; return undefined; };
+// Bill's own clip first (no store credit), then an approved Apple preview
+const prevFor = (title: string) => {
+  const o = ownRel[title]; if (o) return { title: o.title, preview: `${root}/previews/${o.clip}.mp3`, url: '', own: true };
+  for (const l of Object.values(relPrev)) if (l[title]) return { ...l[title], own: false };
+  return undefined;
+};
 const base = (t: string) => t.toLowerCase().replace(/[\(\[].*?[\)\]]/g, ' ').replace(/[^a-z0-9]+/g, '');
 // An artist card's latest release: the newest one that isn't already in its track list
 const latest = (own: Release[], tracks: Track[]) => own.find((x) => !tracks.some((t) => base(t.title) === base(x.title)));
@@ -79,8 +87,8 @@ for (const e of order) for (const r of e.on_list || []) {
               {it.rel.map((r) => { const pv = prevFor(r.title); return (
                 <li class="rr" data-row>
                   {r.cover ? <img src={r.cover} alt={`${r.title} cover`} width="40" height="40" loading="lazy" /> : <span></span>}
-                  <span><a href={storeLink(r) || pageUrl(it)} target={storeLink(r) ? '_blank' : undefined} rel="noopener"><b>{r.title}</b></a><span class="mono muted sub">{[r.by, r.type, it.type === 'artist' ? r.label : '', fmt(r.date)].filter(Boolean).join(' · ')}</span>{pv && <a class="mono st" href={pv.url} target="_blank" rel="noopener">Apple Music ↗</a>}</span>
-                  {pv ? <button class="pl-btn" type="button" data-play data-src={pv.preview} data-title={pv.title} data-by={r.by || it.name} data-credit="Apple Music" data-href={pv.url} aria-label={`Play a preview of ${pv.title}`}>▶</button> : <span class="pl-slot" aria-hidden="true"></span>}
+                  <span><a href={storeLink(r) || pageUrl(it)} target={storeLink(r) ? '_blank' : undefined} rel="noopener"><b>{r.title}</b></a><span class="mono muted sub">{[r.by, r.type, it.type === 'artist' ? r.label : '', fmt(r.date)].filter(Boolean).join(' · ')}</span>{pv && !pv.own && <a class="mono st" href={pv.url} target="_blank" rel="noopener">Apple Music ↗</a>}</span>
+                  {pv ? <button class="pl-btn" type="button" data-play data-src={pv.preview} data-title={pv.title} data-by={r.by || it.name} data-credit={pv.own ? undefined : 'Apple Music'} data-href={pv.own ? undefined : pv.url} aria-label={`Play a preview of ${pv.title}`}>▶</button> : <span class="pl-slot" aria-hidden="true"></span>}
                   <div class="pl-pg"><i></i></div>
                 </li>
               ); })}
