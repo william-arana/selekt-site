@@ -65,6 +65,8 @@ jobs:
         run: python scripts/apple_candidates.py
       - name: Bill's review sheet and shopping list
         id: review
+        env:
+          LIBRARY_SALT: ${{ secrets.LIBRARY_SALT }}  # lets the shopping list skip tracks in Bill's library (scripts/library.idx)
         run: |
           echo "sheet<<EOF" >> "$GITHUB_OUTPUT"
           python scripts/review_sheet.py >> "$GITHUB_OUTPUT"

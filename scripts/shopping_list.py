@@ -5,10 +5,15 @@
 Covers what the homepage cards and their artist and label pages show this week:
 artists on the Selekt list playing this week (their top tracks + latest release) and labels on the
 list (their latest 3 releases). Skips tracks Bill already has: the clips on artist bios
-(src/content/bios, cut from his DJ library). Starts with the reminder to review 19hz.
+(src/content/bios, cut from his DJ library) and anything in his library index (scripts/library.idx, needs
+the LIBRARY_SALT secret): the same version is skipped, another version is kept and marked.
+Starts with the reminder to review 19hz.
 """
-import json, re
+import base64, json, os, re, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import libkeys
 
 ROOT = Path(__file__).resolve().parent.parent
 HZ = 'https://19hz.info/eventlisting_LosAngeles.php'
@@ -41,6 +46,22 @@ def owned():
             have.setdefault(base(t['title']), set()).update(names - {''})
     return have
 
+def library():
+    """Bill's library fingerprints, or None without the key (then only bio clips count as owned)."""
+    salt, f = os.environ.get('LIBRARY_SALT', '').strip(), ROOT / 'scripts' / 'library.idx'
+    if not salt or not f.exists(): return None
+    raw = base64.b64decode(f.read_text().strip())
+    return salt, {raw[i:i + 4] for i in range(0, len(raw), 4)}
+
+def in_library(lib, names, title):
+    """'same' if he has this version, 'other' if he has another version, else None."""
+    if not lib: return None
+    salt, fp = lib
+    toks = {libkeys.who(n) for n in names if libkeys.who(n)}
+    if any(libkeys.h(salt, f'v:{t}|{libkeys.vkey(title)}') in fp for t in toks): return 'same'
+    if any(libkeys.h(salt, f'a:{t}|{libkeys.base(title)}') in fp for t in toks): return 'other'
+    return None
+
 def main():
     week = load('src/data/this-week.json')
     shows = load('src/data/shows.json')
@@ -48,6 +69,7 @@ def main():
     people = load('src/data/directory.json')
     names = {p['slug']: p['name'] for p in people}
     have = owned()
+    lib = library()
     artists, labels = {}, {}
     for e in sorted(week['events'], key=lambda e: e['date']):
         for r in e.get('on_list', []):
@@ -62,6 +84,9 @@ def main():
         mine = have.get(k[1], set()) & {anorm(n) for n in (who, *also)}
         if not k[1] or mine or k in listed: return None
         listed.add(k)
+        found = max((in_library(lib, (who, *also), t.strip()) or '' for t in title.split(' / ')), key=len) or None
+        if found == 'same': return None
+        if found == 'other': extra += '  (you have another version)'
         pick = picked.get(title)
         if pick and base(pick) == base(title) and pick != title: extra += f'  -> get the {pick[pick.find("(") + 1:pick.rfind(")")] or pick}'
         return f'[ ] {title}{extra}'
