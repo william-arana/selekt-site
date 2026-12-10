@@ -8,9 +8,10 @@ src/data/preview_checks.json. Tracks Bill rejects by ear go in src/data/preview_
 and never get a play button, whatever the check says.
 
 A clip passes if EITHER:
-  1. groove: bass under 150 Hz for 20+ of its 30 s, a steady kick (109-150 BPM), and no 8 s stretch without bass
+  1. groove: bass under 150 Hz for 20+ of its 30 s, a steady kick (109-150 BPM), and no 6 s stretch without bass
   2. drop:   it catches a drop (6 s of thin or no bass, then bass that holds) with 40%+ of the clip after the drop
-Tuned on Bill's listening of 18 clips (week of Dec 7, 2026): matches his ear on 15. What it can't hear
+Tuned on Bill's listening of 18 clips (week of Dec 7, 2026), with the same ffmpeg decode GitHub uses:
+matches his ear on 15. What it can't hear
 (a clip that is all build, vocal-led, or just boring) is what the blocklist is for.
 Needs ffmpeg and numpy.
 """
@@ -23,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CHECKS = ROOT / 'src/data/preview_checks.json'
 BLOCK = ROOT / 'src/data/preview_blocklist.json'
 SR = 44100
-BASS_DB = -24      # a half-second window counts as "bass" above this level (low band, dBFS)
+BASS_DB = -27      # a half-second window counts as "bass" above this level (low band, dBFS)
 VERSION = 1        # bump to re-check every track after changing the rules
 
 def load(p, default):
@@ -61,14 +62,14 @@ def analyze(low):
         if not on[i - 1] and on[i] and (~on[i - 12:i]).sum() >= 10 and on[i:i + 8].sum() >= 7:
             drop = i
     after = float(on[drop:].sum()) / n if drop is not None else 0.0
-    groove = bass >= 20 and kick >= 0.25 and longest_gap < 8
+    groove = bass >= 20 and kick >= 0.25 and longest_gap < 6
     dropped = drop is not None and after >= 0.40
     why = []
     if not (groove or dropped):
         if drop is not None: why.append(f'drop at {drop * 0.5:g}s but only {round(after * 100)}% of the clip after it')
         if bass < 20: why.append(f'bass for only {bass:g}s')
         if kick < 0.25: why.append('no steady kick')
-        if longest_gap >= 8: why.append(f'{longest_gap:g}s with no bass')
+        if longest_gap >= 6: why.append(f'{longest_gap:g}s with no bass')
     return {'v': 'pass' if (groove or dropped) else 'fail', 'why': '; '.join(why),
             'bass': float(bass), 'kick': round(kick, 2), 'gap': float(longest_gap),
             'drop': drop * 0.5 if drop is not None else None, 'after': round(after * 100)}
