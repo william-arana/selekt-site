@@ -219,5 +219,25 @@
   "label:anjunadeep": [
    "Anjunadeep Inspired"
   ]
- }
+ },
+ "add_orgs": [
+  {
+   "venue": "Reframe Studios",
+   "match": "nimino",
+   "orgs": [
+    "Goldenvoice"
+   ],
+   "until": "2027-02-27",
+   "source": "https://www.edmtunes.com/2026/09/22/framework-reframe-season-2/"
+  },
+  {
+   "venue": "Reframe Studios",
+   "match": "Layton Giordani",
+   "orgs": [
+    "Goldenvoice"
+   ],
+   "until": "2027-02-27",
+   "source": "https://www.edmtunes.com/2026/09/22/framework-reframe-season-2/"
+  }
+ ]
 }
