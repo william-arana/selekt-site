@@ -119,6 +119,10 @@ class Checker:
     def save(self):
         CHECKS.write_text(json.dumps(self.checks, ensure_ascii=False, indent=0, sort_keys=True))
 
+    def new_passes(self):
+        """This run's newly checked clips that will play (for Bill's review sheet)."""
+        return [{'key': k, 'title': t, 'by': by} for k, t, by, c in self.new if c['v'] == 'pass' and k not in self.blocked]
+
     def report(self):
         """Lines for the Monday pull request: what passed (listen and veto) and what didn't."""
         ok = [x for x in self.new if x[3]['v'] == 'pass']

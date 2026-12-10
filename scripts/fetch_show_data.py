@@ -31,7 +31,8 @@ def remixer(title):
     if ' - ' in title: parts.append(title.split(' - ', 1)[1])
     for part in parts:
         m = REMIX_RE.match(part.strip())
-        if not m or not re.search(r'remix|rmx|re-?edit|rework|re-?work|bootleg|flip|remode', part, re.I):
+        # "(Charles D Epic Mix)" is Charles D's remix too: a name before "Mix" counts, version words don't
+        if not m or not re.search(r'remix|rmx|re-?edit|rework|re-?work|bootleg|flip|remode|\bmix\b', part, re.I):
             continue
         who = re.sub(r'\b(extended|original|radio|club|vip|dub|instrumental)\b', ' ', m.group(1), flags=re.I).strip(' -,&')
         words = [w for w in re.findall(r"[A-Za-z0-9']+", who.lower())]
@@ -57,7 +58,7 @@ APPLE = json.loads((ROOT / 'src/data/apple_previews.json').read_text()) if (ROOT
 def top_tracks(artist_id, names, checker, n=5):
     out = []
     for t in fr.get(f'artist/{artist_id}/top?limit=25').get('data', []):
-        if not theirs(t, artist_id, names): continue
+        if not theirs(t, artist_id, names) and str(t.get('id')) not in APPLE['tracks']: continue  # Bill's approvals stay
         # one version per track: keep the first, unless a later one has a preview Bill approved
         same = next((x for x in out if base_title(x['title']) == base_title(t.get('title', ''))), None)
         if same:
@@ -112,6 +113,7 @@ def main():
     checker.save()
     (ROOT / '.cache').mkdir(exist_ok=True)
     (ROOT / '.cache' / 'previews.md').write_text(checker.report())
+    (ROOT / '.cache' / 'previews_new.json').write_text(json.dumps(checker.new_passes(), ensure_ascii=False))
     print(checker.report().splitlines()[0])
     missing = [r['name'] for s, r in todo.items() if s not in out]
     print(f"Show pages: {len(todo) - len(missing)} of {len(todo)} lineup artists matched" + (f"; no match: {', '.join(missing)}" if missing else ''))

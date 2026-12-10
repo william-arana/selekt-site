@@ -61,6 +61,18 @@ jobs:
           grep -v '^[0-9]* {' rel.txt >> "$GITHUB_OUTPUT"
           echo "EOF" >> "$GITHUB_OUTPUT"
           rm rel.txt
+      - name: Apple Music clips for Bill to approve
+        run: python scripts/apple_candidates.py
+      - name: Bill's review sheet and shopping list
+        id: review
+        run: |
+          echo "sheet<<EOF" >> "$GITHUB_OUTPUT"
+          python scripts/review_sheet.py >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+          echo "buy<<EOF" >> "$GITHUB_OUTPUT"
+          python scripts/shopping_list.py >> "$GITHUB_OUTPUT"
+          echo >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
       - name: Names that need a profile or a spotlight
         id: prof
         run: |
@@ -75,6 +87,10 @@ jobs:
           commit-message: "This week in LA: new picks from 19hz, release refresh"
           title: "This week in LA — picks for review"
           body: |
+            **Reminder: review 19hz this week:** https://19hz.info/eventlisting_LosAngeles.php
+
+            **Review sheet** (live once this is merged; previews, Apple approvals, shopping list): ${{ steps.review.outputs.sheet }}
+
             New listings from 19hz.info, matched against the Selekt list.
 
             ```
@@ -83,7 +99,7 @@ jobs:
 
             ${{ steps.shows.outputs.summary }}
 
-            **Listen and veto.** New Deezer previews that passed the check get a play button on the site. Play each one; reply with any that should never play (all build, vocal-led, boring) and they go on the blocklist (`src/data/preview_blocklist.json`).
+            **Previews.** New Deezer previews that pass the check play on the site automatically; the review sheet lists them so you can kill any (they go on `src/data/preview_blocklist.json`). Apple Music clips only play once you approve them on the sheet.
 
             ${{ steps.prev.outputs.summary }}
 
@@ -97,6 +113,12 @@ jobs:
 
             ```
             ${{ steps.prof.outputs.summary }}
+            ```
+
+            **Shopping list.** Featured on the site this week, not in your library yet (also on the review sheet):
+
+            ```
+            ${{ steps.review.outputs.buy }}
             ```
 
             Before merging:
