@@ -1,5 +1,5 @@
 {
- "_about": "Apple Music 30 s previews Bill approved by ear. tracks: by Deezer track id (artist lists). releases: by label slug, then release title (label cards).",
+ "_about": "Apple Music 30 s previews Bill approved by ear. tracks: by Deezer track id (artist lists). releases: by label slug, then release title (label cards). rejected: Apple clips Bill heard and passed on (or that failed the check), never asked about again; keyed by Deezer track id, or \"label|track\" for label releases.",
  "tracks": {
   "4379465161": {
    "artist": "will-rees",
@@ -51,6 +51,148 @@
     "url": "https://music.apple.com/us/album/frames/6842659501?i=6842659521&uo=4",
     "approved": "2026-12-09"
    }
+  }
+ },
+ "rejected": {
+  "2933876491": {
+   "title": "Lift Me Up (feat. Kyozo)",
+   "by": "Adam Beyer, Vintage Culture, Kyozo",
+   "apple": "Adam Beyer & Vintage Culture - Lift Me Up (feat. Kyozo)",
+   "check": "fail",
+   "decided": "2026-12-09"
+  },
+  "3875512471": {
+   "title": "Like That (Extended Mix)",
+   "by": "Marco Faraone",
+   "apple": "Marco Faraone - Like That (Extended Mix)",
+   "check": "fail",
+   "decided": "2026-12-09"
+  },
+  "3811548352": {
+   "title": "Money",
+   "by": "DREYA V",
+   "apple": "DREYA V - Money",
+   "check": "pass",
+   "decided": "2026-12-09"
+  },
+  "3199713821": {
+   "title": "Light The Fire",
+   "by": "DREYA V, Dansyn",
+   "apple": "DREYA V & Dansyn - Light The Fire",
+   "check": "pass",
+   "decided": "2026-12-09"
+  },
+  "3913212711": {
+   "title": "ALL THE TIME",
+   "by": "John Summit, The Chainsmokers, Ilsey",
+   "apple": "John Summit, The Chainsmokers & Ilsey - ALL THE TIME",
+   "check": "fail",
+   "decided": "2026-12-09"
+  },
+  "3960038841": {
+   "title": "Wanted",
+   "by": "Dillon Nathaniel",
+   "apple": "Dillon Nathaniel - Wanted",
+   "check": "fail",
+   "decided": "2026-12-09"
+  },
+  "2206471377": {
+   "title": "Esa Boca",
+   "by": "Dillon Nathaniel, John Summit",
+   "apple": "Dillon Nathaniel & John Summit - Esa Boca",
+   "check": "fail",
+   "decided": "2026-12-09"
+  },
+  "1468253462": {
+   "title": "Breaking into Pieces",
+   "by": "Will Rees, Rhys Elliott",
+   "apple": "Will Rees & Rhys Elliott - Breaking into Pieces",
+   "check": "fail",
+   "decided": "2026-12-09"
+  },
+  "1232613622": {
+   "title": "Infinite",
+   "by": "Will Rees, Rhys Elliott",
+   "apple": "Will Rees & Rhys Elliott - Infinite",
+   "check": "fail",
+   "decided": "2026-12-09"
+  },
+  "859553182": {
+   "title": "Into the Light",
+   "by": "Will Rees",
+   "apple": "Will Rees - Into the Light",
+   "check": "fail",
+   "decided": "2026-12-09"
+  },
+  "1459156122": {
+   "title": "Von Draussen",
+   "by": "Jonathan Kaspar",
+   "apple": "Jonathan Kaspar - Von Draussen",
+   "check": "pass",
+   "decided": "2026-12-09"
+  },
+  "1847765717": {
+   "title": "Kern (Percussion Edit Mixed)",
+   "by": "Jonathan Kaspar",
+   "apple": "Jonathan Kaspar - Kern (Percussion Edit) [Mixed]",
+   "check": "pass",
+   "decided": "2026-12-09"
+  },
+  "411105642": {
+   "title": "Khaya",
+   "by": "Jonathan Kaspar",
+   "apple": "Jonathan Kaspar - Khaya",
+   "check": "pass",
+   "decided": "2026-12-09"
+  },
+  "2195645507": {
+   "title": "Up In Flames",
+   "by": "Bedouin",
+   "apple": "Bedouin - Up In Flames",
+   "check": "pass",
+   "decided": "2026-12-09"
+  },
+  "3207371191": {
+   "title": "Mila (Bedouin Remix)",
+   "by": "Bedouin, Rony Seikaly",
+   "apple": "Rony Seikaly & Bedouin - Mila (Bedouin Remix)",
+   "check": "fail",
+   "decided": "2026-12-09"
+  },
+  "1775312877": {
+   "title": "Sat Nam",
+   "by": "Sabo, Helia Jamali",
+   "apple": "Sabo - Sat Nam (feat. Helia Jamali)",
+   "check": "fail",
+   "decided": "2026-12-09"
+  },
+  "126299251": {
+   "title": "Marimbora (Original)",
+   "by": "Sabo, Matanza",
+   "apple": "Sabo & Matanza - Marimbora (Original)",
+   "check": "fail",
+   "decided": "2026-12-09"
+  },
+  "1388127912": {
+   "title": "Pobre Tulum",
+   "by": "Sabo, MENDRIX",
+   "apple": "Sabo - Pobre Tulum (feat. MENDRIX)",
+   "check": "fail",
+   "decided": "2026-12-09"
+  },
+  "Drumcode|Dream": {
+   "title": "Dream",
+   "by": "Victor Ruiz",
+   "apple": "Victor Ruiz & HNGT - Dream (Extended Mix)",
+   "check": "pass",
+   "decided": "2026-12-09"
+  },
+  "Drumcode|Synchronize": {
+   "title": "Synchronize",
+   "by": "Adam Beyer",
+   "apple": "Adam Beyer & Mark Reeve - Synchronize",
+   "check": "pass",
+   "decided": "2026-12-09"
   }
  }
 }
