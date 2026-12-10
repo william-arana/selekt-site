@@ -128,7 +128,7 @@ class Checker:
             lines.append(f'- [ ] PLAYS: {by} - {title}  https://www.deezer.com/track/{k}')
         for k, title, by, c in no:
             lines.append(f'- link only: {by} - {title} ({c.get("why") or c["v"]})')
-        return '\n'.join(lines)
+        return '\n'.join(lines) + '\n'
 
 if __name__ == '__main__':
     args = sys.argv[1:]
