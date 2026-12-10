@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import PlayerBar from '../components/PlayerBar.astro';
+import InAppNotice from '../components/InAppNotice.astro';
 interface Props { title: string; description?: string; current?: string; bodyClass?: string; ogImage?: string; }
 const { title, description = 'Selekt Collection: LA shows, artist and label spotlights, and the artists and labels we follow.', current = '', bodyClass = '', ogImage = 'home' } = Astro.props;
 const site = (Astro.site?.toString() ?? 'https://selektcollection.com/').replace(/\/$/, '');
@@ -59,6 +60,7 @@ const nav = [
   </header>
   <slot />
   <PlayerBar />
+  <InAppNotice />
   <footer class="site-foot">
     <span>Selekt Collection · Los Angeles<span id="mail-slot" hidden> · <a id="mail-link" href="#" style="text-decoration: underline">Email</a></span></span>
     <span>Listings via <a href="https://19hz.info/eventlisting_LosAngeles.php" style="text-decoration: underline">19hz.info</a> · photos from official press kits, credited</span>
