@@ -48,10 +48,21 @@ def theirs(t, artist_id, names):
         return any(n and n in fr.norm(who) for n in map(fr.norm, names))
     return t.get('artist', {}).get('id') == artist_id
 
+def base_title(title):
+    """'The Answer (ASOT 1300)' and 'The Answer (Mixed)' are the same track."""
+    return fr.norm(re.sub(r'[\(\[].*?[\)\]]', ' ', title.split(' - ')[0]))
+
+APPLE = json.loads((ROOT / 'src/data/apple_previews.json').read_text()) if (ROOT / 'src/data/apple_previews.json').exists() else {'tracks': {}}
+
 def top_tracks(artist_id, names, checker, n=5):
     out = []
     for t in fr.get(f'artist/{artist_id}/top?limit=25').get('data', []):
         if not theirs(t, artist_id, names): continue
+        # one version per track: keep the first, unless a later one has a preview Bill approved
+        same = next((x for x in out if base_title(x['title']) == base_title(t.get('title', ''))), None)
+        if same:
+            if str(t.get('id')) in APPLE['tracks'] and str(same['id']) not in APPLE['tracks']: out.remove(same)
+            else: continue
         by = ', '.join(c['name'] for c in t.get('contributors', [])[:3]) or names[0]
         out.append({'id': t.get('id'), 'title': t.get('title', ''), 'link': t.get('link', ''),
                     'album': t.get('album', {}).get('title', ''), 'cover': t.get('album', {}).get('cover_medium', ''),
@@ -90,10 +101,13 @@ def main():
         print(f"{'ok ' if not loose else 'la '} {p['name']}: {len(entry['top'])} tracks ({how})")
     # keep older shows' data so archived show pages still have it
     for k, v in old.items(): out.setdefault(k, v)
-    # a track Bill blocks after it was published loses its play button on every page, old shows too
+    # a track Bill blocks after it was published loses its play button on every page, old shows too;
+    # an Apple preview Bill approved plays instead of Deezer's
     for v in out.values():
         for t in v.get('top', []):
-            if str(t.get('id')) in checker.blocked: t['play'] = False
+            k = str(t.get('id'))
+            if k in checker.blocked: t['play'] = False
+            if k in APPLE['tracks']: t.update(play=True, apple=APPLE['tracks'][k]['preview'], apple_url=APPLE['tracks'][k]['url'])
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=0))
     checker.save()
     (ROOT / '.cache').mkdir(exist_ok=True)

@@ -6,6 +6,13 @@ import { shortDay } from '../lib/week';
 import type { Week } from '../lib/la';
 import showData from '../data/shows.json';
 import TrackRow, { type Track } from './TrackRow.astro';
+import applePrev from '../data/apple_previews.json';
+const relPrev = (applePrev as { releases: Record<string, Record<string, { title: string; preview: string; url: string }>> }).releases;
+// An approved preview for a release plays wherever that release shows (label card or the artist's own card)
+const prevFor = (title: string) => { for (const l of Object.values(relPrev)) if (l[title]) return l[title]; return undefined; };
+const base = (t: string) => t.toLowerCase().replace(/[\(\[].*?[\)\]]/g, ' ').replace(/[^a-z0-9]+/g, '');
+// An artist card's latest release: the newest one that isn't already in its track list
+const latest = (own: Release[], tracks: Track[]) => own.find((x) => !tracks.some((t) => base(t.title) === base(x.title)));
 interface Props { w: Week }
 const { w } = Astro.props;
 const data = showData as Record<string, { deezer?: string; top?: Track[]; releases?: Release[] }>;
@@ -19,6 +26,14 @@ const byDate = (a: Release, b: Release) => (b.date || '').localeCompare(a.date |
 const order = [...w.events.filter((e) => e.pick), ...w.events.filter((e) => !e.pick)];
 const seen = new Set<string>();
 const items: { type: string; slug: string; name: string; when: string; venue: string; tracks: Track[]; rel: (Release & { by?: string })[]; deezer: string }[] = [];
+// Artist cards first in the loop below, so label cards can skip releases an artist card already shows
+const shownRel = new Set<string>();
+for (const e of order) for (const r of e.on_list || []) {
+  if (r.type !== 'artist' || seen.has(`artist:${r.slug}`)) continue;
+  const own = [...(releases[r.slug] || data[r.slug]?.releases || [])].sort(byDate);
+  const l = latest(own, (data[r.slug]?.top || []).slice(0, 3));
+  if (l) shownRel.add(l.title.toLowerCase());
+}
 for (const e of order) for (const r of e.on_list || []) {
   const key = `${r.type}:${r.slug}`;
   if (seen.has(key)) continue; seen.add(key);
@@ -26,13 +41,14 @@ for (const e of order) for (const r of e.on_list || []) {
     const own = [...(releases[r.slug] || data[r.slug]?.releases || [])].sort(byDate);
     const tracks = (data[r.slug]?.top || []).slice(0, 3);
     if (!tracks.length && !own.length) continue;
-    items.push({ ...r, when: shortDay(e.date), venue: e.venue, tracks, rel: own.slice(0, 1), deezer: data[r.slug]?.deezer || '' });
+    const l = latest(own, tracks);
+    items.push({ ...r, when: shortDay(e.date), venue: e.venue, tracks, rel: l ? [l] : [], deezer: data[r.slug]?.deezer || '' });
   } else if (r.type === 'label') {
     const lp = bySlug.get(key);
     if (!lp) continue;
     const rel: (Release & { by?: string })[] = [];
     for (const [slug, list] of Object.entries(releases)) for (const x of list) {
-      if (findLabel(x.label)?.slug === lp.slug && !rel.some((q) => q.title === x.title)) rel.push({ ...x, by: bySlug.get(`artist:${slug}`)?.name });
+      if (findLabel(x.label)?.slug === lp.slug && !rel.some((q) => q.title === x.title) && !shownRel.has(x.title.toLowerCase())) rel.push({ ...x, by: bySlug.get(`artist:${slug}`)?.name });
     }
     rel.sort(byDate);
     if (!rel.length) continue;
@@ -59,12 +75,16 @@ for (const e of order) for (const r of e.on_list || []) {
           {it.rel.length > 0 && (
             <div class="rl">
               <div class="pixel lbl">{it.type === 'label' ? 'LATEST RELEASES' : 'LATEST RELEASE'}</div>
-              {it.rel.map((r) => (
-                <a class="rr" href={storeLink(r) || pageUrl(it)} target={storeLink(r) ? '_blank' : undefined} rel="noopener">
-                  {r.cover && <img src={r.cover} alt={`${r.title} cover`} width="40" height="40" loading="lazy" />}
-                  <span><b>{r.title}</b><span class="mono muted sub">{[r.by, r.type, it.type === 'artist' ? r.label : '', fmt(r.date)].filter(Boolean).join(' · ')}</span></span>
-                </a>
-              ))}
+              <ol class="rls" data-playlist>
+              {it.rel.map((r) => { const pv = prevFor(r.title); return (
+                <li class="rr" data-row>
+                  {r.cover ? <img src={r.cover} alt={`${r.title} cover`} width="40" height="40" loading="lazy" /> : <span></span>}
+                  <span><a href={storeLink(r) || pageUrl(it)} target={storeLink(r) ? '_blank' : undefined} rel="noopener"><b>{r.title}</b></a><span class="mono muted sub">{[r.by, r.type, it.type === 'artist' ? r.label : '', fmt(r.date)].filter(Boolean).join(' · ')}</span>{pv && <a class="mono st" href={pv.url} target="_blank" rel="noopener">Apple Music ↗</a>}</span>
+                  {pv ? <button class="pl-btn" type="button" data-play data-src={pv.preview} data-title={pv.title} data-by={r.by || it.name} data-credit="Apple Music" data-href={pv.url} aria-label={`Play a preview of ${pv.title}`}>▶</button> : <span class="pl-slot" aria-hidden="true"></span>}
+                  <div class="pl-pg"><i></i></div>
+                </li>
+              ); })}
+              </ol>
             </div>
           )}
           <a class="mono more" href={pageUrl(it)}>{it.type === 'label' ? 'Label page' : 'Artist page'} →</a>
@@ -84,12 +104,15 @@ for (const e of order) for (const r of e.on_list || []) {
   .nm:hover { text-decoration: underline; text-decoration-color: var(--ox); }
   ol { list-style: none; margin: 0; padding: 0; }
   .tr a, .rr { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding: 6px 0; font-size: 14px; line-height: 1.3; }
-  .rr { grid-template-columns: 40px 1fr; }
+  .rls { list-style: none; margin: 0; padding: 0; }
+  .rr { grid-template-columns: 40px minmax(0, 1fr) 36px; gap: 4px 10px; }
+  .rr .pl-pg { grid-column: 2 / 4; }
+  .st { display: inline-block; font-size: 11px; color: var(--rose); text-decoration: underline; text-underline-offset: 2px; margin-top: 2px; }
   .tr :global(li + li) { border-top: 1px solid var(--line-strong); }
   img { width: 40px; height: 40px; object-fit: cover; display: block; }
   b { display: block; color: var(--text-strong); font-weight: 700; } .muted { font-size: 11px; } .sub { display: block; margin-top: 2px; }
   .go { font-size: 11px; color: var(--rose); }
-  .tr a:hover b, .rr:hover b { text-decoration: underline; }
+  .tr a:hover b, .rr a:hover b { text-decoration: underline; }
   .lbl { font-size: 11px; color: var(--rose); }
   .more { font-size: 12px; text-decoration: underline; text-underline-offset: 2px; align-self: flex-start; }
 </style>

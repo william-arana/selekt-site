@@ -4,7 +4,7 @@ These apply to every page, post, email and automated draft on the Selekt Collect
 
 ## Images
 1. Artist and label photos come only from official press kits (EPKs), with the photographer credited.
-2. Cover art comes from the official store page of that release (the label's Bandcamp, Apple Music, Deezer), shown next to a link back to it. Audio only through official Bandcamp, Beatport or SoundCloud embeds, Bill's own clips, or Deezer's official 30-second previews (rules below).
+2. Cover art comes from the official store page of that release (the label's Bandcamp, Apple Music, Deezer), shown next to a link back to it. Audio only through official Bandcamp, Beatport or SoundCloud embeds, Bill's own clips, or Deezer's and Apple Music's official 30-second previews (rules below).
 3. Photos Bill takes himself are fine.
 4. Never use images pulled from Instagram, Google Images, other publications or fan pages.
 5. No press photo? Use type and color blocks. Never fill the slot with a found image.
@@ -29,3 +29,5 @@ These apply to every page, post, email and automated draft on the Selekt Collect
 16. Every Monday PR lists the week's new playable previews. Bill listens; any he rejects go on the blocklist and never play anywhere on the site.
 17. An artist's track list only has tracks where they're the main artist, or their own remix of someone else's track. Features and other people's remixes go on those people's pages.
 18. Bill's own clips (cut to the drop) come before store previews.
+19. Apple Music previews play only when Bill approves them by ear (`src/data/apple_previews.json`). They're tried for tracks whose Deezer preview fails or is blocked, and for label releases.
+20. One version per track in a card (no "Mixed" and "ASOT" of the same song), and no track or release repeated across cards on a page. On label cards, remixes are preferred.

@@ -1,8 +1,9 @@
 ---
 // One track: cover, title, "with …", the store link, and a play button on the right when the
-// Deezer preview passed the check (scripts/preview_check.py) and isn't on Bill's blocklist.
+// Deezer preview passed the check (scripts/preview_check.py) and isn't on Bill's blocklist, or Bill
+// approved an Apple Music preview for it (src/data/apple_previews.json), which then plays instead.
 // No good preview: the spot stays empty and the store link remains. Put rows in an <ol data-playlist>.
-export type Track = { id?: number; title: string; link: string; album: string; cover: string; with: string[]; play?: boolean };
+export type Track = { id?: number; title: string; link: string; album: string; cover: string; with: string[]; play?: boolean; apple?: string; apple_url?: string };
 interface Props { t: Track; by: string; size?: number }
 const { t, by, size = 40 } = Astro.props;
 ---
@@ -11,9 +12,13 @@ const { t, by, size = 40 } = Astro.props;
   <span class="tt">
     <b>{t.title}</b>
     {t.with.length > 0 && <span class="mono muted sub">with {t.with.join(', ')}</span>}
-    {t.link && <a class="mono st" href={t.link} target="_blank" rel="noopener">Deezer ↗</a>}
+    {t.apple && t.apple_url
+      ? <a class="mono st" href={t.apple_url} target="_blank" rel="noopener">Apple Music ↗</a>
+      : t.link && <a class="mono st" href={t.link} target="_blank" rel="noopener">Deezer ↗</a>}
   </span>
-  {t.play && t.id
+  {t.apple
+    ? <button class="pl-btn" type="button" data-play data-src={t.apple} data-title={t.title} data-by={by} data-credit="Apple Music" data-href={t.apple_url} aria-label={`Play a preview of ${t.title}`}>▶</button>
+    : t.play && t.id
     ? <button class="pl-btn" type="button" data-play data-dz={String(t.id)} data-title={t.title} data-by={by} data-credit="Deezer" data-href={t.link} aria-label={`Play a preview of ${t.title}`}>▶</button>
     : <span class="pl-slot" aria-hidden="true"></span>}
   <div class="pl-pg"><i></i></div>
