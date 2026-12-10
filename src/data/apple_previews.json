@@ -1,0 +1,56 @@
+{
+ "_about": "Apple Music 30 s previews Bill approved by ear. tracks: by Deezer track id (artist lists). releases: by label slug, then release title (label cards).",
+ "tracks": {
+  "4379465161": {
+   "artist": "will-rees",
+   "title": "The Answer (ASOT 1300)",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fa/d5/07/fad507cd-0a42-cacb-085e-40432196c953/mzaf_17569540490244467704.plus.aac.p.m4a",
+   "url": "https://music.apple.com/us/album/the-answer/6806276056?i=6806276058&uo=4",
+   "approved": "2026-12-09"
+  },
+  "3424089311": {
+   "artist": "gudfella",
+   "title": "looking (with cailin russo)",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/85/f1/e8/85f1e881-4a3d-063b-6bf4-214f014bc88a/mzaf_959364807578301307.plus.aac.p.m4a",
+   "url": "https://music.apple.com/us/album/looking/1821881933?i=1821881941&uo=4",
+   "approved": "2026-12-09"
+  },
+  "422999052": {
+   "artist": "sabo",
+   "title": "Timbiqui Hasta DC Feat Nidia Gongora (Zakir 'Back to the Roots' Mix)",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ef/4d/2e/ef4d2ea5-4a80-d098-5a18-67c10711b1c3/mzaf_15510338952885084086.plus.aac.p.m4a",
+   "url": "https://music.apple.com/us/album/timbiqui-hasta-dc-feat-nidia-gongora-zakir-back-to/1293889763?i=1293889764&uo=4",
+   "approved": "2026-12-09"
+  }
+ },
+ "releases": {
+  "black-book-records": {
+   "Party Time (feat. Aatig) [AYYBO Remix]": {
+    "title": "Party Time (feat. Aatig) [AYYBO Remix]",
+    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/14/9f/5c149f9b-cc60-70a8-c406-eca81df551c5/mzaf_14998015900593434762.plus.aac.p.m4a",
+    "url": "https://music.apple.com/us/album/party-time-feat-aatig/6783016394?i=6783016395&uo=4",
+    "approved": "2026-12-09"
+   },
+   "Super Hot": {
+    "title": "Super Hot (Us Two Remix)",
+    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/17/49/d8/1749d848-5b41-4233-6e24-68fab7f62df3/mzaf_2590114461173128949.plus.aac.p.m4a",
+    "url": "https://music.apple.com/us/album/super-hot-us-two-remix/6791969148?i=6791969152&uo=4",
+    "approved": "2026-12-09"
+   }
+  },
+  "drumcode": {
+   "Dontcha": {
+    "title": "Dontcha",
+    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/65/68/61/6568612c-ebca-40af-2061-1922055c7e71/mzaf_5909550206484762872.plus.aac.p.m4a",
+    "url": "https://music.apple.com/us/album/dontcha-extended-mix/6842659198?i=6842659199&uo=4",
+    "approved": "2026-12-09"
+   },
+   "Do Our Thing": {
+    "title": "Frames",
+    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2b/44/09/2b44094b-d00b-ef0e-bf9f-e01bc950fb8d/mzaf_15628464763535143391.plus.aac.p.m4a",
+    "url": "https://music.apple.com/us/album/frames/6842659501?i=6842659521&uo=4",
+    "approved": "2026-12-09"
+   }
+  }
+ }
+}
