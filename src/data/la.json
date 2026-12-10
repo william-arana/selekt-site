@@ -11,6 +11,10 @@
   "akua": {
    "name": "Akua",
    "first": "2026-12-05"
+  },
+  "sabo": {
+   "name": "Sabo",
+   "first": "2026-12-12"
   }
  },
  "promoters": {
@@ -201,6 +205,10 @@
    "first": "2026-12-08",
    "watch": true,
    "instagram": "https://www.instagram.com/eoslounge/"
+  },
+  "origin": {
+   "name": "Origin",
+   "first": "2026-12-12"
   }
  },
  "ignore": [
@@ -239,5 +247,8 @@
    "until": "2027-02-27",
    "source": "https://www.edmtunes.com/2026/09/22/framework-reframe-season-2/"
   }
+ ],
+ "picks": [
+  "https://www.eventbrite.com/e/origin-presents-sabo-apache-tickets-2005055289345"
  ]
 }

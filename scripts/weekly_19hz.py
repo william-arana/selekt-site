@@ -11,6 +11,8 @@ A co-promoter 19hz leaves off (Goldenvoice on some re:frame nights) gets a line 
 {"venue": ..., "match": text in the title, "orgs": [...], "until": last date, "source": url}.
 A name on our list that matched the wrong show ("Afterlife Afterparty" isn't Afterlife Records)
 gets a line in "not": {"label:afterlife-records": ["Afterlife Afterparty"]}.
+A show Bill picks by hand goes in "picks" as its ticket link (query string optional): it is always listed
+and always an SLKT Pick that week, whatever it scores.
 Weeks run Monday to Sunday, Los Angeles time. Each week is archived to src/data/weeks/<monday>.json
 (the newsletter pages read these). Running again in the same week overwrites that week's file and keeps
 the shows from days already past, so an edit or a re-run never starts a new issue.
@@ -143,6 +145,7 @@ def load_la():
     la.setdefault('titles', {})
     la.setdefault('not', {})
     la.setdefault('add_orgs', [])
+    la.setdefault('picks', [])
     return la
 
 def exact_index(people):
@@ -189,8 +192,10 @@ def main():
                 have = [x.strip().lower() for x in e['orgs'].split(',')]
                 for o in r['orgs']:
                     if o.lower() not in have: e['orgs'] = f"{e['orgs']}, {o}" if e['orgs'].strip() else o
+    pins = {u.split('?')[0] for u in la['picks']}
     hits = []
     for e in events:
+        pinned = e['url'].split('?')[0] in pins
         hay = ks(e['title'] + ' | ' + e['orgs']); raw = e['title'] + ' | ' + e['orgs']
         found, check = {}, []
         for p, n, k, strict in pats:
@@ -199,17 +204,18 @@ def main():
             if k in hay and (not strict or re.search(r'(?<![\w])' + re.escape(n) + r'(?![\w])', raw)):
                 found[(p['type'], p['slug'])] = p
                 if strict: check.append(p['name'])
-        if not found or len(check) == len(found): continue  # common-word-only hits are too often someone else
+        if not pinned and (not found or len(check) == len(found)): continue  # common-word-only hits are too often someone else
         score = sum(PTS.get((p['type'], p['tier']), 0) for p in found.values()) + (10 if GENRE.search(e['tags']) else 0)
         e['on_list'] = [{'name': p['name'], 'slug': p['slug'], 'type': p['type']} for p in
                         sorted(found.values(), key=lambda p: -PTS.get((p['type'], p['tier']), 0))]
         e['check'] = check
         e['_s'] = score
+        e['_pin'] = pinned
         hits.append(e)
     ranked = sorted(hits, key=lambda e: -e['_s'])
     top = {id(e) for e in ranked[:PICKS] if e['_s'] >= 40}
     for e in hits:
-        e['pick'] = id(e) in top
+        e['pick'] = id(e) in top or e['_pin']
     hits.sort(key=lambda e: (e['date'], e['time']))
     ex, new = exact_index(people), []
     for e in hits:
@@ -218,7 +224,7 @@ def main():
     old = ROOT / 'src/data/weeks' / f"{monday.isoformat()}.json"
     past = [e for e in json.loads(old.read_text())['events'] if e['date'] < today.isoformat()] if old.exists() else []
     week = {'from': monday.isoformat(), 'to': end.isoformat(), 'listings_read': len(events),
-            'events': past + [{k: v for k, v in e.items() if k != '_s'} for e in hits]}
+            'events': past + [{k: v for k, v in e.items() if k not in ('_s', '_pin')} for e in hits]}
     (ROOT / 'src/data/this-week.json').write_text(json.dumps(week, ensure_ascii=False, indent=1))
     (ROOT / 'src/data/la.json').write_text(json.dumps(la, ensure_ascii=False, indent=1))
     archive(week)
