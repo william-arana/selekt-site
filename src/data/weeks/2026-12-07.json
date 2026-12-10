@@ -305,6 +305,42 @@
   },
   {
    "date": "2026-12-12",
+   "time": "10pm-3am",
+   "title": "Sabo + Apache",
+   "venue": "Origin",
+   "city": "Los Angeles",
+   "tags": "afro house, progressive house",
+   "price": "$35.37-94.32 | 21+",
+   "orgs": "",
+   "url": "https://www.eventbrite.com/e/origin-presents-sabo-apache-tickets-2005055289345",
+   "on_list": [
+    {
+     "name": "APACHE (FR)",
+     "slug": "apache-fr",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": true,
+   "venue_slug": "origin",
+   "lineup": [
+    {
+     "name": "APACHE (FR)",
+     "slug": "apache-fr",
+     "type": "artist",
+     "as": "Apache"
+    },
+    {
+     "name": "Sabo",
+     "slug": "sabo",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": []
+  },
+  {
+   "date": "2026-12-12",
    "time": "7pm",
    "title": "John Summit - Ctrl Escape Tour",
    "venue": "Los Angeles Memorial Coliseum",
