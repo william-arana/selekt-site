@@ -1,4 +1,5 @@
-"""Gather what a show page needs for every artist on this week's lineups: top tracks on Deezer,
+"""Gather what a show page needs for every artist on this week's lineups: top tracks on Deezer
+(each with a play flag from scripts/preview_check.py),
 plus latest releases for artists who aren't on our list yet (ours come from releases.json).
 
     python3 scripts/fetch_show_data.py [CACHE_DIR]
@@ -11,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fetch_releases as fr  # same Deezer client, cache and matching rules
+from preview_check import Checker  # decides which 30 s previews get a play button
 
 ROOT = fr.ROOT
 OUT = ROOT / 'src/data/shows.json'
@@ -37,21 +39,24 @@ def remixer(title):
             return who
     return None
 
-def own_track(title, names):
-    """SLKT rule: only the artist's own tracks, their remixes, or versions of their tracks.
-    Someone else's remix belongs on the remixer's page."""
+def theirs(t, artist_id, names):
+    """SLKT rule: an artist's list only has tracks where they're the main artist, or their own remix of
+    someone else's track. Features and other people's remixes go on those people's pages."""
+    title = t.get('title', '')
     who = remixer(title)
-    if not who: return True
-    w = fr.norm(who)
-    return any(n and n in w for n in map(fr.norm, names))
+    if who:
+        return any(n and n in fr.norm(who) for n in map(fr.norm, names))
+    return t.get('artist', {}).get('id') == artist_id
 
-def top_tracks(artist_id, names, n=5):
+def top_tracks(artist_id, names, checker, n=5):
     out = []
     for t in fr.get(f'artist/{artist_id}/top?limit=25').get('data', []):
-        if not own_track(t.get('title', ''), names): continue
-        out.append({'title': t.get('title', ''), 'link': t.get('link', ''), 'album': t.get('album', {}).get('title', ''),
-                    'cover': t.get('album', {}).get('cover_medium', ''),
-                    'with': [c['name'] for c in t.get('contributors', []) if c.get('id') != artist_id][:3]})
+        if not theirs(t, artist_id, names): continue
+        by = ', '.join(c['name'] for c in t.get('contributors', [])[:3]) or names[0]
+        out.append({'id': t.get('id'), 'title': t.get('title', ''), 'link': t.get('link', ''),
+                    'album': t.get('album', {}).get('title', ''), 'cover': t.get('album', {}).get('cover_medium', ''),
+                    'with': [c['name'] for c in t.get('contributors', []) if c.get('id') != artist_id][:3],
+                    'play': checker.playable(t.get('id'), t.get('title', ''), by)})
         if len(out) == n: break
     return out
 
@@ -63,6 +68,7 @@ def main():
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     out = {}
     todo = {}
+    checker = Checker()
     for e in week['events']:
         for r in e.get('lineup', []):
             if r['type'] == 'artist': todo[r['slug']] = r
@@ -76,7 +82,7 @@ def main():
             if slug in old: out[slug] = old[slug]  # keep what we had
             continue
         how, rel = got
-        entry = {'deezer': c.get('link', ''), 'match': how, 'top': top_tracks(c['id'], [p['name']] + p.get('aliases', []))}
+        entry = {'deezer': c.get('link', ''), 'match': how, 'top': top_tracks(c['id'], [p['name']] + p.get('aliases', []), checker)}
         if loose:
             for x in rel: x.pop('upc', None)
             entry['releases'] = rel
@@ -84,7 +90,15 @@ def main():
         print(f"{'ok ' if not loose else 'la '} {p['name']}: {len(entry['top'])} tracks ({how})")
     # keep older shows' data so archived show pages still have it
     for k, v in old.items(): out.setdefault(k, v)
+    # a track Bill blocks after it was published loses its play button on every page, old shows too
+    for v in out.values():
+        for t in v.get('top', []):
+            if str(t.get('id')) in checker.blocked: t['play'] = False
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=0))
+    checker.save()
+    (ROOT / '.cache').mkdir(exist_ok=True)
+    (ROOT / '.cache' / 'previews.md').write_text(checker.report())
+    print(checker.report().splitlines()[0])
     missing = [r['name'] for s, r in todo.items() if s not in out]
     print(f"Show pages: {len(todo) - len(missing)} of {len(todo)} lineup artists matched" + (f"; no match: {', '.join(missing)}" if missing else ''))
 

@@ -5,9 +5,9 @@ import { pageUrl, releases, findLabel, bySlug, type Release } from '../lib/peopl
 import { shortDay } from '../lib/week';
 import type { Week } from '../lib/la';
 import showData from '../data/shows.json';
+import TrackRow, { type Track } from './TrackRow.astro';
 interface Props { w: Week }
 const { w } = Astro.props;
-type Track = { title: string; link: string; album: string; cover: string; with: string[] };
 const data = showData as Record<string, { deezer?: string; top?: Track[]; releases?: Release[] }>;
 const today = new Date().toISOString().slice(0, 10);
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -43,7 +43,7 @@ for (const e of order) for (const r of e.on_list || []) {
 {items.length > 0 && (
   <section class="listen">
     <h2 class="eyebrow">LISTEN BEFORE YOU GO</h2>
-    <p class="mono muted note">The music behind the names on our list this week. Covers and links from the official stores.</p>
+    <p class="mono muted note">The music behind the names on our list this week. Covers, links and 30-second previews from the official stores.</p>
     <div class="grid">
       {items.map((it) => (
         <article class="card">
@@ -52,14 +52,8 @@ for (const e of order) for (const r of e.on_list || []) {
             <span class="mono muted">{it.type === 'label' ? 'Label' : 'Artist'} · {it.when} · {it.venue}</span>
           </div>
           {it.tracks.length > 0 && (
-            <ol class="tr">
-              {it.tracks.map((t) => (
-                <li><a href={t.link} target="_blank" rel="noopener">
-                  {t.cover && <img src={t.cover} alt={`${t.album} cover`} width="40" height="40" loading="lazy" />}
-                  <span><b>{t.title}</b>{t.with.length > 0 && <span class="mono muted sub">with {t.with.join(', ')}</span>}</span>
-                  <span class="mono go">Deezer ↗</span>
-                </a></li>
-              ))}
+            <ol class="tr" data-playlist>
+              {it.tracks.map((t) => <TrackRow t={t} by={it.name} />)}
             </ol>
           )}
           {it.rel.length > 0 && (
@@ -91,7 +85,7 @@ for (const e of order) for (const r of e.on_list || []) {
   ol { list-style: none; margin: 0; padding: 0; }
   .tr a, .rr { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding: 6px 0; font-size: 14px; line-height: 1.3; }
   .rr { grid-template-columns: 40px 1fr; }
-  .tr li + li { border-top: 1px solid var(--line); }
+  .tr :global(li + li) { border-top: 1px solid var(--line-strong); }
   img { width: 40px; height: 40px; object-fit: cover; display: block; }
   b { display: block; color: var(--text-strong); font-weight: 700; } .muted { font-size: 11px; } .sub { display: block; margin-top: 2px; }
   .go { font-size: 11px; color: var(--rose); }

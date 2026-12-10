@@ -1,14 +1,14 @@
 ---
 // The spotlight block at the top of an artist or label page: their LA show(s) with tickets, then Listen.
-// Audio only through the official SoundCloud widget; track links go to the official store (Deezer).
+// Audio: the official SoundCloud widget, and Deezer 30 s previews that passed the check; track links go to Deezer.
 import { pageUrl } from '../lib/people';
 import { showUrl, today } from '../lib/la';
 import { longDay } from '../lib/week';
 import type { Spot } from '../lib/spotlights';
 import showData from '../data/shows.json';
+import TrackRow, { type Track } from './TrackRow.astro';
 interface Props { spot: Spot; soundcloud?: string }
 const { spot, soundcloud } = Astro.props;
-type Track = { title: string; link: string; album: string; cover: string; with: string[] };
 const top: Track[] = ((showData as Record<string, { top?: Track[] }>)[spot.slug]?.top || []).slice(0, 5);
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const md = (d: string) => { const [, m, dd] = d.split('-').map(Number); return `${MON[m - 1]} ${dd}`; };
@@ -44,14 +44,8 @@ const venue = (v: string) => v.replace(/\s+(indoors|outdoors|inside|outside)$/i,
     <h2 class="eyebrow">LISTEN</h2>
     {sc && <iframe title={`${spot.data.name} on SoundCloud`} src={sc} width="100%" height="300" loading="lazy" allow="autoplay"></iframe>}
     {top.length > 0 && (
-      <ol class="tr">
-        {top.map((t) => (
-          <li><a href={t.link} target="_blank" rel="noopener">
-            {t.cover && <img src={t.cover} alt={`${t.album} cover`} width="44" height="44" loading="lazy" />}
-            <span><b>{t.title}</b>{t.with.length > 0 && <span class="mono muted sub">with {t.with.join(', ')}</span>}</span>
-            <span class="mono go">Deezer ↗</span>
-          </a></li>
-        ))}
+      <ol class="tr" data-playlist>
+        {top.map((t) => <TrackRow t={t} by={spot.data.name} size={44} />)}
       </ol>
     )}
   </section>
@@ -68,8 +62,5 @@ const venue = (v: string) => v.replace(/\s+(indoors|outdoors|inside|outside)$/i,
   @media (max-width: 640px) { .show { grid-template-columns: minmax(0, 1fr); gap: 6px; } .tix { justify-self: start; } }
   iframe { border: 0; display: block; margin-bottom: 14px; }
   .tr { list-style: none; margin: 0; padding: 0; }
-  .tr a { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
-  .tr img { display: block; }
-  .tr b { color: var(--text-strong); } .sub { display: block; font-size: 11px; margin-top: 2px; }
-  .go { font-size: 11px; color: var(--muted); }
+  .tr :global(li) { border-bottom: 1px solid var(--line); }
 </style>
