@@ -29,6 +29,8 @@ pre{background:#fff;border:1px solid var(--line);padding:16px;font:13px/1.6 'IBM
 .foot{position:fixed;left:0;right:0;bottom:0;background:#000;color:#EAD2CF;padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:4px solid #8E2A30}
 .foot span{font:12px 'IBM Plex Mono',monospace}.foot button{background:#EAD2CF;color:var(--ox);border:0;font:700 14px 'Inter Tight';padding:12px 16px;cursor:pointer}
 textarea{position:fixed;left:-9999px}
+.notes{margin-top:44px;padding-top:16px;border-top:2px solid var(--line)}.notes h2{font-size:18px;margin:0 0 8px}.notes ul{margin:0;padding-left:18px;font:13px/1.6 'IBM Plex Mono',monospace;color:var(--muted)}.notes li{display:list-item;border:0;padding:3px 0}.notes li b{display:inline;color:var(--ink);font-weight:500}
+
 </style></head><body><div class="wrap">
 <div class="eb">SLKT WEEKLY · REVIEW</div>
 <h1>Dec 7–13</h1>
@@ -120,6 +122,17 @@ Drumcode (label)
   [ ] Dontcha  (HNGT, Single, 2026-11-20)
   [ ] Obsidian  (Kevin De Vries, Single, 2026-10-09)</pre>
 <button class="copy" id="copyshop" type="button">Copy list</button>
+<section class="notes">
+<h2>How this sheet works</h2>
+<ul>
+<li><b>Shopping list</b> skips tracks already in your library (DJ SANDISK: Jokawild + lqm) and marks <b>“you have another version”</b> when you own a different version. If those notes never show up, the GitHub secret <b>LIBRARY_SALT</b> isn’t working.</li>
+<li><b>Added new music?</b> Connect <b>DJ SANDISK/Music/Jokawild</b> and <b>lqm</b> to Claude and say <b>“update my library”</b>.</li>
+<li><b>Play order on the site:</b> your own clip (cut 12 s before the drop) → Apple clip you approved → Deezer clip that passed the check → store link only.</li>
+<li><b>Your clips:</b> if one lands on the wrong part, tell Claude where the drop is and it gets recut.</li>
+<li><b>Deezer</b> previews go live automatically; <b>Kill</b> any here. <b>Apple</b> clips only play once you <b>Approve</b> them.</li>
+<li><b>Copy my picks</b> (bottom bar) and paste to Claude to apply your choices. Choices are saved on this device.</li>
+</ul>
+</section>
 </div>
 <div class="foot"><span id="sum"></span><button id="picks" type="button">Copy my picks</button></div>
 <audio id="au"></audio><textarea id="ta"></textarea>
