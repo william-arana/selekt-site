@@ -2,7 +2,7 @@
 import { pageUrl } from '../lib/people';
 import Base from '../layouts/Base.astro';
 import { shortDay, rangeLabel, range } from '../lib/week';
-import { weeks, segments, showUrl } from '../lib/la';
+import { weeks, segments, showUrl, issueNo } from '../lib/la';
 import Digest from '../components/Digest.astro';
 const issue = weeks[0];
 const picks = weeks[0].events.filter((e) => e.pick);
@@ -41,7 +41,7 @@ const top = picks.slice(0, 6);
       <section class="issue" aria-labelledby="nl-head">
         <div class="bar" aria-hidden="true"></div>
         <div class="issue-head">
-          <div class="eyebrow" id="nl-head">THIS WEEK’S NEWSLETTER</div>
+          <div class="eyebrow" id="nl-head">SLKT WEEKLY · ISSUE {issueNo(issue)}</div>
           <a class="mono" href={`${base}/newsletters/`}>All newsletters →</a>
         </div>
         <p class="mono muted" style="font-size: 12px; margin: -6px 0 22px">The picks are above. Here's the rest of this week's issue. <a href={`${base}/weeks/${issue.id}/`} style="text-decoration: underline">Read it in full →</a></p>

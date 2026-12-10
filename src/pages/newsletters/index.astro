@@ -2,7 +2,7 @@
 // Every Monday issue of SLKT Weekly, newest first. Each issue lives at /weeks/<id>/ (the RSS feed links there).
 import Base from '../../layouts/Base.astro';
 import Signup from '../../components/Signup.astro';
-import { weeks } from '../../lib/la';
+import { weeks, issueNo, issueDates } from '../../lib/la';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const nice = (iso: string) => { const [, m, d] = iso.split('-').map(Number); return `${MON[m - 1]} ${d}`; };
@@ -20,8 +20,8 @@ const year = (iso: string) => iso.slice(0, 4);
         return (
           <li>
             <a href={`${base}/weeks/${w.id}/`}>
-              <span class="top mono">{i === 0 && <span class="pick-tag">LATEST</span>}<span class="muted">Issue {weeks.length - i} · {year(w.from)}</span></span>
-              <b>{nice(w.from)} – {nice(w.to)}</b>
+              <span class="top mono">{i === 0 && <span class="pick-tag">LATEST</span>}<span class="muted">ISSUE {issueNo(w)}</span></span>
+              <b>{issueDates(w)}, {year(w.to)}</b>
               <span class="mono muted">{w.events.length} shows · {picks.length} picks{(picks.length ? picks : w.events).length > 0 && ` · ${(picks.length ? picks : w.events).slice(0, 3).map((e) => e.title).join(' / ')}`}</span>
             </a>
           </li>

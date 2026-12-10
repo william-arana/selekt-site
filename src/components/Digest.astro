@@ -5,6 +5,7 @@ import Listen from './Listen.astro';
 import { pageUrl } from '../lib/people';
 import { byDay, longDay, dotDate } from '../lib/week';
 import type { Week, Ref } from '../lib/la';
+import { issueLine } from '../lib/la';
 // compact: for the homepage, which already lists the date range and the picks above it.
 interface Props { w: Week; compact?: boolean }
 const { w, compact = false } = Astro.props;
@@ -25,8 +26,9 @@ const cols = [['artist', 'Artists'], ['label', 'Labels'], ['promoter', 'Promoter
 ---
 {!compact && <>
 <header class="dh">
-  <div class="eyebrow">SLKT WEEKLY · LOS ANGELES</div>
-  <h1>{nice(w.from)} – {nice(w.to)}</h1>
+  <div class="eyebrow">LOS ANGELES · EVERY MONDAY</div>
+  <h1>SLKT Weekly</h1>
+  <div class="issue mono">{issueLine(w)}</div>
   <p class="mono muted">{w.listings_read} listings read on <a href="https://19hz.info/eventlisting_LosAngeles.php">19hz.info</a> · {w.events.length} with artists or labels we follow · {picks.length} SLKT picks</p>
 </header>
 <div class="bar" style="margin: 14px 0 28px"></div>
@@ -65,6 +67,7 @@ const cols = [['artist', 'Artists'], ['label', 'Labels'], ['promoter', 'Promoter
 </section>
 <style>
   .dh h1 { margin: 8px 0 0; font-size: clamp(48px, 7vw, 84px); font-weight: 900; letter-spacing: -0.04em; line-height: 0.9; color: var(--text-strong); }
+  .dh .issue { margin: 12px 0 0; font-size: 15px; font-weight: 700; letter-spacing: 0.02em; color: var(--text-strong); }
   .dh p { font-size: 13px; margin: 14px 0 0; } .dh a { text-decoration: underline; }
   section { margin-bottom: 44px; }
   h2.eyebrow { font-weight: 400; margin: 0 0 4px; }
