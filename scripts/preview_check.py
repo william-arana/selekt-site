@@ -134,6 +134,15 @@ if __name__ == '__main__':
     if args[:1] == ['--file']:
         for p in args[1:]:
             print(p, json.dumps(analyze(low_band(p))))
+    elif args[:1] == ['--raw']:  # per-half-second low-band level (dB) and kick, for tuning
+        for a in args[1:]:
+            t = fresh_track(a)
+            with tempfile.NamedTemporaryFile(suffix='.mp3') as f:
+                f.write(urllib.request.urlopen(urllib.request.Request(t['preview'], headers={'User-Agent': 'selekt-site'}), timeout=30).read()); f.flush()
+                low = low_band(f.name)
+            win = SR // 2; n = len(low) // win
+            db = (20 * np.log10(np.sqrt((low[:n * win].reshape(n, win) ** 2).mean(axis=1)) + 1e-9)).round(1).tolist()
+            print('RAW', a, json.dumps({'db': db, 'k': analyze(low).get('kick')}))
     else:
         for a in args:
             print(a, json.dumps(check(a)))
