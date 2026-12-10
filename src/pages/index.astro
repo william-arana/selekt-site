@@ -52,19 +52,22 @@ const top = picks.slice(0, 6);
 <script is:inline>
   // Desktop: the mark and its crossing bar drift up very slowly as the page scrolls (5% of scroll speed),
   // capped at 12% of the screen height so the mark never slides under the nav. Off on phones and for reduced motion.
+  // The drift eases toward its target every frame, so wheel-scroll steps glide instead of jumping.
   (function () {
     var left = document.querySelector('.split .left'); if (!left) return;
     var wide = window.matchMedia('(min-width: 701px)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var ticking = false;
-    function set() {
-      ticking = false;
-      var d = (wide.matches && !calm.matches) ? Math.min(window.scrollY * 0.05, window.innerHeight * 0.12) : 0;
-      left.style.setProperty('--drift', d.toFixed(1) + 'px');
+    var cur = 0, running = false;
+    function target() { return (wide.matches && !calm.matches) ? Math.min(window.scrollY * 0.05, window.innerHeight * 0.12) : 0; }
+    function frame() {
+      var t = target(), diff = t - cur;
+      if (Math.abs(diff) < 0.05) { cur = t; running = false; } else { cur += diff * 0.08; }
+      left.style.setProperty('--drift', cur.toFixed(2) + 'px');
+      if (running) requestAnimationFrame(frame);
     }
-    function req() { if (!ticking) { ticking = true; requestAnimationFrame(set); } }
-    window.addEventListener('scroll', req, { passive: true });
-    window.addEventListener('resize', req);
-    set();
+    function go() { if (!running) { running = true; requestAnimationFrame(frame); } }
+    window.addEventListener('scroll', go, { passive: true });
+    window.addEventListener('resize', go);
+    cur = target(); left.style.setProperty('--drift', cur.toFixed(2) + 'px');
   })();
 </script>
 </Base>
@@ -79,8 +82,8 @@ const top = picks.slice(0, 6);
   /* The left panel stays put while the picks scroll, so the mark and both bars hold the middle of the screen. */
   .left { position: fixed; top: 0; left: 0; bottom: 0; width: 42vw; overflow: hidden; background: var(--ox); color: #EAD2CF; padding: 40px 44px; }
   .vbar { position: absolute; top: 0; bottom: 0; left: calc(50% + var(--mark-h) * 0.0037); width: var(--bar); transform: translateX(-50%); background: #000; z-index: 1; }
-  .hbar { position: absolute; left: 0; right: 0; top: 50%; height: var(--bar); transform: translateY(calc(-50% - var(--drift, 0px))); background: #000; z-index: 1; }
-  .mark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 2; pointer-events: none; transform: translateY(calc(-1 * var(--drift, 0px))); }
+  .hbar { position: absolute; left: 0; right: 0; top: 50%; height: var(--bar); transform: translate3d(0, calc(-50% - var(--drift, 0px)), 0); background: #000; z-index: 1; }
+  .mark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 2; pointer-events: none; transform: translate3d(0, calc(-1 * var(--drift, 0px)), 0); }
   .mark, .hbar { will-change: transform; }
   .mark img { height: var(--mark-h); width: auto; }
   .left-foot { position: absolute; left: 44px; bottom: 40px; z-index: 3; }
