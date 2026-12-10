@@ -14,12 +14,16 @@
   </div>
   <div class="pl-info"><div class="pl-t"></div><div class="pl-s mono"></div></div>
   <div class="pl-seek mono" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="30" tabindex="0"><span class="pl-e">0:00</span><div class="pl-strip"><i></i></div><span class="pl-r">-0:30</span></div>
+  <button class="pl-x" type="button" aria-label="Close player">✕</button>
   <audio preload="none"></audio>
 </div>
 <style is:global>
   .pl-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #000; color: #EAD2CF; padding: 12px max(4vw, 16px) calc(12px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; align-items: center; transform: translateY(110%); transition: transform 0.25s; }
   .pl-bar[hidden] { display: grid !important; visibility: hidden; }
   .pl-bar.show { transform: none; visibility: visible; }
+  .pl-x { position: absolute; top: 6px; right: max(4vw, 16px); width: 32px; height: 32px; border: 0; background: transparent; color: #B89894; font-size: 16px; line-height: 1; cursor: pointer; padding: 0; }
+  .pl-x:hover { color: #fff; }
+  .pl-info { padding-right: 40px; }
   .pl-ctl { display: flex; gap: 6px; align-items: center; }
   .pl-tog { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ox); color: #fff; font-size: 15px; cursor: pointer; }
   .pl-sec { width: 44px; height: 44px; border: 0; background: transparent; color: #EAD2CF; display: grid; place-items: center; padding: 0; cursor: pointer; }
@@ -122,6 +126,13 @@
     e.preventDefault();
     if (b === cur) { au.paused ? au.play().catch(() => {}) : au.pause(); return; }
     play(b);
+  });
+  // ✕: stop, hide the bar, reset the row that was playing
+  bar.querySelector('.pl-x')!.addEventListener('click', () => {
+    token++; au.pause(); au.removeAttribute('src'); au.load();
+    const r = rowOf(cur);
+    if (r) { const pg = r.querySelector<HTMLElement>('.pl-pg i'); if (pg) pg.style.width = '0'; const tm = r.querySelector('[data-tm]'); if (tm) tm.textContent = '0:30'; r.classList.remove('on'); }
+    cur = null; icons(); bar.classList.remove('show');
   });
   tog.addEventListener('click', () => { if (cur) au.paused ? au.play().catch(() => {}) : au.pause(); });
   const jump = (s: number) => { if (!cur || au.src === SILENT) return; const d = au.duration || 30; au.currentTime = Math.max(0, Math.min(d - 0.05, au.currentTime + s)); paint(); };
