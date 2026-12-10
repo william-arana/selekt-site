@@ -1,0 +1,16 @@
+name: Apple preview test (one-off)
+on:
+  push:
+    branches: [apple-test]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          pip install -q numpy
+      - run: python scripts/apple_preview_test.py
