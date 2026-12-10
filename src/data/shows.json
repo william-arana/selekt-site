@@ -4,92 +4,58 @@
 "match": "verified",
 "top": [
 {
-"title": "Keep Up",
-"link": "https://www.deezer.com/track/4236259762",
-"album": "Keep Up",
-"cover": "https://cdn-images.dzcdn.net/images/cover/7f1078cb576a2370b95d7149b04b8106/250x250-000000-80-0-0.jpg",
-"with": [
-"Argy",
-"Alok"
-]
-},
-{
+"id": 4352396332,
 "title": "Synchronize",
 "link": "https://www.deezer.com/track/4352396332",
 "album": "Do Our Thing",
 "cover": "https://cdn-images.dzcdn.net/images/cover/cf8aafdd2e3159d6a4d369d0864ead36/250x250-000000-80-0-0.jpg",
 "with": [
 "Mark Reeve"
-]
+],
+"play": true
 },
 {
+"id": 2933876491,
+"title": "Lift Me Up (feat. Kyozo)",
+"link": "https://www.deezer.com/track/2933876491",
+"album": "Lift Me Up (feat. Kyozo)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/2dc969fedc012c25e00e785c48e15e6d/250x250-000000-80-0-0.jpg",
+"with": [
+"Vintage Culture",
+"Kyozo"
+],
+"play": false
+},
+{
+"id": 4362493631,
 "title": "Don't Go 2026",
 "link": "https://www.deezer.com/track/4362493631",
 "album": "30 Years of Drumcode",
 "cover": "https://cdn-images.dzcdn.net/images/cover/33f73183b26425c0126b4a30624dfad7/250x250-000000-80-0-0.jpg",
-"with": []
+"with": [],
+"play": true
 },
 {
+"id": 2393352885,
 "title": "Your Mind",
 "link": "https://www.deezer.com/track/2393352885",
 "album": "Your Mind",
 "cover": "https://cdn-images.dzcdn.net/images/cover/c7d03c6e214671a4543a2d264a96fa17/250x250-000000-80-0-0.jpg",
 "with": [
 "Bart Skils"
-]
+],
+"play": true
 },
 {
-"title": "Techno Trance",
-"link": "https://www.deezer.com/track/3508261471",
-"album": "Techno Trance",
-"cover": "https://cdn-images.dzcdn.net/images/cover/51b6e4cae62029f7f8a56e9193438e60/250x250-000000-80-0-0.jpg",
+"id": 2256033477,
+"title": "Your Mind (Charles D Epic Mix)",
+"link": "https://www.deezer.com/track/2256033477",
+"album": "Drumcode Presents: 2022",
+"cover": "https://cdn-images.dzcdn.net/images/cover/016b4ae4ce6e0694e8ccbf635aac372e/250x250-000000-80-0-0.jpg",
 "with": [
-"Armin van Buuren",
-"D-Shake"
-]
-}
-]
-},
-"dreya-v": {
-"deezer": "https://www.deezer.com/artist/318499121",
-"match": "verified",
-"top": [
-{
-"title": "Psychedelic",
-"link": "https://www.deezer.com/track/4417574931",
-"album": "Psychedelic",
-"cover": "https://cdn-images.dzcdn.net/images/cover/1269272174c3f59dd375ca59ca751810/250x250-000000-80-0-0.jpg",
-"with": []
-},
-{
-"title": "Up Front",
-"link": "https://www.deezer.com/track/3366864931",
-"album": "Up Front",
-"cover": "https://cdn-images.dzcdn.net/images/cover/36a723b581c80f2c45d3715ca0d2103b/250x250-000000-80-0-0.jpg",
-"with": []
-},
-{
-"title": "Money",
-"link": "https://www.deezer.com/track/3811548352",
-"album": "Money",
-"cover": "https://cdn-images.dzcdn.net/images/cover/391723611f4fadc31c43fbd9f9426544/250x250-000000-80-0-0.jpg",
-"with": []
-},
-{
-"title": "Make Me Ugh",
-"link": "https://www.deezer.com/track/3897557531",
-"album": "Make Me Ugh",
-"cover": "https://cdn-images.dzcdn.net/images/cover/3c46bfa6bf62448f14ee25ff8c601817/250x250-000000-80-0-0.jpg",
-"with": []
-},
-{
-"title": "Light The Fire",
-"link": "https://www.deezer.com/track/3199713821",
-"album": "Light The Fire",
-"cover": "https://cdn-images.dzcdn.net/images/cover/d19850842e2dc2df0ca22ae9375558f9/250x250-000000-80-0-0.jpg",
-"with": [
-"Dansyn"
-]
+"Bart Skils"
+],
+"play": true
 }
 ]
 },
@@ -98,43 +64,106 @@
 "match": "verified",
 "top": [
 {
+"id": 3245121181,
 "title": "Open Your Eyes",
 "link": "https://www.deezer.com/track/3245121181",
 "album": "Open Your Eyes",
 "cover": "https://cdn-images.dzcdn.net/images/cover/9b36b5e6ceef4df74613da6257892042/250x250-000000-80-0-0.jpg",
-"with": []
+"with": [],
+"play": false
 },
 {
+"id": 3875512471,
 "title": "Like That (Extended Mix)",
 "link": "https://www.deezer.com/track/3875512471",
 "album": "Like That",
 "cover": "https://cdn-images.dzcdn.net/images/cover/09fe7c135a09086ffda1912919015c5a/250x250-000000-80-0-0.jpg",
-"with": []
+"with": [],
+"play": false
 },
 {
+"id": 2030009417,
 "title": "3 DAYS AWAKE",
 "link": "https://www.deezer.com/track/2030009417",
 "album": "3 DAYS AWAKE",
 "cover": "https://cdn-images.dzcdn.net/images/cover/ecff343651779817f7a69f7561e17e62/250x250-000000-80-0-0.jpg",
 "with": [
 "Stella Bossi"
-]
+],
+"play": false
 },
 {
+"id": 3000215451,
 "title": "The Answer",
 "link": "https://www.deezer.com/track/3000215451",
 "album": "The Answer",
 "cover": "https://cdn-images.dzcdn.net/images/cover/d4822eabde5b63e954e3caa43ec8a651/250x250-000000-80-0-0.jpg",
 "with": [
 "Deetron"
-]
+],
+"play": true
 },
 {
+"id": 2832400502,
 "title": "Remember the Music",
 "link": "https://www.deezer.com/track/2832400502",
 "album": "Remember the Music",
 "cover": "https://cdn-images.dzcdn.net/images/cover/3c116ab83e2a0b2d2dc276be74da6418/250x250-000000-80-0-0.jpg",
-"with": []
+"with": [],
+"play": true
+}
+]
+},
+"dreya-v": {
+"deezer": "https://www.deezer.com/artist/318499121",
+"match": "verified",
+"top": [
+{
+"id": 4417574931,
+"title": "Psychedelic",
+"link": "https://www.deezer.com/track/4417574931",
+"album": "Psychedelic",
+"cover": "https://cdn-images.dzcdn.net/images/cover/1269272174c3f59dd375ca59ca751810/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 3366864931,
+"title": "Up Front",
+"link": "https://www.deezer.com/track/3366864931",
+"album": "Up Front",
+"cover": "https://cdn-images.dzcdn.net/images/cover/36a723b581c80f2c45d3715ca0d2103b/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 3811548352,
+"title": "Money",
+"link": "https://www.deezer.com/track/3811548352",
+"album": "Money",
+"cover": "https://cdn-images.dzcdn.net/images/cover/391723611f4fadc31c43fbd9f9426544/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 3897557531,
+"title": "Make Me Ugh",
+"link": "https://www.deezer.com/track/3897557531",
+"album": "Make Me Ugh",
+"cover": "https://cdn-images.dzcdn.net/images/cover/3c46bfa6bf62448f14ee25ff8c601817/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 3199713821,
+"title": "Light The Fire",
+"link": "https://www.deezer.com/track/3199713821",
+"album": "Light The Fire",
+"cover": "https://cdn-images.dzcdn.net/images/cover/d19850842e2dc2df0ca22ae9375558f9/250x250-000000-80-0-0.jpg",
+"with": [
+"Dansyn"
+],
+"play": false
 }
 ]
 },
@@ -143,42 +172,7 @@
 "match": "likely",
 "top": [
 {
-"title": "Focus",
-"link": "https://www.deezer.com/track/3179923181",
-"album": "Focus",
-"cover": "https://cdn-images.dzcdn.net/images/cover/3bea20a09637bebe057964be1b21aa23/250x250-000000-80-0-0.jpg",
-"with": [
-"CLOVES"
-]
-},
-{
-"title": "Where You Are",
-"link": "https://www.deezer.com/track/2164533907",
-"album": "Where You Are",
-"cover": "https://cdn-images.dzcdn.net/images/cover/e70f7518f5dbe0b0be643cbabc87ca4b/250x250-000000-80-0-0.jpg",
-"with": [
-"HAYLA"
-]
-},
-{
-"title": "Shiver",
-"link": "https://www.deezer.com/track/2877072812",
-"album": "Comfort In Chaos",
-"cover": "https://cdn-images.dzcdn.net/images/cover/fa3417cc44ae8116294915e2086ff174/250x250-000000-80-0-0.jpg",
-"with": [
-"HAYLA"
-]
-},
-{
-"title": "I Wanna Go - John Summit Remix",
-"link": "https://www.deezer.com/track/3595459862",
-"album": "I Wanna Go - John Summit Remix",
-"cover": "https://cdn-images.dzcdn.net/images/cover/f99786a215bbbed446e488afee32ecee/250x250-000000-80-0-0.jpg",
-"with": [
-"Britney Spears"
-]
-},
-{
+"id": 3913212711,
 "title": "ALL THE TIME",
 "link": "https://www.deezer.com/track/3913212711",
 "album": "ALL THE TIME",
@@ -186,7 +180,165 @@
 "with": [
 "The Chainsmokers",
 "Ilsey"
+],
+"play": false
+},
+{
+"id": 3179923181,
+"title": "Focus",
+"link": "https://www.deezer.com/track/3179923181",
+"album": "Focus",
+"cover": "https://cdn-images.dzcdn.net/images/cover/3bea20a09637bebe057964be1b21aa23/250x250-000000-80-0-0.jpg",
+"with": [
+"CLOVES"
+],
+"play": true
+},
+{
+"id": 2164533907,
+"title": "Where You Are",
+"link": "https://www.deezer.com/track/2164533907",
+"album": "Where You Are",
+"cover": "https://cdn-images.dzcdn.net/images/cover/e70f7518f5dbe0b0be643cbabc87ca4b/250x250-000000-80-0-0.jpg",
+"with": [
+"HAYLA"
+],
+"play": true
+},
+{
+"id": 3952274831,
+"title": "SHADES OF BLUE",
+"link": "https://www.deezer.com/track/3952274831",
+"album": "CTRL ESCAPE",
+"cover": "https://cdn-images.dzcdn.net/images/cover/76ed4b1474f22603e336fb69f6621a72/250x250-000000-80-0-0.jpg",
+"with": [
+"Devault",
+"Julia Church"
+],
+"play": true
+},
+{
+"id": 2877072812,
+"title": "Shiver",
+"link": "https://www.deezer.com/track/2877072812",
+"album": "Comfort In Chaos",
+"cover": "https://cdn-images.dzcdn.net/images/cover/fa3417cc44ae8116294915e2086ff174/250x250-000000-80-0-0.jpg",
+"with": [
+"HAYLA"
+],
+"play": true
+}
 ]
+},
+"dillon-nathaniel": {
+"deezer": "https://www.deezer.com/artist/7974806",
+"match": "verified",
+"top": [
+{
+"id": 3960038841,
+"title": "Wanted",
+"link": "https://www.deezer.com/track/3960038841",
+"album": "Wanted",
+"cover": "https://cdn-images.dzcdn.net/images/cover/94c451b008fd913c1698e92b0ece5b80/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 2737380111,
+"title": "Reason to Fly",
+"link": "https://www.deezer.com/track/2737380111",
+"album": "Reason to Fly",
+"cover": "https://cdn-images.dzcdn.net/images/cover/b12c72ae74ce973e61f797b8c097764f/250x250-000000-80-0-0.jpg",
+"with": [
+"Rowetta"
+],
+"play": true
+},
+{
+"id": 2206471377,
+"title": "Esa Boca",
+"link": "https://www.deezer.com/track/2206471377",
+"album": "Stimulate",
+"cover": "https://cdn-images.dzcdn.net/images/cover/bde5e4398dde6761291ef584c12a8600/250x250-000000-80-0-0.jpg",
+"with": [
+"John Summit"
+],
+"play": true
+},
+{
+"id": 2212766167,
+"title": "Can't Miss",
+"link": "https://www.deezer.com/track/2212766167",
+"album": "Can't Miss",
+"cover": "https://cdn-images.dzcdn.net/images/cover/d57f7775adfdbc571db52b557b12ca71/250x250-000000-80-0-0.jpg",
+"with": [
+"Kaysin"
+],
+"play": true
+},
+{
+"id": 1549732952,
+"title": "Bacana",
+"link": "https://www.deezer.com/track/1549732952",
+"album": "Feel Alright",
+"cover": "https://cdn-images.dzcdn.net/images/cover/cc5ecd1aa9aa2a2074a0c4e204e15945/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+}
+]
+},
+"will-rees": {
+"deezer": "https://www.deezer.com/artist/499557",
+"match": "verified",
+"top": [
+{
+"id": 4379640781,
+"title": "The Answer (Mixed)",
+"link": "https://www.deezer.com/track/4379640781",
+"album": "ASOT 1301 - A State of Trance Episode 1301 (UNFILTERED 009) (Live from ACE*Mission, Los Angeles)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/bdfe7c71ddce182fbe6b245e73fa007c/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 1468253462,
+"title": "Breaking into Pieces",
+"link": "https://www.deezer.com/track/1468253462",
+"album": "Breaking into Pieces",
+"cover": "https://cdn-images.dzcdn.net/images/cover/a634b162fa68023223b2ab026686bf59/250x250-000000-80-0-0.jpg",
+"with": [
+"Rhys Elliott"
+],
+"play": false
+},
+{
+"id": 4379465161,
+"title": "The Answer (ASOT 1300)",
+"link": "https://www.deezer.com/track/4379465161",
+"album": "ASOT 1300 - A State of Trance Episode 1300",
+"cover": "https://cdn-images.dzcdn.net/images/cover/303c9750028382adf2d76437c1c19ae7/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 1232613622,
+"title": "Infinite",
+"link": "https://www.deezer.com/track/1232613622",
+"album": "Infinite",
+"cover": "https://cdn-images.dzcdn.net/images/cover/1ce8efd42612c5c896a9734addc9a14f/250x250-000000-80-0-0.jpg",
+"with": [
+"Rhys Elliott"
+],
+"play": false
+},
+{
+"id": 859553182,
+"title": "Into the Light",
+"link": "https://www.deezer.com/track/859553182",
+"album": "Into the Light",
+"cover": "https://cdn-images.dzcdn.net/images/cover/c08ff21eb5c2f38a9878570861319b2f/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
 }
 ]
 },
@@ -195,39 +347,112 @@
 "match": "verified",
 "top": [
 {
+"id": 940760952,
 "title": "CHI",
 "link": "https://www.deezer.com/track/940760952",
 "album": "CHI EP",
 "cover": "https://cdn-images.dzcdn.net/images/cover/7c1c2036b4e8017227a0637105b64f14/250x250-000000-80-0-0.jpg",
-"with": []
+"with": [],
+"play": true
 },
 {
+"id": 1459156122,
 "title": "Von Draussen",
 "link": "https://www.deezer.com/track/1459156122",
 "album": "Kompakt: Total 21",
 "cover": "https://cdn-images.dzcdn.net/images/cover/e2df4b352a38dda178688f81373bcdf5/250x250-000000-80-0-0.jpg",
-"with": []
+"with": [],
+"play": true
 },
 {
+"id": 1847765717,
 "title": "Kern (Percussion Edit Mixed)",
 "link": "https://www.deezer.com/track/1847765717",
 "album": "Global Underground: Afterhours 9 (Mixed)",
 "cover": "https://cdn-images.dzcdn.net/images/cover/6b30e930469294493fd54e56185e3af3/250x250-000000-80-0-0.jpg",
-"with": []
+"with": [],
+"play": true
 },
 {
+"id": 3206529681,
 "title": "Bigna (Mixed)",
 "link": "https://www.deezer.com/track/3206529681",
 "album": "fabric presents Mind Against (DJ Mix)",
 "cover": "https://cdn-images.dzcdn.net/images/cover/25bba016f5de9678b70a2e7f53efd354/250x250-000000-80-0-0.jpg",
-"with": []
+"with": [],
+"play": true
 },
 {
+"id": 411105642,
 "title": "Khaya",
 "link": "https://www.deezer.com/track/411105642",
 "album": "Faze #67: Solee",
 "cover": "https://cdn-images.dzcdn.net/images/cover/195ad699b1c2ba5f773633cb47ae0798/250x250-000000-80-0-0.jpg",
-"with": []
+"with": [],
+"play": false
+}
+]
+},
+"gudfella": {
+"deezer": "https://www.deezer.com/artist/244966252",
+"match": "verified",
+"top": [
+{
+"id": 3861674711,
+"title": "Morning Coffee",
+"link": "https://www.deezer.com/track/3861674711",
+"album": "Morning Coffee",
+"cover": "https://cdn-images.dzcdn.net/images/cover/b16ed02205527bb5227c39b3c74a459b/250x250-000000-80-0-0.jpg",
+"with": [
+"Jitwam"
+],
+"play": true
+},
+{
+"id": 4306506322,
+"title": "The Pressure",
+"link": "https://www.deezer.com/track/4306506322",
+"album": "The Pressure",
+"cover": "https://cdn-images.dzcdn.net/images/cover/ab77a5e81b260caf882743c4ff7e4fa4/250x250-000000-80-0-0.jpg",
+"with": [
+"Airrica",
+"Louis III"
+],
+"play": true
+},
+{
+"id": 3588386931,
+"title": "Higher",
+"link": "https://www.deezer.com/track/3588386931",
+"album": "Higher",
+"cover": "https://cdn-images.dzcdn.net/images/cover/692f56277e20a1b52a47ee1580e0bcf3/250x250-000000-80-0-0.jpg",
+"with": [
+"Jai Wolf"
+],
+"play": true
+},
+{
+"id": 4199611292,
+"title": "Ride (feat. Karen Harding)",
+"link": "https://www.deezer.com/track/4199611292",
+"album": "Ride (feat. Karen Harding)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/892d612913188b47227de66fdb559a66/250x250-000000-80-0-0.jpg",
+"with": [
+"Yamagucci",
+"Karen Harding"
+],
+"play": true
+},
+{
+"id": 3424089311,
+"title": "looking (with cailin russo)",
+"link": "https://www.deezer.com/track/3424089311",
+"album": "galleria",
+"cover": "https://cdn-images.dzcdn.net/images/cover/083f061eb917a309909d01a22b14fb55/250x250-000000-80-0-0.jpg",
+"with": [
+"Cailin Russo"
+],
+"play": false
 }
 ]
 },
@@ -236,17 +461,7 @@
 "match": "verified",
 "top": [
 {
-"title": "Mandjou",
-"link": "https://www.deezer.com/track/4159334302",
-"album": "Mandjou",
-"cover": "https://cdn-images.dzcdn.net/images/cover/bf24c155784302b16758219ac9fd579a/250x250-000000-80-0-0.jpg",
-"with": [
-"MoBlack",
-"Feki Station",
-"Salif Keïta"
-]
-},
-{
+"id": 3924354061,
 "title": "Desert Rose (Bedouin Remix)",
 "link": "https://www.deezer.com/track/3924354061",
 "album": "Desert Rose (Reimagined)",
@@ -254,30 +469,181 @@
 "with": [
 "Sting",
 "Cheb Mami"
-]
+],
+"play": true
 },
 {
+"id": 2195645507,
 "title": "Up In Flames",
 "link": "https://www.deezer.com/track/2195645507",
 "album": "Up in Flames",
 "cover": "https://cdn-images.dzcdn.net/images/cover/254de4b2d92b24219da1b7e3ab9198df/250x250-000000-80-0-0.jpg",
-"with": []
+"with": [],
+"play": false
 },
 {
+"id": 1924309097,
 "title": "Hologram",
 "link": "https://www.deezer.com/track/1924309097",
 "album": "Ride into the Unknown EP",
 "cover": "https://cdn-images.dzcdn.net/images/cover/f78b4d817759a2821e6893cb5ad8af58/250x250-000000-80-0-0.jpg",
-"with": []
+"with": [],
+"play": true
 },
 {
+"id": 3207371191,
+"title": "Mila (Bedouin Remix)",
+"link": "https://www.deezer.com/track/3207371191",
+"album": "Mila",
+"cover": "https://cdn-images.dzcdn.net/images/cover/4d992f823310bda54261e2bb02c5820b/250x250-000000-80-0-0.jpg",
+"with": [
+"Rony Seikaly"
+],
+"play": false
+},
+{
+"id": 3448825121,
 "title": "Bay of Skaill",
 "link": "https://www.deezer.com/track/3448825121",
 "album": "Bay of Skaill",
 "cover": "https://cdn-images.dzcdn.net/images/cover/dafeed7eb6296b01bf600ea7fe00e9a1/250x250-000000-80-0-0.jpg",
 "with": [
 "Santiago Garcia"
+],
+"play": true
+}
 ]
+},
+"apache-fr": {
+"deezer": "https://www.deezer.com/artist/218802945",
+"match": "verified",
+"top": []
+},
+"sabo": {
+"deezer": "https://www.deezer.com/artist/378057931",
+"match": "verified",
+"top": [
+{
+"id": 1775312877,
+"title": "Sat Nam",
+"link": "https://www.deezer.com/track/1775312877",
+"album": "Sat Nam",
+"cover": "https://cdn-images.dzcdn.net/images/cover/568efc7ade604ba62f8ab4088a047912/250x250-000000-80-0-0.jpg",
+"with": [
+"Helia Jamali"
+],
+"play": false
+},
+{
+"id": 126299251,
+"title": "Marimbora (Original)",
+"link": "https://www.deezer.com/track/126299251",
+"album": "Summer Sol",
+"cover": "https://cdn-images.dzcdn.net/images/cover/ea8d64dae0bc2d20bec619de766f66de/250x250-000000-80-0-0.jpg",
+"with": [
+"Matanza"
+],
+"play": false
+},
+{
+"id": 510216982,
+"title": "Tiniri (Dub Version)",
+"link": "https://www.deezer.com/track/510216982",
+"album": "Tiniri",
+"cover": "https://cdn-images.dzcdn.net/images/cover/e878f965c3f4f9aafe792565259a6637/250x250-000000-80-0-0.jpg",
+"with": [
+"Amine K (Moroko Loko)"
+],
+"play": true
+},
+{
+"id": 422999052,
+"title": "Timbiqui Hasta DC Feat Nidia Gongora (Zakir 'Back to the Roots' Mix)",
+"link": "https://www.deezer.com/track/422999052",
+"album": "Vibe Quest Remixes",
+"cover": "https://cdn-images.dzcdn.net/images/cover/508a17356a03a8b291d623300c999f02/250x250-000000-80-0-0.jpg",
+"with": [
+"Zakir"
+],
+"play": false
+},
+{
+"id": 1388127912,
+"title": "Pobre Tulum",
+"link": "https://www.deezer.com/track/1388127912",
+"album": "Summer Sol VI",
+"cover": "https://cdn-images.dzcdn.net/images/cover/b85ce4209051fd90695f0e24c06f4a0c/250x250-000000-80-0-0.jpg",
+"with": [
+"MENDRIX"
+],
+"play": false
+}
+],
+"releases": [
+{
+"title": "20 Years of SOL Remixes",
+"date": "2026-07-31",
+"label": "Sol Selectas",
+"type": "Album",
+"cover": "https://cdn-images.dzcdn.net/images/cover/d8abfabcb85ef859f791be30ac5e56a8/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Sabo%2020%20Years%20of%20SOL%20Remixes",
+"beatport": "https://www.beatport.com/search?q=Sabo%2020%20Years%20of%20SOL%20Remixes",
+"deezer": "https://www.deezer.com/album/1017223801"
+},
+"match": "verified"
+},
+{
+"title": "Quieres Sol",
+"date": "2026-07-09",
+"label": "Sol Selectas",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/2e1f517f62a5ecbc18ea4f5446b590db/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Sabo%20Quieres%20Sol",
+"beatport": "https://www.beatport.com/search?q=Sabo%20Quieres%20Sol",
+"deezer": "https://www.deezer.com/album/1011469001"
+},
+"match": "verified"
+},
+{
+"title": "20 Years of SOL",
+"date": "2026-06-05",
+"label": "Sol Selectas",
+"type": "Album",
+"cover": "https://cdn-images.dzcdn.net/images/cover/44320385998f7b138da8fe994a5e781a/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Sabo%2020%20Years%20of%20SOL",
+"beatport": "https://www.beatport.com/search?q=Sabo%2020%20Years%20of%20SOL",
+"deezer": "https://www.deezer.com/album/982413201"
+},
+"match": "verified"
+},
+{
+"title": "Pura Sol",
+"date": "2025-06-20",
+"label": "Sol Selectas",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/e7c8129e6b3b58b7e19632a56d6fb0ba/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Sabo%20Pura%20Sol",
+"beatport": "https://www.beatport.com/search?q=Sabo%20Pura%20Sol",
+"deezer": "https://www.deezer.com/album/773511511"
+},
+"match": "verified"
+},
+{
+"title": "Afro Chooz (Novalima's Rafael M La Danza Edit)",
+"date": "2025-06-13",
+"label": "Redolent",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/eefe6340eb64d35ab7d79dbf70ef1b18/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Sabo%20Afro%20Chooz%20%28Novalima%27s%20Rafael%20M%20La%20Danza%20Edit%29",
+"beatport": "https://www.beatport.com/search?q=Sabo%20Afro%20Chooz%20%28Novalima%27s%20Rafael%20M%20La%20Danza%20Edit%29",
+"deezer": "https://www.deezer.com/album/756130871"
+},
+"match": "verified"
 }
 ]
 }
