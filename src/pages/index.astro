@@ -50,14 +50,14 @@ const top = picks.slice(0, 6);
     </section>
   </div>
 <script is:inline>
-  // Desktop: the mark and its crossing bar drift up very slowly as the page scrolls (5% of scroll speed),
-  // capped at 12% of the screen height so the mark never slides under the nav. Off on phones and for reduced motion.
+  // Desktop: the mark and its crossing bar drift up very slowly as the page scrolls (1% of scroll speed),
+  // capped at 4% of the screen height so the mark never slides under the nav. Off on phones and for reduced motion.
   // The drift eases toward its target every frame, so wheel-scroll steps glide instead of jumping.
   (function () {
     var left = document.querySelector('.split .left'); if (!left) return;
     var wide = window.matchMedia('(min-width: 701px)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     var cur = 0, running = false;
-    function target() { return (wide.matches && !calm.matches) ? Math.min(window.scrollY * 0.05, window.innerHeight * 0.12) : 0; }
+    function target() { return (wide.matches && !calm.matches) ? Math.min(window.scrollY * 0.01, window.innerHeight * 0.04) : 0; }
     function frame() {
       var t = target(), diff = t - cur;
       if (Math.abs(diff) < 0.05) { cur = t; running = false; } else { cur += diff * 0.08; }
