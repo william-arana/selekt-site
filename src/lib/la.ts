@@ -12,6 +12,19 @@ export const weeks: Week[] = Object.entries(files)
   .map(([p, w]) => ({ id: p.split('/').pop()!.replace('.json', ''), ...w }))
   .sort((a, b) => b.id.localeCompare(a.id));
 
+// SLKT Weekly issue numbers: the first Monday issue is 001, counting up. Re-runs of a week keep its number.
+const MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const issueNo = (w: Week) => String(weeks.length - weeks.findIndex((x) => x.id === w.id)).padStart(3, '0');
+// "Dec 7–13" or "Nov 30 – Dec 6"
+export const issueDates = (w: Week) => {
+  const [, m1, d1] = w.from.split('-').map(Number); const [, m2, d2] = w.to.split('-').map(Number);
+  return m1 === m2 ? `${MONS[m1 - 1]} ${d1}–${d2}` : `${MONS[m1 - 1]} ${d1} – ${MONS[m2 - 1]} ${d2}`;
+};
+// "Issue 002 · Dec 7–13, 2026"
+export const issueLine = (w: Week) => `Issue ${issueNo(w)} · ${issueDates(w)}, ${w.to.slice(0, 4)}`;
+// Email subject / feed title: "[SLKT] 002 · Dec 7–13"
+export const issueSubject = (w: Week) => `[SLKT] ${issueNo(w)} · ${issueDates(w)}`;
+
 // Each show once (a show can appear in two overlapping weeks; the newer week wins).
 const seen = new Set<string>();
 export const allEvents: LaEv[] = [];
