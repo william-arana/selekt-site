@@ -1,6 +1,6 @@
 name: Send SLKT Weekly
 
-# Sends the newest week's email through Resend once Bill merges the Monday "This week in LA" PR.
+# Sends the newest week's email through Resend (a broadcast to the signup list) once Bill merges the Monday "This week in LA" PR.
 # Links are the real addresses (scripts/newsletter.py), so nothing redirects through Google.
 # Run it by hand from the Actions tab to send (or re-send) a week; the week id is optional.
 on:
@@ -26,8 +26,9 @@ jobs:
       - name: Send the issue
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          NEWSLETTER_TO: ${{ vars.NEWSLETTER_TO }}
-          NEWSLETTER_FROM: ${{ vars.NEWSLETTER_FROM }}
+          RESEND_SEGMENT_ID: ${{ secrets.RESEND_SEGMENT_ID }}  # set = broadcast to everyone signed up; unset = test send to SENDER_EMAIL
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+          MAILING_ADDRESS: ${{ secrets.MAILING_ADDRESS }}
         run: |
           if [ -n "${{ github.event.inputs.week }}" ]; then W="--week ${{ github.event.inputs.week }}"; fi
           python scripts/newsletter.py $W --send

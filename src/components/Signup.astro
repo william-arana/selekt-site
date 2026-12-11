@@ -1,8 +1,11 @@
 ---
-interface Props { heading: string; blurb?: string; options?: string[]; button?: string; id: string; }
-const { heading, blurb, options = [], button = 'JOIN', id } = Astro.props;
+// newsletter: this form signs people up for SLKT Weekly through the signup worker (workers/signup),
+// once PUBLIC_SIGNUP_URL is set at build time. Follow forms (and everything before that) still say signups open soon.
+interface Props { heading: string; blurb?: string; options?: string[]; button?: string; id: string; newsletter?: boolean; }
+const { heading, blurb, options = [], button = 'JOIN', id, newsletter = false } = Astro.props;
+const endpoint = newsletter && import.meta.env.PUBLIC_SIGNUP_URL ? `${import.meta.env.PUBLIC_SIGNUP_URL.replace(/\/$/, '')}/subscribe` : '';
 ---
-<form class="signup" data-signup>
+<form class="signup" data-signup data-endpoint={endpoint || undefined}>
   <div class="eyebrow">{heading}</div>
   {blurb && <p style="margin: 0; font-size: 15px; line-height: 1.5">{blurb}</p>}
   <label for={id} class="mono muted" style="font-size: 12px">Email</label>
@@ -10,6 +13,7 @@ const { heading, blurb, options = [], button = 'JOIN', id } = Astro.props;
     <input id={id} class="input" type="email" name="email" placeholder="you@email.com" required />
     <button class="btn" type="submit">{button}</button>
   </div>
+  <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
   {options.map((o, i) => (
     <label class="opt"><input type="checkbox" checked={i < 2} style="accent-color: #4B1013; width: 18px; height: 18px" /> {o}</label>
   ))}
@@ -17,6 +21,23 @@ const { heading, blurb, options = [], button = 'JOIN', id } = Astro.props;
 </form>
 <script is:inline>
   document.querySelectorAll('[data-signup]').forEach(function (f) {
-    f.addEventListener('submit', function (e) { e.preventDefault(); f.querySelector('[data-note]').hidden = false; });
+    var note = f.querySelector('[data-note]'), url = f.getAttribute('data-endpoint');
+    var say = function (t) { note.textContent = t; note.hidden = false; };
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!url) { note.hidden = false; return; }
+      var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: f.email.value, company: f.company.value }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d.ok) { say(d.error || 'That didn’t work. Try again?'); btn.disabled = false; return; }
+          say(d.status === 'already' ? 'You’re already on the list. See you Monday.'
+            : d.catchup ? 'You’re in. A note from Bill is on its way, with this week’s issue right behind it.'
+            : 'You’re in. A note from Bill is on its way, and your first issue lands Monday.');
+          f.email.value = '';
+        })
+        .catch(function () { say('Couldn’t reach the signup right now. Try again in a minute.'); btn.disabled = false; });
+    });
   });
 </script>
