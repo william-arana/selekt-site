@@ -162,9 +162,9 @@ ${paras.map(p).join('\n')}
 <p style="margin:0 0 4px">Will</p><p style="margin:0 0 32px;color:#6b5a59;font-size:15px">Selekt Collection · <a href="${site}/?ref=slkt-welcome" style="color:#8e2a30">selektcollection.com</a></p>
 <p style="margin:0 0 32px;font-size:15px;color:#6b5a59">P.S. This week’s list is always up at <a href="${site}/this-week/?ref=slkt-welcome" style="color:#8e2a30">selektcollection.com/this-week</a>.</p>
 </td></tr></table></td></tr>
-<tr><td style="padding:0;font-size:0;line-height:0"><img src="${site}/email/slkt-banner.gif" width="600" alt="Selekt Collection" style="display:block;width:100%;max-width:600px;height:auto;border:0;margin:0 auto"></td></tr>
+<tr><td style="padding:0;font-size:0;line-height:0"><img src="${site}/email/slkt-footer.gif" width="600" alt="Selekt Collection" style="display:block;width:100%;max-width:600px;height:auto;border:0;margin:0 auto"></td></tr>
 <tr><td align="center" style="padding:18px 24px 30px;font:12px/1.8 monospace;color:#6b5a59">
-SELEKT COLLECTION · <a href="${site}/?ref=slkt-welcome" style="color:#8e2a30">selektcollection.com</a><br>${address}<a href="${unsub}" style="color:#6b5a59">Unsubscribe</a>
+<a href="${site}/?ref=slkt-welcome" style="color:#8e2a30">selektcollection.com</a><br>${address}<a href="${unsub}" style="color:#6b5a59">Unsubscribe</a>
 </td></tr></table></body></html>`;
   const text = [...paras.map((s) => s.replace(/<[^>]+>/g, '')), 'Will', `Selekt Collection · ${site}`, '', `This week’s list: ${site}/this-week/`, '', addr || '', `Unsubscribe: ${unsub}`].join('\n\n').replace(/\n{3,}/g, '\n\n');
   return { subject: 'You’re on the list', html, text };
