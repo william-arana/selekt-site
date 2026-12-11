@@ -135,10 +135,9 @@ def build(wid, unsub=True):
     # backgrounds and text but never images), then plain links on the page below it.
     L = 'color:#8E2A30'
     out.append(f'<tr><td style="padding:8px 0 0;font-size:0;line-height:0">'
-               f'<img src="{SITE}/email/slkt-banner.gif" width="600" alt="Selekt Collection" style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr>'
+               f'<img src="{SITE}/email/slkt-footer.gif" width="600" alt="Selekt Collection" style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr>'
                f'<tr><td align="center" style="padding:18px 28px 30px;color:#7A6664;font:12px/1.8 monospace">'
-               f'{a(f"{SITE}/weeks/{wid}/", "Read it on the site", L)} · {a(f"{SITE}/newsletters/", "All issues", L)}'
-               f'<br>SELEKT COLLECTION · {a(SITE + "/", "selektcollection.com", L)}'
+               f'{a(f"{SITE}/weeks/{wid}/", "Read it on the site", L)} · {a(f"{SITE}/newsletters/", "All issues", L)} · {a(SITE + "/", "selektcollection.com", L)}'
                + (f'<br>{e_(addr)}' if addr else '')
                + ('<br><a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#7A6664">Unsubscribe</a>' if unsub else '')
                + '</td></tr></table></td></tr></table>')
