@@ -173,20 +173,27 @@ def send(wid):
     if not os.environ.get('RESEND_API_KEY') or not os.environ.get('SENDER_EMAIL'):
         print('RESEND_API_KEY or SENDER_EMAIL is not set, so nothing was sent.'); return
     me = os.environ['SENDER_EMAIL']
+    # The issue comes from weekly@ on the same domain, not Bill's own address: mail that claims to be
+    # from you, sent to you by an outside server, looks like spoofing and lands in junk. Replies go to Bill.
+    sender = f'SLKT Weekly <weekly@{me.split("@")[1]}>'
     seg = os.environ.get('RESEND_SEGMENT_ID')
+    test = os.environ.get('TEST_SEND') == 'true'
+    if test: seg = None
     if seg:  # everyone signed up, as one broadcast; once per week
         name = f'slkt-weekly-{wid}'
         if any(b.get('name') == name and b.get('status') == 'sent' for b in api('/broadcasts').get('data', [])):
             print(f'{name} already went out; not sending it again.'); return
         subject, body, text = build(wid)
-        r = api('/broadcasts', {'segment_id': seg, 'name': name, 'from': f'SLKT Weekly <{me}>', 'reply_to': me,
+        r = api('/broadcasts', {'segment_id': seg, 'name': name, 'from': sender, 'reply_to': me,
                                 'subject': subject, 'html': body, 'text': text, 'send': True})
         print(f'Broadcast {subject} to the signup list: {r.get("id")}')
-    else:  # no list yet: a test send, without the unsubscribe line
+    else:  # a test send to Bill only (or NEWSLETTER_TO), without the unsubscribe line; doesn't count as the week's send
         subject, body, text = build(wid, unsub=False)
+        if test: subject = '[TEST] ' + subject
         to = [x.strip() for x in os.environ.get('NEWSLETTER_TO', me).split(',') if x.strip()]
-        r = api('/emails', {'from': f'SLKT Weekly <{me}>', 'reply_to': me, 'to': to, 'subject': subject, 'html': body, 'text': text},
-                extra={'Idempotency-Key': f'slkt-weekly-{wid}'})
+        import time
+        r = api('/emails', {'from': sender, 'reply_to': me, 'to': to, 'subject': subject, 'html': body, 'text': text},
+                extra={'Idempotency-Key': f'slkt-weekly-{wid}-{int(time.time())}' if test else f'slkt-weekly-{wid}'})
         print(f'Sent {subject} to {len(to)} address(es): {r.get("id")}')
 
 

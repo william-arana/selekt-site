@@ -52,7 +52,7 @@ async function readEmail(req) {
   const f = await req.formData(); return { email: f.get('email'), trap: f.get('company') };
 }
 
-const senders = (env) => ({ letter: `Bill at Selekt Collection <${env.SENDER_EMAIL}>`, weekly: `SLKT Weekly <${env.SENDER_EMAIL}>`, reply: env.SENDER_EMAIL });
+const senders = (env) => ({ letter: `Bill at Selekt Collection <${env.SENDER_EMAIL}>`, weekly: `SLKT Weekly <weekly@${env.SENDER_EMAIL.split('@')[1]}>`, reply: env.SENDER_EMAIL });
 
 async function subscribe(req, env, ctx) {
   const { email: raw, trap } = await readEmail(req);
