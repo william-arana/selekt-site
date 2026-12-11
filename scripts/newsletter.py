@@ -50,6 +50,8 @@ def page(r):
 
 
 def a(href, text, style):
+    # Links to our own site get ?ref=slkt-weekly so GoatCounter shows newsletter readers as their own source.
+    if href.startswith(SITE): href += ('&' if '?' in href else '?') + 'ref=slkt-weekly'
     return f'<a href="{e_(href)}" style="{style}">{e_(text)}</a>'
 
 
