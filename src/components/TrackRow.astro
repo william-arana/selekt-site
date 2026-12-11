@@ -1,4 +1,5 @@
 ---
+import { PLAY } from './icons';
 // One track: cover, title, "with …", the store link, and a play button on the right when the
 // Deezer preview passed the check (scripts/preview_check.py) and isn't on Bill's blocklist, or Bill
 // approved an Apple Music preview for it (src/data/apple_previews.json), which then plays instead.
@@ -19,11 +20,11 @@ const root = import.meta.env.BASE_URL.replace(/\/$/, '');
       : t.link && <a class="mono st" href={t.link} target="_blank" rel="noopener">Deezer ↗</a>}
   </span>
   {t.clip
-    ? <button class="pl-btn" type="button" data-play data-src={`${root}/previews/${t.clip}.mp3`} data-title={t.title} data-by={by} aria-label={`Play a preview of ${t.title}`}>▶</button>
+    ? <button class="pl-btn" type="button" data-play data-src={`${root}/previews/${t.clip}.mp3`} data-title={t.title} data-by={by} aria-label={`Play a preview of ${t.title}`} set:html={PLAY}></button>
     : t.apple
-    ? <button class="pl-btn" type="button" data-play data-src={t.apple} data-title={t.title} data-by={by} data-credit="Apple Music" data-href={t.apple_url} aria-label={`Play a preview of ${t.title}`}>▶</button>
+    ? <button class="pl-btn" type="button" data-play data-src={t.apple} data-title={t.title} data-by={by} data-credit="Apple Music" data-href={t.apple_url} aria-label={`Play a preview of ${t.title}`} set:html={PLAY}></button>
     : t.play && t.id
-    ? <button class="pl-btn" type="button" data-play data-dz={String(t.id)} data-title={t.title} data-by={by} data-credit="Deezer" data-href={t.link} aria-label={`Play a preview of ${t.title}`}>▶</button>
+    ? <button class="pl-btn" type="button" data-play data-dz={String(t.id)} data-title={t.title} data-by={by} data-credit="Deezer" data-href={t.link} aria-label={`Play a preview of ${t.title}`} set:html={PLAY}></button>
     : <span class="pl-slot" aria-hidden="true"></span>}
   <div class="pl-pg"><i></i></div>
 </li>

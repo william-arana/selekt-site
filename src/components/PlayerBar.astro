@@ -5,11 +5,12 @@
 //   data-title, data-by          shown in the bar; data-credit + data-href add "via Deezer ↗"
 // The button's [data-row] gets .on, its .pl-pg i fills and its [data-tm] counts down.
 // Ended → the next button in the same [data-playlist]. Arrow keys: right +5 s, left -10 s.
+import { PAUSE } from './icons';
 ---
 <div class="pl-bar" aria-live="polite" hidden>
   <div class="pl-ctl">
     <button class="pl-sec pl-back" type="button" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(24 0) scale(-1 1)"><path d="M12 5A8 8 0 1 0 20 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M11.5 1.8 15.6 5 11.5 8.2Z" fill="currentColor"/></g><text x="12" y="16.2" text-anchor="middle" font-family="Inter Tight,Arial,sans-serif" font-weight="800" font-size="7.4" fill="currentColor">10</text></svg></button>
-    <button class="pl-tog" type="button" aria-label="Play or pause">⏸</button>
+    <button class="pl-tog" type="button" aria-label="Play or pause" set:html={PAUSE}></button>
     <button class="pl-sec pl-fwd" type="button" aria-label="Forward 5 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5A8 8 0 1 0 20 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M11.5 1.8 15.6 5 11.5 8.2Z" fill="currentColor"/><text x="12" y="16.4" text-anchor="middle" font-family="Inter Tight,Arial,sans-serif" font-weight="800" font-size="8.4" fill="currentColor">5</text></svg></button>
   </div>
   <div class="pl-info"><div class="pl-t"></div><div class="pl-s mono"></div></div>
@@ -26,6 +27,10 @@
   .pl-info { padding-right: 40px; }
   .pl-ctl { display: flex; gap: 6px; align-items: center; }
   .pl-tog { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ox); color: #fff; font-size: 15px; cursor: pointer; }
+  .pl-tog, .pl-btn { display: grid; place-items: center; padding: 0; }
+  .pl-tog .ic { width: 20px; height: 20px; }
+  .pl-btn .ic { width: 15px; height: 15px; }
+  .pl-tog .ic, .pl-btn .ic { display: block; }
   .pl-sec { width: 44px; height: 44px; border: 0; background: transparent; color: #EAD2CF; display: grid; place-items: center; padding: 0; cursor: pointer; }
   .pl-sec svg { width: 32px; height: 32px; display: block; }
   .pl-sec:active { transform: scale(0.92); }
@@ -48,6 +53,7 @@
   @media (prefers-reduced-motion: reduce) { .pl-bar { transition: none; } }
 </style>
 <script>
+  import { PLAY, PAUSE } from './icons';
   const SILENT = 'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAACAAAA/oAR0dHR0dHR0dHR0dHYmJiYmJiYmJiYmJifHx8fHx8fHx8fHx8fJaWlpaWlpaWlpaWlrGxsbGxsbGxsbGxsbHLy8vLy8vLy8vLy8vl5eXl5eXl5eXl5eXl////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQC1AAAAAAAAAP6yysejgAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==';
   const bar = document.querySelector<HTMLElement>('.pl-bar')!;
   const au = bar.querySelector('audio')!;
@@ -85,10 +91,10 @@
   function icons() {
     document.querySelectorAll<HTMLButtonElement>('[data-play]').forEach((b) => {
       if (b.classList.contains('gone')) return;
-      const on = b === cur; b.classList.toggle('on', on); b.textContent = on && !au.paused ? '⏸' : '▶';
+      const on = b === cur; b.classList.toggle('on', on); b.innerHTML = on && !au.paused ? PAUSE : PLAY;
       rowOf(b)?.classList.toggle('on', on);
     });
-    tog.textContent = au.paused ? '▶' : '⏸';
+    tog.innerHTML = au.paused ? PLAY : PAUSE;
   }
   function paint() {
     const d = au.duration || 30, t = au.currentTime, p = Math.min(100, (t / d) * 100);

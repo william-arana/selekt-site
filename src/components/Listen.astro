@@ -1,4 +1,5 @@
 ---
+import { PLAY } from './icons';
 // "Listen before you go": the music behind this week's names on our list.
 // Artists: top tracks (Deezer, from shows.json) + latest release. Labels: newest releases by our artists on that label.
 import { pageUrl, releases, findLabel, bySlug, type Release } from '../lib/people';
@@ -88,7 +89,7 @@ for (const e of order) for (const r of e.on_list || []) {
                 <li class="rr" data-row>
                   {r.cover ? <img src={r.cover} alt={`${r.title} cover`} width="40" height="40" loading="lazy" /> : <span></span>}
                   <span><a href={storeLink(r) || pageUrl(it)} target={storeLink(r) ? '_blank' : undefined} rel="noopener"><b>{r.title}</b></a><span class="mono muted sub">{[r.by, r.type, it.type === 'artist' ? r.label : '', fmt(r.date)].filter(Boolean).join(' · ')}</span>{pv && !pv.own && <a class="mono st" href={pv.url} target="_blank" rel="noopener">Apple Music ↗</a>}</span>
-                  {pv ? <button class="pl-btn" type="button" data-play data-src={pv.preview} data-title={pv.title} data-by={r.by || it.name} data-credit={pv.own ? undefined : 'Apple Music'} data-href={pv.own ? undefined : pv.url} aria-label={`Play a preview of ${pv.title}`}>▶</button> : <span class="pl-slot" aria-hidden="true"></span>}
+                  {pv ? <button class="pl-btn" type="button" data-play data-src={pv.preview} data-title={pv.title} data-by={r.by || it.name} data-credit={pv.own ? undefined : 'Apple Music'} data-href={pv.own ? undefined : pv.url} aria-label={`Play a preview of ${pv.title}`} set:html={PLAY}></button> : <span class="pl-slot" aria-hidden="true"></span>}
                   <div class="pl-pg"><i></i></div>
                 </li>
               ); })}

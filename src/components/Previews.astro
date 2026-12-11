@@ -1,4 +1,5 @@
 ---
+import { PLAY } from './icons';
 // 30-second previews, each cut to start ~12 s before the first drop (SLKT_RULES 8: no "from the library" labels).
 interface Props { tracks: { id: string; title: string; by: string }[]; artist: string; }
 const { tracks } = Astro.props;
@@ -8,7 +9,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <ol data-playlist>
     {tracks.map((t) => (
       <li class="pv-row" data-row>
-        <button class="pv-play" type="button" data-play data-src={`${base}/previews/${t.id}.mp3`} data-title={t.title} data-by={t.by} aria-label={`Play ${t.title}`}>▶</button>
+        <button class="pv-play" type="button" data-play data-src={`${base}/previews/${t.id}.mp3`} data-title={t.title} data-by={t.by} aria-label={`Play ${t.title}`} set:html={PLAY}></button>
         <div class="pv-txt"><div class="pv-nm">{t.title}</div><div class="pv-by mono">{t.by}</div></div>
         <div class="pv-tm mono" data-tm>0:30</div>
         <div class="pl-pg pv-pg"><i></i></div>
@@ -22,6 +23,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .pv ol { list-style: none; margin: 0; padding: 0; }
   .pv-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .pv-play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ox); color: #fff; font-size: 15px; cursor: pointer; }
+  .pv-play { display: grid; place-items: center; padding: 0; }
+  .pv-play .ic { width: 20px; height: 20px; display: block; }
   .pv-row.on .pv-play { background: #EAD2CF; color: var(--ox); box-shadow: inset 0 0 0 2px var(--ox); }
   .pv-nm { font-weight: 700; font-size: 17px; line-height: 1.3; color: var(--text-strong); }
   .pv-by { font-size: 12px; color: var(--muted); margin-top: 2px; }
