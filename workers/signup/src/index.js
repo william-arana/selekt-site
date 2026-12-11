@@ -155,7 +155,7 @@ export function welcomeLetter(env, { unsub, issue, address: addr }) {
   const address = addr ? `${esc(addr)}<br>` : '';
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>You’re on the list</title>
-<style>html,body{margin:0!important;padding:0!important;background:#ffffff}img{max-width:100%;height:auto}</style></head>
+<style>html,body{margin:0!important;padding:0!important;background:#ffffff;-webkit-text-size-adjust:100%;text-size-adjust:100%}img{max-width:100%;height:auto}</style></head>
 <body style="margin:0;padding:0;background:#ffffff" bgcolor="#ffffff"><table width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff"><tr><td style="padding:28px 0 0">
 <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto"><tr><td style="padding:0 24px;font:17px/1.6 Helvetica,Arial,sans-serif;color:#1a1a1a">
 ${paras.map(p).join('\n')}
@@ -163,7 +163,7 @@ ${paras.map(p).join('\n')}
 <p style="margin:0 0 32px;font-size:15px;color:#6b5a59">P.S. This week’s list is always up at <a href="${site}/this-week/" style="color:#8e2a30">selektcollection.com/this-week</a>.</p>
 </td></tr></table></td></tr>
 <tr><td bgcolor="#4B1013" align="center" style="padding:26px 24px 30px;font:12px/1.7 monospace;color:#f1e6e6">
-<img src="${site}/email/slkt-mark.gif" width="300" height="85" alt="Selekt Collection" style="display:block;margin:0 auto 14px;border:0">
+<img src="${site}/email/slkt-mark-v2.gif" width="300" height="85" alt="Selekt Collection" style="display:block;margin:0 auto 14px;border:0">
 SELEKT COLLECTION · <a href="${site}/" style="color:#fff">selektcollection.com</a><br>${address}<a href="${unsub}" style="color:#fff">Unsubscribe</a>
 </td></tr></table></body></html>`;
   const text = [...paras.map((s) => s.replace(/<[^>]+>/g, '')), 'Bill', `Selekt Collection · ${site}`, '', `This week’s list: ${site}/this-week/`, '', addr || '', `Unsubscribe: ${unsub}`].join('\n\n').replace(/\n{3,}/g, '\n\n');

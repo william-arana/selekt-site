@@ -16,6 +16,9 @@ on:
         description: 'Test send: only to Bill, subject starts with [TEST], does not count as the week''s send'
         type: boolean
         default: false
+      to:
+        description: 'Test send only: send to these addresses (comma-separated) instead of Bill'
+        required: false
 
 jobs:
   send:
@@ -34,6 +37,7 @@ jobs:
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
           MAILING_ADDRESS: ${{ secrets.MAILING_ADDRESS }}
           TEST_SEND: ${{ github.event.inputs.test }}
+          NEWSLETTER_TO: ${{ github.event.inputs.test == 'true' && github.event.inputs.to || '' }}
         run: |
           if [ -n "${{ github.event.inputs.week }}" ]; then W="--week ${{ github.event.inputs.week }}"; fi
           python scripts/newsletter.py $W --send

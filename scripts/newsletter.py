@@ -59,7 +59,7 @@ def wrap_page(inner, bg, scheme, title):
     return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<meta name="color-scheme" content="{scheme}"><meta name="supported-color-schemes" content="{scheme}">'
-            f'<title>{e_(title)}</title><style>html,body{{margin:0!important;padding:0!important;background:{bg}}}'
+            f'<title>{e_(title)}</title><style>html,body{{margin:0!important;padding:0!important;background:{bg};-webkit-text-size-adjust:100%;text-size-adjust:100%}}'
             'img{max-width:100%;height:auto}</style></head>'
             f'<body style="margin:0;padding:0;background:{bg}" bgcolor="{bg}">{inner}</body></html>')
 
@@ -131,7 +131,7 @@ def build(wid, unsub=True):
     addr = os.environ.get('MAILING_ADDRESS', '').strip()
     out.append(f'<tr><td bgcolor="#4B1013" align="center" style="padding:24px 28px 30px;color:#f1e6e6;font:12px/1.7 monospace">'
                f'{a(f"{SITE}/weeks/{wid}/", "Read it on the site", "color:#fff")} · {a(f"{SITE}/newsletters/", "All issues", "color:#fff")}'
-               f'<img src="{SITE}/email/slkt-mark.gif" width="300" height="85" alt="Selekt Collection" style="display:block;margin:22px auto 12px;border:0">'
+               f'<img src="{SITE}/email/slkt-mark-v2.gif" width="300" height="85" alt="Selekt Collection" style="display:block;margin:22px auto 12px;border:0">'
                f'SELEKT COLLECTION · {a(SITE + "/", "selektcollection.com", "color:#fff")}'
                + (f'<br>{e_(addr)}' if addr else '')
                + ('<br><a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#fff">Unsubscribe</a>' if unsub else '')
@@ -190,7 +190,7 @@ def send(wid):
     else:  # a test send to Bill only (or NEWSLETTER_TO), without the unsubscribe line; doesn't count as the week's send
         subject, body, text = build(wid, unsub=False)
         if test: subject = '[TEST] ' + subject
-        to = [x.strip() for x in os.environ.get('NEWSLETTER_TO', me).split(',') if x.strip()]
+        to = [x.strip() for x in (os.environ.get('NEWSLETTER_TO') or me).split(',') if x.strip()]
         import time
         r = api('/emails', {'from': sender, 'reply_to': me, 'to': to, 'subject': subject, 'html': body, 'text': text},
                 extra={'Idempotency-Key': f'slkt-weekly-{wid}-{int(time.time())}' if test else f'slkt-weekly-{wid}'})
