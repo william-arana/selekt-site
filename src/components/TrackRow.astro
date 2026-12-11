@@ -1,9 +1,9 @@
 ---
 import { PLAY } from './icons';
 // One track: cover, title, "with …", the store link, and a play button on the right when the
-// Deezer preview passed the check (scripts/preview_check.py) and isn't on Bill's blocklist, or Bill
+// Deezer preview passed the check (scripts/preview_check.py) and isn't on Will's blocklist, or Will
 // approved an Apple Music preview for it (src/data/apple_previews.json), which then plays instead.
-// Bill's own clip (src/data/own_clips.json, cut to the drop) beats both.
+// Will's own clip (src/data/own_clips.json, cut to the drop) beats both.
 // No good preview: the spot stays empty and the store link remains. Put rows in an <ol data-playlist>.
 export type Track = { id?: number; title: string; link: string; album: string; cover: string; with: string[]; play?: boolean; apple?: string; apple_url?: string; clip?: string };
 interface Props { t: Track; by: string; size?: number }

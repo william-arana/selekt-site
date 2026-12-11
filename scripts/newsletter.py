@@ -8,7 +8,7 @@ straight away in any mail app.
   python scripts/newsletter.py --week 2026-12-07 --send
   python scripts/newsletter.py --site-dir dist         # dist/email/issues/<id>.html + latest.json
 
-Sending needs RESEND_API_KEY and SENDER_EMAIL (Bill's address, kept out of this public repo).
+Sending needs RESEND_API_KEY and SENDER_EMAIL (Will's address, kept out of this public repo).
 With RESEND_SEGMENT_ID it goes out as a Resend broadcast to everyone signed up (named
 slkt-weekly-<id>, sent once per week; Resend fills in each reader's unsubscribe link). Without it,
 it's a test send to NEWSLETTER_TO (comma-separated, default SENDER_EMAIL).
@@ -177,8 +177,8 @@ def send(wid):
     if not os.environ.get('RESEND_API_KEY') or not os.environ.get('SENDER_EMAIL'):
         print('RESEND_API_KEY or SENDER_EMAIL is not set, so nothing was sent.'); return
     me = os.environ['SENDER_EMAIL']
-    # The issue comes from weekly@ on the same domain, not Bill's own address: mail that claims to be
-    # from you, sent to you by an outside server, looks like spoofing and lands in junk. Replies go to Bill.
+    # The issue comes from weekly@ on the same domain, not Will's own address: mail that claims to be
+    # from you, sent to you by an outside server, looks like spoofing and lands in junk. Replies go to Will.
     sender = f'SLKT Weekly <weekly@{me.split("@")[1]}>'
     seg = os.environ.get('RESEND_SEGMENT_ID')
     test = os.environ.get('TEST_SEND') == 'true'
@@ -191,7 +191,7 @@ def send(wid):
         r = api('/broadcasts', {'segment_id': seg, 'name': name, 'from': sender, 'reply_to': me,
                                 'subject': subject, 'html': body, 'text': text, 'send': True})
         print(f'Broadcast {subject} to the signup list: {r.get("id")}')
-    else:  # a test send to Bill only (or NEWSLETTER_TO), without the unsubscribe line; doesn't count as the week's send
+    else:  # a test send to Will only (or NEWSLETTER_TO), without the unsubscribe line; doesn't count as the week's send
         subject, body, text = build(wid, unsub=False)
         if test:  # time in the subject so mail apps don't fold test copies into one conversation
             import datetime, zoneinfo

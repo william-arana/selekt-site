@@ -59,8 +59,8 @@ OWN = json.loads((ROOT / 'src/data/own_clips.json').read_text()) if (ROOT / 'src
 def top_tracks(artist_id, names, checker, n=5):
     out = []
     for t in fr.get(f'artist/{artist_id}/top?limit=25').get('data', []):
-        if not theirs(t, artist_id, names) and str(t.get('id')) not in APPLE['tracks']: continue  # Bill's approvals stay
-        # one version per track: keep the first, unless a later one has a preview Bill approved
+        if not theirs(t, artist_id, names) and str(t.get('id')) not in APPLE['tracks']: continue  # Will's approvals stay
+        # one version per track: keep the first, unless a later one has a preview Will approved
         same = next((x for x in out if base_title(x['title']) == base_title(t.get('title', ''))), None)
         if same:
             if str(t.get('id')) in APPLE['tracks'] and str(same['id']) not in APPLE['tracks']: out.remove(same)
@@ -103,14 +103,14 @@ def main():
         print(f"{'ok ' if not loose else 'la '} {p['name']}: {len(entry['top'])} tracks ({how})")
     # keep older shows' data so archived show pages still have it
     for k, v in old.items(): out.setdefault(k, v)
-    # a track Bill blocks after it was published loses its play button on every page, old shows too;
-    # an Apple preview Bill approved plays instead of Deezer's
+    # a track Will blocks after it was published loses its play button on every page, old shows too;
+    # an Apple preview Will approved plays instead of Deezer's
     for v in out.values():
         for t in v.get('top', []):
             k = str(t.get('id'))
             if k in checker.blocked: t['play'] = False
             if k in APPLE['tracks']: t.update(play=True, apple=APPLE['tracks'][k]['preview'], apple_url=APPLE['tracks'][k]['url'])
-            if k in OWN['tracks']: t.update(play=True, clip=OWN['tracks'][k]['clip'])  # Bill's own clip beats both
+            if k in OWN['tracks']: t.update(play=True, clip=OWN['tracks'][k]['clip'])  # Will's own clip beats both
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=0))
     checker.save()
     (ROOT / '.cache').mkdir(exist_ok=True)

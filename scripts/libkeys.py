@@ -1,4 +1,4 @@
-"""Fingerprints for Bill's library index (scripts/library.idx). The same code builds the index on his Mac: keep both identical.
+"""Fingerprints for Will's library index (scripts/library.idx). The same code builds the index on his Mac: keep both identical.
 
 scripts/library.idx holds 4-byte SHA-256 fingerprints of "artist|track" for tracks by names on the Selekt list,
 mixed with a secret key (GitHub secret LIBRARY_SALT). Without the key nothing can be read from it or tested against it.

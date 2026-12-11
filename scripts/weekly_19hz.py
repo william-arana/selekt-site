@@ -11,7 +11,7 @@ A co-promoter 19hz leaves off (Goldenvoice on some re:frame nights) gets a line 
 {"venue": ..., "match": text in the title, "orgs": [...], "until": last date, "source": url}.
 A name on our list that matched the wrong show ("Afterlife Afterparty" isn't Afterlife Records)
 gets a line in "not": {"label:afterlife-records": ["Afterlife Afterparty"]}.
-A show Bill picks by hand goes in "picks" as its ticket link (query string optional): it is always listed
+A show Will picks by hand goes in "picks" as its ticket link (query string optional): it is always listed
 and always an SLKT Pick that week, whatever it scores.
 Weeks run Monday to Sunday, Los Angeles time. Each week is archived to src/data/weeks/<monday>.json
 (the newsletter pages read these). Running again in the same week overwrites that week's file and keeps
@@ -158,7 +158,7 @@ def exact_index(people):
 
 def prune(la):
     """Drop artists, promoters and venues no archived show points to any more (a show taken off the list).
-    Promoters and venues marked "watch" (ones Bill follows) stay, so their pages wait for their next show."""
+    Promoters and venues marked "watch" (ones Will follows) stay, so their pages wait for their next show."""
     used = set()
     for f in (ROOT / 'src/data/weeks').glob('*.json'):
         for e in json.loads(f.read_text())['events']:

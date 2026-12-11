@@ -1,5 +1,5 @@
 {
- "_about": "Apple Music 30 s previews Bill approved by ear. tracks: by Deezer track id (artist lists). releases: by label slug, then release title (label cards). rejected: Apple clips Bill heard and passed on (or that failed the check), never asked about again; keyed by Deezer track id, or \"label|track\" for label releases.",
+ "_about": "Apple Music 30 s previews Will approved by ear. tracks: by Deezer track id (artist lists). releases: by label slug, then release title (label cards). rejected: Apple clips Will heard and passed on (or that failed the check), never asked about again; keyed by Deezer track id, or \"label|track\" for label releases.",
  "tracks": {
   "4379465161": {
    "artist": "will-rees",

@@ -1,6 +1,6 @@
 name: Send SLKT Weekly
 
-# Sends the newest week's email through Resend (a broadcast to the signup list) once Bill merges the Monday "This week in LA" PR.
+# Sends the newest week's email through Resend (a broadcast to the signup list) once Will merges the Monday "This week in LA" PR.
 # Links are the real addresses (scripts/newsletter.py), so nothing redirects through Google.
 # Run it by hand from the Actions tab to send (or re-send) a week; the week id is optional.
 on:
@@ -13,11 +13,11 @@ on:
         description: 'Week id, e.g. 2026-12-07 (blank = newest)'
         required: false
       test:
-        description: 'Test send: only to Bill, subject starts with [TEST], does not count as the week''s send'
+        description: 'Test send: only to Will, subject starts with [TEST], does not count as the week''s send'
         type: boolean
         default: false
       to:
-        description: 'Test send only: send to these addresses (comma-separated) instead of Bill'
+        description: 'Test send only: send to these addresses (comma-separated) instead of Will'
         required: false
 
 jobs:
