@@ -53,6 +53,17 @@ def a(href, text, style):
     return f'<a href="{e_(href)}" style="{style}">{e_(text)}</a>'
 
 
+def wrap_page(inner, bg, scheme, title):
+    # A whole page with no margin and the background on <body>, so the color runs to the screen edges
+    # instead of sitting in a white frame the mail app adds around a bare table.
+    return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<meta name="color-scheme" content="{scheme}"><meta name="supported-color-schemes" content="{scheme}">'
+            f'<title>{e_(title)}</title><style>html,body{{margin:0!important;padding:0!important;background:{bg}}}'
+            'img{max-width:100%;height:auto}</style></head>'
+            f'<body style="margin:0;padding:0;background:{bg}" bgcolor="{bg}">{inner}</body></html>')
+
+
 def card(ev, big):
     when = f"{weekday(ev['date'])[:3]} {dot(ev['date'])} · {ev.get('time', '')}" if big else ev.get('time', '')
     title = ev['title'] if big else ', '.join(r.get('as') or r['name'] for r in ev.get('on_list', [])) or ev['title']
@@ -92,8 +103,8 @@ def build(wid, unsub=True):
         if ev.get('venue_slug') and ev['venue_slug'] not in groups['venue']:
             groups['venue'][ev['venue_slug']] = {'name': ev['venue'], 'slug': ev['venue_slug'], 'type': 'venue', 'ours': False}
 
-    out = [f'<table width="100%" cellpadding="0" cellspacing="0" bgcolor="#120A0A" style="font-family:Helvetica,Arial,sans-serif"><tr><td style="padding:24px 0">'
-           f'<table width="100%" cellpadding="0" cellspacing="0" bgcolor="#1C0E0F" style="max-width:600px;margin:0 auto;border-top:6px solid #8e2a30">'
+    out = [f'<table width="100%" cellpadding="0" cellspacing="0" bgcolor="#120A0A" style="font-family:Helvetica,Arial,sans-serif"><tr><td style="padding:0">'
+           f'<table width="100%" cellpadding="0" cellspacing="0" bgcolor="#1C0E0F" style="max-width:600px;margin:0 auto;border-top:6px solid #8e2a30;table-layout:fixed">'
            f'<tr><td style="padding:28px 28px 8px">'
            f'<div style="font:12px monospace;letter-spacing:.1em;color:#c98a8d">LOS ANGELES · EVERY MONDAY</div>'
            f'<div style="font-size:44px;font-weight:900;letter-spacing:-.03em;color:#ffffff;line-height:1;margin-top:6px">SLKT Weekly</div>'
@@ -125,7 +136,7 @@ def build(wid, unsub=True):
                + (f'<br>{e_(addr)}' if addr else '')
                + ('<br><a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#fff">Unsubscribe</a>' if unsub else '')
                + '</td></tr></table></td></tr></table>')
-    body = ''.join(out)
+    body = wrap_page(''.join(out), '#120A0A', 'dark', subject)
 
     text = [f'SLKT Weekly — Issue {no} · {dates(w)}, {year}',
             f'{w["listings_read"]} listings read on 19hz.info · {len(w["events"])} with artists or labels we follow · {len(picks)} SLKT picks', '']
