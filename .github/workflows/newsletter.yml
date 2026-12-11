@@ -12,6 +12,10 @@ on:
       week:
         description: 'Week id, e.g. 2026-12-07 (blank = newest)'
         required: false
+      test:
+        description: 'Test send: only to Bill, subject starts with [TEST], does not count as the week''s send'
+        type: boolean
+        default: false
 
 jobs:
   send:
@@ -29,6 +33,7 @@ jobs:
           RESEND_SEGMENT_ID: ${{ secrets.RESEND_SEGMENT_ID }}  # set = broadcast to everyone signed up; unset = test send to SENDER_EMAIL
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
           MAILING_ADDRESS: ${{ secrets.MAILING_ADDRESS }}
+          TEST_SEND: ${{ github.event.inputs.test }}
         run: |
           if [ -n "${{ github.event.inputs.week }}" ]; then W="--week ${{ github.event.inputs.week }}"; fi
           python scripts/newsletter.py $W --send
