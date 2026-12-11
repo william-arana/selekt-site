@@ -1,0 +1,166 @@
+"""SLKT Weekly email: built from src/data/weeks/<id>.json, the same data as the site's /weeks/ pages.
+
+Every link is the real address (no tracking or redirect wrappers), so tapping one opens the page
+straight away in any mail app.
+
+  python scripts/newsletter.py --out issue.html        # write the email to a file to look at
+  python scripts/newsletter.py --send                  # send the newest week through Resend
+  python scripts/newsletter.py --week 2026-12-07 --send
+
+Sending needs RESEND_API_KEY. NEWSLETTER_TO (comma-separated, default will@selektcollection.com)
+and NEWSLETTER_FROM (default "SLKT Weekly <weekly@selektcollection.com>", a domain verified in
+Resend) can override. Resend's Idempotency-Key is the issue id, so a re-run on the same day
+doesn't send it twice.
+"""
+import argparse, html, json, os, sys, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+WEEKS = ROOT / 'src' / 'data' / 'weeks'
+SITE = 'https://selektcollection.com'
+DIR = {'label': 'labels', 'artist': 'artists', 'promoter': 'promoters', 'venue': 'venues'}
+MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+DAYS = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY']
+e_ = lambda s: html.escape(str(s or ''), quote=True)
+
+
+def week_ids():
+    return sorted((p.stem for p in WEEKS.glob('*.json')), reverse=True)  # newest first, like src/lib/la.ts
+
+
+def dates(w):
+    _, m1, d1 = map(int, w['from'].split('-')); _, m2, d2 = map(int, w['to'].split('-'))
+    return f'{MON[m1-1]} {d1}–{d2}' if m1 == m2 else f'{MON[m1-1]} {d1} – {MON[m2-1]} {d2}'
+
+
+def weekday(iso):
+    import datetime
+    return DAYS[datetime.date.fromisoformat(iso).weekday()]
+
+
+def dot(iso):
+    return f'{iso[5:7]}.{iso[8:10]}'
+
+
+def page(r):
+    return f"{SITE}/{DIR.get(r['type'], 'artists')}/{r['slug']}/"
+
+
+def a(href, text, style):
+    return f'<a href="{e_(href)}" style="{style}">{e_(text)}</a>'
+
+
+def card(ev, big):
+    when = f"{weekday(ev['date'])[:3]} {dot(ev['date'])} · {ev.get('time', '')}" if big else ev.get('time', '')
+    title = ev['title'] if big else ', '.join(r.get('as') or r['name'] for r in ev.get('on_list', [])) or ev['title']
+    venue = a(f"{SITE}/venues/{ev['venue_slug']}/", ev['venue'], 'color:#ead2cf') if ev.get('venue_slug') else e_(ev['venue'])
+    orgs = f" · {e_(ev['orgs'])}" if ev.get('orgs') else ''
+    ours = ', '.join(a(page(r), r['name'], 'color:#e3a5a9;font-weight:700') for r in ev.get('on_list', []))
+    return (f'<tr><td style="padding:12px 0;border-bottom:1px solid #5a2a2d">'
+            f'<div style="font:12px monospace;color:#c98a8d">{e_(when)}</div>'
+            f'<div style="font-size:{18 if big else 15}px;font-weight:800;color:#ffffff;margin:2px 0">{a(ev["url"], title, "color:#ffffff;text-decoration:none")}</div>'
+            f'<div style="font-size:13px;color:#ead2cf">{venue}, {e_(ev.get("city"))}{orgs}</div>'
+            f'<div style="font-size:13px;color:#ead2cf">{e_(ev.get("tags"))} · {e_(ev.get("price"))}</div>'
+            + (f'<div style="font-size:13px;margin-top:4px;color:#ead2cf">On our list: {ours}</div>' if ours else '')
+            + f'<div style="margin-top:6px">{a(ev["url"], "TICKETS →", "font:12px monospace;color:#e3a5a9")}</div></td></tr>')
+
+
+def head(t, extra=''):
+    return f'<div style="font:bold 13px monospace;letter-spacing:.1em;color:#c98a8d;border-bottom:2px solid #8e2a30;padding-bottom:6px{extra}">{t}</div>'
+
+
+def build(wid):
+    w = json.loads((WEEKS / f'{wid}.json').read_text())
+    ids = week_ids(); no = str(len(ids) - ids.index(wid)).zfill(3)
+    year = w['to'][:4]
+    subject = f'[SLKT] {no} · {dates(w)}'
+    picks = [e for e in w['events'] if e.get('pick')]
+    rest = [e for e in w['events'] if not e.get('pick')]
+    tbl = '<table width="100%" cellpadding="0" cellspacing="0">'
+
+    # Everyone in this week, same grouping as Digest.astro
+    groups = {k: {} for k in DIR}
+    for ev in w['events']:
+        for r in ev.get('on_list', []):
+            groups.setdefault(r['type'], {})[r['slug']] = {**r, 'ours': True}
+        for r in ev.get('lineup', []) + ev.get('promoters', []):
+            g = groups.setdefault(r['type'], {})
+            if r['slug'] not in g: g[r['slug']] = {**r, 'ours': not r.get('la') and r['type'] != 'promoter'}
+        if ev.get('venue_slug') and ev['venue_slug'] not in groups['venue']:
+            groups['venue'][ev['venue_slug']] = {'name': ev['venue'], 'slug': ev['venue_slug'], 'type': 'venue', 'ours': False}
+
+    out = [f'<table width="100%" cellpadding="0" cellspacing="0" bgcolor="#120A0A" style="font-family:Helvetica,Arial,sans-serif"><tr><td style="padding:24px 0">'
+           f'<table width="100%" cellpadding="0" cellspacing="0" bgcolor="#1C0E0F" style="max-width:600px;margin:0 auto;border-top:6px solid #8e2a30">'
+           f'<tr><td style="padding:28px 28px 8px">'
+           f'<div style="font:12px monospace;letter-spacing:.1em;color:#c98a8d">LOS ANGELES · EVERY MONDAY</div>'
+           f'<div style="font-size:44px;font-weight:900;letter-spacing:-.03em;color:#ffffff;line-height:1;margin-top:6px">SLKT Weekly</div>'
+           f'<div style="font:bold 14px monospace;color:#ffffff;margin-top:10px">Issue {no} · {e_(dates(w))}, {year}</div>'
+           f'<div style="font:12px monospace;color:#b89894;margin-top:10px">{w["listings_read"]} listings read on '
+           f'{a("https://19hz.info/eventlisting_LosAngeles.php", "19hz.info", "color:#b89894")} · {len(w["events"])} with artists or labels we follow · {len(picks)} SLKT picks</div>'
+           f'</td></tr>']
+    if picks:
+        out.append(f'<tr><td style="padding:16px 28px">{head("[SLKT] PICKS")}{tbl}{"".join(card(e, True) for e in picks)}</table></td></tr>')
+    if rest:
+        days = []
+        for d in sorted({e['date'] for e in rest}):
+            days.append(f'<div style="font:12px monospace;color:#c98a8d;margin-top:16px">{weekday(d)} {dot(d)}</div>{tbl}'
+                        + ''.join(card(e, False) for e in rest if e['date'] == d) + '</table>')
+        out.append(f'<tr><td style="padding:16px 28px">{head("ALSO ON THE RADAR")}{"".join(days)}</td></tr>')
+    cols = []
+    for k, t in [('artist', 'ARTISTS'), ('label', 'LABELS'), ('promoter', 'PROMOTERS'), ('venue', 'VENUES')]:
+        items = sorted(groups.get(k, {}).values(), key=lambda r: r['name'].lower())
+        if not items: continue
+        links = '<br>'.join(a(page(r), r['name'], 'color:#e3a5a9;font-weight:800' if r['ours'] else 'color:#ead2cf') for r in items)
+        cols.append(f'<p style="margin:0 0 14px;font-size:14px;line-height:1.6"><span style="font:12px monospace;color:#c98a8d">{t} ({len(items)})</span><br>{links}</p>')
+    out.append(f'<tr><td style="padding:16px 28px">{head("EVERYONE IN THIS WEEK", ";margin-bottom:12px")}'
+               f'<div style="font:12px monospace;color:#b89894;margin-bottom:12px">Bold = on our list. Every name has a page.</div>{"".join(cols)}</td></tr>')
+    out.append(f'<tr><td bgcolor="#4B1013" style="padding:20px 28px 28px;color:#f1e6e6;font:12px monospace">'
+               f'{a(f"{SITE}/weeks/{wid}/", "Read it on the site", "color:#fff")} · {a(f"{SITE}/newsletters/", "All issues", "color:#fff")}'
+               f'<br><br>SELEKT COLLECTION · {a(SITE + "/", "selektcollection.com", "color:#fff")}</td></tr></table></td></tr></table>')
+    body = ''.join(out)
+
+    text = [f'SLKT Weekly — Issue {no} · {dates(w)}, {year}',
+            f'{w["listings_read"]} listings read on 19hz.info · {len(w["events"])} with artists or labels we follow · {len(picks)} SLKT picks', '']
+    if picks:
+        text.append('[SLKT] PICKS')
+        for ev in picks:
+            text += [f"{weekday(ev['date'])[:3]} {dot(ev['date'])} {ev.get('time', '')} — {ev['title']}",
+                     f"  {ev['venue']}, {ev.get('city')} · {ev.get('tags')} · {ev.get('price')}", f"  Tickets: {ev['url']}"]
+        text.append('')
+    if rest:
+        text.append('ALSO ON THE RADAR')
+        for ev in rest:
+            name = ', '.join(r.get('as') or r['name'] for r in ev.get('on_list', [])) or ev['title']
+            text += [f"{weekday(ev['date'])[:3]} {dot(ev['date'])} {ev.get('time', '')} — {name} · {ev['venue']}, {ev.get('city')}", f"  Tickets: {ev['url']}"]
+        text.append('')
+    text.append(f'Read it on the site: {SITE}/weeks/{wid}/')
+    return subject, body, '\n'.join(text)
+
+
+def send(wid, subject, body, text):
+    key = os.environ.get('RESEND_API_KEY')
+    if not key:
+        print('RESEND_API_KEY is not set, so nothing was sent.'); return
+    to = [x.strip() for x in os.environ.get('NEWSLETTER_TO', 'will@selektcollection.com').split(',') if x.strip()]
+    payload = {'from': os.environ.get('NEWSLETTER_FROM', 'SLKT Weekly <weekly@selektcollection.com>'),
+               'to': to, 'subject': subject, 'html': body, 'text': text}
+    req = urllib.request.Request('https://api.resend.com/emails', data=json.dumps(payload).encode(), method='POST',
+                                 headers={'Authorization': f'Bearer {key}', 'Content-Type': 'application/json',
+                                          'Idempotency-Key': f'slkt-weekly-{wid}', 'User-Agent': 'selekt-site'})
+    try:
+        with urllib.request.urlopen(req) as r: print(f'Sent {subject} to {len(to)} address(es): {json.load(r).get("id")}')
+    except urllib.error.HTTPError as err:
+        sys.exit(f'Resend refused the email ({err.code}): {err.read().decode()[:400]}')
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--week', help='week id, e.g. 2026-12-07 (default: newest)')
+    ap.add_argument('--out', help='write the HTML email to this file')
+    ap.add_argument('--send', action='store_true')
+    o = ap.parse_args()
+    wid = o.week or week_ids()[0]
+    subject, body, text = build(wid)
+    if o.out: Path(o.out).write_text(body); print(f'Wrote {o.out} ({subject})')
+    if o.send: send(wid, subject, body, text)
+    if not (o.out or o.send): print(subject)
