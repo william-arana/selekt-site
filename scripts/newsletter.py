@@ -67,20 +67,20 @@ def wrap_page(inner, bg, scheme, title):
 def card(ev, big):
     when = f"{weekday(ev['date'])[:3]} {dot(ev['date'])} · {ev.get('time', '')}" if big else ev.get('time', '')
     title = ev['title'] if big else ', '.join(r.get('as') or r['name'] for r in ev.get('on_list', [])) or ev['title']
-    venue = a(f"{SITE}/venues/{ev['venue_slug']}/", ev['venue'], 'color:#ead2cf') if ev.get('venue_slug') else e_(ev['venue'])
+    venue = a(f"{SITE}/venues/{ev['venue_slug']}/", ev['venue'], 'color:#3A2A29') if ev.get('venue_slug') else e_(ev['venue'])
     orgs = f" · {e_(ev['orgs'])}" if ev.get('orgs') else ''
-    ours = ', '.join(a(page(r), r['name'], 'color:#e3a5a9;font-weight:700') for r in ev.get('on_list', []))
-    return (f'<tr><td style="padding:12px 0;border-bottom:1px solid #5a2a2d">'
-            f'<div style="font:12px monospace;color:#c98a8d">{e_(when)}</div>'
-            f'<div style="font-size:{18 if big else 15}px;font-weight:800;color:#ffffff;margin:2px 0">{a(ev["url"], title, "color:#ffffff;text-decoration:none")}</div>'
-            f'<div style="font-size:13px;color:#ead2cf">{venue}, {e_(ev.get("city"))}{orgs}</div>'
-            f'<div style="font-size:13px;color:#ead2cf">{e_(ev.get("tags"))} · {e_(ev.get("price"))}</div>'
-            + (f'<div style="font-size:13px;margin-top:4px;color:#ead2cf">On our list: {ours}</div>' if ours else '')
-            + f'<div style="margin-top:6px">{a(ev["url"], "TICKETS →", "font:12px monospace;color:#e3a5a9")}</div></td></tr>')
+    ours = ', '.join(a(page(r), r['name'], 'color:#8E2A30;font-weight:700') for r in ev.get('on_list', []))
+    return (f'<tr><td style="padding:12px 0;border-bottom:1px solid #EADBD8">'
+            f'<div style="font:12px monospace;color:#8E2A30">{e_(when)}</div>'
+            f'<div style="font-size:{18 if big else 15}px;font-weight:800;color:#1A1A1A;margin:2px 0">{a(ev["url"], title, "color:#1A1A1A;text-decoration:none")}</div>'
+            f'<div style="font-size:13px;color:#3A2A29">{venue}, {e_(ev.get("city"))}{orgs}</div>'
+            f'<div style="font-size:13px;color:#3A2A29">{e_(ev.get("tags"))} · {e_(ev.get("price"))}</div>'
+            + (f'<div style="font-size:13px;margin-top:4px;color:#3A2A29">On our list: {ours}</div>' if ours else '')
+            + f'<div style="margin-top:6px">{a(ev["url"], "TICKETS →", "font:12px monospace;color:#8E2A30")}</div></td></tr>')
 
 
 def head(t, extra=''):
-    return f'<div style="font:bold 13px monospace;letter-spacing:.1em;color:#c98a8d;border-bottom:2px solid #8e2a30;padding-bottom:6px{extra}">{t}</div>'
+    return f'<div style="font:bold 13px monospace;letter-spacing:.1em;color:#8E2A30;border-bottom:2px solid #8e2a30;padding-bottom:6px{extra}">{t}</div>'
 
 
 def build(wid, unsub=True):
@@ -103,31 +103,31 @@ def build(wid, unsub=True):
         if ev.get('venue_slug') and ev['venue_slug'] not in groups['venue']:
             groups['venue'][ev['venue_slug']] = {'name': ev['venue'], 'slug': ev['venue_slug'], 'type': 'venue', 'ours': False}
 
-    out = [f'<table width="100%" cellpadding="0" cellspacing="0" bgcolor="#120A0A" style="font-family:Helvetica,Arial,sans-serif"><tr><td style="padding:0">'
-           f'<table width="100%" cellpadding="0" cellspacing="0" bgcolor="#1C0E0F" style="max-width:600px;margin:0 auto;border-top:6px solid #8e2a30;table-layout:fixed">'
+    out = [f'<table width="100%" cellpadding="0" cellspacing="0" bgcolor="#F4ECEA" style="font-family:Helvetica,Arial,sans-serif"><tr><td style="padding:0">'
+           f'<table width="100%" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="max-width:600px;margin:0 auto;border-top:6px solid #8e2a30;table-layout:fixed">'
            f'<tr><td style="padding:28px 28px 8px">'
-           f'<div style="font:12px monospace;letter-spacing:.1em;color:#c98a8d">LOS ANGELES · EVERY MONDAY</div>'
-           f'<div style="font-size:44px;font-weight:900;letter-spacing:-.03em;color:#ffffff;line-height:1;margin-top:6px">SLKT Weekly</div>'
-           f'<div style="font:bold 14px monospace;color:#ffffff;margin-top:10px">Issue {no} · {e_(dates(w))}, {year}</div>'
-           f'<div style="font:12px monospace;color:#b89894;margin-top:10px">{w["listings_read"]} listings read on '
-           f'{a("https://19hz.info/eventlisting_LosAngeles.php", "19hz.info", "color:#b89894")} · {len(w["events"])} with artists or labels we follow · {len(picks)} SLKT picks</div>'
+           f'<div style="font:12px monospace;letter-spacing:.1em;color:#8E2A30">LOS ANGELES · EVERY MONDAY</div>'
+           f'<div style="font-size:44px;font-weight:900;letter-spacing:-.03em;color:#1A1A1A;line-height:1;margin-top:6px">SLKT Weekly</div>'
+           f'<div style="font:bold 14px monospace;color:#1A1A1A;margin-top:10px">Issue {no} · {e_(dates(w))}, {year}</div>'
+           f'<div style="font:12px monospace;color:#7A6664;margin-top:10px">{w["listings_read"]} listings read on '
+           f'{a("https://19hz.info/eventlisting_LosAngeles.php", "19hz.info", "color:#7A6664")} · {len(w["events"])} with artists or labels we follow · {len(picks)} SLKT picks</div>'
            f'</td></tr>']
     if picks:
         out.append(f'<tr><td style="padding:16px 28px">{head("[SLKT] PICKS")}{tbl}{"".join(card(e, True) for e in picks)}</table></td></tr>')
     if rest:
         days = []
         for d in sorted({e['date'] for e in rest}):
-            days.append(f'<div style="font:12px monospace;color:#c98a8d;margin-top:16px">{weekday(d)} {dot(d)}</div>{tbl}'
+            days.append(f'<div style="font:12px monospace;color:#8E2A30;margin-top:16px">{weekday(d)} {dot(d)}</div>{tbl}'
                         + ''.join(card(e, False) for e in rest if e['date'] == d) + '</table>')
         out.append(f'<tr><td style="padding:16px 28px">{head("ALSO ON THE RADAR")}{"".join(days)}</td></tr>')
     cols = []
     for k, t in [('artist', 'ARTISTS'), ('label', 'LABELS'), ('promoter', 'PROMOTERS'), ('venue', 'VENUES')]:
         items = sorted(groups.get(k, {}).values(), key=lambda r: r['name'].lower())
         if not items: continue
-        links = '<br>'.join(a(page(r), r['name'], 'color:#e3a5a9;font-weight:800' if r['ours'] else 'color:#ead2cf') for r in items)
-        cols.append(f'<p style="margin:0 0 14px;font-size:14px;line-height:1.6"><span style="font:12px monospace;color:#c98a8d">{t} ({len(items)})</span><br>{links}</p>')
+        links = '<br>'.join(a(page(r), r['name'], 'color:#8E2A30;font-weight:800' if r['ours'] else 'color:#3A2A29') for r in items)
+        cols.append(f'<p style="margin:0 0 14px;font-size:14px;line-height:1.6"><span style="font:12px monospace;color:#8E2A30">{t} ({len(items)})</span><br>{links}</p>')
     out.append(f'<tr><td style="padding:16px 28px">{head("EVERYONE IN THIS WEEK", ";margin-bottom:12px")}'
-               f'<div style="font:12px monospace;color:#b89894;margin-bottom:12px">Bold = on our list. Every name has a page.</div>{"".join(cols)}</td></tr>')
+               f'<div style="font:12px monospace;color:#7A6664;margin-bottom:12px">Bold = on our list. Every name has a page.</div>{"".join(cols)}</td></tr>')
     addr = os.environ.get('MAILING_ADDRESS', '').strip()
     out.append(f'<tr><td bgcolor="#4B1013" align="center" style="padding:24px 28px 30px;color:#f1e6e6;font:12px/1.7 monospace">'
                f'{a(f"{SITE}/weeks/{wid}/", "Read it on the site", "color:#fff")} · {a(f"{SITE}/newsletters/", "All issues", "color:#fff")}'
@@ -136,7 +136,7 @@ def build(wid, unsub=True):
                + (f'<br>{e_(addr)}' if addr else '')
                + ('<br><a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#fff">Unsubscribe</a>' if unsub else '')
                + '</td></tr></table></td></tr></table>')
-    body = wrap_page(''.join(out), '#120A0A', 'dark', subject)
+    body = wrap_page(''.join(out), '#F4ECEA', 'light', subject)
 
     text = [f'SLKT Weekly — Issue {no} · {dates(w)}, {year}',
             f'{w["listings_read"]} listings read on 19hz.info · {len(w["events"])} with artists or labels we follow · {len(picks)} SLKT picks', '']
