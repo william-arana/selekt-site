@@ -84,7 +84,7 @@ const followable = (t: T) => t === 'artist' || t === 'label';
                   </a>
                   {p.meta && <div class="mono muted sub">{p.meta}</div>}
                 </div>
-                {followable(p.type) && <button class="follow pixel" type="button" aria-label={`Follow ${p.name}`} data-follow>+ FOLLOW</button>}
+                {followable(p.type) && <button class="follow pixel" type="button" aria-label={`Follow ${p.name}`} data-fl data-fl-type={p.type} data-fl-slug={p.slug} data-fl-name={p.name}>+ FOLLOW</button>}
               </li>
             ))}
           </ul>
@@ -137,9 +137,6 @@ const followable = (t: T) => t === 'artist' || t === 'label';
 </style>
 <script is:inline>
   (function () {
-    document.querySelectorAll('[data-follow]').forEach(function (b) {
-      b.addEventListener('click', function () { var on = b.classList.toggle('on'); b.textContent = on ? 'FOLLOWING ✓' : '+ FOLLOW'; });
-    });
     var list = document.getElementById('list');
     var cols = [].slice.call(document.querySelectorAll('[data-col]'));
     var show = 'all', genre = 'all';

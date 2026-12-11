@@ -14,7 +14,7 @@ const now = (await spotlights()).filter((s) => s.current);
       <h1>Index</h1>
       <p>Every artist, label, promoter and venue on the site, A to Z. Follow an artist or label and we’ll email you when they play LA or get a spotlight.</p>
     </div>
-    <div class="form"><Signup id="dir-email" heading="THE SLKT LETTER" options={["[SLKT] Picks, every Monday", 'Alerts for artists and labels I follow', 'New spotlights and features']} /></div>
+    <div class="form"><Signup id="dir-email" newsletter heading="THE SLKT LETTER" options={["[SLKT] Picks, every Monday", 'Alerts for artists and labels I follow', 'New spotlights and features']} optionKeys={['weekly', 'alerts', 'features']} /></div>
   </header>
   {now.length > 0 && <div class="wrap pinned"><SpotlightRow items={now} heading="IN LA THIS WEEK · SPOTLIGHTS" compact /></div>}
   <div class="bar" style="margin-top: 32px"></div>

@@ -1,43 +1,33 @@
 ---
-// newsletter: this form signs people up for SLKT Weekly through the signup worker (workers/signup),
-// once PUBLIC_SIGNUP_URL is set at build time. Follow forms (and everything before that) still say signups open soon.
-interface Props { heading: string; blurb?: string; options?: string[]; button?: string; id: string; newsletter?: boolean; }
-const { heading, blurb, options = [], button = 'JOIN', id, newsletter = false } = Astro.props;
-const endpoint = newsletter && import.meta.env.PUBLIC_SIGNUP_URL ? `${import.meta.env.PUBLIC_SIGNUP_URL.replace(/\/$/, '')}/subscribe` : '';
+// One email form, two jobs. The behavior lives in FollowKit.astro (loaded once per page).
+//   newsletter: signs up for SLKT Weekly (optionKeys map the checkboxes: weekly / alerts / features)
+//   follow:     follows one artist, label, promoter or venue. Once this browser knows the email,
+//               the email box hides and the button follows or unfollows in one tap.
+// Before PUBLIC_SIGNUP_URL is set at build time, the forms only say signups open soon.
+interface Follow { type: string; slug: string; name: string }
+interface Props { heading: string; blurb?: string; options?: string[]; optionKeys?: string[]; button?: string; id: string; newsletter?: boolean; follow?: Follow }
+const { heading, blurb, options = [], optionKeys = [], button = 'JOIN', id, newsletter = false, follow } = Astro.props;
 ---
-<form class="signup" data-signup data-endpoint={endpoint || undefined}>
+<form class="signup" data-signup data-nl={newsletter ? '' : undefined}
+  data-fl-form={follow ? '' : undefined} data-fl-type={follow?.type} data-fl-slug={follow?.slug} data-fl-name={follow?.name}>
   <div class="eyebrow">{heading}</div>
   {blurb && <p style="margin: 0; font-size: 15px; line-height: 1.5">{blurb}</p>}
-  <label for={id} class="mono muted" style="font-size: 12px">Email</label>
-  <div class="row">
-    <input id={id} class="input" type="email" name="email" placeholder="you@email.com" required />
-    <button class="btn" type="submit">{button}</button>
+  <div data-row-wrap>
+    <label for={id} class="mono muted" style="font-size: 12px">Email</label>
+    <div class="row">
+      <input id={id} class="input" type="email" name="email" placeholder="you@email.com" required />
+      <button class="btn" type="submit" data-label={button}>{button}</button>
+    </div>
   </div>
+  {follow && (
+    <div class="row" data-known hidden>
+      <button class="btn" type="submit" data-label={button}>{button}</button>
+      <span class="mono muted" style="font-size: 12px; align-self: center">as <span data-fl-email></span> · <button type="button" class="linkish" data-fl-forget>not you?</button></span>
+    </div>
+  )}
   <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
   {options.map((o, i) => (
-    <label class="opt"><input type="checkbox" checked={i < 2} style="accent-color: #4B1013; width: 18px; height: 18px" /> {o}</label>
+    <label class="opt"><input type="checkbox" name={optionKeys[i] || `opt${i}`} checked={i < 2} style="accent-color: #4B1013; width: 18px; height: 18px" /> {o}</label>
   ))}
   <p class="note" data-note hidden>Signups open with the newsletter launch. Nothing was saved yet.</p>
 </form>
-<script is:inline>
-  document.querySelectorAll('[data-signup]').forEach(function (f) {
-    var note = f.querySelector('[data-note]'), url = f.getAttribute('data-endpoint');
-    var say = function (t) { note.textContent = t; note.hidden = false; };
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!url) { note.hidden = false; return; }
-      var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
-      fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: f.email.value, company: f.company.value }) })
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          if (!d.ok) { say(d.error || 'That didn’t work. Try again?'); btn.disabled = false; return; }
-          say(d.status === 'already' ? 'You’re already on the list. See you Monday.'
-            : d.catchup ? 'You’re in. A note from Will is on its way, with this week’s issue right behind it.'
-            : 'You’re in. A note from Will is on its way, and your first issue lands Monday.');
-          f.email.value = '';
-        })
-        .catch(function () { say('Couldn’t reach the signup right now. Try again in a minute.'); btn.disabled = false; });
-    });
-  });
-</script>

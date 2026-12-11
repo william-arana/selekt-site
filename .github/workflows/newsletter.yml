@@ -19,6 +19,11 @@ on:
       to:
         description: 'Test send only: send to these addresses (comma-separated) instead of Will'
         required: false
+      alerts:
+        description: 'Follow alerts after the send: send, dry (only list who would get one), or skip'
+        type: choice
+        options: [send, dry, skip]
+        default: send
 
 jobs:
   send:
@@ -37,7 +42,11 @@ jobs:
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
           MAILING_ADDRESS: ${{ secrets.MAILING_ADDRESS }}
           TEST_SEND: ${{ github.event.inputs.test }}
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}  # signs the call that starts the follow alerts
           NEWSLETTER_TO: ${{ github.event.inputs.test == 'true' && github.event.inputs.to || '' }}
         run: |
           if [ -n "${{ github.event.inputs.week }}" ]; then W="--week ${{ github.event.inputs.week }}"; fi
-          python scripts/newsletter.py $W --send
+          A="--alerts"
+          if [ "${{ github.event.inputs.alerts }}" = "dry" ]; then A="--alerts-dry"; fi
+          if [ "${{ github.event.inputs.alerts }}" = "skip" ]; then A=""; fi
+          python scripts/newsletter.py $W --send $A

@@ -205,6 +205,23 @@ def send(wid):
         print(f'Sent {subject} to {len(to)} address(es): {r.get("id")}')
 
 
+def run_alerts(wid, dry=False):
+    # After the Monday broadcast: the signup worker emails each follower the shows this week from
+    # the artists, labels, promoters and venues they follow (once per person per week).
+    secret = os.environ.get('UNSUB_SECRET')
+    if not secret:
+        print('UNSUB_SECRET is not set, so no alerts.'); return
+    import hmac, hashlib, base64
+    key = base64.b64encode(hmac.new(secret.encode(), b'run-alerts', hashlib.sha256).digest()[:18]).decode().replace('+', '-').replace('/', '_')
+    url = os.environ.get('SIGNUP_URL', 'https://join.selektcollection.com').rstrip('/') + '/run-alerts'
+    req = urllib.request.Request(url, data=json.dumps({'week': wid, 'dry': dry}).encode(), method='POST',
+                                 headers={'Authorization': f'Bearer {key}', 'Content-Type': 'application/json', 'User-Agent': 'selekt-site'})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r: print('Alerts:', r.read().decode()[:1500])
+    except urllib.error.HTTPError as err:
+        sys.exit(f'Alerts failed ({err.code}): {err.read().decode()[:400]}')
+
+
 def site_files(out):
     d = Path(out) / 'email' / 'issues'; d.mkdir(parents=True, exist_ok=True)
     for wid in week_ids():
@@ -220,9 +237,12 @@ if __name__ == '__main__':
     ap.add_argument('--out', help='write the HTML email to this file')
     ap.add_argument('--send', action='store_true')
     ap.add_argument('--site-dir')
+    ap.add_argument('--alerts', action='store_true', help='after sending, have the signup worker send follow alerts')
+    ap.add_argument('--alerts-dry', action='store_true', help='only list who would get an alert')
     o = ap.parse_args()
     wid = o.week or week_ids()[0]
     if o.out: subject, body, _ = build(wid); Path(o.out).write_text(body); print(f'Wrote {o.out} ({subject})')
     if o.site_dir: site_files(o.site_dir)
     if o.send: send(wid)
+    if (o.alerts or o.alerts_dry) and os.environ.get('TEST_SEND') != 'true': run_alerts(wid, dry=o.alerts_dry)
     if not (o.out or o.send or o.site_dir): print(build(wid)[0])

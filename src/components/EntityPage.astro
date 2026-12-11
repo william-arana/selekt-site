@@ -142,7 +142,7 @@ const tab = isLabel ? 'labels' : 'artists';
         </div>
       )}
       {profile && <Profile profile={profile} part="aside" />}
-      <Signup id={`f-${p.type}-${p.slug}`} heading={`FOLLOW ${p.name.toUpperCase()}`} blurb={`Email when ${p.name} plays LA or shows up in a new post.`} button="FOLLOW" />
+      <Signup id={`f-${p.type}-${p.slug}`} heading={`FOLLOW ${p.name.toUpperCase()}`} blurb={`Email when ${p.name} plays LA or shows up in a new post.`} button="FOLLOW" follow={{ type: p.type, slug: p.slug, name: p.name }} />
       <div class="inla mono">
         <div class="eyebrow" style="margin-bottom: 6px">IN LA?</div>
         {shows.length

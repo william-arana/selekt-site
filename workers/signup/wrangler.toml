@@ -9,3 +9,10 @@ routes = [{ pattern = "join.selektcollection.com", custom_domain = true }]
 [vars]
 SITE = "https://selektcollection.com"
 SELF = "https://join.selektcollection.com"
+WEEKS_RAW = "https://raw.githubusercontent.com/william-arana/selekt-site/main/src/data/weeks"
+
+# Follows (one record per email) and which week's alerts went out. Create it once in Cloudflare
+# (Storage & databases > Workers KV > "slkt-follows").
+[[kv_namespaces]]
+binding = "FOLLOWS"
+id = "8cd039cb8b0d4bc0b23f65fb2540a9a5"

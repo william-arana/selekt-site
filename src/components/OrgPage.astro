@@ -60,7 +60,7 @@ const partners = isVenue
     </div>
     <aside>
       {profile && <Profile profile={profile} part="aside" />}
-      <Signup id={`f-${org.type}-${org.slug}`} heading={`FOLLOW ${org.name.toUpperCase()}`} blurb={`Email when ${org.name} has a show worth the drive.`} button="FOLLOW" />
+      <Signup id={`f-${org.type}-${org.slug}`} heading={`FOLLOW ${org.name.toUpperCase()}`} blurb={`Email when ${org.name} has a show worth the drive.`} button="FOLLOW" follow={{ type: org.type, slug: org.slug, name: org.name }} />
       {artists.length > 0 && (
         <div class="box">
           <div class="eyebrow">{isVenue ? 'WHO’S PLAYED HERE' : 'WHO THEY BOOK'}</div>
