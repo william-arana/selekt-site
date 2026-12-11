@@ -13,7 +13,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <div class="wrap page">
     <main><Digest w={w} /></main>
     <aside>
-      <Signup id="dg-email" heading="GET THIS EVERY MONDAY" button="SUBSCRIBE" />
+      <Signup id="dg-email" newsletter heading="GET THIS EVERY MONDAY" button="SUBSCRIBE" />
       <nav class="mono pn">
         <a href={`${base}/newsletters/`}>All newsletters</a>
         {newer && <a href={`${base}/weeks/${newer.id}/`}>← Newer: Issue {issueNo(newer)}</a>}

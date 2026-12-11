@@ -1,0 +1,11 @@
+# SLKT Weekly signups. Deployed by .github/workflows/signup-worker.yml (needs the
+# CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repo secrets). Wrangler creates the
+# join.selektcollection.com DNS record itself, since the domain is on Cloudflare.
+name = "slkt-signup"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+routes = [{ pattern = "join.selektcollection.com", custom_domain = true }]
+
+[vars]
+SITE = "https://selektcollection.com"
+SELF = "https://join.selektcollection.com"

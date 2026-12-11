@@ -6,11 +6,14 @@ straight away in any mail app.
   python scripts/newsletter.py --out issue.html        # write the email to a file to look at
   python scripts/newsletter.py --send                  # send the newest week through Resend
   python scripts/newsletter.py --week 2026-12-07 --send
+  python scripts/newsletter.py --site-dir dist         # dist/email/issues/<id>.html + latest.json
 
-Sending needs RESEND_API_KEY. NEWSLETTER_TO (comma-separated, default will@selektcollection.com)
-and NEWSLETTER_FROM (default "SLKT Weekly <weekly@selektcollection.com>", a domain verified in
-Resend) can override. Resend's Idempotency-Key is the issue id, so a re-run on the same day
-doesn't send it twice.
+Sending needs RESEND_API_KEY and SENDER_EMAIL (Bill's address, kept out of this public repo).
+With RESEND_SEGMENT_ID it goes out as a Resend broadcast to everyone signed up (named
+slkt-weekly-<id>, sent once per week; Resend fills in each reader's unsubscribe link). Without it,
+it's a test send to NEWSLETTER_TO (comma-separated, default SENDER_EMAIL).
+--site-dir writes the issue for the signup worker (workers/signup), which sends this week's
+issue to anyone who signs up after Monday's broadcast went out. MAILING_ADDRESS goes in the footer.
 """
 import argparse, html, json, os, sys, urllib.request
 from pathlib import Path
@@ -69,7 +72,7 @@ def head(t, extra=''):
     return f'<div style="font:bold 13px monospace;letter-spacing:.1em;color:#c98a8d;border-bottom:2px solid #8e2a30;padding-bottom:6px{extra}">{t}</div>'
 
 
-def build(wid):
+def build(wid, unsub=True):
     w = json.loads((WEEKS / f'{wid}.json').read_text())
     ids = week_ids(); no = str(len(ids) - ids.index(wid)).zfill(3)
     year = w['to'][:4]
@@ -114,9 +117,14 @@ def build(wid):
         cols.append(f'<p style="margin:0 0 14px;font-size:14px;line-height:1.6"><span style="font:12px monospace;color:#c98a8d">{t} ({len(items)})</span><br>{links}</p>')
     out.append(f'<tr><td style="padding:16px 28px">{head("EVERYONE IN THIS WEEK", ";margin-bottom:12px")}'
                f'<div style="font:12px monospace;color:#b89894;margin-bottom:12px">Bold = on our list. Every name has a page.</div>{"".join(cols)}</td></tr>')
-    out.append(f'<tr><td bgcolor="#4B1013" style="padding:20px 28px 28px;color:#f1e6e6;font:12px monospace">'
+    addr = os.environ.get('MAILING_ADDRESS', '').strip()
+    out.append(f'<tr><td bgcolor="#4B1013" align="center" style="padding:24px 28px 30px;color:#f1e6e6;font:12px/1.7 monospace">'
                f'{a(f"{SITE}/weeks/{wid}/", "Read it on the site", "color:#fff")} · {a(f"{SITE}/newsletters/", "All issues", "color:#fff")}'
-               f'<br><br>SELEKT COLLECTION · {a(SITE + "/", "selektcollection.com", "color:#fff")}</td></tr></table></td></tr></table>')
+               f'<img src="{SITE}/email/slkt-mark.gif" width="300" height="85" alt="Selekt Collection" style="display:block;margin:22px auto 12px;border:0">'
+               f'SELEKT COLLECTION · {a(SITE + "/", "selektcollection.com", "color:#fff")}'
+               + (f'<br>{e_(addr)}' if addr else '')
+               + ('<br><a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#fff">Unsubscribe</a>' if unsub else '')
+               + '</td></tr></table></td></tr></table>')
     body = ''.join(out)
 
     text = [f'SLKT Weekly — Issue {no} · {dates(w)}, {year}',
@@ -134,23 +142,50 @@ def build(wid):
             text += [f"{weekday(ev['date'])[:3]} {dot(ev['date'])} {ev.get('time', '')} — {name} · {ev['venue']}, {ev.get('city')}", f"  Tickets: {ev['url']}"]
         text.append('')
     text.append(f'Read it on the site: {SITE}/weeks/{wid}/')
+    if os.environ.get('MAILING_ADDRESS'): text += ['', os.environ['MAILING_ADDRESS']]
+    if unsub: text += ['', 'Unsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}']
     return subject, body, '\n'.join(text)
 
 
-def send(wid, subject, body, text):
-    key = os.environ.get('RESEND_API_KEY')
-    if not key:
-        print('RESEND_API_KEY is not set, so nothing was sent.'); return
-    to = [x.strip() for x in os.environ.get('NEWSLETTER_TO', 'will@selektcollection.com').split(',') if x.strip()]
-    payload = {'from': os.environ.get('NEWSLETTER_FROM', 'SLKT Weekly <weekly@selektcollection.com>'),
-               'to': to, 'subject': subject, 'html': body, 'text': text}
-    req = urllib.request.Request('https://api.resend.com/emails', data=json.dumps(payload).encode(), method='POST',
-                                 headers={'Authorization': f'Bearer {key}', 'Content-Type': 'application/json',
-                                          'Idempotency-Key': f'slkt-weekly-{wid}', 'User-Agent': 'selekt-site'})
+def api(path, payload=None, method=None, extra=None):
+    req = urllib.request.Request('https://api.resend.com' + path, method=method or ('POST' if payload else 'GET'),
+                                 data=json.dumps(payload).encode() if payload else None,
+                                 headers={'Authorization': f'Bearer {os.environ["RESEND_API_KEY"]}', 'Content-Type': 'application/json',
+                                          'User-Agent': 'selekt-site', **(extra or {})})
     try:
-        with urllib.request.urlopen(req) as r: print(f'Sent {subject} to {len(to)} address(es): {json.load(r).get("id")}')
+        with urllib.request.urlopen(req) as r: return json.load(r)
     except urllib.error.HTTPError as err:
-        sys.exit(f'Resend refused the email ({err.code}): {err.read().decode()[:400]}')
+        sys.exit(f'Resend refused {path} ({err.code}): {err.read().decode()[:400]}')
+
+
+def send(wid):
+    if not os.environ.get('RESEND_API_KEY') or not os.environ.get('SENDER_EMAIL'):
+        print('RESEND_API_KEY or SENDER_EMAIL is not set, so nothing was sent.'); return
+    me = os.environ['SENDER_EMAIL']
+    seg = os.environ.get('RESEND_SEGMENT_ID')
+    if seg:  # everyone signed up, as one broadcast; once per week
+        name = f'slkt-weekly-{wid}'
+        if any(b.get('name') == name and b.get('status') == 'sent' for b in api('/broadcasts').get('data', [])):
+            print(f'{name} already went out; not sending it again.'); return
+        subject, body, text = build(wid)
+        r = api('/broadcasts', {'segment_id': seg, 'name': name, 'from': f'SLKT Weekly <{me}>', 'reply_to': me,
+                                'subject': subject, 'html': body, 'text': text, 'send': True})
+        print(f'Broadcast {subject} to the signup list: {r.get("id")}')
+    else:  # no list yet: a test send, without the unsubscribe line
+        subject, body, text = build(wid, unsub=False)
+        to = [x.strip() for x in os.environ.get('NEWSLETTER_TO', me).split(',') if x.strip()]
+        r = api('/emails', {'from': f'SLKT Weekly <{me}>', 'reply_to': me, 'to': to, 'subject': subject, 'html': body, 'text': text},
+                extra={'Idempotency-Key': f'slkt-weekly-{wid}'})
+        print(f'Sent {subject} to {len(to)} address(es): {r.get("id")}')
+
+
+def site_files(out):
+    d = Path(out) / 'email' / 'issues'; d.mkdir(parents=True, exist_ok=True)
+    for wid in week_ids():
+        (d / f'{wid}.html').write_text(build(wid)[1])
+    wid = week_ids()[0]; w = json.loads((WEEKS / f'{wid}.json').read_text())
+    (Path(out) / 'email' / 'latest.json').write_text(json.dumps({'id': wid, 'subject': build(wid)[0], 'from': w['from'], 'to': w['to'], 'address': os.environ.get('MAILING_ADDRESS', '').strip()}))
+    print(f'Wrote email files for {len(week_ids())} issues; latest {wid}')
 
 
 if __name__ == '__main__':
@@ -158,9 +193,10 @@ if __name__ == '__main__':
     ap.add_argument('--week', help='week id, e.g. 2026-12-07 (default: newest)')
     ap.add_argument('--out', help='write the HTML email to this file')
     ap.add_argument('--send', action='store_true')
+    ap.add_argument('--site-dir')
     o = ap.parse_args()
     wid = o.week or week_ids()[0]
-    subject, body, text = build(wid)
-    if o.out: Path(o.out).write_text(body); print(f'Wrote {o.out} ({subject})')
-    if o.send: send(wid, subject, body, text)
-    if not (o.out or o.send): print(subject)
+    if o.out: subject, body, _ = build(wid); Path(o.out).write_text(body); print(f'Wrote {o.out} ({subject})')
+    if o.site_dir: site_files(o.site_dir)
+    if o.send: send(wid)
+    if not (o.out or o.send or o.site_dir): print(build(wid)[0])

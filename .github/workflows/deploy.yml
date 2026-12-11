@@ -25,6 +25,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          PUBLIC_SIGNUP_URL: ${{ vars.SIGNUP_URL }}  # set to https://join.selektcollection.com once the signup worker is live
+      - name: Email copies of each issue, for the signup worker's catch-up sends
+        env:
+          MAILING_ADDRESS: ${{ secrets.MAILING_ADDRESS }}
+        run: python3 scripts/newsletter.py --site-dir dist
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

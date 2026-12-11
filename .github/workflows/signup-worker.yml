@@ -1,0 +1,38 @@
+name: Deploy signup worker
+
+# Puts workers/signup live at join.selektcollection.com (Cloudflare Workers).
+# Needs repo secrets: CLOUDFLARE_API_TOKEN (template "Edit Cloudflare Workers"), CLOUDFLARE_ACCOUNT_ID,
+# RESEND_API_KEY, RESEND_SEGMENT_ID, UNSUB_SECRET (any long random string), SENDER_EMAIL,
+# (The mailing address comes from the site's email/latest.json, written by the deploy.) Skips quietly until the Cloudflare token is there.
+on:
+  push:
+    branches: [main]
+    paths: ['workers/signup/**', '.github/workflows/signup-worker.yml']
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - id: ready
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: if [ -n "$TOKEN" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "No CLOUDFLARE_API_TOKEN secret yet; skipping."; fi
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.go
+      - uses: cloudflare/wrangler-action@v3
+        if: steps.ready.outputs.go
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: workers/signup
+          secrets: |
+            RESEND_API_KEY
+            RESEND_SEGMENT_ID
+            UNSUB_SECRET
+            SENDER_EMAIL
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_SEGMENT_ID: ${{ secrets.RESEND_SEGMENT_ID }}
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
