@@ -1,4 +1,6 @@
-# python3 scripts/make_email_gif.py . public/email/slkt-mark.gif
+# Older draw-in version of the footer mark. The live public/email/slkt-mark.gif is now Bill's cleaner
+# version (bar first, zigzag draws over it, erases left to right), reordered to open on the full logo.
+# python3 scripts/make_email_gif.py . out.gif
 # Animated SLKT mark for the email footer: the zigzag draws in like a waveform, the black bar
 # slides through it, a hold, then a quick fade and loop. On the footer's oxblood (#4B1013).
 import sys
