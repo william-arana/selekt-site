@@ -13,7 +13,7 @@ const root = import.meta.env.BASE_URL.replace(/\/$/, '');
 const ownRel = (ownClips as { releases: Record<string, { clip: string; title: string }> }).releases;
 const relPrev = (applePrev as { releases: Record<string, Record<string, { title: string; preview: string; url: string }>> }).releases;
 // An approved preview for a release plays wherever that release shows (label card or the artist's own card)
-// Bill's own clip first (no store credit), then an approved Apple preview
+// Will's own clip first (no store credit), then an approved Apple preview
 const prevFor = (title: string) => {
   const o = ownRel[title]; if (o) return { title: o.title, preview: `${root}/previews/${o.clip}.mp3`, url: '', own: true };
   for (const l of Object.values(relPrev)) if (l[title]) return { ...l[title], own: false };

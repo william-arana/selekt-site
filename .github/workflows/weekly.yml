@@ -61,12 +61,12 @@ jobs:
           grep -v '^[0-9]* {' rel.txt >> "$GITHUB_OUTPUT"
           echo "EOF" >> "$GITHUB_OUTPUT"
           rm rel.txt
-      - name: Apple Music clips for Bill to approve
+      - name: Apple Music clips for Will to approve
         run: python scripts/apple_candidates.py
-      - name: Bill's review sheet and shopping list
+      - name: Will's review sheet and shopping list
         id: review
         env:
-          LIBRARY_SALT: ${{ secrets.LIBRARY_SALT }}  # lets the shopping list skip tracks in Bill's library (scripts/library.idx)
+          LIBRARY_SALT: ${{ secrets.LIBRARY_SALT }}  # lets the shopping list skip tracks in Will's library (scripts/library.idx)
         run: |
           echo "sheet<<EOF" >> "$GITHUB_OUTPUT"
           python scripts/review_sheet.py >> "$GITHUB_OUTPUT"

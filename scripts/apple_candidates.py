@@ -1,12 +1,12 @@
-"""Apple Music previews for Bill to approve (Monday run).
+"""Apple Music previews for Will to approve (Monday run).
 
     python3 scripts/apple_candidates.py      # writes .cache/apple_candidates.json, prints a summary line
 
 Tries Apple's 30 s clip for:
   - this week's artist tracks that have no play button (Deezer's clip failed the check or is blocked)
-  - the newest releases of this week's labels (the remix version first: Bill prefers remixes on labels)
+  - the newest releases of this week's labels (the remix version first: Will prefers remixes on labels)
 Clips that pass scripts/preview_check.py go on the review sheet. None of them plays on the site until
-Bill approves it (src/data/apple_previews.json). Anything already approved or rejected is skipped.
+Will approves it (src/data/apple_previews.json). Anything already approved or rejected is skipped.
 """
 import json, re, sys, tempfile, time, unicodedata, urllib.parse, urllib.request
 from pathlib import Path

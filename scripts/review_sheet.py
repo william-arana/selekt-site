@@ -1,11 +1,11 @@
-"""Bill's weekly review sheet: selektcollection.com/review/<monday>/ (not linked anywhere, not indexed).
+"""Will's weekly review sheet: selektcollection.com/review/<monday>/ (not linked anywhere, not indexed).
 
     python3 scripts/review_sheet.py      # writes public/review/<monday>/index.html
 
 One page to go through each week:
   1. reminder to review 19hz
-  2. new Deezer previews: already playing on the site; Bill can kill any
-  3. Apple Music clips that passed the check: nothing plays until Bill approves it
+  2. new Deezer previews: already playing on the site; Will can kill any
+  3. Apple Music clips that passed the check: nothing plays until Will approves it
   4. shopping list: featured this week, not in his library yet
 "Copy my picks" gives one block of text to paste to Claude, who updates the blocklist / approvals.
 Choices are remembered in the browser until he copies them.

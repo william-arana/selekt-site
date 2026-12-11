@@ -1,10 +1,10 @@
-"""Bill's weekly shopping list: the tracks featured this week that aren't in his library yet.
+"""Will's weekly shopping list: the tracks featured this week that aren't in his library yet.
 
     python3 scripts/shopping_list.py        # prints plain text (goes in the Monday pull request)
 
 Covers what the homepage cards and their artist and label pages show this week:
 artists on the Selekt list playing this week (their top tracks + latest release) and labels on the
-list (their latest 3 releases). Skips tracks Bill already has: the clips on artist bios
+list (their latest 3 releases). Skips tracks Will already has: the clips on artist bios
 (src/content/bios, cut from his DJ library) and anything in his library index (scripts/library.idx, needs
 the LIBRARY_SALT secret): the same version is skipped, another version is kept and marked.
 Starts with the reminder to review 19hz.
@@ -47,7 +47,7 @@ def owned():
     return have
 
 def library():
-    """Bill's library fingerprints, or None without the key (then only bio clips count as owned)."""
+    """Will's library fingerprints, or None without the key (then only bio clips count as owned)."""
     salt, f = os.environ.get('LIBRARY_SALT', '').strip(), ROOT / 'scripts' / 'library.idx'
     if not salt or not f.exists(): return None
     raw = base64.b64decode(f.read_text().strip())
@@ -78,7 +78,7 @@ def main():
     lines = [f'[ ] Review 19hz for this week: {HZ}', '', 'TO BUY: featured on the site this week, not in your library yet', '']
     listed = set()
     apple = load('src/data/apple_previews.json')['releases'] if (ROOT / 'src/data/apple_previews.json').exists() else {}
-    picked = {t: v['title'] for l in apple.values() for t, v in l.items()}  # release -> the version Bill picked
+    picked = {t: v['title'] for l in apple.values() for t, v in l.items()}  # release -> the version Will picked
     def add(who, title, extra='', also=()):
         k = (who.lower(), base(title))
         mine = have.get(k[1], set()) & {anorm(n) for n in (who, *also)}

@@ -2,13 +2,13 @@
 //
 //   POST /subscribe     { email }  from the site's "GET THIS EVERY MONDAY" forms
 //     1. adds the address to the Resend segment the Monday broadcast goes to
-//     2. sends Bill's welcome letter
+//     2. sends Will's welcome letter
 //     3. if this week's issue already went out on Monday, sends that issue a minute later,
 //        so a Wednesday signup doesn't wait until next Monday for their first one
 //   GET|POST /unsubscribe?e=&t=   signed link in those emails; one tap unsubscribes
 //
 // Secrets (set by the GitHub workflow): RESEND_API_KEY, RESEND_SEGMENT_ID, UNSUB_SECRET, SENDER_EMAIL
-// (Bill's address: the letter comes from it and replies go to it; kept out of the public repo).
+// (Will's address: the letter comes from it and replies go to it; kept out of the public repo).
 // The footer's mailing address comes from the site's /email/latest.json (MAILING_ADDRESS secret at deploy).
 // Vars in wrangler.toml: SITE, SELF.
 // Links in the emails are the real addresses; keep click tracking off in Resend so they stay that way.
@@ -52,7 +52,7 @@ async function readEmail(req) {
   const f = await req.formData(); return { email: f.get('email'), trap: f.get('company') };
 }
 
-const senders = (env) => ({ letter: `Bill at Selekt Collection <${env.SENDER_EMAIL}>`, weekly: `SLKT Weekly <weekly@${env.SENDER_EMAIL.split('@')[1]}>`, reply: env.SENDER_EMAIL });
+const senders = (env) => ({ letter: `Will at Selekt Collection <${env.SENDER_EMAIL}>`, weekly: `SLKT Weekly <weekly@${env.SENDER_EMAIL.split('@')[1]}>`, reply: env.SENDER_EMAIL });
 
 async function subscribe(req, env, ctx) {
   const { email: raw, trap } = await readEmail(req);
@@ -137,7 +137,7 @@ async function unsubscribe(url, req, env) {
 <p><a href="${env.SITE}/" style="color:#e3a5a9">selektcollection.com</a></p></div>`, { status: valid ? 200 : 400, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
-// Bill's welcome letter. Plain and personal: white page, one column, no buttons, signed by him.
+// Will's welcome letter. Plain and personal: white page, one column, no buttons, signed by him.
 export function welcomeLetter(env, { unsub, issue, address: addr }) {
   const site = env.SITE;
   const next = issue
@@ -145,7 +145,7 @@ export function welcomeLetter(env, { unsub, issue, address: addr }) {
     : `Your first issue lands Monday morning.`;
   const paras = [
     `Hey,`,
-    `Thanks for signing up for SLKT Weekly. I’m Bill. I run Selekt Collection out of LA.`,
+    `Thanks for signing up for SLKT Weekly. I’m Will. I run Selekt Collection out of LA.`,
     `Here’s how it works. Every Monday I go through that week’s electronic shows in and around LA and match them against the artists and labels I actually collect and play. What’s left is a short list: the <b>[SLKT] Picks</b>, a few more worth knowing about, and a page for every name on it with their latest releases and 30-second previews, so you can hear them before you buy a ticket.`,
     next,
     `One favor: hit reply and tell me who you’ve had on repeat lately. Replies come straight to me, and it’s how the list grows.`,
@@ -159,14 +159,14 @@ export function welcomeLetter(env, { unsub, issue, address: addr }) {
 <body style="margin:0;padding:0;background:#ffffff" bgcolor="#ffffff"><table width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff"><tr><td style="padding:28px 0 0">
 <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto"><tr><td style="padding:0 24px;font:17px/1.6 Helvetica,Arial,sans-serif;color:#1a1a1a">
 ${paras.map(p).join('\n')}
-<p style="margin:0 0 4px">Bill</p><p style="margin:0 0 32px;color:#6b5a59;font-size:15px">Selekt Collection · <a href="${site}/" style="color:#8e2a30">selektcollection.com</a></p>
+<p style="margin:0 0 4px">Will</p><p style="margin:0 0 32px;color:#6b5a59;font-size:15px">Selekt Collection · <a href="${site}/" style="color:#8e2a30">selektcollection.com</a></p>
 <p style="margin:0 0 32px;font-size:15px;color:#6b5a59">P.S. This week’s list is always up at <a href="${site}/this-week/" style="color:#8e2a30">selektcollection.com/this-week</a>.</p>
 </td></tr></table></td></tr>
 <tr><td style="padding:0;font-size:0;line-height:0"><img src="${site}/email/slkt-banner.gif" width="600" alt="Selekt Collection" style="display:block;width:100%;max-width:600px;height:auto;border:0;margin:0 auto"></td></tr>
 <tr><td align="center" style="padding:18px 24px 30px;font:12px/1.8 monospace;color:#6b5a59">
 SELEKT COLLECTION · <a href="${site}/" style="color:#8e2a30">selektcollection.com</a><br>${address}<a href="${unsub}" style="color:#6b5a59">Unsubscribe</a>
 </td></tr></table></body></html>`;
-  const text = [...paras.map((s) => s.replace(/<[^>]+>/g, '')), 'Bill', `Selekt Collection · ${site}`, '', `This week’s list: ${site}/this-week/`, '', addr || '', `Unsubscribe: ${unsub}`].join('\n\n').replace(/\n{3,}/g, '\n\n');
+  const text = [...paras.map((s) => s.replace(/<[^>]+>/g, '')), 'Will', `Selekt Collection · ${site}`, '', `This week’s list: ${site}/this-week/`, '', addr || '', `Unsubscribe: ${unsub}`].join('\n\n').replace(/\n{3,}/g, '\n\n');
   return { subject: 'You’re on the list', html, text };
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

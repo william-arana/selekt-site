@@ -33,8 +33,8 @@ const endpoint = newsletter && import.meta.env.PUBLIC_SIGNUP_URL ? `${import.met
         .then(function (d) {
           if (!d.ok) { say(d.error || 'That didn’t work. Try again?'); btn.disabled = false; return; }
           say(d.status === 'already' ? 'You’re already on the list. See you Monday.'
-            : d.catchup ? 'You’re in. A note from Bill is on its way, with this week’s issue right behind it.'
-            : 'You’re in. A note from Bill is on its way, and your first issue lands Monday.');
+            : d.catchup ? 'You’re in. A note from Will is on its way, with this week’s issue right behind it.'
+            : 'You’re in. A note from Will is on its way, and your first issue lands Monday.');
           f.email.value = '';
         })
         .catch(function () { say('Couldn’t reach the signup right now. Try again in a minute.'); btn.disabled = false; });

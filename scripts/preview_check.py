@@ -4,13 +4,13 @@
     python3 scripts/preview_check.py --file clip.mp3            # check a local MP3 (for testing)
 
 Used by fetch_show_data.py. Each Deezer track is checked once; the result is kept in
-src/data/preview_checks.json. Tracks Bill rejects by ear go in src/data/preview_blocklist.json
+src/data/preview_checks.json. Tracks Will rejects by ear go in src/data/preview_blocklist.json
 and never get a play button, whatever the check says.
 
 A clip passes if EITHER:
   1. groove: bass under 150 Hz for 20+ of its 30 s, a steady kick (109-150 BPM), and no 6 s stretch without bass
   2. drop:   it catches a drop (6 s of thin or no bass, then bass that holds) with 40%+ of the clip after the drop
-Tuned on Bill's listening of 18 clips (week of Dec 7, 2026), with the same ffmpeg decode GitHub uses:
+Tuned on Will's listening of 18 clips (week of Dec 7, 2026), with the same ffmpeg decode GitHub uses:
 matches his ear on 15. What it can't hear
 (a clip that is all build, vocal-led, or just boring) is what the blocklist is for.
 Needs ffmpeg and numpy.
@@ -120,7 +120,7 @@ class Checker:
         CHECKS.write_text(json.dumps(self.checks, ensure_ascii=False, indent=0, sort_keys=True))
 
     def new_passes(self):
-        """This run's newly checked clips that will play (for Bill's review sheet)."""
+        """This run's newly checked clips that will play (for Will's review sheet)."""
         return [{'key': k, 'title': t, 'by': by} for k, t, by, c in self.new if c['v'] == 'pass' and k not in self.blocked]
 
     def report(self):

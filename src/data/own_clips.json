@@ -1,5 +1,5 @@
 {
- "_about": "Bill's own 30 s clips (cut from his DJ library, 12 s before the drop) for tracks featured on the site. They play before any Apple or Deezer preview. tracks: by Deezer track id; releases: by release title. Files in public/previews/<clip>.mp3.",
+ "_about": "Will's own 30 s clips (cut from his DJ library, 12 s before the drop) for tracks featured on the site. They play before any Apple or Deezer preview. tracks: by Deezer track id; releases: by release title. Files in public/previews/<clip>.mp3.",
  "tracks": {
   "3366864931": {
    "clip": "dv-up-front",
