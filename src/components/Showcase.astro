@@ -84,7 +84,7 @@ const cards = covers.slice(0, 4).map((src, i) => ({ src, tag: d.collage[i] || ''
     </div>
 
     <aside>
-      <Signup id="ls-email" heading={`FOLLOW ${d.title.toUpperCase()}`} blurb={`Get an email when a ${d.title} artist lands on an LA lineup or a new post goes up.`} button="FOLLOW" />
+      <Signup id="ls-email" heading={`FOLLOW ${d.title.toUpperCase()}`} blurb={`Get an email when a ${d.title} artist lands on an LA lineup or a new post goes up.`} button="FOLLOW" follow={{ type: d.kind || 'label', slug: entry.id, name: d.title }} />
       <div>
         <div class="eyebrow">{isPromoter ? 'WHO THEY BOOK' : d.kind === 'artist' ? 'PLAYS WITH' : 'ARTISTS ON THE LABEL'}</div>
         <div class="roster">

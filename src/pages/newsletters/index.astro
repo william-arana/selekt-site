@@ -13,7 +13,7 @@ const year = (iso: string) => iso.slice(0, 4);
     <main>
       <div class="eyebrow">SLKT WEEKLY</div>
       <h1>Newsletters</h1>
-      <p class="lede">Every Monday’s issue, kept: the picks, every show, and every artist, promoter and venue in it. <a href={`${base}/weeks/rss.xml`}>RSS</a></p>
+      <p class="lede">Every Monday’s issue, kept: the picks, every show, and every artist, promoter and venue in it. <a href={`${base}/feed/`}>RSS</a></p>
       <div class="bar" style="margin: 14px 0 8px"></div>
       <ol>{weeks.map((w, i) => {
         const picks = w.events.filter((e) => e.pick);

@@ -1,0 +1,121 @@
+---
+// "Your follows": what this device follows, alerts and weekly switches, and the landing page for
+// the emailed link (?e=&m=), which links this device. Logic shares FollowKit's helpers (window.SLKTF).
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Your follows · Selekt Collection" description="The artists, labels, promoters and venues you follow on Selekt Collection.">
+  <main class="wrap fl-page" id="fl-page">
+    <div class="eyebrow">SELEKT COLLECTION</div>
+    <h1>Your follows</h1>
+    <div id="fl-body"><p class="mono muted">Loading…</p></div>
+  </main>
+  <style>
+    .fl-page { max-width: 760px; padding-top: 40px; padding-bottom: 80px; }
+    h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 900; letter-spacing: -0.03em; margin: 6px 0 24px; color: var(--text-strong); }
+    :global(.fl-card) { background: var(--panel); padding: 20px; margin: 0 0 18px; }
+    :global(.fl-card h2) { font-family: var(--pixel); font-size: 13px; font-weight: 400; color: var(--rose); margin: 0 0 10px; }
+    :global(.fl-row) { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-strong); }
+    :global(.fl-row:last-child) { border-bottom: 0; }
+    :global(.fl-row a) { font-weight: 700; color: var(--text-strong); font-size: 18px; }
+    :global(.fl-row .btn) { min-height: 40px; padding: 0 14px; font-size: 11px; }
+    :global(.fl-switch) { display: flex; align-items: center; gap: 12px; padding: 8px 0; font-size: 16px; }
+    :global(.fl-switch input) { width: 22px; height: 22px; accent-color: #8E2A30; }
+    :global(.fl-p) { margin: 0 0 14px; line-height: 1.55; }
+  </style>
+  <script is:inline define:vars={{ base }}>
+    (function () {
+      var started = false, state = null, sentTo = null;
+      var DIR = { artist: 'artists', label: 'labels', promoter: 'promoters', venue: 'venues' };
+      var GROUP = [['artist', 'ARTISTS'], ['label', 'LABELS'], ['promoter', 'PROMOTERS'], ['venue', 'VENUES']];
+      var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      var body = function () { return document.getElementById('fl-body'); };
+
+      function load() {
+        var F = window.SLKTF;
+        F.post('/me', { email: F.email(), t: F.token() }).then(function (r) {
+          if (r.ok) { state = r; F.remember(r); }
+          else if (r.relink) { F.ls('slkt-ft', null); F.ls('slkt-mt', null); state = null; render(); }
+        }).catch(function () { body().innerHTML = '<p class="fl-p">Couldn’t reach the server. Try again in a minute.</p>'; });
+      }
+      window.__flPage = function () {
+        var F = window.SLKTF; if (!F) return;
+        if (!started) {
+          started = true;
+          if (!F.API) { body().innerHTML = '<p class="fl-p">Follows open with the newsletter launch.</p>'; return; }
+          var q = new URLSearchParams(location.search), e = q.get('e'), m = q.get('m');
+          if (e && m) {
+            history.replaceState(null, '', location.pathname);
+            F.post('/me', { email: e, t: m }).then(function (r) {
+              if (!r.ok) { body().innerHTML = '<p class="fl-p">That link didn’t work. Ask for a new one below.</p>'; F.forget(); return; }
+              F.ls('slkt-email', r.email); F.ls('slkt-mt', m); state = r; F.remember(r);
+              F.toast('This device is linked to ' + r.email + '.');
+            });
+            return;
+          }
+          if (F.email() && F.token()) { load(); return; }
+        }
+        render();
+      };
+
+      function render() {
+        var F = window.SLKTF, el = body(); if (!F || !F.API) return;
+        var e = F.email();
+        if (!e) {
+          el.innerHTML = '<div class="fl-card"><p class="fl-p">Enter the email you follow with. We’ll email you a link that opens your follows on this device.</p>' +
+            '<form class="signup" id="fl-link" style="padding:0;background:none"><div class="row"><input class="input" type="email" name="email" placeholder="you@email.com" required /><button class="btn" type="submit">EMAIL ME A LINK</button></div><p class="note" hidden></p></form></div>';
+          return wireLink();
+        }
+        if (!F.token()) {
+          el.innerHTML = '<div class="fl-card"><p class="fl-p">' + (sentTo === e ? 'Sent. ' : '') + 'Open the link we emailed to <b>' + esc(e) + '</b> on this device to see and change your follows. Your follows are already saved.</p>' +
+            '<p class="fl-p"><button class="btn" id="fl-resend" type="button">EMAIL THE LINK AGAIN</button></p><p class="fl-p mono muted" style="font-size:13px">Not you? <button class="linkish" id="fl-forget" type="button">Use a different email</button></p></div>';
+          document.getElementById('fl-resend').onclick = function () { F.post('/manage-link', { email: e }).then(function () { sentTo = e; render(); F.toast('Sent. Check your email.'); }); };
+          document.getElementById('fl-forget').onclick = function () { F.forget(); };
+          return;
+        }
+        if (!state) { el.innerHTML = '<p class="mono muted">Loading…</p>'; return; }
+        var list = state.follows || [], html = '';
+        if (!list.length) html += '<div class="fl-card"><p class="fl-p">You’re not following anyone yet. Tap FOLLOW on any artist, label, promoter or venue page, or on the <a href="' + base + '/directory/" style="text-decoration:underline">Index</a>.</p></div>';
+        GROUP.forEach(function (g) {
+          var items = list.filter(function (f) { return f.type === g[0]; }); if (!items.length) return;
+          html += '<div class="fl-card"><h2>' + g[1] + ' (' + items.length + ')</h2>' + items.map(function (f) {
+            return '<div class="fl-row"><a href="' + base + '/' + DIR[f.type] + '/' + esc(f.slug) + '/">' + esc(f.name) + '</a><button class="btn" type="button" data-un="' + f.type + ':' + esc(f.slug) + '">UNFOLLOW</button></div>';
+          }).join('') + '</div>';
+        });
+        var mt = !!F.ls('slkt-mt');
+        html += '<div class="fl-card"><h2>EMAILS</h2>' +
+          '<label class="fl-switch"><input type="checkbox" id="fl-alerts"' + (state.alerts ? ' checked' : '') + '> Alerts when someone I follow is on an LA lineup</label>' +
+          (mt ? '<label class="fl-switch"><input type="checkbox" id="fl-weekly"' + (state.weekly ? ' checked' : '') + '> SLKT Weekly, every Monday</label>'
+              : '<p class="fl-p mono muted" style="font-size:13px">To switch SLKT Weekly on or off, use the link at the bottom of any issue.</p>') +
+          '<p class="fl-p mono muted" style="font-size:13px;margin:12px 0 0">Signed in as ' + esc(e) + ' · <button class="linkish" id="fl-forget" type="button">Forget this device</button></p></div>';
+        el.innerHTML = html;
+        el.querySelectorAll('[data-un]').forEach(function (b) {
+          b.onclick = function () {
+            var p = b.dataset.un.split(':'), f = list.filter(function (x) { return x.type === p[0] && x.slug === p[1]; })[0];
+            b.disabled = true;
+            F.post('/unfollow', { email: e, t: F.token(), type: p[0], slug: p[1] }).then(function (r) {
+              if (r.ok) { state.follows = r.follows; F.remember(r); F.toast('Unfollowed ' + (f ? f.name : '') + '.'); } else { b.disabled = false; F.toast(r.error || 'That didn’t work.'); }
+            });
+          };
+        });
+        var setting = function (k, v, box) {
+          var payload = { email: e, t: F.token() }; payload[k] = v;
+          F.post('/settings', payload).then(function (r) { if (r.ok) { state[k] = v; F.toast(k === 'alerts' ? (v ? 'Alerts on.' : 'Alerts off.') : (v ? 'SLKT Weekly on.' : 'SLKT Weekly off.')); } else { box.checked = !v; F.toast(r.error || 'That didn’t work.'); } });
+        };
+        var a = document.getElementById('fl-alerts'); a.onchange = function () { setting('alerts', a.checked, a); };
+        var w = document.getElementById('fl-weekly'); if (w) w.onchange = function () { setting('weekly', w.checked, w); };
+        document.getElementById('fl-forget').onclick = function () { F.forget(); state = null; };
+      }
+      function wireLink() {
+        var f = document.getElementById('fl-link'), n = f.querySelector('.note');
+        f.onsubmit = function (ev) {
+          ev.preventDefault(); var F = window.SLKTF, addr = f.email.value.trim();
+          F.post('/manage-link', { email: addr }).then(function (r) {
+            if (!r.ok) { n.textContent = r.error || 'That didn’t work.'; n.hidden = false; return; }
+            F.ls('slkt-email', addr.toLowerCase()); sentTo = addr.toLowerCase(); render();
+          });
+        };
+      }
+    })();
+  </script>
+</Base>

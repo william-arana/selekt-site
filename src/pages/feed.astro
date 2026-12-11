@@ -1,0 +1,41 @@
+---
+// What the RSS link opens: a normal page (site menu included, so the home-screen and desktop apps
+// never get stuck on raw XML) with the feed address to copy into a feed reader.
+import Base from '../layouts/Base.astro';
+import { weeks, issueSubject } from '../lib/la';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const feed = 'https://selektcollection.com/weeks/rss.xml';
+---
+<Base title="RSS feed · SLKT Weekly" description="Follow SLKT Weekly in a feed reader." current="newsletters">
+  <main class="wrap feed">
+    <a class="pixel back" href={`${base}/newsletters/`}>← NEWSLETTERS</a>
+    <div class="eyebrow" style="margin-top: 22px">SLKT WEEKLY · RSS</div>
+    <h1>Follow it in a feed reader</h1>
+    <p class="lede">Prefer a feed reader to email? Copy this address into Feedly, NetNewsWire, Reeder or any RSS app and each Monday’s issue shows up there.</p>
+    <div class="copy">
+      <input class="input mono" id="feed-url" value={feed} readonly aria-label="Feed address" />
+      <button class="btn" type="button" id="feed-copy">COPY</button>
+    </div>
+    <p class="mono muted" style="font-size: 13px">Or get it by email: <a href={`${base}/newsletters/`} style="text-decoration: underline">sign up on the newsletters page</a>.</p>
+    <h2 class="eyebrow" style="margin-top: 36px">IN THE FEED</h2>
+    <ul>{weeks.map((w) => <li><a href={`${base}/weeks/${w.id}/`}>{issueSubject(w)}</a></li>)}</ul>
+  </main>
+  <style>
+    .feed { max-width: 760px; padding-top: 36px; padding-bottom: 80px; }
+    h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 900; letter-spacing: -0.03em; margin: 6px 0 14px; color: var(--text-strong); }
+    .lede { font-size: 18px; line-height: 1.55; margin: 0 0 18px; }
+    .copy { display: flex; gap: 8px; margin: 0 0 12px; }
+    .copy .input { flex: 1; min-width: 0; font-size: 14px; }
+    ul { list-style: none; padding: 0; margin: 8px 0 0; }
+    li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    li a { font-weight: 700; color: var(--text-strong); }
+  </style>
+  <script is:inline>
+    document.getElementById('feed-copy').onclick = function () {
+      var i = document.getElementById('feed-url'), b = this;
+      var ok = function () { b.textContent = 'COPIED'; setTimeout(function () { b.textContent = 'COPY'; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(i.value).then(ok, function () { i.select(); });
+      else { i.select(); document.execCommand('copy'); ok(); }
+    };
+  </script>
+</Base>

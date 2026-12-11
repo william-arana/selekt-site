@@ -1,0 +1,183 @@
+---
+// Follows and signups for every page (loaded once from Base). Talks to the signup worker.
+//
+// This browser remembers (localStorage): slkt-email, slkt-ft (token the worker hands a browser
+// that typed a brand-new email, or that opened the emailed link), slkt-mt (emailed-link token:
+// can also switch the weekly email), slkt-follows (["artist:adam-beyer", ...]).
+//
+// - [data-fl] buttons (Index "+ FOLLOW"): one tap once the email is known; otherwise a small box asks once.
+// - [data-fl-form] forms (artist/label/promoter/venue pages): same, as a form.
+// - [data-nl] forms: SLKT Weekly signup.
+// - #fl-page: the "Your follows" page (/following).
+// An email that already has follows, typed on a new device, is followed but not linked: the worker
+// emails a link that links this browser (so nobody can read someone else's follows).
+const API = (import.meta.env.PUBLIC_SIGNUP_URL || '').replace(/\/$/, '');
+---
+<div class="flk" id="flk" hidden>
+  <form class="flk-box" id="flk-form">
+    <button type="button" class="flk-x" id="flk-x" aria-label="Close">×</button>
+    <div class="eyebrow" id="flk-h">FOLLOW</div>
+    <p class="flk-p">Your email, once. This device remembers it, so next time it’s one tap. You’ll also get SLKT Weekly on Mondays (unsubscribe any time).</p>
+    <div class="row">
+      <input class="input" type="email" name="email" placeholder="you@email.com" required autocomplete="email" />
+      <button class="btn" type="submit">FOLLOW</button>
+    </div>
+    <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+    <p class="note" id="flk-note" hidden></p>
+  </form>
+</div>
+<style is:global>
+  .flk { position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, 0.55); display: flex; align-items: flex-end; justify-content: center; }
+  .flk[hidden] { display: none; }
+  .flk-box { position: relative; width: min(520px, 100%); background: var(--panel); border-top: 4px solid var(--ox-mid); padding: 22px 20px calc(22px + env(safe-area-inset-bottom)); display: grid; gap: 12px; }
+  @media (min-width: 700px) { .flk { align-items: center; } }
+  .flk-p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text); }
+  .flk-x { position: absolute; top: 8px; right: 10px; width: 36px; height: 36px; border: 0; background: none; color: var(--muted); font-size: 22px; cursor: pointer; }
+  .flk-toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 90; background: #4B1013; color: #fff; font: 500 14px/1.35 var(--mono, monospace); padding: 12px 16px; max-width: calc(100vw - 32px); box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+  .linkish { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+  [data-fl].on, [data-fl-form].on .btn { background: #EAD2CF; color: var(--ox); }
+</style>
+<script is:inline define:vars={{ API }}>
+  (function () {
+    function ls(k, v) {
+      try {
+        if (v === undefined) return localStorage.getItem(k);
+        if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v);
+      } catch (e) { return null; }
+    }
+    var follows = new Set(); try { follows = new Set(JSON.parse(ls('slkt-follows') || '[]')); } catch (e) {}
+    var saveFollows = function () { ls('slkt-follows', JSON.stringify(Array.from(follows))); };
+    var keyOf = function (o) { return o.type + ':' + o.slug; };
+    var email = function () { return ls('slkt-email'); };
+    var token = function () { return ls('slkt-mt') || ls('slkt-ft'); };
+    function post(path, body) {
+      return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json(); });
+    }
+    function toast(msg) {
+      var t = document.createElement('div'); t.className = 'flk-toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+      document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3600);
+    }
+    function remember(r) {
+      if (r.email) ls('slkt-email', r.email);
+      if (r.token) ls('slkt-ft', r.token);
+      if (r.follows) { follows = new Set(r.follows.map(keyOf)); saveFollows(); }
+      paint();
+    }
+    function forget() { ['slkt-email', 'slkt-ft', 'slkt-mt', 'slkt-follows'].forEach(function (k) { ls(k, null); }); follows = new Set(); paint(); }
+
+    function itemOf(el) { return { type: el.dataset.flType, slug: el.dataset.flSlug, name: el.dataset.flName }; }
+    function paint() {
+      var e = email();
+      document.querySelectorAll('[data-fl]').forEach(function (b) {
+        var on = follows.has(keyOf(itemOf(b)));
+        b.classList.toggle('on', on); b.textContent = on ? 'FOLLOWING' : '+ FOLLOW';
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-fl-form]').forEach(function (f) {
+        var on = follows.has(keyOf(itemOf(f))), known = !!e && !!API;
+        f.classList.toggle('on', on);
+        var wrap = f.querySelector('[data-row-wrap]'), k = f.querySelector('[data-known]');
+        if (wrap) wrap.hidden = known; if (k) k.hidden = !known;
+        var em = f.querySelector('[data-fl-email]'); if (em) em.textContent = e || '';
+        f.querySelectorAll('button[type=submit]').forEach(function (b) { b.textContent = on ? 'FOLLOWING' : (b.dataset.label || 'FOLLOW'); });
+        var inp = f.querySelector('input[type=email]'); if (inp) inp.required = !known;
+      });
+      if (window.__flPage) window.__flPage();
+    }
+
+    function follow(item, addr, done) {
+      post('/follow', { email: addr, type: item.type, slug: item.slug, name: item.name, t: token() || undefined, company: '' })
+        .then(function (r) {
+          if (!r.ok) { toast(r.error || 'That didn’t work. Try again?'); return done && done(r); }
+          follows.add(keyOf(item)); saveFollows();
+          if (r.linked) { remember(r); toast(r.isNew ? 'Following ' + item.name + '. Check your email: a note from Will is on its way.' : 'Following ' + item.name + '.'); }
+          else { ls('slkt-email', r.email || addr); paint(); toast('Following ' + item.name + '. We emailed you a link to see all your follows on this device.'); }
+          done && done(r);
+        })
+        .catch(function () { toast('Couldn’t reach the server. Try again in a minute.'); done && done({ ok: false }); });
+    }
+    function unfollow(item) {
+      if (!token()) { toast('To unfollow on this device, open the link we emailed you, or go to Your follows.'); return; }
+      post('/unfollow', { email: email(), t: token(), type: item.type, slug: item.slug })
+        .then(function (r) {
+          if (r.relink) { ls('slkt-ft', null); ls('slkt-mt', null); toast('This device needs relinking. Use the link we email you.'); return; }
+          if (!r.ok) { toast(r.error || 'That didn’t work.'); return; }
+          follows.delete(keyOf(item)); remember(r); toast('Unfollowed ' + item.name + '.');
+        })
+        .catch(function () { toast('Couldn’t reach the server. Try again in a minute.'); });
+    }
+    function toggle(item) {
+      if (!API) { toast('Follows open with the newsletter launch.'); return; }
+      if (follows.has(keyOf(item))) return unfollow(item);
+      if (email()) return follow(item, email());
+      ask(item);
+    }
+
+    // the "email, once" box
+    var box = document.getElementById('flk'), bf = document.getElementById('flk-form'), pending = null;
+    function ask(item) {
+      pending = item; document.getElementById('flk-h').textContent = 'FOLLOW ' + item.name.toUpperCase();
+      document.getElementById('flk-note').hidden = true; box.hidden = false; bf.email.focus();
+    }
+    var close = function () { box.hidden = true; pending = null; };
+    document.getElementById('flk-x').onclick = close;
+    box.addEventListener('click', function (ev) { if (ev.target === box) close(); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !box.hidden) close(); });
+    bf.addEventListener('submit', function (ev) {
+      ev.preventDefault(); if (bf.company.value || !pending) return close();
+      var btn = bf.querySelector('button[type=submit]'); btn.disabled = true;
+      follow(pending, bf.email.value.trim(), function (r) { btn.disabled = false; if (r && r.ok) close(); });
+    });
+
+    document.querySelectorAll('[data-fl]').forEach(function (b) { b.addEventListener('click', function () { toggle(itemOf(b)); }); });
+    document.querySelectorAll('[data-fl-form]').forEach(function (f) {
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (!API) { var n = f.querySelector('[data-note]'); n.hidden = false; return; }
+        if (f.company && f.company.value) return;
+        var item = itemOf(f);
+        if (follows.has(keyOf(item))) return unfollow(item);
+        var addr = email() || f.email.value.trim();
+        f.querySelectorAll('button[type=submit]').forEach(function (b) { b.disabled = true; });
+        follow(item, addr, function () { f.querySelectorAll('button[type=submit]').forEach(function (b) { b.disabled = false; }); });
+      });
+      var fg = f.querySelector('[data-fl-forget]'); if (fg) fg.onclick = function () { forget(); toast('This device forgot your email.'); };
+    });
+
+    // SLKT Weekly signup forms
+    document.querySelectorAll('[data-nl]').forEach(function (f) {
+      var note = f.querySelector('[data-note]');
+      var say = function (t) { note.textContent = t; note.hidden = false; };
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (!API) { note.hidden = false; return; }
+        var body = { email: f.email.value, company: f.company.value };
+        ['weekly', 'alerts', 'features'].forEach(function (k) { if (f.elements[k]) body[k] = f.elements[k].checked; });
+        var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+        post('/subscribe', body).then(function (d) {
+          btn.disabled = false;
+          if (!d.ok) { say(d.error || 'That didn’t work. Try again?'); return; }
+          if (d.linked) remember(d); else ls('slkt-email', d.email);
+          say(d.status === 'already' ? 'You’re already on the list. See you Monday.'
+            : d.catchup ? 'You’re in. A note from Will is on its way, with this week’s issue right behind it.'
+            : 'You’re in. A note from Will is on its way, and your first issue lands Monday.');
+          f.email.value = '';
+        }).catch(function () { btn.disabled = false; say('Couldn’t reach the signup right now. Try again in a minute.'); });
+      });
+    });
+
+    // refresh what this device follows, once per visit
+    try {
+      if (API && email() && token() && !sessionStorage.getItem('slkt-synced')) {
+        sessionStorage.setItem('slkt-synced', '1');
+        post('/me', { email: email(), t: token() }).then(function (r) {
+          if (r.relink) { ls('slkt-ft', null); ls('slkt-mt', null); paint(); } else if (r.ok) remember(r);
+        }).catch(function () {});
+      }
+    } catch (e) {}
+
+    window.SLKTF = { ls: ls, post: post, toast: toast, remember: remember, forget: forget, unfollow: unfollow, email: email, token: token, API: API, paint: paint };
+    paint();
+  })();
+</script>

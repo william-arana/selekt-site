@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import FollowKit from '../components/FollowKit.astro';
 import PlayerBar from '../components/PlayerBar.astro';
 import InAppNotice from '../components/InAppNotice.astro';
 interface Props { title: string; description?: string; current?: string; bodyClass?: string; ogImage?: string; }
@@ -23,6 +24,7 @@ const nav = [
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
+  <link rel="alternate" type="application/rss+xml" title="SLKT Weekly" href="https://selektcollection.com/weeks/rss.xml" />
   <meta name="description" content={description} />
   <link rel="canonical" href={pageUrl} />
   <link rel="icon" href={`${base}/favicon.ico`} sizes="48x48" />
@@ -63,7 +65,7 @@ const nav = [
   <InAppNotice />
   <footer class="site-foot">
     <span><span id="foot-sig" style="cursor:default;-webkit-user-select:none;user-select:none">Selekt Collection · Los Angeles</span><span id="mail-slot" hidden> · <a id="mail-link" href="#" style="text-decoration: underline">Email</a></span></span>
-    <span>Listings via <a href="https://19hz.info/eventlisting_LosAngeles.php" style="text-decoration: underline">19hz.info</a> · photos from official press kits, credited</span>
+    <span><a href={`${base}/following/`} style="text-decoration: underline">Your follows</a> · Listings via <a href="https://19hz.info/eventlisting_LosAngeles.php" style="text-decoration: underline">19hz.info</a> · photos from official press kits, credited</span>
   </footer>
   <script is:inline>
     // Email address is stored reversed + base64 so it never appears in the page source or the public repo.
@@ -102,6 +104,7 @@ const nav = [
       r.dataset.theme = next; try { localStorage.setItem('slkt-theme', next); } catch (e) {}
     });
   </script>
+  <FollowKit />
   <!-- GoatCounter: page counts with no cookies and no personal data (selekt.goatcounter.com) -->
   <script data-goatcounter="https://selekt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
