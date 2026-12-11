@@ -1,0 +1,33 @@
+name: Send SLKT Weekly
+
+# Sends the newest week's email through Resend once Bill merges the Monday "This week in LA" PR.
+# Links are the real addresses (scripts/newsletter.py), so nothing redirects through Google.
+# Run it by hand from the Actions tab to send (or re-send) a week; the week id is optional.
+on:
+  push:
+    branches: [main]
+    paths: ['src/data/weeks/**']
+  workflow_dispatch:
+    inputs:
+      week:
+        description: 'Week id, e.g. 2026-12-07 (blank = newest)'
+        required: false
+
+jobs:
+  send:
+    # On a push, only the merged Monday PR sends; later edits to the week don't send it again.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'This week in LA')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Send the issue
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          NEWSLETTER_TO: ${{ vars.NEWSLETTER_TO }}
+          NEWSLETTER_FROM: ${{ vars.NEWSLETTER_FROM }}
+        run: |
+          if [ -n "${{ github.event.inputs.week }}" ]; then W="--week ${{ github.event.inputs.week }}"; fi
+          python scripts/newsletter.py $W --send
