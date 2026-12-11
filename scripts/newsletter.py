@@ -189,7 +189,10 @@ def send(wid):
         print(f'Broadcast {subject} to the signup list: {r.get("id")}')
     else:  # a test send to Bill only (or NEWSLETTER_TO), without the unsubscribe line; doesn't count as the week's send
         subject, body, text = build(wid, unsub=False)
-        if test: subject = '[TEST] ' + subject
+        if test:  # time in the subject so mail apps don't fold test copies into one conversation
+            import datetime, zoneinfo
+            now = datetime.datetime.now(zoneinfo.ZoneInfo('America/Los_Angeles'))
+            subject = f'[TEST {now:%b %-d %-I:%M%p}] ' + subject
         to = [x.strip() for x in (os.environ.get('NEWSLETTER_TO') or me).split(',') if x.strip()]
         import time
         r = api('/emails', {'from': sender, 'reply_to': me, 'to': to, 'subject': subject, 'html': body, 'text': text},
