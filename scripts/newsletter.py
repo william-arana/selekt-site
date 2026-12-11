@@ -129,12 +129,16 @@ def build(wid, unsub=True):
     out.append(f'<tr><td style="padding:16px 28px">{head("EVERYONE IN THIS WEEK", ";margin-bottom:12px")}'
                f'<div style="font:12px monospace;color:#7A6664;margin-bottom:12px">Bold = on our list. Every name has a page.</div>{"".join(cols)}</td></tr>')
     addr = os.environ.get('MAILING_ADDRESS', '').strip()
-    out.append(f'<tr><td bgcolor="#4B1013" align="center" style="padding:24px 28px 30px;color:#f1e6e6;font:12px/1.7 monospace">'
-               f'{a(f"{SITE}/weeks/{wid}/", "Read it on the site", "color:#fff")} · {a(f"{SITE}/newsletters/", "All issues", "color:#fff")}'
-               f'<img src="{SITE}/email/slkt-mark-v2.gif" width="300" height="85" alt="Selekt Collection" style="display:block;margin:22px auto 12px;border:0">'
-               f'SELEKT COLLECTION · {a(SITE + "/", "selektcollection.com", "color:#fff")}'
+    # Footer: the logo is a full-width image with the oxblood baked in (Gmail's dark mode recolors
+    # backgrounds and text but never images), then plain links on the page below it.
+    L = 'color:#8E2A30'
+    out.append(f'<tr><td style="padding:8px 0 0;font-size:0;line-height:0">'
+               f'<img src="{SITE}/email/slkt-banner.gif" width="600" alt="Selekt Collection" style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr>'
+               f'<tr><td align="center" style="padding:18px 28px 30px;color:#7A6664;font:12px/1.8 monospace">'
+               f'{a(f"{SITE}/weeks/{wid}/", "Read it on the site", L)} · {a(f"{SITE}/newsletters/", "All issues", L)}'
+               f'<br>SELEKT COLLECTION · {a(SITE + "/", "selektcollection.com", L)}'
                + (f'<br>{e_(addr)}' if addr else '')
-               + ('<br><a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#fff">Unsubscribe</a>' if unsub else '')
+               + ('<br><a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#7A6664">Unsubscribe</a>' if unsub else '')
                + '</td></tr></table></td></tr></table>')
     body = wrap_page(''.join(out), '#F4ECEA', 'light', subject)
 
