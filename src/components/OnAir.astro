@@ -1,0 +1,133 @@
+---
+// On Air: radio broadcasts worth tuning into this week (src/data/on-air.json).
+// Not LA shows: kept out of la.json/shows.json, so they never count toward a bio's LA appearances.
+// Hidden at build once a broadcast has ended (the daily 6am rebuild clears it), and in the browser the moment it ends.
+import shows from '../data/on-air.json';
+import { findByName, pageUrl } from '../lib/people';
+
+type Slot = { start: string; artists: string[]; no_link?: boolean };
+type Org = { name: string; slug?: string; type?: string };
+type Show = {
+  id: string; title: string; about: string; station: string; channel: string; listen_url: string; ics: string;
+  presented_by: Org[]; tags: string[]; source: { name: string; url: string }; end: string; slots: Slot[];
+};
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const now = Date.now();
+const live = (shows as Show[]).filter((s) => Date.parse(s.end) > now);
+
+const PT = 'America/Los_Angeles';
+const time = (iso: string) => new Date(iso).toLocaleTimeString('en-US', { timeZone: PT, hour: 'numeric', minute: '2-digit' });
+const day = (iso: string) => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: PT, weekday: 'short', month: '2-digit', day: '2-digit' })
+    .formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
+  return `${p.weekday.toUpperCase()} ${p.month}.${p.day}`;
+};
+const link = (name: string, noLink?: boolean) => {
+  const p = noLink ? undefined : findByName(name);
+  return p ? pageUrl(p) : null;
+};
+---
+{live.map((s) => {
+  const names = [...new Set(s.slots.flatMap((sl) => sl.artists.map((a) => ({ name: a, href: link(a, sl.no_link) }))).map((x) => JSON.stringify(x)))].map((x) => JSON.parse(x));
+  return (
+  <section class="onair" id="on-air" data-end={s.end} aria-labelledby={`${s.id}-h`}>
+    <div class="oa-head">
+      <span class="oa-tag pixel">ON AIR</span>
+      <h2 class="oa-h2">Listen from home</h2>
+      <span class="mono muted oa-note">Radio · Online · Not an LA show</span>
+    </div>
+    <article class="oa-card">
+      <div class="oa-side">
+        <div>
+          <div class="oa-day mono">{day(s.slots[0].start)}</div>
+          <div class="mono muted oa-from">From {time(s.slots[0].start)} PT</div>
+        </div>
+        <div class="oa-tags">{s.tags.map((t) => <span class="chip">{t}</span>)}</div>
+        <div class="oa-by">Presented by {s.presented_by.map((o, i) => <>{i > 0 && ' × '}{o.slug ? <a href={pageUrl(o as { slug: string; type: string })}>{o.name}</a> : o.name}</>)}</div>
+        <div class="oa-btns">
+          <a class="btn oa-listen" href={s.listen_url} target="_blank" rel="noopener">LISTEN ON {s.station.toUpperCase()} ({s.channel.toUpperCase()}) →</a>
+          <a class="btn ghost oa-cal" href={`${base}${s.ics}`} download>ADD TO CALENDAR</a>
+        </div>
+      </div>
+      <div class="oa-main">
+        <h3 id={`${s.id}-h`}>{s.title}</h3>
+        <p class="oa-about">{s.about}</p>
+        <ol class="oa-list">
+          {s.slots.map((sl, i) => (
+            <li data-start={sl.start} data-stop={s.slots[i + 1]?.start ?? s.end}>
+              <span class="mono muted oa-t">{time(sl.start)}</span>
+              <span class="oa-a">{sl.artists.map((a, j) => { const h = link(a, sl.no_link); return <>{j > 0 && ' + '}{h ? <a href={h}>{a}</a> : a}</>; })}</span>
+              <span class="oa-badge oa-now pixel" hidden>ON NOW</span>
+              <span class="oa-badge oa-next pixel" hidden>UP NEXT</span>
+            </li>
+          ))}
+        </ol>
+        <div class="mono muted oa-foot">All times PT · Source: <a href={s.source.url} target="_blank" rel="noopener">{s.source.name}</a></div>
+      </div>
+    </article>
+    <div class="oa-names">
+      <div class="pixel oa-ct">ON AIR THIS WEEK ({names.length})</div>
+      <div class="oa-chips">{names.map((n) => n.href ? <a class="chip" href={n.href}>{n.name}</a> : <span class="chip">{n.name}</span>)}</div>
+    </div>
+  </section>
+  );
+})}
+
+<script is:inline>
+  // Mark the set that's on now and the one up next; hide the section once the broadcast is over.
+  (function () {
+    function tick() {
+      var t = Date.now();
+      document.querySelectorAll('.onair').forEach(function (sec) {
+        if (Date.parse(sec.dataset.end) <= t) { sec.hidden = true; return; }
+        var rows = Array.prototype.slice.call(sec.querySelectorAll('.oa-list li'));
+        var cur = rows.findIndex(function (li) { return Date.parse(li.dataset.start) <= t && t < Date.parse(li.dataset.stop); });
+        rows.forEach(function (li, i) {
+          li.classList.toggle('is-now', i === cur);
+          li.querySelector('.oa-now').hidden = i !== cur;
+          li.querySelector('.oa-next').hidden = !(cur >= 0 && i === cur + 1);
+        });
+      });
+    }
+    tick(); setInterval(tick, 30000);
+  })();
+</script>
+
+<style>
+  .onair { margin: 8px 0 40px; display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 90px; }
+  .oa-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+  .oa-tag { font-size: 12px; background: var(--ox); color: #fff; padding: 6px 10px; }
+  .oa-h2 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-strong); }
+  .oa-note { font-size: 12px; margin-left: auto; }
+  .oa-card { display: flex; flex-wrap: wrap; border: 1px solid var(--line-strong); background: var(--panel); }
+  .oa-side { flex: 1 1 260px; padding: 24px; display: flex; flex-direction: column; gap: 18px; border-right: 1px solid var(--line-strong); }
+  .oa-day { font-size: 28px; font-weight: 500; color: var(--text-strong); }
+  .oa-from { font-size: 13px; margin-top: 2px; }
+  .oa-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .oa-by { font-size: 14px; line-height: 1.5; }
+  .oa-by a, .oa-foot a { text-decoration: underline; text-underline-offset: 2px; }
+  .oa-btns { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+  .oa-btns .btn { text-align: center; display: flex; align-items: center; justify-content: center; line-height: 1.3; }
+  .oa-listen { background: var(--ox-mid); }
+  .oa-listen:hover { background: var(--ox); color: #fff; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line-strong); }
+  .oa-main { flex: 999 1 420px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 14px; background: var(--bg); }
+  .oa-main h3 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--text-strong); }
+  .oa-about { margin: 0; font-size: 15px; line-height: 1.55; }
+  .oa-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+  .oa-list li { display: flex; align-items: center; gap: 16px; padding: 11px 12px; border-bottom: 1px solid var(--line-strong); }
+  .oa-list li.is-now { background: var(--ox); color: #fff; }
+  .oa-list li.is-now a, .oa-list li.is-now .oa-t { color: #fff; }
+  .oa-t { font-size: 13px; width: 78px; flex-shrink: 0; }
+  .oa-a { flex: 1; min-width: 0; font-size: 16px; font-weight: 700; color: var(--text-strong); }
+  .oa-a a { text-decoration: underline; text-decoration-color: var(--rose); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .oa-badge { font-size: 11px; padding: 3px 8px; white-space: nowrap; }
+  .oa-now { background: #EAD2CF; color: var(--ox); }
+  .oa-next { border: 1px solid var(--rose); color: var(--rose); }
+  .oa-foot { font-size: 11px; }
+  .oa-ct { font-size: 12px; color: var(--rose); margin-bottom: 8px; }
+  .oa-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .oa-chips a.chip:hover { background: var(--ox); color: #fff; }
+  @media (max-width: 700px) { .oa-side { border-right: 0; border-bottom: 1px solid var(--line-strong); } .oa-note { margin-left: 0; } }
+</style>

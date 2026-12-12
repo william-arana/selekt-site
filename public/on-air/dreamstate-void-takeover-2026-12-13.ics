@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Selekt Collection//On Air//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:dreamstate-void-takeover-2026-12-13@selektcollection.com
+DTSTAMP:20261212T040000Z
+DTSTART:20261213T230000Z
+DTEND:20261214T083000Z
+SUMMARY:Dreamstate SoCal: The Void Takeover (Insomniac Radio)
+DESCRIPTION:Replays of The Void stage sets from Dreamstate SoCal 2026 on Insomniac Radio (Lucid channel)\, from 3 PM PT. Listen: https://insomniacradio.com/ · Lineup: https://selektcollection.com/this-week/#on-air
+URL:https://insomniacradio.com/
+LOCATION:Insomniac Radio (online)
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:The Void Takeover starts in 15 minutes
+END:VALARM
+END:VEVENT
+END:VCALENDAR
