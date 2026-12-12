@@ -25,7 +25,7 @@ const latest = (own: Release[], tracks: Track[]) => own.find((x) => !tracks.some
 interface Props { w: Week }
 const { w } = Astro.props;
 const data = showData as Record<string, { deezer?: string; top?: Track[]; releases?: Release[] }>;
-const today = new Date().toISOString().slice(0, 10);
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const fmt = (d: string) => { if (!d) return ''; const [y, m, dd] = d.split('-').map(Number); return `${d > today ? 'Out ' : ''}${MON[m - 1]} ${dd}, ${y}`; };
 const storeLink = (r: Release) => r.links.apple || r.links.deezer || r.links.bandcamp || r.links.spotify || r.links.beatport || '';
