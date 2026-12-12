@@ -4,6 +4,7 @@ import Signup from '../components/Signup.astro';
 import EventCard from '../components/EventCard.astro';
 import SpotlightRow from '../components/SpotlightRow.astro';
 import OnAir from '../components/OnAir.astro';
+import { onAirDates } from '../lib/onair';
 import { spotlights } from '../lib/spotlights';
 import { picks, byDay, longDay, dotDate, rangeLabel, range } from '../lib/week';
 import { weeks, type LaEv } from '../lib/la';
@@ -12,7 +13,9 @@ import { pageUrl } from '../lib/people';
 import { family, FAMILIES, slugify } from '../lib/genre';
 const fams = FAMILIES.filter((f) => events.some((e) => family(e.tags) === f));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const days = byDay(events);
+const evDays = new Map(byDay(events));
+// Radio broadcasts sit under the day they air, so add their dates even when no LA show falls on them.
+const days = [...new Set([...evDays.keys(), ...onAirDates])].sort().map((d) => [d, evDays.get(d) ?? []] as const);
 const spots = (await spotlights()).filter((s) => s.current);
 ---
 <Base title="This week in LA · Selekt Collection" ogImage="this-week" current="week">
@@ -37,11 +40,11 @@ const spots = (await spotlights()).filter((s) => s.current);
       <h1>This week in LA</h1>
       <div class="bar" style="margin: 14px 0 32px"></div>
       {spots.length > 0 && <div style="margin-bottom: 36px"><SpotlightRow items={spots} heading="SPOTLIGHTS THIS WEEK" note="Every artist and label on this week’s lineups: who they are, the show, where to listen." compact /></div>}
-      <OnAir />
       {days.map(([date, list]) => (
         <section class="day" data-day>
           <div class="day-head"><span class="dow">{longDay(date)}</span><span class="mono muted">{dotDate(date)}</span></div>
           {list.map((e) => <EventCard e={e} />)}
+          {onAirDates.includes(date) && <OnAir date={date} />}
         </section>
       ))}
     </main>
@@ -71,7 +74,7 @@ const spots = (await spotlights()).filter((s) => s.current);
     document.querySelectorAll('article.ev').forEach(function (e) {
       e.hidden = (picksOnly && e.dataset.pick !== '1') || (g !== 'all' && e.dataset.g !== g);
     });
-    document.querySelectorAll('[data-day]').forEach(function (d) { d.hidden = !d.querySelector('.ev:not([hidden])'); });
+    document.querySelectorAll('[data-day]').forEach(function (d) { d.hidden = !d.querySelector('.ev:not([hidden]), .onair:not([hidden])'); });
   }
   function press(sel, el) { document.querySelectorAll(sel).forEach(function (x) { x.classList.toggle('light', x === el); x.classList.toggle('ghost', x !== el); }); }
   document.querySelectorAll('[data-filter]').forEach(function (b) {

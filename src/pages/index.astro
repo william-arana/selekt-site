@@ -5,10 +5,15 @@ import { shortDay, rangeLabel, range } from '../lib/week';
 import { weeks, segments, showUrl, issueNo } from '../lib/la';
 import Digest from '../components/Digest.astro';
 import OnAir from '../components/OnAir.astro';
+import { onAirDates } from '../lib/onair';
 const issue = weeks[0];
 const picks = weeks[0].events.filter((e) => e.pick);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const top = picks.slice(0, 6);
+// A radio broadcast goes right after the last pick on or before its day.
+const afterIdx = (d: string) => top.reduce((k, e, i) => (e.date <= d ? i : k), -1);
+const radioAt = new Map<number, string[]>();
+for (const d of onAirDates) { const k = afterIdx(d); radioAt.set(k, [...(radioAt.get(k) ?? []), d]); }
 ---
 <Base title="Selekt Collection" current="" bodyClass="home">
   <div class="split">
@@ -26,7 +31,8 @@ const top = picks.slice(0, 6);
       <h1>[SLKT] Picks</h1>
       <p class="mono muted" style="font-size: 13px; max-width: 520px; margin: 0">Hand-picked from {range.read} LA listings this week: the artists and labels we follow, in rooms worth the drive.</p>
       <ol class="picks">
-        {top.map((e) => (
+        {(radioAt.get(-1) ?? []).map((d) => <OnAir date={d} variant="row" />)}
+        {top.map((e, i) => (<>
           <li class="pk">
             <a class="stretch" href={showUrl(e)} aria-label={`${e.title}: show details`}></a>
             <div class="mono muted when">{shortDay(e.date)}<br />{e.venue_slug ? <a href={pageUrl({ type: 'venue', slug: e.venue_slug })}>{e.venue}</a> : e.venue}</div>
@@ -36,10 +42,10 @@ const top = picks.slice(0, 6);
               {e.promoters && e.promoters.length > 0 && <div class="mono who">Presented by {e.promoters.map((p, i) => <>{i > 0 && ', '}<a href={pageUrl(p)}>{p.name}</a></>)}</div>}
             </div>
           </li>
-        ))}
+          {(radioAt.get(i) ?? []).map((d) => <OnAir date={d} variant="row" />)}
+        </>))}
       </ol>
       <a class="pixel more" href={`${base}/this-week/`}>FULL LIST →</a>
-      <OnAir />
       <section class="issue" aria-labelledby="nl-head">
         <div class="bar" aria-hidden="true"></div>
         <div class="issue-head">
