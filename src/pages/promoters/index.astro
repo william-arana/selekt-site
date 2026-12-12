@@ -15,7 +15,7 @@ const shortD = (iso: string) => iso.slice(5).replace('-', '.');
     <div class="eyebrow">LOS ANGELES</div>
     <h1>Promoters</h1>
     <p class="lede">The crews and rooms behind the shows we list each week. Every one gets a page that fills in as they keep showing up. Follow any of them and we’ll email you when they have a show on our list.</p>
-    <div class="bar" style="margin: 14px -40px 28px"></div>
+    <div class="bar edge"></div>
 
     {showcases.length > 0 && (
       <section>
@@ -38,6 +38,8 @@ const shortD = (iso: string) => iso.slice(5).replace('-', '.');
 <style>
   h1 { margin: 8px 0 0; font-size: clamp(56px, 8vw, 96px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.9; color: var(--text-strong); }
   .lede { font-size: 18px; line-height: 1.5; max-width: 640px; margin: 14px 0 0; }
+  .edge { margin: 14px -40px 28px; }
+  @media (max-width: 700px) { .edge { margin: 14px -20px 24px; } }
   section { margin-bottom: 40px; }
   h2.eyebrow { font-weight: 400; margin: 0 0 12px; scroll-margin-top: 80px; }
   #venues { scroll-margin-top: 80px; }
