@@ -2,6 +2,7 @@
 // A promoter or venue we've seen on the LA shows we list.
 import Base from '../layouts/Base.astro';
 import Signup from './Signup.astro';
+import FollowButton from './FollowButton.astro';
 import EventCard from './EventCard.astro';
 import { pageUrl } from '../lib/people';
 import { eventsFor, split, type Ref } from '../lib/la';
@@ -35,6 +36,7 @@ const partners = isVenue
       <div class="eyebrow" style="color: #EAD2CF; margin-top: 28px">{isVenue ? 'LA VENUE' : 'LA PROMOTER'}</div>
       <h1>{org.name}</h1>
       <div class="mono sub">{es.length} {es.length === 1 ? 'show' : 'shows'} in our weekly lists{es.length ? ` since ${shortDay(es[0].date)}` : ''}</div>
+      <FollowButton type={org.type} slug={org.slug} name={org.name} />
     </div>
   </section>
   <div class="bar black"></div>

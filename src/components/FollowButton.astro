@@ -1,0 +1,16 @@
+---
+// The big FOLLOW button under the name in every artist, label, promoter and venue header, so it's
+// the first thing you see on a phone too (the follow box in the side column lands below everything
+// else on small screens). Same one-tap follow as the Index buttons: FollowKit handles the tap,
+// asks for the email once if this device doesn't know it yet, and flips it to FOLLOWING.
+interface Props { type: string; slug: string; name: string }
+const { type, slug, name } = Astro.props;
+---
+<button class="hero-follow pixel" type="button" aria-label={`Follow ${name}`} data-fl data-fl-type={type} data-fl-slug={slug} data-fl-name={name}>+ FOLLOW</button>
+<style>
+  .hero-follow { align-self: flex-start; display: flex; width: fit-content; align-items: center; justify-content: center; margin-top: 20px; font-size: 15px; letter-spacing: 0.02em; min-height: 52px; min-width: 168px; padding: 0 22px; background: #EAD2CF; color: #4B1013; border: 2px solid #EAD2CF; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); }
+  .hero-follow:hover { background: #fff; border-color: #fff; }
+  .hero-follow.on[data-fl] { background: transparent; color: #EAD2CF; box-shadow: none; }
+  .hero-follow.on[data-fl]:hover { background: rgba(0, 0, 0, 0.25); }
+  @media (max-width: 520px) { .hero-follow { width: 100%; } }
+</style>

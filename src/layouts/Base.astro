@@ -3,8 +3,8 @@ import '../styles/site.css';
 import FollowKit from '../components/FollowKit.astro';
 import PlayerBar from '../components/PlayerBar.astro';
 import InAppNotice from '../components/InAppNotice.astro';
-interface Props { title: string; description?: string; current?: string; bodyClass?: string; ogImage?: string; }
-const { title, description = 'Selekt Collection: LA shows, artist and label spotlights, and the artists and labels we follow.', current = '', bodyClass = '', ogImage = 'home' } = Astro.props;
+interface Props { title: string; description?: string; current?: string; bodyClass?: string; ogImage?: string; inAppNotice?: boolean; }
+const { title, description = 'Selekt Collection: LA shows, artist and label spotlights, and the artists and labels we follow.', current = '', bodyClass = '', ogImage = 'home', inAppNotice = true } = Astro.props;
 const site = (Astro.site?.toString() ?? 'https://selektcollection.com/').replace(/\/$/, '');
 const pageUrl = site + Astro.url.pathname;
 const ogUrl = `${site}/og/${ogImage}.png`;
@@ -62,7 +62,7 @@ const nav = [
   </header>
   <slot />
   <PlayerBar />
-  <InAppNotice />
+  {inAppNotice && <InAppNotice />}
   <footer class="site-foot">
     <span><span id="foot-sig" style="cursor:default;-webkit-user-select:none;user-select:none">Selekt Collection · Los Angeles</span><span id="mail-slot" hidden> · <a id="mail-link" href="#" style="text-decoration: underline">Email</a></span></span>
     <span><a href={`${base}/following/`} style="text-decoration: underline">Your follows</a> · Listings via <a href="https://19hz.info/eventlisting_LosAngeles.php" style="text-decoration: underline">19hz.info</a> · photos from official press kits, credited</span>

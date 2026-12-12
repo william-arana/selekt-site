@@ -163,6 +163,7 @@ const API = (import.meta.env.PUBLIC_SIGNUP_URL || '').replace(/\/$/, '');
             : d.catchup ? 'You’re in. A note from Will is on its way, with this week’s issue right behind it.'
             : 'You’re in. A note from Will is on its way, and your first issue lands Monday.');
           f.email.value = '';
+          f.dispatchEvent(new CustomEvent('slkt:subscribed', { detail: d, bubbles: true }));   // /join swaps in its "you're in" panel
         }).catch(function () { btn.disabled = false; say('Couldn’t reach the signup right now. Try again in a minute.'); });
       });
     });

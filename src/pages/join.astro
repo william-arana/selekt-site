@@ -1,0 +1,83 @@
+---
+// /join: the SLKT Weekly signup page, made for the link on Instagram stories and posts.
+// Big words, one email box. The form posts through FollowKit like every other newsletter form
+// (data-nl), then this page swaps in a "you're in" panel with the Index and home links.
+// No "open in your browser" notice here: signing up works fine inside Instagram's own browser.
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Get SLKT Weekly · Selekt Collection" description="LA’s electronic shows worth leaving the house for, picked every Monday. Free, one email a week." ogImage="join" inAppNotice={false}>
+  <main class="wrap join">
+    <div class="eyebrow">SLKT WEEKLY · LOS ANGELES</div>
+    <h1>The LA shows worth leaving the house for.</h1>
+    <p class="lede">Every Monday, one email: the [SLKT] Picks from that week’s LA listings, plus the artists, labels, promoters and venues behind them. Free. Unsubscribe any time.</p>
+
+    <form class="jform" id="join-form" data-nl>
+      <label for="join-email" class="pixel lbl">YOUR EMAIL</label>
+      <div class="jrow">
+        <input id="join-email" class="input jin" type="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required />
+        <button class="btn jbtn" type="submit">SIGN ME UP</button>
+      </div>
+      <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+      <p class="note jnote" data-note hidden>Signups open with the newsletter launch. Nothing was saved yet.</p>
+    </form>
+
+    <section class="done" id="join-done" hidden aria-live="polite">
+      <h2>You’re in.</h2>
+      <p class="mono dmsg" id="join-msg"></p>
+    </section>
+
+    <div class="bar" aria-hidden="true"></div>
+
+    <section class="next">
+      <div class="eyebrow" id="next-h">THEN</div>
+      <h2>Follow your favorites.</h2>
+      <p>Tap FOLLOW on the artists, labels, promoters and venues you’d drive for, and we’ll email you when they land on an LA lineup.</p>
+      <div class="links">
+        <a class="btn big" href={`${base}/directory/`}>OPEN THE INDEX →</a>
+        <a class="btn big light" id="join-home" href={`${base}/`} hidden>GO TO THE HOME PAGE →</a>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .join { padding-top: 32px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 22px; max-width: 980px; }
+  h1 { margin: 0; font-size: clamp(52px, 10vw, 128px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.9; color: var(--text-strong); }
+  .lede { margin: 0; font-size: clamp(18px, 2.4vw, 24px); line-height: 1.45; max-width: 720px; }
+  .jform { position: relative; display: flex; flex-direction: column; gap: 10px; background: var(--panel); padding: 22px; border-top: 6px solid var(--ox); }
+  .lbl { font-size: 13px; color: var(--rose); }
+  .jrow { display: flex; gap: 10px; flex-wrap: wrap; }
+  /* 18px+ keeps iPhone (and Instagram's browser) from zooming into the box */
+  .jin { flex: 1 1 260px; font-size: 20px; min-height: 60px; padding: 14px 16px; }
+  .jbtn { flex: 0 0 auto; font-size: 16px; min-height: 60px; padding: 0 24px; }
+  @media (max-width: 520px) { .jbtn { flex: 1 1 100%; } }
+  .jnote { font-size: 14px; margin: 0; }
+  .done { background: var(--ox); color: #EAD2CF; padding: 26px 22px; }
+  .done h2 { margin: 0; font-size: clamp(48px, 9vw, 96px); font-weight: 900; letter-spacing: -0.04em; line-height: 0.95; color: #fff; }
+  .dmsg { margin: 12px 0 0; font-size: 15px; line-height: 1.5; }
+  .bar { margin: 18px 0 4px; }
+  .next { display: flex; flex-direction: column; gap: 12px; }
+  .next h2 { margin: 0; font-size: clamp(40px, 7vw, 80px); font-weight: 900; letter-spacing: -0.04em; line-height: 0.95; color: var(--text-strong); }
+  .next p { margin: 0; font-size: clamp(17px, 2.2vw, 21px); line-height: 1.5; max-width: 680px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .btn.big { font-size: 15px; padding: 18px 22px; min-height: 60px; display: inline-flex; align-items: center; }
+  @media (max-width: 520px) { .btn.big { flex: 1 1 100%; justify-content: center; } }
+</style>
+
+<script is:inline>
+  (function () {
+    var form = document.getElementById('join-form');
+    form.addEventListener('slkt:subscribed', function (ev) {
+      var d = ev.detail || {};
+      var note = form.querySelector('[data-note]');
+      document.getElementById('join-msg').textContent = ((note && note.textContent) || 'A note from Will is on its way.').replace(/^You’re in\.\s*/, '');
+      if (d.status === 'already') document.querySelector('.done h2').textContent = 'Already in.';
+      form.hidden = true;
+      document.getElementById('join-done').hidden = false;
+      document.getElementById('next-h').textContent = 'NOW';
+      document.getElementById('join-home').hidden = false;
+      document.getElementById('join-done').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  })();
+</script>
