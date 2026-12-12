@@ -44,7 +44,13 @@ export const refsOf = (e: LaEv): Ref[] => [...(e.lineup || []), ...(e.on_list ||
 export const eventsFor = (type: string, slug: string) => allEvents.filter((e) =>
   type === 'venue' ? e.venue_slug === slug : refsOf(e).some((x) => x.type === type && x.slug === slug));
 
-export const today = new Date().toISOString().slice(0, 10);
+// "Today" is the LA show night, not the UTC date: a show stays upcoming through its night
+// and only moves to past at 6am LA time the next morning (late shows run to 2–4am).
+// The site is static, so deploy.yml rebuilds it every morning just after that cutoff.
+const laDay = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+export const today = laDay(new Date(Date.now() - 6 * 3600 * 1000));
+/** "TONIGHT" for a show on tonight's date, otherwise its short day ("FRI 12.11"). */
+export const isTonight = (e: { date: string }) => e.date === today;
 export const split = (es: LaEv[]) => ({ next: es.filter((e) => e.date >= today), past: es.filter((e) => e.date < today).reverse() });
 
 /** Split a show title into text and linked names: "Drumcode: [Adam Beyer], [Dreya V]". */

@@ -2,7 +2,7 @@
 import { findLabel, findByName, pageUrl, type Release } from '../lib/people';
 interface Props { items: (Release & { artist?: string })[]; showArtist?: boolean; linkArtist?: boolean; }
 const { items, showArtist = false, linkArtist = false } = Astro.props;
-const today = new Date().toISOString().slice(0, 10);
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
 const artistUrl = (n: string) => { const p = linkArtist ? findByName(n) : undefined; return p ? pageUrl(p) : ''; };
 const STORES: [keyof Release['links'], string][] = [['apple', 'Apple Music'], ['spotify', 'Spotify'], ['beatport', 'Beatport'], ['bandcamp', 'Bandcamp'], ['deezer', 'Deezer']];
 const fmt = (d: string) => d ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';

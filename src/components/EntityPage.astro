@@ -5,7 +5,7 @@ import FollowButton from './FollowButton.astro';
 import Releases from './Releases.astro';
 import Previews from './Previews.astro';
 import { getCollection, render } from 'astro:content';
-import { eventsFor, split, showUrl } from '../lib/la';
+import { eventsFor, split, showUrl, isTonight } from '../lib/la';
 import showData from '../data/shows.json';
 import { shortDay } from '../lib/week';
 import { releases, findLabel, pageUrl, genreOf, artistsOnLabel, all, type Person, type Release } from '../lib/people';
@@ -148,7 +148,7 @@ const tab = isLabel ? 'labels' : 'artists';
       <div class="inla mono">
         <div class="eyebrow" style="margin-bottom: 6px">IN LA?</div>
         {shows.length
-          ? shows.map((e) => <div class="d"><b>{shortDay(e.date)}</b> · {e.venue_slug ? <a href={pageUrl({ type: 'venue', slug: e.venue_slug })}>{e.venue}</a> : e.venue}{e.promoters && e.promoters.length > 0 && <> · {e.promoters.map((x, i) => <>{i > 0 && ', '}<a href={pageUrl(x)}>{x.name}</a></>)}</>} · <a href={showUrl(e)}>show →</a></div>)
+          ? shows.map((e) => <div class="d"><b>{isTonight(e) ? `TONIGHT · ${shortDay(e.date)}` : shortDay(e.date)}</b> · {e.venue_slug ? <a href={pageUrl({ type: 'venue', slug: e.venue_slug })}>{e.venue}</a> : e.venue}{e.promoters && e.promoters.length > 0 && <> · {e.promoters.map((x, i) => <>{i > 0 && ', '}<a href={pageUrl(x)}>{x.name}</a></>)}</>} · <a href={showUrl(e)}>show →</a></div>)
           : <span>Not on an LA lineup right now. Followers hear first.</span>}
         {played.length > 0 && <>
           <div class="eyebrow" style="margin: 14px 0 6px">PLAYED LA (SINCE WE STARTED LISTING)</div>

@@ -5,7 +5,7 @@ import Signup from './Signup.astro';
 import FollowButton from './FollowButton.astro';
 import EventCard from './EventCard.astro';
 import { pageUrl } from '../lib/people';
-import { eventsFor, split, type Ref } from '../lib/la';
+import { eventsFor, split, isTonight, type Ref } from '../lib/la';
 import { shortDay } from '../lib/week';
 import Profile from './Profile.astro';
 import { getProfile } from '../lib/profiles';
@@ -46,7 +46,7 @@ const partners = isVenue
       {profile && <Profile profile={profile} part="about" />}
       <section>
         <h2 class="eyebrow">COMING UP</h2>
-        {next.length ? next.map((e) => <EventCard e={e} size="small" showDate={shortDay(e.date)} />) : <p class="muted soon">Nothing on the calendar right now. Followers hear first.</p>}
+        {next.length ? next.map((e) => <EventCard e={e} size="small" showDate={isTonight(e) ? `TONIGHT · ${shortDay(e.date)}` : shortDay(e.date)} />) : <p class="muted soon">Nothing on the calendar right now. Followers hear first.</p>}
       </section>
       {past.length > 0 && (
         <section>

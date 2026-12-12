@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily rebuild just after the 6am LA cutoff, so last night's shows move to "past" (src/lib/la.ts).
+  schedule:
+    - cron: '17 14 * * *'
 
 permissions:
   contents: read
