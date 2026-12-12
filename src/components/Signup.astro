@@ -15,7 +15,7 @@ const { heading, blurb, options = [], optionKeys = [], button = 'JOIN', id, news
   <div data-row-wrap>
     <label for={id} class="mono muted" style="font-size: 12px">Email</label>
     <div class="row">
-      <input id={id} class="input" type="email" name="email" placeholder="you@email.com" required />
+      <input id={id} class="input" type="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required />
       <button class="btn" type="submit" data-label={button}>{button}</button>
     </div>
   </div>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Signup from './Signup.astro';
+import FollowButton from './FollowButton.astro';
 import Releases from './Releases.astro';
 import Previews from './Previews.astro';
 import { getCollection, render } from 'astro:content';
@@ -65,6 +66,7 @@ const tab = isLabel ? 'labels' : 'artists';
         {fam && <a class="chip-h mono" href={`${base}/directory/?genre=${slugify(fam)}`}>{fam}</a>}
         {!isLabel && (p.labels || []).map((l) => { const lp = findLabel(l); return lp ? <a class="chip-h mono" href={pageUrl(lp)}>{l} →</a> : <span class="chip-h mono">{l}</span>; })}
       </div>
+      <FollowButton type={p.type} slug={p.slug} name={p.name} />
     </div>
   </section>
   <div class="bar black"></div>

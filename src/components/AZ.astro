@@ -46,7 +46,7 @@ const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('');
 const gcount = new Map<string, number>();
 for (const c of cols) for (const r of c.rows) { const f = family(r.genre); if (f) gcount.set(f, (gcount.get(f) || 0) + 1); }
 const genres = FAMILIES.filter((f) => gcount.get(f)).map((f) => ({ name: f, slug: slugify(f), n: gcount.get(f) }));
-const followable = (t: T) => t === 'artist' || t === 'label';
+const followable = (_t: T) => true;   // artists, labels, promoters and venues can all be followed
 ---
 <div class="toolbar">
   <div class="wrap tools">

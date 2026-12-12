@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Signup from './Signup.astro';
+import FollowButton from './FollowButton.astro';
 import Releases from './Releases.astro';
 import { render } from 'astro:content';
 import { findByName, pageUrl } from '../lib/people';
@@ -39,6 +40,7 @@ const cards = covers.slice(0, 4).map((src, i) => ({ src, tag: d.collage[i] || ''
       <div class="pixel kicker">{kindName.toUpperCase()} FEATURE {String(d.number).padStart(2, '0')} · {d.date}</div>
       <h1>{d.title}</h1>
       {d.code && <div class="code pixel">[{d.code}]</div>}
+      <FollowButton type={d.kind || 'label'} slug={entry.id} name={d.title} />
     </div>
   </section>
 
@@ -106,7 +108,7 @@ const cards = covers.slice(0, 4).map((src, i) => ({ src, tag: d.collage[i] || ''
 </Base>
 
 <style>
-  .collage { position: relative; height: 600px; overflow: hidden; background: var(--ox); }
+  .collage { position: relative; height: 660px; overflow: hidden; background: var(--ox); }
   /* the brand bar runs behind the covers, never through the title */
   .cbar { position: absolute; left: 0; right: 0; top: 210px; height: 18px; background: #000; z-index: 0; }
   .card { position: absolute; margin: 0; width: clamp(150px, 16vw, 230px); z-index: 1; }
@@ -150,7 +152,7 @@ const cards = covers.slice(0, 4).map((src, i) => ({ src, tag: d.collage[i] || ''
   .cat .no { color: var(--rose); } .cat b { color: var(--text-strong); font-weight: 400; }
   .inla { font-size: 13px; line-height: 1.7; background: var(--panel); padding: 18px 20px; }
   @media (max-width: 700px) {
-    .collage { height: 470px; }
+    .collage { height: 520px; }
     .cbar { top: 150px; height: 14px; }
     .card { width: 32vw; }
     .card .tag { font-size: 9px; padding: 4px 6px; top: -8px; left: -6px; white-space: normal; max-width: calc(100% + 2px); }

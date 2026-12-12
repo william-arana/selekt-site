@@ -14,7 +14,7 @@ const shortD = (iso: string) => iso.slice(5).replace('-', '.');
   <div class="wrap" style="padding-top: 24px">
     <div class="eyebrow">LOS ANGELES</div>
     <h1>Promoters</h1>
-    <p class="lede">The crews and rooms behind the shows we list each week. Every one gets a page that fills in as they keep showing up.</p>
+    <p class="lede">The crews and rooms behind the shows we list each week. Every one gets a page that fills in as they keep showing up. Follow any of them and we’ll email you when they have a show on our list.</p>
     <div class="bar" style="margin: 14px -40px 28px"></div>
 
     {showcases.length > 0 && (
@@ -26,12 +26,12 @@ const shortD = (iso: string) => iso.slice(5).replace('-', '.');
 
     <section>
       <h2 class="eyebrow">PROMOTERS ({ps.length})</h2>
-      <ul class="grid">{ps.map((p) => <li><a href={pageUrl(p)}><b>{p.name}</b><span class="mono muted">{p.n} {p.n === 1 ? 'show' : 'shows'}{p.next && ` · next ${shortD(p.next.date)}`}</span></a></li>)}</ul>
+      <ul class="grid">{ps.map((p) => <li><a href={pageUrl(p)}><b>{p.name}</b><span class="mono muted">{p.n} {p.n === 1 ? 'show' : 'shows'}{p.next && ` · next ${shortD(p.next.date)}`}</span></a><button class="follow pixel" type="button" aria-label={`Follow ${p.name}`} data-fl data-fl-type={p.type} data-fl-slug={p.slug} data-fl-name={p.name}>+ FOLLOW</button></li>)}</ul>
     </section>
 
     <section id="venues">
       <h2 class="eyebrow">VENUES ({vs.length})</h2>
-      <ul class="grid">{vs.map((p) => <li><a href={pageUrl(p)}><b>{p.name}</b><span class="mono muted">{p.n} {p.n === 1 ? 'show' : 'shows'}{p.next && ` · next ${shortD(p.next.date)}`}</span></a></li>)}</ul>
+      <ul class="grid">{vs.map((p) => <li><a href={pageUrl(p)}><b>{p.name}</b><span class="mono muted">{p.n} {p.n === 1 ? 'show' : 'shows'}{p.next && ` · next ${shortD(p.next.date)}`}</span></a><button class="follow pixel" type="button" aria-label={`Follow ${p.name}`} data-fl data-fl-type={p.type} data-fl-slug={p.slug} data-fl-name={p.name}>+ FOLLOW</button></li>)}</ul>
     </section>
   </div>
 </Base>
@@ -43,10 +43,14 @@ const shortD = (iso: string) => iso.slice(5).replace('-', '.');
   #venues { scroll-margin-top: 80px; }
   ul { list-style: none; margin: 0; padding: 0; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
-  .grid a { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; background: var(--panel); height: 100%; }
-  .grid a:hover { background: var(--ox); color: #fff; }
+  .grid li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; background: var(--panel); padding-right: 12px; }
+  .grid a { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; height: 100%; min-width: 0; }
+  .grid li:hover { background: var(--ox); }
+  .grid li:hover .follow:not(.on) { color: #fff; border-color: #EAD2CF; }
+  .follow { font-size: 11px; background: transparent; color: var(--text); border: 1px solid var(--ox); padding: 9px 12px; min-height: 44px; cursor: pointer; white-space: nowrap; }
+  .follow.on { background: #EAD2CF; color: var(--ox); }
   .grid b { font-size: 19px; color: var(--text-strong); }
-  .grid a:hover b, .grid a:hover span { color: #fff; }
+  .grid li:hover b, .grid li:hover a span { color: #fff; }
   .grid span { font-size: 12px; }
   .sc a { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 4px 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
   .sc .no { color: var(--rose); font-size: 18px; grid-row: span 2; }
