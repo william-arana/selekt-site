@@ -47,6 +47,7 @@ const la = bio?.data.la;
 const fmtDate = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const { next: shows, past: played } = split(eventsFor(p.type, p.slug));
 const onlyLA = p.tier === 'la';
+const onRadio = p.tier === 'radio';  // only on an On Air broadcast we listed
 const profile = await getProfile(p.type, p.slug);  // seen on an LA lineup, not on our list (yet)
 const spot = await spotlightFor(p.type, p.slug);
 const soundcloud = profile?.data.links.find((l) => /soundcloud\.com/i.test(l.url))?.url;
@@ -58,7 +59,7 @@ const tab = isLabel ? 'labels' : 'artists';
   <section class="hero">
     <div class="wrap">
       <a class="pixel back" href={`${base}/${tab}/`}>← {tab.toUpperCase()}</a>
-      <div class="eyebrow" style="color: #EAD2CF; margin-top: 28px">{isLabel ? 'LABEL' : 'ARTIST'}{spot ? <> SPOTLIGHT · WEEK OF {wk(spot.latest)}</> : onlyLA && ' · ON AN LA LINEUP'}</div>
+      <div class="eyebrow" style="color: #EAD2CF; margin-top: 28px">{isLabel ? 'LABEL' : 'ARTIST'}{spot ? <> SPOTLIGHT · WEEK OF {wk(spot.latest)}</> : onlyLA ? ' · ON AN LA LINEUP' : onRadio && ' · ON AIR'}</div>
       <h1>{p.name}</h1>
       {spot && <p class="standfirst">{spot.data.standfirst}</p>}
       <div class="chips">
@@ -123,7 +124,9 @@ const tab = isLabel ? 'labels' : 'artists';
 
       {!bio && !profile && <section class="coming">
         <div class="pixel" style="font-size: 12px; color: var(--rose)">COMING SOON</div>
-        {onlyLA
+        {onRadio
+          ? <p>{p.name} isn’t on our list yet. They’re on a radio broadcast we listed, so they get a page. Follow to hear when they land on an LA lineup.</p>
+          : onlyLA
           ? <p>{p.name} isn’t on our list yet. They showed up on an LA lineup we covered, so they get a page. Follow to hear when they’re back in town.</p>
           : <p>This {kind} page is still being filled out: background, press-kit photos and the SLKT take are on the way. Follow to hear when it’s up, or when {p.name} lands on an LA lineup.</p>}
       </section>}

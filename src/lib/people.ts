@@ -2,6 +2,7 @@ import people from '../data/directory.json';
 import releasesRaw from '../data/releases.json';
 import { family } from './genre';
 import la from '../data/la.json';
+import onAir from '../data/on-air.json';
 
 export type Person = (typeof people)[number];
 export type Release = {
@@ -13,7 +14,13 @@ export type Release = {
 const laPeople = Object.entries(la.artists as Record<string, { name: string }>).map(([slug, v]) => ({
   name: v.name, slug, type: 'artist', tier: 'la', aliases: [] as string[], location: '', genre: '', labels: [] as string[], bandcamp: '',
 }));
-export const all = [...(people as Person[]), ...(laPeople as Person[])];
+// Artists on a radio broadcast we list (On Air, src/data/on-air.json) who aren't on our list or an LA lineup:
+// they get pages too (tier 'radio'). Radio isn't an LA show, so this never touches the LA counters.
+const known = new Set([...(people as Person[]), ...(laPeople as Person[])].filter((p) => p.type === 'artist').flatMap((p) => [p.name, ...p.aliases]).map((n) => n.toLowerCase()));
+const radioPeople = [...new Set((onAir as { slots: { artists: string[] }[] }[]).flatMap((s) => s.slots.flatMap((sl) => sl.artists)))]
+  .filter((n) => !known.has(n.toLowerCase()))
+  .map((name) => ({ name, slug: name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), type: 'artist', tier: 'radio', aliases: [] as string[], location: '', genre: '', labels: [] as string[], bandcamp: '' }));
+export const all = [...(people as Person[]), ...(laPeople as Person[]), ...(radioPeople as Person[])];
 export const releases = releasesRaw as Record<string, Release[]>;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
