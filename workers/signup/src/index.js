@@ -182,7 +182,7 @@ const laToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_
 
 // ---- routes ----
 async function subscribe(b, env) {
-  if (b.company) return { ok: true, status: 'subscribed' };   // the hidden field only bots fill in
+  if (b.xq_hp) return { ok: true, status: 'subscribed' };   // the hidden field only bots fill in
   const email = cleanEmail(b.email); if (!email) return BAD_EMAIL;
   const wantWeekly = b.weekly !== false && b.weekly !== 'false';
   let u = await getUser(env, email);
@@ -206,7 +206,7 @@ const cleanFollow = (b) => {
 };
 
 async function follow(b, env) {
-  if (b.company) return { ok: true, status: 'following' };
+  if (b.xq_hp) return { ok: true, status: 'following' };
   const email = cleanEmail(b.email); if (!email) return BAD_EMAIL;
   const f = cleanFollow(b); if (!f) return { ok: false, error: 'Can’t follow that.' };
   let u = await getUser(env, email);
@@ -266,7 +266,7 @@ async function settings(b, env) {
 }
 
 async function manageLink(b, env) {
-  if (b.company) return { ok: true };
+  if (b.xq_hp) return { ok: true };
   const email = cleanEmail(b.email); if (!email) return BAD_EMAIL;
   const u = await getUser(env, email);
   const contact = u ? null : await resend(env, `/contacts/${encodeURIComponent(email)}`);
