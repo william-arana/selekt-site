@@ -22,7 +22,7 @@ const API = (import.meta.env.PUBLIC_SIGNUP_URL || '').replace(/\/$/, '');
       <input class="input" type="email" name="email" placeholder="you@email.com" required autocomplete="email" />
       <button class="btn" type="submit">FOLLOW</button>
     </div>
-    <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+    <input type="text" name="xq_hp" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
     <p class="note" id="flk-note" hidden></p>
   </form>
 </div>
@@ -87,7 +87,7 @@ const API = (import.meta.env.PUBLIC_SIGNUP_URL || '').replace(/\/$/, '');
     }
 
     function follow(item, addr, done) {
-      post('/follow', { email: addr, type: item.type, slug: item.slug, name: item.name, t: token() || undefined, company: '' })
+      post('/follow', { email: addr, type: item.type, slug: item.slug, name: item.name, t: token() || undefined, xq_hp: '' })
         .then(function (r) {
           if (!r.ok) { toast(r.error || 'That didn’t work. Try again?'); return done && done(r); }
           follows.add(keyOf(item)); saveFollows();
@@ -125,7 +125,7 @@ const API = (import.meta.env.PUBLIC_SIGNUP_URL || '').replace(/\/$/, '');
     box.addEventListener('click', function (ev) { if (ev.target === box) close(); });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !box.hidden) close(); });
     bf.addEventListener('submit', function (ev) {
-      ev.preventDefault(); if (bf.company.value || !pending) return close();
+      ev.preventDefault(); if (bf.xq_hp.value || !pending) return close();
       var btn = bf.querySelector('button[type=submit]'); btn.disabled = true;
       follow(pending, bf.email.value.trim(), function (r) { btn.disabled = false; if (r && r.ok) close(); });
     });
@@ -135,7 +135,7 @@ const API = (import.meta.env.PUBLIC_SIGNUP_URL || '').replace(/\/$/, '');
       f.addEventListener('submit', function (ev) {
         ev.preventDefault();
         if (!API) { var n = f.querySelector('[data-note]'); n.hidden = false; return; }
-        if (f.company && f.company.value) return;
+        if (f.xq_hp && f.xq_hp.value) return;
         var item = itemOf(f);
         if (follows.has(keyOf(item))) return unfollow(item);
         var addr = email() || f.email.value.trim();
@@ -152,7 +152,7 @@ const API = (import.meta.env.PUBLIC_SIGNUP_URL || '').replace(/\/$/, '');
       f.addEventListener('submit', function (ev) {
         ev.preventDefault();
         if (!API) { note.hidden = false; return; }
-        var body = { email: f.email.value, company: f.company.value };
+        var body = { email: f.email.value, xq_hp: f.xq_hp.value };
         ['weekly', 'alerts', 'features'].forEach(function (k) { if (f.elements[k]) body[k] = f.elements[k].checked; });
         var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
         post('/subscribe', body).then(function (d) {

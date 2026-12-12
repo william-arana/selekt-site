@@ -25,7 +25,7 @@ const { heading, blurb, options = [], optionKeys = [], button = 'JOIN', id, news
       <span class="mono muted" style="font-size: 12px; align-self: center">as <span data-fl-email></span> · <button type="button" class="linkish" data-fl-forget>not you?</button></span>
     </div>
   )}
-  <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+  <input type="text" name="xq_hp" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
   {options.map((o, i) => (
     <label class="opt"><input type="checkbox" name={optionKeys[i] || `opt${i}`} checked={i < 2} style="accent-color: #4B1013; width: 18px; height: 18px" /> {o}</label>
   ))}
