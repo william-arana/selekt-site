@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Signup from '../components/Signup.astro';
 import EventCard from '../components/EventCard.astro';
 import SpotlightRow from '../components/SpotlightRow.astro';
+import OnAir from '../components/OnAir.astro';
 import { spotlights } from '../lib/spotlights';
 import { picks, byDay, longDay, dotDate, rangeLabel, range } from '../lib/week';
 import { weeks, type LaEv } from '../lib/la';
@@ -36,6 +37,7 @@ const spots = (await spotlights()).filter((s) => s.current);
       <h1>This week in LA</h1>
       <div class="bar" style="margin: 14px 0 32px"></div>
       {spots.length > 0 && <div style="margin-bottom: 36px"><SpotlightRow items={spots} heading="SPOTLIGHTS THIS WEEK" note="Every artist and label on this week’s lineups: who they are, the show, where to listen." compact /></div>}
+      <OnAir />
       {days.map(([date, list]) => (
         <section class="day" data-day>
           <div class="day-head"><span class="dow">{longDay(date)}</span><span class="mono muted">{dotDate(date)}</span></div>
