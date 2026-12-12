@@ -18,7 +18,7 @@
       { "start": "2026-12-13T15:00:00-08:00", "artists": ["Aly & Fila", "Billy Gillies"] },
       { "start": "2026-12-13T16:15:00-08:00", "artists": ["David Forbes", "John Askew"] },
       { "start": "2026-12-13T17:30:00-08:00", "artists": ["Parallel Worlds"] },
-      { "start": "2026-12-13T18:30:00-08:00", "artists": ["BK"], "no_link": true },
+      { "start": "2026-12-13T18:30:00-08:00", "artists": ["BK"] },
       { "start": "2026-12-13T19:30:00-08:00", "artists": ["Pegassi"] },
       { "start": "2026-12-13T20:30:00-08:00", "artists": ["Panteros666"] },
       { "start": "2026-12-13T21:30:00-08:00", "artists": ["A.N.I."] },
