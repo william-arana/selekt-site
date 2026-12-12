@@ -31,13 +31,17 @@ const venue = (e: { venue: string }) => e.venue.replace(/\s+(indoors|outdoors|in
   .spots h2.eyebrow { margin: 0 0 6px; font-weight: 400; }
   .note { font-size: 12px; margin: 0 0 14px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-  .grid.compact { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  /* Compact: 2 wide on phones, 3+ on wider screens, so the list below is a short scroll away. */
+  .grid.compact { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .compact .card { padding: 12px 14px; gap: 6px; border-top-width: 3px; }
+  .compact .k { font-size: 9px; }
+  .compact .when { font-size: 11px; }
   .card { display: flex; flex-direction: column; gap: 8px; background: var(--panel); padding: 18px 20px; border-top: 4px solid var(--ox); }
   .card:hover { background: var(--ox); color: #EAD2CF; }
   .card:hover .nm { color: #fff; } .card:hover .k, .card:hover .when { color: #EAD2CF; }
   .k { font-size: 11px; color: var(--rose); }
   .nm { font-size: 28px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; color: var(--text-strong); overflow-wrap: anywhere; }
-  .compact .nm { font-size: 22px; }
+  .compact .nm { font-size: 19px; overflow-wrap: break-word; }
   .sf { font-family: var(--serif); font-size: 16px; line-height: 1.45; }
   .when { font-size: 12px; color: var(--muted); margin-top: auto; }
 </style>
