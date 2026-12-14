@@ -1,4 +1,17 @@
 {
+"121830374": {
+"after": 0,
+"bass": 29.5,
+"by": "Boston 168",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.48,
+"title": "Oblivion",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "1232613622": {
 "after": 0,
 "bass": 26.5,
@@ -37,6 +50,19 @@
 "v": "fail",
 "version": 1,
 "why": "no steady kick"
+},
+"1418401462": {
+"after": 0,
+"bass": 30.0,
+"by": "Boston 168",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.35,
+"title": "Mind Field",
+"v": "pass",
+"version": 1,
+"why": ""
 },
 "1459156122": {
 "after": 0,
@@ -164,6 +190,19 @@
 "gap": 1.0,
 "kick": 0.35,
 "title": "Can't Miss",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"2218224347": {
+"after": 0,
+"bass": 29.5,
+"by": "Annika Wolfe",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.35,
+"title": "Sea of Lust",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -311,6 +350,58 @@
 "version": 1,
 "why": "drop at 22.5s but only 24% of the clip after it; bass for only 7s; 22.5s with no bass"
 },
+"3254162971": {
+"after": 0,
+"bass": 29.5,
+"by": "Kaiser",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.1,
+"title": "Brotha",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
+"3254162991": {
+"after": 17,
+"bass": 6.5,
+"by": "Kaiser",
+"checked": "2026-12-14",
+"drop": 24.5,
+"gap": 16.0,
+"kick": 0.37,
+"title": "Meteorhead",
+"v": "fail",
+"version": 1,
+"why": "drop at 24.5s but only 17% of the clip after it; bass for only 6.5s; 16s with no bass"
+},
+"3254163021": {
+"after": 0,
+"bass": 4.0,
+"by": "Kaiser",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 18.5,
+"kick": 0.08,
+"title": "Awaken Monster",
+"v": "fail",
+"version": 1,
+"why": "bass for only 4s; no steady kick; 18.5s with no bass"
+},
+"3355991531": {
+"after": 0,
+"bass": 29.5,
+"by": "999999999, FLKN",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.25,
+"title": "Acid Blood",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "3366864931": {
 "after": 0,
 "bass": 20.5,
@@ -389,6 +480,32 @@
 "version": 1,
 "why": "no steady kick"
 },
+"3878940301": {
+"after": 0,
+"bass": 24.0,
+"by": "999999999, FLKN",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 4.0,
+"kick": 0.23,
+"title": "No Limit",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
+"3885959881": {
+"after": 0,
+"bass": 27.0,
+"by": "Tommy Phillips",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 1.5,
+"kick": 0.22,
+"title": "Million Things",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
 "3897557531": {
 "after": 0,
 "bass": 29.5,
@@ -441,6 +558,71 @@
 "version": 1,
 "why": "bass for only 15s; 14.5s with no bass"
 },
+"3997315971": {
+"after": 0,
+"bass": 29.5,
+"by": "Jia",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.43,
+"title": "Love Like a Rolling Pin",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"4021970941": {
+"after": 0,
+"bass": 29.5,
+"by": "Annika Wolfe",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.13,
+"title": "Follow the Trail",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
+"4033312631": {
+"after": 0,
+"bass": 29.5,
+"by": "Annika Wolfe",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.47,
+"title": "Mitigation",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"4037926201": {
+"after": 0,
+"bass": 29.0,
+"by": "999999999, Marie Vaunt",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.5,
+"kick": 0.15,
+"title": "I Got Acid",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
+"4091752811": {
+"after": 51,
+"bass": 16.0,
+"by": "Tommy Phillips",
+"checked": "2026-12-14",
+"drop": 14.5,
+"gap": 13.5,
+"kick": 0.45,
+"title": "Fixation",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "411105642": {
 "after": 0,
 "bass": 15.0,
@@ -454,6 +636,19 @@
 "version": 1,
 "why": "bass for only 15s"
 },
+"4192199712": {
+"after": 0,
+"bass": 15.5,
+"by": "Tommy Phillips",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 14.0,
+"kick": 0.22,
+"title": "Sun is Shining (Lovelee Dae)",
+"v": "fail",
+"version": 1,
+"why": "bass for only 15.5s; no steady kick; 14s with no bass"
+},
 "4199611292": {
 "after": 46,
 "bass": 23.5,
@@ -466,6 +661,19 @@
 "v": "pass",
 "version": 1,
 "why": ""
+},
+"4209928022": {
+"after": 0,
+"bass": 28.5,
+"by": "Kaiser, Halsen",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.5,
+"kick": 0.23,
+"title": "Dead Wrong (Remix)",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
 },
 "422999052": {
 "after": 0,
@@ -493,6 +701,19 @@
 "version": 1,
 "why": ""
 },
+"4323331962": {
+"after": 0,
+"bass": 29.5,
+"by": "999999999, LYNSY",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.25,
+"title": "TRIP ON ACID",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
 "4352396332": {
 "after": 0,
 "bass": 27.5,
@@ -502,6 +723,19 @@
 "gap": 2.0,
 "kick": 0.33,
 "title": "Synchronize",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"4361309371": {
+"after": 49,
+"bass": 20.5,
+"by": "Nora En Pure",
+"checked": "2026-12-14",
+"drop": 12.5,
+"gap": 5.5,
+"kick": 0.58,
+"title": "Big World",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -545,6 +779,32 @@
 "version": 1,
 "why": "no steady kick"
 },
+"4394878881": {
+"after": 0,
+"bass": 22.0,
+"by": "Tommy Phillips",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 7.0,
+"kick": 0.26,
+"title": "Pressure",
+"v": "fail",
+"version": 1,
+"why": "7s with no bass"
+},
+"4405311741": {
+"after": 0,
+"bass": 26.5,
+"by": "Nora En Pure",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 3.0,
+"kick": 0.07,
+"title": "Eruption",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
 "4417574931": {
 "after": 0,
 "bass": 28.0,
@@ -558,6 +818,58 @@
 "version": 1,
 "why": ""
 },
+"444757902": {
+"after": 0,
+"bass": 29.5,
+"by": "Boston 168",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.9,
+"title": "Contactor",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"444757922": {
+"after": 0,
+"bass": 29.5,
+"by": "Boston 168",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.96,
+"title": "Cybernetics",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"480077472": {
+"after": 0,
+"bass": 29.5,
+"by": "999999999",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.79,
+"title": "300000003",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"505109002": {
+"after": 0,
+"bass": 29.5,
+"by": "Boston 168",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.52,
+"title": "Straight to Light",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "510216982": {
 "after": 0,
 "bass": 29.5,
@@ -567,6 +879,32 @@
 "gap": 0.0,
 "kick": 0.66,
 "title": "Tiniri (Dub Version)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"64627716": {
+"after": 0,
+"bass": 27.0,
+"by": "Nora En Pure",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 1.0,
+"kick": 0.32,
+"title": "Come with Me (Radio Mix)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"80828012": {
+"after": 0,
+"bass": 29.5,
+"by": "Nora En Pure",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.4,
+"title": "Let the Light In (Original Mix)",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -596,5 +934,18 @@
 "v": "pass",
 "version": 1,
 "why": ""
+},
+"989734572": {
+"after": 0,
+"bass": 28.0,
+"by": "Nora En Pure",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 2.0,
+"kick": 0.11,
+"title": "Delta",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
 }
 }

@@ -15,6 +15,22 @@
   "sabo": {
    "name": "Sabo",
    "first": "2026-12-12"
+  },
+  "jia": {
+   "name": "Jia",
+   "first": "2026-12-18"
+  },
+  "trovarsi": {
+   "name": "Trovarsi",
+   "first": "2026-12-18"
+  },
+  "annika-wolfe": {
+   "name": "Annika Wolfe",
+   "first": "2026-12-19"
+  },
+  "kaiser": {
+   "name": "Kaiser",
+   "first": "2026-12-19"
   }
  },
  "promoters": {
@@ -215,7 +231,8 @@
   "sagan",
   "SAGA",
   "SLANDER",
-  "Slander"
+  "Slander",
+  "Boston 168 [Live]"
  ],
  "titles": {
   "Bedouin: sagan": "Bedouin presents SAGA"
