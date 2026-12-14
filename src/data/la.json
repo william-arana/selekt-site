@@ -28,10 +28,6 @@
    "name": "Annika Wolfe",
    "first": "2026-12-19"
   },
-  "boston-168-live": {
-   "name": "Boston 168 [Live]",
-   "first": "2026-12-19"
-  },
   "kaiser": {
    "name": "Kaiser",
    "first": "2026-12-19"
@@ -235,7 +231,8 @@
   "sagan",
   "SAGA",
   "SLANDER",
-  "Slander"
+  "Slander",
+  "Boston 168 [Live]"
  ],
  "titles": {
   "Bedouin: sagan": "Bedouin presents SAGA"
