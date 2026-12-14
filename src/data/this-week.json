@@ -1,257 +1,22 @@
 {
- "from": "2026-12-07",
- "to": "2026-12-13",
- "listings_read": 106,
+ "from": "2026-12-14",
+ "to": "2026-12-20",
+ "listings_read": 90,
  "events": [
   {
-   "date": "2026-12-10",
-   "time": "10pm-3am",
-   "title": "Black Book Records - 'Untitled'",
-   "venue": "Reframe Studios Indoors",
-   "city": "Los Angeles",
-   "tags": "tech house",
-   "price": "$56+ | 21+",
-   "orgs": "Framework",
-   "url": "https://dice.fm/event/6dg8nb-black-book-records-presents-untitled-10th-dec-reframe-studios-indoors-los-angeles-tickets",
-   "on_list": [
-    {
-     "name": "Black Book Records",
-     "slug": "black-book-records",
-     "type": "label"
-    }
-   ],
-   "check": [],
-   "pick": true,
-   "venue_slug": "reframe-studios",
-   "lineup": [
-    {
-     "name": "Black Book Records",
-     "slug": "black-book-records",
-     "type": "label"
-    }
-   ],
-   "promoters": [
-    {
-     "name": "Framework",
-     "slug": "framework",
-     "type": "promoter"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-11",
-   "time": "10pm-3am",
-   "title": "Drumcode: Adam Beyer, Dreya V, Marco Faraone",
-   "venue": "Reframe Studios Indoors",
-   "city": "Los Angeles",
-   "tags": "techno",
-   "price": "$68+ | 21+",
-   "orgs": "Framework",
-   "url": "https://dice.fm/event/mxyk5l-drumcode-la-11th-dec-reframe-studios-indoors-los-angeles-tickets",
-   "on_list": [
-    {
-     "name": "Adam Beyer",
-     "slug": "adam-beyer",
-     "type": "artist"
-    },
-    {
-     "name": "Marco Faraone",
-     "slug": "marco-faraone",
-     "type": "artist"
-    },
-    {
-     "name": "Drumcode",
-     "slug": "drumcode",
-     "type": "label"
-    },
-    {
-     "name": "DREYA V",
-     "slug": "dreya-v",
-     "type": "artist"
-    }
-   ],
-   "check": [],
-   "pick": true,
-   "venue_slug": "reframe-studios",
-   "lineup": [
-    {
-     "name": "Adam Beyer",
-     "slug": "adam-beyer",
-     "type": "artist"
-    },
-    {
-     "name": "Marco Faraone",
-     "slug": "marco-faraone",
-     "type": "artist"
-    },
-    {
-     "name": "Drumcode",
-     "slug": "drumcode",
-     "type": "label"
-    },
-    {
-     "name": "DREYA V",
-     "slug": "dreya-v",
-     "type": "artist",
-     "as": "Dreya V"
-    }
-   ],
-   "promoters": [
-    {
-     "name": "Framework",
-     "slug": "framework",
-     "type": "promoter"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-11",
-   "time": "8pm",
-   "title": "John Summit - Ctrl Escape Tour",
-   "venue": "Los Angeles Memorial Coliseum",
-   "city": "Los Angeles",
-   "tags": "tech house",
-   "price": "$52-276 | All ages",
-   "orgs": "",
-   "url": "https://www.ticketmaster.com/event/0A00651177664037",
-   "on_list": [
-    {
-     "name": "John Summit",
-     "slug": "john-summit",
-     "type": "artist"
-    }
-   ],
-   "check": [],
-   "pick": true,
-   "venue_slug": "los-angeles-memorial-coliseum",
-   "lineup": [
-    {
-     "name": "John Summit",
-     "slug": "john-summit",
-     "type": "artist"
-    }
-   ],
-   "promoters": []
-  },
-  {
-   "date": "2026-12-11",
-   "time": "9pm-2am",
-   "title": "Dillon Nathaniel",
-   "venue": "Community Lounge",
-   "city": "Costa Mesa",
-   "tags": "house",
-   "price": "$11-23 | 21+",
-   "orgs": "Loco Disco",
-   "url": "https://shotgun.live/en/events/loco-disco-presents-dillon-nathaniel-community-lounge",
-   "on_list": [
-    {
-     "name": "Dillon Nathaniel",
-     "slug": "dillon-nathaniel",
-     "type": "artist"
-    }
-   ],
-   "check": [],
-   "pick": false,
-   "venue_slug": "community-lounge",
-   "lineup": [
-    {
-     "name": "Dillon Nathaniel",
-     "slug": "dillon-nathaniel",
-     "type": "artist"
-    }
-   ],
-   "promoters": [
-    {
-     "name": "Loco Disco",
-     "slug": "loco-disco",
-     "type": "promoter"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-11",
-   "time": "9pm-2am",
-   "title": "Will Rees",
-   "venue": "Matriarch LA",
-   "city": "Los Angeles",
-   "tags": "trance",
-   "price": "$15+ | 21+",
-   "orgs": "Bear Cave Events X Tranceformity",
-   "url": "https://posh.vip/e/bear-cave-events-x-tranceformity-present-christopher-lawrence",
-   "on_list": [
-    {
-     "name": "Will Rees",
-     "slug": "will-rees",
-     "type": "artist"
-    }
-   ],
-   "check": [],
-   "pick": false,
-   "venue_slug": "matriarch-la",
-   "lineup": [
-    {
-     "name": "Will Rees",
-     "slug": "will-rees",
-     "type": "artist"
-    }
-   ],
-   "promoters": [
-    {
-     "name": "Bear Cave Events X Tranceformity",
-     "slug": "bear-cave-events-x-tranceformity",
-     "type": "promoter"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-11",
-   "time": "9pm-3am",
-   "title": "Jonathan Kaspar",
-   "venue": "Pluto Rooftop",
-   "city": "Los Angeles",
-   "tags": "house, techno, deep house, electro",
-   "price": "$40 | 21+",
-   "orgs": "We Are Definition",
-   "url": "https://dice.fm/event/kxpra8-definition-presents-jonathan-kaspar-11th-dec-pluto-rooftop-los-angeles-tickets",
-   "on_list": [
-    {
-     "name": "Jonathan Kaspar",
-     "slug": "jonathan-kaspar",
-     "type": "artist"
-    }
-   ],
-   "check": [],
-   "pick": false,
-   "venue_slug": "pluto-rooftop",
-   "lineup": [
-    {
-     "name": "Jonathan Kaspar",
-     "slug": "jonathan-kaspar",
-     "type": "artist"
-    }
-   ],
-   "promoters": [
-    {
-     "name": "We Are Definition",
-     "slug": "we-are-definition",
-     "type": "promoter"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-12",
+   "date": "2026-12-18",
    "time": "10pm-2:30am",
-   "title": "Gudfella",
+   "title": "Tommy Phillips",
    "venue": "Sound Nightclub",
    "city": "Los Angeles",
    "tags": "house",
-   "price": "$24.93 | 21+",
+   "price": "$30.6 | 21+",
    "orgs": "",
-   "url": "https://dice.fm/event/v35mbl-gudfella-12th-dec-sound-nightclub-los-angeles-tickets",
+   "url": "https://dice.fm/event/ryowlv-tommy-phillips-cam-stockman-18th-dec-sound-nightclub-los-angeles-tickets",
    "on_list": [
     {
-     "name": "GUDFELLA",
-     "slug": "gudfella",
+     "name": "Tommy Phillips",
+     "slug": "tommy-phillips",
      "type": "artist"
     }
    ],
@@ -260,38 +25,94 @@
    "venue_slug": "sound-nightclub",
    "lineup": [
     {
-     "name": "GUDFELLA",
-     "slug": "gudfella",
-     "type": "artist",
-     "as": "Gudfella"
+     "name": "Tommy Phillips",
+     "slug": "tommy-phillips",
+     "type": "artist"
     }
    ],
    "promoters": []
   },
   {
-   "date": "2026-12-12",
-   "time": "10pm-2am",
-   "title": "Bedouin presents SAGA",
-   "venue": "Reframe Studios Indoors",
+   "date": "2026-12-18",
+   "time": "11pm-5am",
+   "title": "999999999, Jia, & Trovarsi",
+   "venue": "TBA",
    "city": "Los Angeles",
-   "tags": "progressive house, tech house, deep house",
-   "price": "$68+ | 21+",
-   "orgs": "Framework",
-   "url": "https://dice.fm/event/v3lm7d-bedouin-presents-saga-12th-dec-reframe-studios-indoors-los-angeles-tickets",
+   "tags": "techno",
+   "price": "$50-70 | 21+",
+   "orgs": "6AM Group, Synthetik Minds, Work",
+   "url": "https://ra.co/events/2586892",
    "on_list": [
     {
-     "name": "Bedouin",
-     "slug": "bedouin",
+     "name": "999999999",
+     "slug": "999999999",
      "type": "artist"
     }
    ],
    "check": [],
-   "pick": true,
+   "pick": false,
+   "venue_slug": "",
+   "lineup": [
+    {
+     "name": "999999999",
+     "slug": "999999999",
+     "type": "artist"
+    },
+    {
+     "name": "Jia",
+     "slug": "jia",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Trovarsi",
+     "slug": "trovarsi",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": [
+    {
+     "name": "6AM Group",
+     "slug": "6am-group",
+     "type": "promoter"
+    },
+    {
+     "name": "Synthetik Minds",
+     "slug": "synthetik-minds",
+     "type": "promoter"
+    },
+    {
+     "name": "Work",
+     "slug": "work",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "10pm-3am",
+   "title": "Nora En Pure",
+   "venue": "Reframe Studios Indoors",
+   "city": "Los Angeles",
+   "tags": "progressive house",
+   "price": "$68+ | 21+",
+   "orgs": "Framework",
+   "url": "https://dice.fm/event/xegxka-nora-en-pure-19th-dec-reframe-studios-indoors-los-angeles-tickets",
+   "on_list": [
+    {
+     "name": "Nora En Pure",
+     "slug": "nora-en-pure",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
    "venue_slug": "reframe-studios",
    "lineup": [
     {
-     "name": "Bedouin",
-     "slug": "bedouin",
+     "name": "Nora En Pure",
+     "slug": "nora-en-pure",
      "type": "artist"
     }
    ],
@@ -304,69 +125,77 @@
    ]
   },
   {
-   "date": "2026-12-12",
-   "time": "10pm-3am",
-   "title": "Sabo + Apache",
-   "venue": "Origin",
+   "date": "2026-12-19",
+   "time": "11pm-6am",
+   "title": "999999999, Annika Wolfe, Boston 168 [Live], Kaiser",
+   "venue": "TBA",
    "city": "Los Angeles",
-   "tags": "afro house, progressive house",
-   "price": "$35.37-94.32 | 21+",
-   "orgs": "",
-   "url": "https://www.eventbrite.com/e/origin-presents-sabo-apache-tickets-2005055289345",
+   "tags": "techno, hard techno, trance, electro, house, EBM",
+   "price": "$50-70 | 21+",
+   "orgs": "6AM Group, Synthetik Minds, Work",
+   "url": "https://ra.co/events/2556546",
    "on_list": [
     {
-     "name": "APACHE (FR)",
-     "slug": "apache-fr",
+     "name": "999999999",
+     "slug": "999999999",
+     "type": "artist"
+    },
+    {
+     "name": "Boston 168",
+     "slug": "boston-168",
      "type": "artist"
     }
    ],
    "check": [],
    "pick": true,
-   "venue_slug": "origin",
+   "venue_slug": "",
    "lineup": [
     {
-     "name": "APACHE (FR)",
-     "slug": "apache-fr",
-     "type": "artist",
-     "as": "Apache"
+     "name": "999999999",
+     "slug": "999999999",
+     "type": "artist"
     },
     {
-     "name": "Sabo",
-     "slug": "sabo",
+     "name": "Boston 168",
+     "slug": "boston-168",
+     "type": "artist"
+    },
+    {
+     "name": "Annika Wolfe",
+     "slug": "annika-wolfe",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Boston 168 [Live]",
+     "slug": "boston-168-live",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Kaiser",
+     "slug": "kaiser",
      "type": "artist",
      "la": true
     }
    ],
-   "promoters": []
-  },
-  {
-   "date": "2026-12-12",
-   "time": "7pm",
-   "title": "John Summit - Ctrl Escape Tour",
-   "venue": "Los Angeles Memorial Coliseum",
-   "city": "Los Angeles",
-   "tags": "tech house",
-   "price": "$166-309 | All ages",
-   "orgs": "",
-   "url": "https://www.ticketmaster.com/event/0A0064FFC2CDF6B7",
-   "on_list": [
+   "promoters": [
     {
-     "name": "John Summit",
-     "slug": "john-summit",
-     "type": "artist"
-    }
-   ],
-   "check": [],
-   "pick": true,
-   "venue_slug": "los-angeles-memorial-coliseum",
-   "lineup": [
+     "name": "6AM Group",
+     "slug": "6am-group",
+     "type": "promoter"
+    },
     {
-     "name": "John Summit",
-     "slug": "john-summit",
-     "type": "artist"
+     "name": "Synthetik Minds",
+     "slug": "synthetik-minds",
+     "type": "promoter"
+    },
+    {
+     "name": "Work",
+     "slug": "work",
+     "type": "promoter"
     }
-   ],
-   "promoters": []
+   ]
   }
  ]
 }

@@ -1,4 +1,572 @@
 {
+"tommy-phillips": {
+"deezer": "https://www.deezer.com/artist/957415",
+"match": "verified",
+"top": [
+{
+"id": 4192199712,
+"title": "Sun is Shining (Lovelee Dae)",
+"link": "https://www.deezer.com/track/4192199712",
+"album": "Sun is Shining (Lovelee Dae)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/2f45ad83f4766d4d27f1ab540d6b85d1/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 4394878881,
+"title": "Pressure",
+"link": "https://www.deezer.com/track/4394878881",
+"album": "Pressure",
+"cover": "https://cdn-images.dzcdn.net/images/cover/ea717f0078fb76b769c15dda95f31e30/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 3885959881,
+"title": "Million Things",
+"link": "https://www.deezer.com/track/3885959881",
+"album": "Million Things",
+"cover": "https://cdn-images.dzcdn.net/images/cover/f7c59cc983d5d742592ddb0cc0a7e667/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 4091752811,
+"title": "Fixation",
+"link": "https://www.deezer.com/track/4091752811",
+"album": "Fixation EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/c1e8fd1cc5527d0aeb95e92d32b874b6/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+}
+]
+},
+"999999999": {
+"deezer": "https://www.deezer.com/artist/5584486",
+"match": "likely",
+"top": [
+{
+"id": 3355991531,
+"title": "Acid Blood",
+"link": "https://www.deezer.com/track/3355991531",
+"album": "Acid Blood",
+"cover": "https://cdn-images.dzcdn.net/images/cover/b602a843816ed39a5dd690d117469029/250x250-000000-80-0-0.jpg",
+"with": [
+"FLKN"
+],
+"play": true
+},
+{
+"id": 4323331962,
+"title": "TRIP ON ACID",
+"link": "https://www.deezer.com/track/4323331962",
+"album": "TRIP ON ACID",
+"cover": "https://cdn-images.dzcdn.net/images/cover/b3afd987d218da02895ceee4050d2aa0/250x250-000000-80-0-0.jpg",
+"with": [
+"LYNSY"
+],
+"play": false
+},
+{
+"id": 480077472,
+"title": "300000003",
+"link": "https://www.deezer.com/track/480077472",
+"album": "303 101 EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/3983fed9847cfe4f900b32ff8af07adb/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 3878940301,
+"title": "No Limit",
+"link": "https://www.deezer.com/track/3878940301",
+"album": "No Limit",
+"cover": "https://cdn-images.dzcdn.net/images/cover/cb5d3e1635032a39f7df8478ff8a7765/250x250-000000-80-0-0.jpg",
+"with": [
+"FLKN"
+],
+"play": false
+},
+{
+"id": 4037926201,
+"title": "I Got Acid",
+"link": "https://www.deezer.com/track/4037926201",
+"album": "I Got Acid",
+"cover": "https://cdn-images.dzcdn.net/images/cover/3274a0a4834b06549fde814ebc54e533/250x250-000000-80-0-0.jpg",
+"with": [
+"Marie Vaunt"
+],
+"play": false
+}
+]
+},
+"jia": {
+"deezer": "https://www.deezer.com/artist/345243001",
+"match": "likely",
+"top": [
+{
+"id": 3997315971,
+"title": "Love Like a Rolling Pin",
+"link": "https://www.deezer.com/track/3997315971",
+"album": "Technicolour",
+"cover": "https://cdn-images.dzcdn.net/images/cover/511f07583d31969d2c39196dc64d671f/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+}
+],
+"releases": [
+{
+"title": "Technicolour",
+"date": "2026-05-26",
+"label": "Light Organ Records",
+"type": "Album",
+"cover": "https://cdn-images.dzcdn.net/images/cover/511f07583d31969d2c39196dc64d671f/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Jia%20Technicolour",
+"beatport": "https://www.beatport.com/search?q=Jia%20Technicolour",
+"deezer": "https://www.deezer.com/album/973946411"
+},
+"match": "likely"
+},
+{
+"title": "Technicolour",
+"date": "2026-04-21",
+"label": "Light Organ Records",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/5889d65b05c7feaa6c22c67a8635af1d/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Jia%20Technicolour",
+"beatport": "https://www.beatport.com/search?q=Jia%20Technicolour",
+"deezer": "https://www.deezer.com/album/958761321"
+},
+"match": "likely"
+},
+{
+"title": "whisky cola",
+"date": "2026-02-17",
+"label": "Jia and justii_dc",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/34bc6d33cf8228930cca0c908fd672b8/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Jia%20whisky%20cola",
+"beatport": "https://www.beatport.com/search?q=Jia%20whisky%20cola",
+"deezer": "https://www.deezer.com/album/908426502"
+},
+"match": "likely"
+},
+{
+"title": "Playground Heart (justii_dc remix)",
+"date": "2025-03-19",
+"label": "cherrypick records",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/63fd4e61e7d3ba0e011427c1d52c1954/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Jia%20Playground%20Heart%20%28justii_dc%20remix%29",
+"beatport": "https://www.beatport.com/search?q=Jia%20Playground%20Heart%20%28justii_dc%20remix%29",
+"deezer": "https://www.deezer.com/album/720018801"
+},
+"match": "likely"
+},
+{
+"title": "Playground Heart",
+"date": "2024-10-18",
+"label": "Jia Music",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/7de8a6b3c10bb31325affe6cba41830f/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Jia%20Playground%20Heart",
+"beatport": "https://www.beatport.com/search?q=Jia%20Playground%20Heart",
+"deezer": "https://www.deezer.com/album/984677061"
+},
+"match": "likely"
+}
+]
+},
+"trovarsi": {
+"deezer": "https://www.deezer.com/artist/10328842",
+"match": "likely",
+"top": [],
+"releases": [
+{
+"title": "Frequencies EP",
+"date": "2025-02-14",
+"label": "Black Techno Matters",
+"type": "Album",
+"cover": "https://cdn-images.dzcdn.net/images/cover/184a617a9644185eca4f44f4500bc9b4/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Trovarsi%20Frequencies%20EP",
+"beatport": "https://www.beatport.com/search?q=Trovarsi%20Frequencies%20EP",
+"deezer": "https://www.deezer.com/album/713852401"
+},
+"match": "likely"
+},
+{
+"title": "Transduction Signal Collective - Collection 1",
+"date": "2022-09-09",
+"label": "GrindEthos Records",
+"type": "Album",
+"cover": "https://cdn-images.dzcdn.net/images/cover/8a27702d193a86179f3848060d72d9b6/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Trovarsi%20Transduction%20Signal%20Collective%20-%20Collection%201",
+"beatport": "https://www.beatport.com/search?q=Trovarsi%20Transduction%20Signal%20Collective%20-%20Collection%201",
+"deezer": "https://www.deezer.com/album/350019657"
+},
+"match": "likely"
+},
+{
+"title": "Modular Stages",
+"date": "2021-09-10",
+"label": "GrindEthos Records",
+"type": "Album",
+"cover": "https://cdn-images.dzcdn.net/images/cover/da0e119d599dc3554bda3aa8c81486af/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Trovarsi%20Modular%20Stages",
+"beatport": "https://www.beatport.com/search?q=Trovarsi%20Modular%20Stages",
+"deezer": "https://www.deezer.com/album/257396442"
+},
+"match": "likely"
+},
+{
+"title": "Vous Dansez",
+"date": "2021-08-26",
+"label": "Delusional Records",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/4087311ab3ed5e719bbbe184b6470ba9/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Trovarsi%20Vous%20Dansez",
+"beatport": "https://www.beatport.com/search?q=Trovarsi%20Vous%20Dansez",
+"deezer": "https://www.deezer.com/album/682804051"
+},
+"match": "likely"
+},
+{
+"title": "Liberation",
+"date": "2021-06-18",
+"label": "GrindEthos Records",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/06369d3d8c9c25d78580a2edc8afdb82/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Trovarsi%20Liberation",
+"beatport": "https://www.beatport.com/search?q=Trovarsi%20Liberation",
+"deezer": "https://www.deezer.com/album/231284342"
+},
+"match": "likely"
+}
+]
+},
+"nora-en-pure": {
+"deezer": "https://www.deezer.com/artist/1018038",
+"match": "verified",
+"top": [
+{
+"id": 4405311741,
+"title": "Eruption",
+"link": "https://www.deezer.com/track/4405311741",
+"album": "Eruption",
+"cover": "https://cdn-images.dzcdn.net/images/cover/e07256f0897a7335a09b1922d418463c/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 80828012,
+"title": "Let the Light In (Original Mix)",
+"link": "https://www.deezer.com/track/80828012",
+"album": "True",
+"cover": "https://cdn-images.dzcdn.net/images/cover/d9b316563aa94fcd494747ea93db6c5a/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 4361309371,
+"title": "Big World",
+"link": "https://www.deezer.com/track/4361309371",
+"album": "Big World",
+"cover": "https://cdn-images.dzcdn.net/images/cover/6ea00057876f35092d8002e59c5969ab/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 989734572,
+"title": "Delta",
+"link": "https://www.deezer.com/track/989734572",
+"album": "Delta / Bartok EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/12add77922c6e5cd7e46be341ffede21/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 64627716,
+"title": "Come with Me (Radio Mix)",
+"link": "https://www.deezer.com/track/64627716",
+"album": "Come with Me",
+"cover": "https://cdn-images.dzcdn.net/images/cover/c6636594e5c8b2ac8af2f7741b4c762b/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+}
+]
+},
+"boston-168": {
+"deezer": "https://www.deezer.com/artist/7697432",
+"match": "verified",
+"top": [
+{
+"id": 121830374,
+"title": "Oblivion",
+"link": "https://www.deezer.com/track/121830374",
+"album": "Oblivion",
+"cover": "https://cdn-images.dzcdn.net/images/cover/226e2936cf708c3dc33fa7876ad2e534/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 444757902,
+"title": "Contactor",
+"link": "https://www.deezer.com/track/444757902",
+"album": "Phenomena, Pt. 2",
+"cover": "https://cdn-images.dzcdn.net/images/cover/ef7ed5a017cae5cf9a79beb7aed6a9c0/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 1418401462,
+"title": "Mind Field",
+"link": "https://www.deezer.com/track/1418401462",
+"album": "Flee From Hate",
+"cover": "https://cdn-images.dzcdn.net/images/cover/3ce434bf2267c3a01cc0c61372d0b46a/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 505109002,
+"title": "Straight to Light",
+"link": "https://www.deezer.com/track/505109002",
+"album": "Drops in Heaven",
+"cover": "https://cdn-images.dzcdn.net/images/cover/69d182a8edc9f28a9ad460562c427dd2/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 444757922,
+"title": "Cybernetics",
+"link": "https://www.deezer.com/track/444757922",
+"album": "Phenomena, Pt. 2",
+"cover": "https://cdn-images.dzcdn.net/images/cover/ef7ed5a017cae5cf9a79beb7aed6a9c0/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+}
+]
+},
+"annika-wolfe": {
+"deezer": "https://www.deezer.com/artist/9841770",
+"match": "likely",
+"top": [
+{
+"id": 4021970941,
+"title": "Follow the Trail",
+"link": "https://www.deezer.com/track/4021970941",
+"album": "Follow the Trail",
+"cover": "https://cdn-images.dzcdn.net/images/cover/981120766f61ab343f61863de88f1cc8/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 2218224347,
+"title": "Sea of Lust",
+"link": "https://www.deezer.com/track/2218224347",
+"album": "Sea of Lust",
+"cover": "https://cdn-images.dzcdn.net/images/cover/68624397f37bbd612fecf7328ecded5b/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 4033312631,
+"title": "Mitigation",
+"link": "https://www.deezer.com/track/4033312631",
+"album": "Turning Points",
+"cover": "https://cdn-images.dzcdn.net/images/cover/8ed5cfb5a3ee058e4ca460df4047d389/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+}
+],
+"releases": [
+{
+"title": "Follow the Trail",
+"date": "2026-06-12",
+"label": "Deep Steppe",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/981120766f61ab343f61863de88f1cc8/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Annika%20Wolfe%20Follow%20the%20Trail",
+"beatport": "https://www.beatport.com/search?q=Annika%20Wolfe%20Follow%20the%20Trail",
+"deezer": "https://www.deezer.com/album/982872871"
+},
+"match": "likely"
+},
+{
+"title": "Turning Points",
+"date": "2026-06-09",
+"label": "Codec Recordings",
+"type": "EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/8ed5cfb5a3ee058e4ca460df4047d389/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Annika%20Wolfe%20Turning%20Points",
+"beatport": "https://www.beatport.com/search?q=Annika%20Wolfe%20Turning%20Points",
+"deezer": "https://www.deezer.com/album/987135301"
+},
+"match": "likely"
+},
+{
+"title": "Let Em Breathe",
+"date": "2026-05-22",
+"label": "WRKTRX",
+"type": "EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/5e2011a15b6bfdd146dbddfac3aa2c18/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Annika%20Wolfe%20Let%20Em%20Breathe",
+"beatport": "https://www.beatport.com/search?q=Annika%20Wolfe%20Let%20Em%20Breathe",
+"deezer": "https://www.deezer.com/album/966197741"
+},
+"match": "likely"
+},
+{
+"title": "Give It 2 Me",
+"date": "2025-02-07",
+"label": "Akela Recordings",
+"type": "Album",
+"cover": "https://cdn-images.dzcdn.net/images/cover/f562373ca9d4b8e7cbdc1af6aa536c8f/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Annika%20Wolfe%20Give%20It%202%20Me",
+"beatport": "https://www.beatport.com/search?q=Annika%20Wolfe%20Give%20It%202%20Me",
+"deezer": "https://www.deezer.com/album/699991281"
+},
+"match": "likely"
+},
+{
+"title": "Cold. Cruel. Force",
+"date": "2025-01-10",
+"label": "Akela Recordings",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/3970888b27943f5c6ab1eda3150042f3/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Annika%20Wolfe%20Cold.%20Cruel.%20Force",
+"beatport": "https://www.beatport.com/search?q=Annika%20Wolfe%20Cold.%20Cruel.%20Force",
+"deezer": "https://www.deezer.com/album/683610131"
+},
+"match": "likely"
+}
+]
+},
+"kaiser": {
+"deezer": "https://www.deezer.com/artist/59649",
+"match": "likely",
+"top": [
+{
+"id": 4209928022,
+"title": "Dead Wrong (Remix)",
+"link": "https://www.deezer.com/track/4209928022",
+"album": "Dead Wrong (Remix)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/491a9920835061d603b02fbdf3bf27ac/250x250-000000-80-0-0.jpg",
+"with": [
+"Halsen"
+],
+"play": false
+},
+{
+"id": 3254162971,
+"title": "Brotha",
+"link": "https://www.deezer.com/track/3254162971",
+"album": "2nd Sound",
+"cover": "https://cdn-images.dzcdn.net/images/cover/d266d2a32c8fd10e2a37e6813365db4c/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 3254163021,
+"title": "Awaken Monster",
+"link": "https://www.deezer.com/track/3254163021",
+"album": "2nd Sound",
+"cover": "https://cdn-images.dzcdn.net/images/cover/d266d2a32c8fd10e2a37e6813365db4c/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 3254162991,
+"title": "Meteorhead",
+"link": "https://www.deezer.com/track/3254162991",
+"album": "2nd Sound",
+"cover": "https://cdn-images.dzcdn.net/images/cover/d266d2a32c8fd10e2a37e6813365db4c/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+}
+],
+"releases": [
+{
+"title": "DIESEL",
+"date": "2026-11-13",
+"label": "KAISER",
+"type": "Album",
+"cover": "https://cdn-images.dzcdn.net/images/cover/33d8fcc0ba3ed87f251b05980f5c6acc/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Kaiser%20DIESEL",
+"beatport": "https://www.beatport.com/search?q=Kaiser%20DIESEL",
+"deezer": "https://www.deezer.com/album/1143568351"
+},
+"match": "likely"
+},
+{
+"title": "B4*DIESEL",
+"date": "2026-10-02",
+"label": "KAISER",
+"type": "Album",
+"cover": "https://cdn-images.dzcdn.net/images/cover/885f8c582cd983eb49e198c45877d421/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Kaiser%20B4%2ADIESEL",
+"beatport": "https://www.beatport.com/search?q=Kaiser%20B4%2ADIESEL",
+"deezer": "https://www.deezer.com/album/1108752412"
+},
+"match": "likely"
+},
+{
+"title": "Ich Regel das selbst",
+"date": "2026-09-29",
+"label": "MusicHub",
+"type": "Album",
+"cover": "https://cdn-images.dzcdn.net/images/cover/1c3589035267d399f2a1042afa0de407/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Kaiser%20Ich%20Regel%20das%20selbst",
+"beatport": "https://www.beatport.com/search?q=Kaiser%20Ich%20Regel%20das%20selbst",
+"deezer": "https://www.deezer.com/album/1109137962"
+},
+"match": "likely"
+},
+{
+"title": "tongue",
+"date": "2026-09-17",
+"label": "7720111 Records DK2",
+"type": "Album",
+"cover": "https://cdn-images.dzcdn.net/images/cover/16f83b15a435f3e49ca5af6d098b815e/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Kaiser%20tongue",
+"beatport": "https://www.beatport.com/search?q=Kaiser%20tongue",
+"deezer": "https://www.deezer.com/album/1071375552"
+},
+"match": "likely"
+},
+{
+"title": "RESIAK",
+"date": "2026-08-28",
+"label": "kaiserproductions",
+"type": "Album",
+"cover": "https://cdn-images.dzcdn.net/images/cover/44d80a4e1877bfb4c202ebb8a26f1b30/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Kaiser%20RESIAK",
+"beatport": "https://www.beatport.com/search?q=Kaiser%20RESIAK",
+"deezer": "https://www.deezer.com/album/1039886372"
+},
+"match": "likely"
+}
+]
+},
 "adam-beyer": {
 "deezer": "https://www.deezer.com/artist/262460",
 "match": "verified",
