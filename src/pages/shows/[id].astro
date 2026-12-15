@@ -131,7 +131,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </section>
       )}
 
-      <p class="mono muted src">Listing from <a href="https://19hz.info/eventlisting_LosAngeles.php">19hz.info</a>. Tracks, releases and 30-second previews from Deezer and Apple Music.</p>
+      <p class="mono muted src">Listing from <a href={e.source?.url || 'https://19hz.info/eventlisting_LosAngeles.php'}>{e.source?.label || '19hz.info'}</a>. Tracks, releases and 30-second previews from Deezer and Apple Music.</p>
     </div>
 
     <aside>

@@ -336,6 +336,67 @@
      "type": "promoter"
     }
    ]
+  },
+  {
+   "date": "2026-12-20",
+   "time": "6am-12pm",
+   "title": "Afterhours University 105: 999999999, NEKTER, & Scan D",
+   "venue": "TBA",
+   "city": "Los Angeles",
+   "tags": "techno",
+   "price": "$35-45 | 21+",
+   "orgs": "6AM Group, Synthetik Minds, Work",
+   "url": "https://ra.co/events/2610057",
+   "on_list": [
+    {
+     "name": "999999999",
+     "slug": "999999999",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "",
+   "lineup": [
+    {
+     "name": "999999999",
+     "slug": "999999999",
+     "type": "artist"
+    },
+    {
+     "name": "NEKTER",
+     "slug": "nekter",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Scan D",
+     "slug": "scan-d",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": [
+    {
+     "name": "6AM Group",
+     "slug": "6am-group",
+     "type": "promoter"
+    },
+    {
+     "name": "Synthetik Minds",
+     "slug": "synthetik-minds",
+     "type": "promoter"
+    },
+    {
+     "name": "Work",
+     "slug": "work",
+     "type": "promoter"
+    }
+   ],
+   "source": {
+    "label": "Resident Advisor",
+    "url": "https://ra.co/events/2610057"
+   }
   }
  ]
 }
