@@ -273,7 +273,7 @@
   {
    "date": "2026-12-19",
    "time": "11pm-6am",
-   "title": "999999999, Annika Wolfe, Boston 168 [Live], Kaiser",
+   "title": "999999999, Annika Wolfe, Kaiser, Sleepy Cat (Live)",
    "venue": "TBA",
    "city": "Los Angeles",
    "tags": "techno, hard techno, trance, electro, house, EBM",
@@ -284,11 +284,6 @@
     {
      "name": "999999999",
      "slug": "999999999",
-     "type": "artist"
-    },
-    {
-     "name": "Boston 168",
-     "slug": "boston-168",
      "type": "artist"
     }
    ],
@@ -302,11 +297,6 @@
      "type": "artist"
     },
     {
-     "name": "Boston 168",
-     "slug": "boston-168",
-     "type": "artist"
-    },
-    {
      "name": "Annika Wolfe",
      "slug": "annika-wolfe",
      "type": "artist",
@@ -315,6 +305,12 @@
     {
      "name": "Kaiser",
      "slug": "kaiser",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Sleepy Cat",
+     "slug": "sleepy-cat",
      "type": "artist",
      "la": true
     }
@@ -335,7 +331,11 @@
      "slug": "work",
      "type": "promoter"
     }
-   ]
+   ],
+   "source": {
+    "label": "Resident Advisor",
+    "url": "https://ra.co/events/2556546"
+   }
   },
   {
    "date": "2026-12-20",
