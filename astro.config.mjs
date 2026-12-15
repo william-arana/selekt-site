@@ -15,7 +15,9 @@ export default defineConfig({
     '/artists/teletech-2/': '/artists/teletech/',
     '/artists/dimo-bg-2/': '/artists/dimo-bg/',
     '/artists/sosa-uk-2/': '/artists/sosa-uk/',
-    '/artists/sagan/': '/artists/bedouin/'
+    '/artists/sagan/': '/artists/bedouin/',
+    // Boston 168 dropped off this bill (visa), Sleepy Cat added. Keeps the old show link working.
+    '/shows/2026-12-19-999999999-annika-wolfe-boston-168-live-kaiser/': '/shows/2026-12-19-999999999-annika-wolfe-kaiser-sleepy-cat-live/'
   },
   trailingSlash: 'ignore',
 });

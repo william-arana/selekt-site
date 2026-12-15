@@ -75,6 +75,10 @@
   "scan-d": {
    "name": "Scan D",
    "first": "2026-12-20"
+  },
+  "sleepy-cat": {
+   "name": "Sleepy Cat",
+   "first": "2026-12-19"
   }
  },
  "promoters": {
@@ -284,7 +288,8 @@
   "Winter Wonderland"
  ],
  "titles": {
-  "Bedouin: sagan": "Bedouin presents SAGA"
+  "Bedouin: sagan": "Bedouin presents SAGA",
+  "999999999, Annika Wolfe, Boston 168 [Live], Kaiser": "999999999, Annika Wolfe, Kaiser, Sleepy Cat (Live)"
  },
  "not": {
   "label:afterlife-records": [
