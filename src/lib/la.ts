@@ -4,7 +4,7 @@ import la from '../data/la.json';
 import type { Ev } from './week';
 
 export type Ref = { name: string; slug: string; type: string; as?: string; la?: boolean };
-export type LaEv = Ev & { lineup?: Ref[]; promoters?: Ref[]; venue_slug?: string };
+export type LaEv = Ev & { lineup?: Ref[]; promoters?: Ref[]; venue_slug?: string; source?: { label: string; url: string } };  // source: set when a show was added by hand, not read from 19hz
 export type Week = { id: string; from: string; to: string; listings_read: number; events: LaEv[] };
 
 const files = import.meta.glob('../data/weeks/*.json', { eager: true, import: 'default' }) as Record<string, Omit<Week, 'id'>>;
