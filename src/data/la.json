@@ -31,6 +31,42 @@
   "kaiser": {
    "name": "Kaiser",
    "first": "2026-12-19"
+  },
+  "hard-to-tell": {
+   "name": "Hard To Tell",
+   "first": "2026-12-19"
+  },
+  "adam-tower": {
+   "name": "Adam Tower",
+   "first": "2026-12-19"
+  },
+  "hadar-nadir": {
+   "name": "Hadar Nadir",
+   "first": "2026-12-19"
+  },
+  "maorizio": {
+   "name": "Maorizio",
+   "first": "2026-12-19"
+  },
+  "ketrin-tokyo": {
+   "name": "Ketrin Tokyo",
+   "first": "2026-12-19"
+  },
+  "locky": {
+   "name": "Locky",
+   "first": "2026-12-19"
+  },
+  "fish56octagon": {
+   "name": "Fish56octagon",
+   "first": "2026-12-19"
+  },
+  "welker": {
+   "name": "Welker",
+   "first": "2026-12-19"
+  },
+  "xandivy": {
+   "name": "X & Ivy",
+   "first": "2026-12-19"
   }
  },
  "promoters": {
@@ -225,6 +261,10 @@
   "origin": {
    "name": "Origin",
    "first": "2026-12-12"
+  },
+  "avalon-hollywood": {
+   "name": "Avalon Hollywood",
+   "first": "2026-12-19"
   }
  },
  "ignore": [
@@ -232,7 +272,8 @@
   "SAGA",
   "SLANDER",
   "Slander",
-  "Boston 168 [Live]"
+  "Boston 168 [Live]",
+  "Winter Wonderland"
  ],
  "titles": {
   "Bedouin: sagan": "Bedouin presents SAGA"
@@ -266,6 +307,10 @@
   }
  ],
  "picks": [
-  "https://www.eventbrite.com/e/origin-presents-sabo-apache-tickets-2005055289345"
+  "https://www.eventbrite.com/e/origin-presents-sabo-apache-tickets-2005055289345",
+  "https://dice.fm/event/aab3nd-winter-wonderland-w-ede-innervisions-hard-to-tell-innervisions-19th-dec-venue-tba-los-angeles-los-angeles-tickets",
+  "https://dice.fm/event/6ae0dc713b359700011efe71",
+  "https://www.tixr.com/groups/avalonhollywood/events/fish56octagon-210979",
+  "https://dice.fm/event/pyxxqp-welker-19th-dec-the-spotlight-los-angeles-tickets"
  ]
 }

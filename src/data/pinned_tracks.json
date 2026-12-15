@@ -1,0 +1,14 @@
+{
+ "_about": "Tracks Will picks by hand for an artist's show page and spotlight, by artist slug, as Deezer track ids. scripts/fetch_show_data.py lists them first. Same rules as any track list: the artist is a main artist on it (rule 17), one version per track (rule 20).",
+ "artists": {
+  "ede": [
+   3443657401
+  ],
+  "locky": [
+   3370485331
+  ],
+  "welker": [
+   3442154541
+  ]
+ }
+}

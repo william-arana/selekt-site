@@ -1,0 +1,8 @@
+{
+ "_about": "Deezer artist ids set by hand, by artist slug, for when the name search picks someone else. A number is the right Deezer profile; null means no Deezer profile is clearly them, so no tracks or releases are shown. Read by scripts/fetch_releases.py and scripts/fetch_show_data.py.",
+ "artists": {
+  "ede": 188463577,
+  "kaiser": null,
+  "jia": null
+ }
+}

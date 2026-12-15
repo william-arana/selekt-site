@@ -75,8 +75,11 @@ def slugify(s):
     s = ''.join(c for c in s if not unicodedata.combining(c)).lower().replace('&', 'and')
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
 
-def names_in(title):
-    """Artist names in a 19hz title: 'Brand: A, B & C', 'A w/ B', 'A - Tour Name'."""
+def names_in(title, keep=()):
+    """Artist names in a 19hz title: 'Brand: A, B & C', 'A w/ B', 'A - Tour Name'.
+    keep: names that contain a separator but are one act ('X & Ivy'); they are never split."""
+    keep = [k for k in keep if k in title]
+    for i, k in enumerate(keep): title = title.replace(k, f'\x00{i}\x00')
     t = re.sub(r'\s*\((dj set|live|live set|extended set|all night long|open to close|b2b|hybrid|vinyl)[^)]*\)', '', title, flags=re.I)
     t = re.sub(r'\s+["\'\u2018\u201c][^"\'\u2019\u201d]*["\'\u2019\u201d]\s*$', '', t)
     t = re.sub(r'\s+presents:?\s+', ': ', t, count=1, flags=re.I)  # 'Polyamor presents A, B' reads like 'Polyamor: A, B'
@@ -88,6 +91,7 @@ def names_in(title):
         n = re.sub(r'^(and|&)\s+', '', n.strip(' -–—"\'')).strip()
         if not n or len(n) > 40 or len(n.split()) > 4: continue  # JUNK is checked later, after known names
         out.append(n)
+    out = [re.sub(r'\x00(\d+)\x00', lambda m: keep[int(m.group(1))], n) for n in out]
     if not prefix and len(parts) == 1 and out and len(out[0].split()) > 3: return []
     return out
 
@@ -109,7 +113,8 @@ def entities(e, exact, la):
     lineup = []
     for p in e.get('on_list', []):
         lineup.append(dict(p))
-    for n in names_in(e['title']):
+    one_act = [v['name'] for v in la['artists'].values() if re.search(r',|\s(&|and|x|b2b|vs\.?|w/|with)\s', v['name'], re.I)]
+    for n in names_in(e['title'], one_act):
         p = known(n)
         if p:
             if not any(x['slug'] == p['slug'] and x['type'] == p['type'] for x in lineup):

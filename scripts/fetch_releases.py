@@ -99,9 +99,20 @@ def apple_links(out):
             if len(hits) == 1 and hits[0].get('collectionViewUrl'):
                 r['links']['apple'] = hits[0]['collectionViewUrl'].split('?')[0]
 
+# Deezer artist ids set by hand (src/data/deezer_artists.json), by slug: a number is the right profile when the
+# search picks someone else with the same name; null means none of Deezer's profiles is clearly them (no tracks, no releases).
+_OV = ROOT / 'src/data/deezer_artists.json'
+OVERRIDE = json.loads(_OV.read_text()).get('artists', {}) if _OV.exists() else {}
+
 def match(p, dir_labels, loose=False):
     """Find p on Deezer. loose=True (artists only seen on LA lineups, no tags to check against):
     the most-followed exact-name match whose releases are filed as electronic/dance."""
+    if p.get('slug') in OVERRIDE:
+        i = OVERRIDE[p['slug']]
+        if not i: return p, None, [p['name'], p['slug'], 'off by hand', '; '.join(p.get('labels', []))], None
+        c = get(f'artist/{i}')
+        albums = sorted(get(f'artist/{i}/albums?limit=50').get('data', []), key=lambda a: a.get('release_date', ''), reverse=True)
+        return _releases(p, c, [get(f"album/{a['id']}") for a in albums[:5]], 'verified')
     names = {norm(n) for n in [p['name']] + p['aliases'] if norm(n)}
     res = get('search/artist?q=' + urllib.parse.quote(p['name']) + '&limit=10').get('data', [])
     cands = [c for c in res if norm(c.get('name', '')) in names]
@@ -122,6 +133,9 @@ def match(p, dir_labels, loose=False):
     if not best:
         return p, None, [p['name'], p['slug'], str(len(cands)), '; '.join(p.get('labels', []))], None
     c, details = best
+    return _releases(p, c, details, how)
+
+def _releases(p, c, details, how):
     rel = []
     for d in details:
         if not d.get('title'): continue

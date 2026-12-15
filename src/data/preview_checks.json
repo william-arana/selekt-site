@@ -25,6 +25,19 @@
 "version": 1,
 "why": "no steady kick"
 },
+"1246127762": {
+"after": 0,
+"bass": 21.0,
+"by": "Ede, Xoel López",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 3.0,
+"kick": 0.25,
+"title": "Quemas",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "126299251": {
 "after": 0,
 "bass": 28.5,
@@ -103,6 +116,32 @@
 "version": 1,
 "why": ""
 },
+"1571024702": {
+"after": 0,
+"bass": 27.0,
+"by": "Ede",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 1.0,
+"kick": 0.1,
+"title": "Lo que yo hago",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
+"1764045757": {
+"after": 0,
+"bass": 27.5,
+"by": "Ede",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 1.0,
+"kick": 0.03,
+"title": "Te espero",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
 "1775312877": {
 "after": 0,
 "bass": 29.5,
@@ -128,6 +167,19 @@
 "v": "pass",
 "version": 1,
 "why": ""
+},
+"1906779497": {
+"after": 34,
+"bass": 13.5,
+"by": "Ede",
+"checked": "2026-12-14",
+"drop": 10.5,
+"gap": 7.0,
+"kick": 0.15,
+"title": "Rabia suave (Outro)",
+"v": "fail",
+"version": 1,
+"why": "drop at 10.5s but only 34% of the clip after it; bass for only 13.5s; no steady kick; 7s with no bass"
 },
 "1924309097": {
 "after": 0,
@@ -164,6 +216,19 @@
 "gap": 12.5,
 "kick": 0.38,
 "title": "Where You Are",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"2180368027": {
+"after": 0,
+"bass": 28.5,
+"by": "Hard To Tell",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.5,
+"kick": 0.33,
+"title": "Area 88",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -389,6 +454,19 @@
 "version": 1,
 "why": "bass for only 4s; no steady kick; 18.5s with no bass"
 },
+"3302322211": {
+"after": 0,
+"bass": 25.5,
+"by": "Fish56Octagon",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 2.5,
+"kick": 0.38,
+"title": "Like That",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "3355991531": {
 "after": 0,
 "bass": 29.5,
@@ -415,6 +493,32 @@
 "version": 1,
 "why": ""
 },
+"3370485331": {
+"after": 37,
+"bass": 16.5,
+"by": "Max Dean, Luke Dean, Locky",
+"checked": "2026-12-14",
+"drop": 18.5,
+"gap": 7.5,
+"kick": 0.2,
+"title": "Can't Decide",
+"v": "fail",
+"version": 1,
+"why": "drop at 18.5s but only 37% of the clip after it; bass for only 16.5s; no steady kick; 7.5s with no bass"
+},
+"3395671081": {
+"after": 0,
+"bass": 16.5,
+"by": "X & Ivy",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 9.0,
+"kick": 0.38,
+"title": "Let The Bass Kick",
+"v": "fail",
+"version": 1,
+"why": "bass for only 16.5s; 9s with no bass"
+},
 "3424089311": {
 "after": 0,
 "bass": 18.5,
@@ -427,6 +531,32 @@
 "v": "fail",
 "version": 1,
 "why": "bass for only 18.5s; 6s with no bass"
+},
+"3442154541": {
+"after": 0,
+"bass": 28.5,
+"by": "WELKER",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 1.0,
+"kick": 0.39,
+"title": "Rarity",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3443657401": {
+"after": 0,
+"bass": 29.5,
+"by": "Ede",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.24,
+"title": "Kaprize",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
 },
 "3448825121": {
 "after": 0,
@@ -441,6 +571,58 @@
 "version": 1,
 "why": ""
 },
+"3477561401": {
+"after": 0,
+"bass": 29.5,
+"by": "SG Lewis, Shygirl, X & Ivy",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.15,
+"title": "Sugar (X & Ivy Remix)",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
+"3579419401": {
+"after": 0,
+"bass": 26.5,
+"by": "Fish56Octagon, Issey Cross",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 1.5,
+"kick": 0.07,
+"title": "Dreaming (Feelings)",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
+"3587545701": {
+"after": 0,
+"bass": 22.5,
+"by": "Locky, Luke Dean",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 5.5,
+"kick": 0.24,
+"title": "Supa Smoov",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
+"3587545711": {
+"after": 0,
+"bass": 17.5,
+"by": "Locky, Luke Dean",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 12.0,
+"kick": 0.27,
+"title": "Where's The Party At?",
+"v": "fail",
+"version": 1,
+"why": "bass for only 17.5s; 12s with no bass"
+},
 "3588386931": {
 "after": 0,
 "bass": 29.5,
@@ -450,6 +632,58 @@
 "gap": 0.0,
 "kick": 0.42,
 "title": "Higher",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3627948992": {
+"after": 0,
+"bass": 29.5,
+"by": "Fish56Octagon",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.38,
+"title": "Let U Know",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3630232082": {
+"after": 0,
+"bass": 25.5,
+"by": "Fish56Octagon, Abi Flynn",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 4.5,
+"kick": 0.26,
+"title": "I Wanna Know",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3699129662": {
+"after": 0,
+"bass": 28.5,
+"by": "WELKER",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 1.0,
+"kick": 0.68,
+"title": "Ice In My Eyes",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3832907971": {
+"after": 0,
+"bass": 30.0,
+"by": "Nora En Pure",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.25,
+"title": "Tibet",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -545,6 +779,19 @@
 "version": 1,
 "why": ""
 },
+"3953618851": {
+"after": 25,
+"bass": 10.0,
+"by": "X & Ivy",
+"checked": "2026-12-14",
+"drop": 18.0,
+"gap": 6.5,
+"kick": 0.27,
+"title": "Special Attempt",
+"v": "fail",
+"version": 1,
+"why": "drop at 18s but only 25% of the clip after it; bass for only 10s; 6.5s with no bass"
+},
 "3960038841": {
 "after": 0,
 "bass": 15.0,
@@ -557,6 +804,32 @@
 "v": "fail",
 "version": 1,
 "why": "bass for only 15s; 14.5s with no bass"
+},
+"3977357831": {
+"after": 50,
+"bass": 15.0,
+"by": "Ede, Dixon",
+"checked": "2026-12-14",
+"drop": 15.0,
+"gap": 15.0,
+"kick": 0.47,
+"title": "Down Down (Dixon Edit)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3995939111": {
+"after": 76,
+"bass": 22.5,
+"by": "WELKER",
+"checked": "2026-12-14",
+"drop": 7.0,
+"gap": 7.0,
+"kick": 0.33,
+"title": "Tussy",
+"v": "pass",
+"version": 1,
+"why": ""
 },
 "3997315971": {
 "after": 0,
@@ -623,6 +896,19 @@
 "version": 1,
 "why": ""
 },
+"4097258221": {
+"after": 0,
+"bass": 2.0,
+"by": "Ede, Ape Drums, Deniz Tekin (TR)",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 14.5,
+"kick": 0.12,
+"title": "2 This",
+"v": "fail",
+"version": 1,
+"why": "bass for only 2s; no steady kick; 14.5s with no bass"
+},
 "411105642": {
 "after": 0,
 "bass": 15.0,
@@ -635,6 +921,32 @@
 "v": "fail",
 "version": 1,
 "why": "bass for only 15s"
+},
+"4153282322": {
+"after": 0,
+"bass": 22.5,
+"by": "X & Ivy",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 5.5,
+"kick": 0.31,
+"title": "People Are Angry (DPMO)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"4170709352": {
+"after": 0,
+"bass": 28.0,
+"by": "WELKER",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 1.5,
+"kick": 0.44,
+"title": "LA TO IBIZA",
+"v": "pass",
+"version": 1,
+"why": ""
 },
 "4192199712": {
 "after": 0,
@@ -687,6 +999,32 @@
 "v": "fail",
 "version": 1,
 "why": "bass for only 0s; no steady kick; 29.5s with no bass"
+},
+"4250119881": {
+"after": 0,
+"bass": 13.0,
+"by": "Ede, Manqo",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 17.0,
+"kick": 0.49,
+"title": "Pegada Marginal",
+"v": "fail",
+"version": 1,
+"why": "bass for only 13s; 17s with no bass"
+},
+"4295962382": {
+"after": 0,
+"bass": 6.5,
+"by": "Fish56Octagon, Melo Nada",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 6.5,
+"kick": 0.13,
+"title": "Sunchyme '26",
+"v": "fail",
+"version": 1,
+"why": "bass for only 6.5s; no steady kick; 6.5s with no bass"
 },
 "4306506322": {
 "after": 0,
@@ -753,6 +1091,19 @@
 "version": 1,
 "why": ""
 },
+"4366443151": {
+"after": 0,
+"bass": 29.5,
+"by": "WELKER",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 0.0,
+"kick": 0.26,
+"title": "Make You Sweat",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "4379465161": {
 "after": 0,
 "bass": 29.5,
@@ -779,6 +1130,19 @@
 "version": 1,
 "why": "no steady kick"
 },
+"4393417401": {
+"after": 53,
+"bass": 16.0,
+"by": "Ede",
+"checked": "2026-12-14",
+"drop": 14.0,
+"gap": 14.0,
+"kick": 0.5,
+"title": "Discoteca",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "4394878881": {
 "after": 0,
 "bass": 22.0,
@@ -791,6 +1155,19 @@
 "v": "fail",
 "version": 1,
 "why": "7s with no bass"
+},
+"4402601791": {
+"after": 0,
+"bass": 28.0,
+"by": "X & Ivy",
+"checked": "2026-12-14",
+"drop": null,
+"gap": 1.5,
+"kick": 0.14,
+"title": "Funk Formula",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
 },
 "4405311741": {
 "after": 0,
