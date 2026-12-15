@@ -91,6 +91,128 @@
   },
   {
    "date": "2026-12-19",
+   "time": "10pm",
+   "title": "Winter Wonderland w/ Ede, Hard To Tell, Adam Tower, Hadar Nadir, Maorizio B2B Ketrin Tokyo",
+   "venue": "TBA",
+   "city": "Los Angeles",
+   "tags": "progressive house, melodic techno",
+   "price": "$17 b4 12 / $23-80 | 21+",
+   "orgs": "Koncept",
+   "url": "https://dice.fm/event/aab3nd-winter-wonderland-w-ede-innervisions-hard-to-tell-innervisions-19th-dec-venue-tba-los-angeles-los-angeles-tickets?dice_source=ee15ecdb&eventref=fb_oea",
+   "on_list": [
+    {
+     "name": "EDE",
+     "slug": "ede",
+     "type": "artist"
+    }
+   ],
+   "check": [
+    "EDE"
+   ],
+   "pick": true,
+   "venue_slug": "",
+   "lineup": [
+    {
+     "name": "EDE",
+     "slug": "ede",
+     "type": "artist",
+     "as": "Ede"
+    },
+    {
+     "name": "Hard To Tell",
+     "slug": "hard-to-tell",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Adam Tower",
+     "slug": "adam-tower",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Hadar Nadir",
+     "slug": "hadar-nadir",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Maorizio",
+     "slug": "maorizio",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Ketrin Tokyo",
+     "slug": "ketrin-tokyo",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Koncept",
+     "slug": "koncept",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "10pm-2:30am",
+   "title": "Locky, X & Ivy",
+   "venue": "Sound Nightclub",
+   "city": "Los Angeles",
+   "tags": "house",
+   "price": "$24.93 | 21+",
+   "orgs": "",
+   "url": "https://dice.fm/event/6ae0dc713b359700011efe71",
+   "on_list": [],
+   "check": [],
+   "pick": true,
+   "venue_slug": "sound-nightclub",
+   "lineup": [
+    {
+     "name": "Locky",
+     "slug": "locky",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "X & Ivy",
+     "slug": "xandivy",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": []
+  },
+  {
+   "date": "2026-12-19",
+   "time": "10pm-2am",
+   "title": "Fish56octagon",
+   "venue": "Avalon Hollywood",
+   "city": "Los Angeles",
+   "tags": "tech trance, eurodance, techno",
+   "price": "$15+ | 21+",
+   "orgs": "",
+   "url": "https://www.tixr.com/groups/avalonhollywood/events/fish56octagon-210979",
+   "on_list": [],
+   "check": [],
+   "pick": true,
+   "venue_slug": "avalon-hollywood",
+   "lineup": [
+    {
+     "name": "Fish56octagon",
+     "slug": "fish56octagon",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": []
+  },
+  {
+   "date": "2026-12-19",
    "time": "10pm-3am",
    "title": "Nora En Pure",
    "venue": "Reframe Studios Indoors",
@@ -123,6 +245,30 @@
      "type": "promoter"
     }
    ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "10pm-3am",
+   "title": "Welker",
+   "venue": "The Spotlight",
+   "city": "Los Angeles",
+   "tags": "tech house, progressive house, indie dance",
+   "price": "$24.93 | 21+",
+   "orgs": "",
+   "url": "https://dice.fm/event/pyxxqp-welker-19th-dec-the-spotlight-los-angeles-tickets",
+   "on_list": [],
+   "check": [],
+   "pick": true,
+   "venue_slug": "the-spotlight",
+   "lineup": [
+    {
+     "name": "Welker",
+     "slug": "welker",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": []
   },
   {
    "date": "2026-12-19",

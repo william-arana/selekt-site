@@ -55,20 +55,26 @@ def base_title(title):
 
 APPLE = json.loads((ROOT / 'src/data/apple_previews.json').read_text()) if (ROOT / 'src/data/apple_previews.json').exists() else {'tracks': {}}
 OWN = json.loads((ROOT / 'src/data/own_clips.json').read_text()) if (ROOT / 'src/data/own_clips.json').exists() else {'tracks': {}}
+# Tracks Will picks by hand for an artist's show page and spotlight (src/data/pinned_tracks.json): listed first.
+PINNED = json.loads((ROOT / 'src/data/pinned_tracks.json').read_text()).get('artists', {}) if (ROOT / 'src/data/pinned_tracks.json').exists() else {}
 
-def top_tracks(artist_id, names, checker, n=5):
+def top_tracks(artist_id, names, checker, n=5, pinned=()):
     out = []
-    for t in fr.get(f'artist/{artist_id}/top?limit=25').get('data', []):
-        if not theirs(t, artist_id, names) and str(t.get('id')) not in APPLE['tracks']: continue  # Will's approvals stay
-        # one version per track: keep the first, unless a later one has a preview Will approved
+    pinset = {str(i) for i in pinned}
+    pins = [t for t in (fr.get(f'track/{i}') for i in pinned) if t.get('id')]  # Will's hand picks go first
+    for t in pins + fr.get(f'artist/{artist_id}/top?limit=25').get('data', []):
+        tid = str(t.get('id'))
+        if tid not in pinset and not theirs(t, artist_id, names) and tid not in APPLE['tracks']: continue  # Will's approvals stay
+        # one version per track: keep the first, unless a later one has a preview Will approved (a hand pick always stays)
         same = next((x for x in out if base_title(x['title']) == base_title(t.get('title', ''))), None)
         if same:
-            if str(t.get('id')) in APPLE['tracks'] and str(same['id']) not in APPLE['tracks']: out.remove(same)
+            sid = str(same['id'])
+            if tid in APPLE['tracks'] and sid not in APPLE['tracks'] and sid not in pinset: out.remove(same)
             else: continue
         by = ', '.join(c['name'] for c in t.get('contributors', [])[:3]) or names[0]
         out.append({'id': t.get('id'), 'title': t.get('title', ''), 'link': t.get('link', ''),
                     'album': t.get('album', {}).get('title', ''), 'cover': t.get('album', {}).get('cover_medium', ''),
-                    'with': [c['name'] for c in t.get('contributors', []) if c.get('id') != artist_id][:3],
+                    'with': [c['name'] for c in t.get('contributors', []) if c.get('id') != artist_id and c.get('name', '').lower() not in {n.lower() for n in names}][:3],
                     'play': checker.playable(t.get('id'), t.get('title', ''), by)})
         if len(out) == n: break
     return out
@@ -92,17 +98,19 @@ def main():
             p = {'name': r['name'], 'slug': slug, 'aliases': [], 'labels': [], 'genre': ''}
         _, got, _, c = fr.match(p, dir_labels, loose=loose)
         if not got:
-            if slug in old: out[slug] = old[slug]  # keep what we had
+            if slug in old and slug not in fr.OVERRIDE: out[slug] = old[slug]  # keep what we had (not if Will turned it off)
             continue
         how, rel = got
-        entry = {'deezer': c.get('link', ''), 'match': how, 'top': top_tracks(c['id'], [p['name']] + p.get('aliases', []), checker)}
+        entry = {'deezer': c.get('link', ''), 'match': how, 'top': top_tracks(c['id'], [p['name']] + p.get('aliases', []), checker, pinned=PINNED.get(slug, []))}
         if loose:
             for x in rel: x.pop('upc', None)
             entry['releases'] = rel
         out[slug] = entry
         print(f"{'ok ' if not loose else 'la '} {p['name']}: {len(entry['top'])} tracks ({how})")
     # keep older shows' data so archived show pages still have it
-    for k, v in old.items(): out.setdefault(k, v)
+    for k, v in old.items():
+        if k in fr.OVERRIDE and not fr.OVERRIDE[k]: continue  # a match Will turned off goes everywhere
+        out.setdefault(k, v)
     # a track Will blocks after it was published loses its play button on every page, old shows too;
     # an Apple preview Will approved plays instead of Deezer's
     for v in out.values():

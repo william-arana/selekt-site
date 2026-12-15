@@ -68,15 +68,6 @@
 "play": false
 },
 {
-"id": 480077472,
-"title": "300000003",
-"link": "https://www.deezer.com/track/480077472",
-"album": "303 101 EP",
-"cover": "https://cdn-images.dzcdn.net/images/cover/3983fed9847cfe4f900b32ff8af07adb/250x250-000000-80-0-0.jpg",
-"with": [],
-"play": true
-},
-{
 "id": 3878940301,
 "title": "No Limit",
 "link": "https://www.deezer.com/track/3878940301",
@@ -88,6 +79,15 @@
 "play": false
 },
 {
+"id": 480077472,
+"title": "300000003",
+"link": "https://www.deezer.com/track/480077472",
+"album": "303 101 EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/3983fed9847cfe4f900b32ff8af07adb/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
 "id": 4037926201,
 "title": "I Got Acid",
 "link": "https://www.deezer.com/track/4037926201",
@@ -97,88 +97,6 @@
 "Marie Vaunt"
 ],
 "play": false
-}
-]
-},
-"jia": {
-"deezer": "https://www.deezer.com/artist/345243001",
-"match": "likely",
-"top": [
-{
-"id": 3997315971,
-"title": "Love Like a Rolling Pin",
-"link": "https://www.deezer.com/track/3997315971",
-"album": "Technicolour",
-"cover": "https://cdn-images.dzcdn.net/images/cover/511f07583d31969d2c39196dc64d671f/250x250-000000-80-0-0.jpg",
-"with": [],
-"play": true
-}
-],
-"releases": [
-{
-"title": "Technicolour",
-"date": "2026-05-26",
-"label": "Light Organ Records",
-"type": "Album",
-"cover": "https://cdn-images.dzcdn.net/images/cover/511f07583d31969d2c39196dc64d671f/250x250-000000-80-0-0.jpg",
-"links": {
-"spotify": "https://open.spotify.com/search/Jia%20Technicolour",
-"beatport": "https://www.beatport.com/search?q=Jia%20Technicolour",
-"deezer": "https://www.deezer.com/album/973946411"
-},
-"match": "likely"
-},
-{
-"title": "Technicolour",
-"date": "2026-04-21",
-"label": "Light Organ Records",
-"type": "Single",
-"cover": "https://cdn-images.dzcdn.net/images/cover/5889d65b05c7feaa6c22c67a8635af1d/250x250-000000-80-0-0.jpg",
-"links": {
-"spotify": "https://open.spotify.com/search/Jia%20Technicolour",
-"beatport": "https://www.beatport.com/search?q=Jia%20Technicolour",
-"deezer": "https://www.deezer.com/album/958761321"
-},
-"match": "likely"
-},
-{
-"title": "whisky cola",
-"date": "2026-02-17",
-"label": "Jia and justii_dc",
-"type": "Single",
-"cover": "https://cdn-images.dzcdn.net/images/cover/34bc6d33cf8228930cca0c908fd672b8/250x250-000000-80-0-0.jpg",
-"links": {
-"spotify": "https://open.spotify.com/search/Jia%20whisky%20cola",
-"beatport": "https://www.beatport.com/search?q=Jia%20whisky%20cola",
-"deezer": "https://www.deezer.com/album/908426502"
-},
-"match": "likely"
-},
-{
-"title": "Playground Heart (justii_dc remix)",
-"date": "2025-03-19",
-"label": "cherrypick records",
-"type": "Single",
-"cover": "https://cdn-images.dzcdn.net/images/cover/63fd4e61e7d3ba0e011427c1d52c1954/250x250-000000-80-0-0.jpg",
-"links": {
-"spotify": "https://open.spotify.com/search/Jia%20Playground%20Heart%20%28justii_dc%20remix%29",
-"beatport": "https://www.beatport.com/search?q=Jia%20Playground%20Heart%20%28justii_dc%20remix%29",
-"deezer": "https://www.deezer.com/album/720018801"
-},
-"match": "likely"
-},
-{
-"title": "Playground Heart",
-"date": "2024-10-18",
-"label": "Jia Music",
-"type": "Single",
-"cover": "https://cdn-images.dzcdn.net/images/cover/7de8a6b3c10bb31325affe6cba41830f/250x250-000000-80-0-0.jpg",
-"links": {
-"spotify": "https://open.spotify.com/search/Jia%20Playground%20Heart",
-"beatport": "https://www.beatport.com/search?q=Jia%20Playground%20Heart",
-"deezer": "https://www.deezer.com/album/984677061"
-},
-"match": "likely"
 }
 ]
 },
@@ -254,6 +172,552 @@
 }
 ]
 },
+"ede": {
+"deezer": "https://www.deezer.com/artist/188463577",
+"match": "verified",
+"top": [
+{
+"id": 3443657401,
+"title": "Kaprize",
+"link": "https://www.deezer.com/track/3443657401",
+"album": "Wanjiru EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/86cb3b0cecb9dfc7b927043a4b50f408/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 4250119881,
+"title": "Pegada Marginal",
+"link": "https://www.deezer.com/track/4250119881",
+"album": "Pegada Marginal",
+"cover": "https://cdn-images.dzcdn.net/images/cover/da23c043f8bbd16ec435f16fadcd4bef/250x250-000000-80-0-0.jpg",
+"with": [
+"Manqo"
+],
+"play": false
+},
+{
+"id": 4393417401,
+"title": "Discoteca",
+"link": "https://www.deezer.com/track/4393417401",
+"album": "All Stars 13",
+"cover": "https://cdn-images.dzcdn.net/images/cover/9c0ff990a1b7a27f4547cc31886c6d5b/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 3977357831,
+"title": "Down Down (Dixon Edit)",
+"link": "https://www.deezer.com/track/3977357831",
+"album": "Down Down (Dixon Edit)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/22e4ae8d0b9a04af74fe617c5bcf744c/250x250-000000-80-0-0.jpg",
+"with": [
+"Dixon"
+],
+"play": true
+},
+{
+"id": 4097258221,
+"title": "2 This",
+"link": "https://www.deezer.com/track/4097258221",
+"album": "2 This",
+"cover": "https://cdn-images.dzcdn.net/images/cover/918940527b43fa7c2a894a46090c73e0/250x250-000000-80-0-0.jpg",
+"with": [
+"Ape Drums",
+"Deniz Tekin (TR)",
+"Rome Fortune"
+],
+"play": false
+}
+]
+},
+"hard-to-tell": {
+"deezer": "https://www.deezer.com/artist/101771342",
+"match": "verified",
+"top": [
+{
+"id": 2180368027,
+"title": "Area 88",
+"link": "https://www.deezer.com/track/2180368027",
+"album": "Secret Weapons Part 15",
+"cover": "https://cdn-images.dzcdn.net/images/cover/0f0eead5ef7bdf70bb0a4eddf694bd6b/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+}
+],
+"releases": [
+{
+"title": "Hard to Tell",
+"date": "2026-10-06",
+"label": "Los P Records",
+"type": "EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/fe5076e790e2178591972b840387c267/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Hard%20To%20Tell%20Hard%20to%20Tell",
+"beatport": "https://www.beatport.com/search?q=Hard%20To%20Tell%20Hard%20to%20Tell",
+"deezer": "https://www.deezer.com/album/1113922202"
+},
+"match": "verified"
+},
+{
+"title": "Joy Of Monday",
+"date": "2026-04-17",
+"label": "Maccabi house",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/8f537c79210b13c93132f8b04b38ae95/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Hard%20To%20Tell%20Joy%20Of%20Monday",
+"beatport": "https://www.beatport.com/search?q=Hard%20To%20Tell%20Joy%20Of%20Monday",
+"deezer": "https://www.deezer.com/album/944140851"
+},
+"match": "verified"
+},
+{
+"title": "My Time",
+"date": "2026-02-06",
+"label": "Vitrage Records",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/ad6194c47940712b67d349b142536fe4/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Hard%20To%20Tell%20My%20Time",
+"beatport": "https://www.beatport.com/search?q=Hard%20To%20Tell%20My%20Time",
+"deezer": "https://www.deezer.com/album/907505662"
+},
+"match": "verified"
+},
+{
+"title": "Make It Funk",
+"date": "2025-10-10",
+"label": "Vitrage Records",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/45e4680683f685e78d8f4662d76ee8b9/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Hard%20To%20Tell%20Make%20It%20Funk",
+"beatport": "https://www.beatport.com/search?q=Hard%20To%20Tell%20Make%20It%20Funk",
+"deezer": "https://www.deezer.com/album/830529911"
+},
+"match": "verified"
+},
+{
+"title": "Hidden Traffic",
+"date": "2025-07-25",
+"label": "Vitrage Records",
+"type": "Album",
+"cover": "https://cdn-images.dzcdn.net/images/cover/dbdf9778d970198b839a89ecc3ea7c12/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Hard%20To%20Tell%20Hidden%20Traffic",
+"beatport": "https://www.beatport.com/search?q=Hard%20To%20Tell%20Hidden%20Traffic",
+"deezer": "https://www.deezer.com/album/781862351"
+},
+"match": "verified"
+}
+]
+},
+"hadar-nadir": {
+"deezer": "https://www.deezer.com/artist/354862352",
+"match": "likely",
+"top": [],
+"releases": [
+{
+"title": "Fog (Hadar Nadir Remix)",
+"date": "2026-03-02",
+"label": "Circle Of Dreams",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/2965e2c67a46b8127402dc5149f3df65/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Hadar%20Nadir%20Fog%20%28Hadar%20Nadir%20Remix%29",
+"beatport": "https://www.beatport.com/search?q=Hadar%20Nadir%20Fog%20%28Hadar%20Nadir%20Remix%29",
+"deezer": "https://www.deezer.com/album/918470561"
+},
+"match": "likely"
+},
+{
+"title": "In My Eyes feat Luna",
+"date": "2025-11-07",
+"label": "TAKT Recordings",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/fc64db7b9b8ffe0f1cdd24818cae9e73/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Hadar%20Nadir%20In%20My%20Eyes%20feat%20Luna",
+"beatport": "https://www.beatport.com/search?q=Hadar%20Nadir%20In%20My%20Eyes%20feat%20Luna",
+"deezer": "https://www.deezer.com/album/851701292"
+},
+"match": "likely"
+}
+]
+},
+"ketrin-tokyo": {
+"deezer": "https://www.deezer.com/artist/174926797",
+"match": "likely",
+"top": [],
+"releases": [
+{
+"title": "Mantra",
+"date": "2022-08-26",
+"label": "Red Tunes Records",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/18303003ce26275211017df961414b1c/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Ketrin%20Tokyo%20Mantra",
+"beatport": "https://www.beatport.com/search?q=Ketrin%20Tokyo%20Mantra",
+"deezer": "https://www.deezer.com/album/331419947"
+},
+"match": "likely"
+}
+]
+},
+"locky": {
+"deezer": "https://www.deezer.com/artist/382867051",
+"match": "likely",
+"top": [
+{
+"id": 3370485331,
+"title": "Can't Decide",
+"link": "https://www.deezer.com/track/3370485331",
+"album": "Can't Decide",
+"cover": "https://cdn-images.dzcdn.net/images/cover/bef614b979cb903e6892b73ccb7800c3/250x250-000000-80-0-0.jpg",
+"with": [
+"Max Dean",
+"Luke Dean"
+],
+"play": false
+},
+{
+"id": 3587545711,
+"title": "Where's The Party At?",
+"link": "https://www.deezer.com/track/3587545711",
+"album": "Supa Smoov",
+"cover": "https://cdn-images.dzcdn.net/images/cover/26f29bf0882aded5351404c7e332fd0b/250x250-000000-80-0-0.jpg",
+"with": [
+"Luke Dean"
+],
+"play": false
+},
+{
+"id": 3587545701,
+"title": "Supa Smoov",
+"link": "https://www.deezer.com/track/3587545701",
+"album": "Supa Smoov",
+"cover": "https://cdn-images.dzcdn.net/images/cover/26f29bf0882aded5351404c7e332fd0b/250x250-000000-80-0-0.jpg",
+"with": [
+"Luke Dean"
+],
+"play": false
+}
+],
+"releases": [
+{
+"title": "Check One, Check Two (Burnski Remix)",
+"date": "2026-09-18",
+"label": "Dance Traxx LDN",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/916cc316d9bc405ed6be7019c3da50bd/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Locky%20Check%20One%2C%20Check%20Two%20%28Burnski%20Remix%29",
+"beatport": "https://www.beatport.com/search?q=Locky%20Check%20One%2C%20Check%20Two%20%28Burnski%20Remix%29",
+"deezer": "https://www.deezer.com/album/1076454042"
+},
+"match": "likely"
+},
+{
+"title": "Check One, Check Two",
+"date": "2026-07-10",
+"label": "Dance Traxx LDN",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/0d3fa0d8735a624431bee402aabff922/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Locky%20Check%20One%2C%20Check%20Two",
+"beatport": "https://www.beatport.com/search?q=Locky%20Check%20One%2C%20Check%20Two",
+"deezer": "https://www.deezer.com/album/1008713381"
+},
+"match": "likely"
+},
+{
+"title": "Party Sampler 001",
+"date": "2026-04-03",
+"label": "Dance Traxx LDN",
+"type": "Album",
+"cover": "https://cdn-images.dzcdn.net/images/cover/7afda576f7f8ecab46723a250deb82b2/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Locky%20Party%20Sampler%20001",
+"beatport": "https://www.beatport.com/search?q=Locky%20Party%20Sampler%20001",
+"deezer": "https://www.deezer.com/album/944017991"
+},
+"match": "likely"
+},
+{
+"title": "Supa Smoov (Bumpa's Xtra Smoov Mix)",
+"date": "2025-11-05",
+"label": "Dance Traxx LDN",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/1163c4b57bd9cef4fde29f4bfdcab410/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Locky%20Supa%20Smoov%20%28Bumpa%27s%20Xtra%20Smoov%20Mix%29",
+"beatport": "https://www.beatport.com/search?q=Locky%20Supa%20Smoov%20%28Bumpa%27s%20Xtra%20Smoov%20Mix%29",
+"deezer": "https://www.deezer.com/album/847391212"
+},
+"match": "likely"
+},
+{
+"title": "Supa Smoov",
+"date": "2025-10-17",
+"label": "Dance Traxx LDN",
+"type": "EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/26f29bf0882aded5351404c7e332fd0b/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Locky%20Supa%20Smoov",
+"beatport": "https://www.beatport.com/search?q=Locky%20Supa%20Smoov",
+"deezer": "https://www.deezer.com/album/832784091"
+},
+"match": "likely"
+}
+]
+},
+"xandivy": {
+"deezer": "https://www.deezer.com/artist/216906505",
+"match": "likely",
+"top": [
+{
+"id": 3477561401,
+"title": "Sugar (X & Ivy Remix)",
+"link": "https://www.deezer.com/track/3477561401",
+"album": "Sugar (X & Ivy Remix)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/5b377bfa1ce18719f71136dc1ce17f7c/250x250-000000-80-0-0.jpg",
+"with": [
+"SG Lewis",
+"Shygirl"
+],
+"play": false
+},
+{
+"id": 4402601791,
+"title": "Funk Formula",
+"link": "https://www.deezer.com/track/4402601791",
+"album": "Funk Formula",
+"cover": "https://cdn-images.dzcdn.net/images/cover/238feaf4fda940330cb56872297c6b5c/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 4153282322,
+"title": "People Are Angry (DPMO)",
+"link": "https://www.deezer.com/track/4153282322",
+"album": "People Are Angry (DPMO)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/47a3124b5a03a180de59a3aefeedb955/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 3953618851,
+"title": "Special Attempt",
+"link": "https://www.deezer.com/track/3953618851",
+"album": "Special Attempt",
+"cover": "https://cdn-images.dzcdn.net/images/cover/eb738e38bb5bc84eeda502e48202a3b4/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 3395671081,
+"title": "Let The Bass Kick",
+"link": "https://www.deezer.com/track/3395671081",
+"album": "Let The Bass Kick",
+"cover": "https://cdn-images.dzcdn.net/images/cover/c8c30252ed32099bf0b59cbbaa0dd2f8/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+}
+],
+"releases": [
+{
+"title": "Funk Formula",
+"date": "2026-11-27",
+"label": "X & Ivy",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/238feaf4fda940330cb56872297c6b5c/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/X%26Ivy%20Funk%20Formula",
+"beatport": "https://www.beatport.com/search?q=X%26Ivy%20Funk%20Formula",
+"deezer": "https://www.deezer.com/album/1142473001"
+},
+"match": "likely"
+},
+{
+"title": "People Are Angry (DPMO)",
+"date": "2026-10-09",
+"label": "X & Ivy",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/47a3124b5a03a180de59a3aefeedb955/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/X%26Ivy%20People%20Are%20Angry%20%28DPMO%29",
+"beatport": "https://www.beatport.com/search?q=X%26Ivy%20People%20Are%20Angry%20%28DPMO%29",
+"deezer": "https://www.deezer.com/album/1028857212"
+},
+"match": "likely"
+},
+{
+"title": "Arcade Lust",
+"date": "2026-06-12",
+"label": "X & Ivy",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/87b0ad2979921cd82115838a7500a9ae/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/X%26Ivy%20Arcade%20Lust",
+"beatport": "https://www.beatport.com/search?q=X%26Ivy%20Arcade%20Lust",
+"deezer": "https://www.deezer.com/album/985460131"
+},
+"match": "likely"
+},
+{
+"title": "Special Attempt",
+"date": "2026-05-08",
+"label": "Life and Death",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/eb738e38bb5bc84eeda502e48202a3b4/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/X%26Ivy%20Special%20Attempt",
+"beatport": "https://www.beatport.com/search?q=X%26Ivy%20Special%20Attempt",
+"deezer": "https://www.deezer.com/album/958796041"
+},
+"match": "likely"
+},
+{
+"title": "Broken Jam",
+"date": "2026-03-26",
+"label": "Rhythm Section International",
+"type": "EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/5c32c7f5bdb52d8a68166e5fe4125975/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/X%26Ivy%20Broken%20Jam",
+"beatport": "https://www.beatport.com/search?q=X%26Ivy%20Broken%20Jam",
+"deezer": "https://www.deezer.com/album/918337891"
+},
+"match": "likely"
+}
+]
+},
+"fish56octagon": {
+"deezer": "https://www.deezer.com/artist/309207411",
+"match": "verified",
+"top": [
+{
+"id": 4295962382,
+"title": "Sunchyme '26",
+"link": "https://www.deezer.com/track/4295962382",
+"album": "Sunchyme '26",
+"cover": "https://cdn-images.dzcdn.net/images/cover/f7381017809b8b7eaff1d3e38052eda4/250x250-000000-80-0-0.jpg",
+"with": [
+"Melo Nada"
+],
+"play": false
+},
+{
+"id": 3630232082,
+"title": "I Wanna Know",
+"link": "https://www.deezer.com/track/3630232082",
+"album": "I Wanna Know",
+"cover": "https://cdn-images.dzcdn.net/images/cover/857ff38ce28d7da048fbf7d4dc05a9cf/250x250-000000-80-0-0.jpg",
+"with": [
+"Abi Flynn"
+],
+"play": true
+},
+{
+"id": 3302322211,
+"title": "Like That",
+"link": "https://www.deezer.com/track/3302322211",
+"album": "Like That",
+"cover": "https://cdn-images.dzcdn.net/images/cover/04e944b1d93ab05282bd67c35fde9d3c/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 3579419401,
+"title": "Dreaming (Feelings)",
+"link": "https://www.deezer.com/track/3579419401",
+"album": "Dreaming (Feelings)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/13b5962c2df1c9cc13e7927af49522d9/250x250-000000-80-0-0.jpg",
+"with": [
+"Issey Cross"
+],
+"play": false
+},
+{
+"id": 3627948992,
+"title": "Let U Know",
+"link": "https://www.deezer.com/track/3627948992",
+"album": "10 Years of Dreamstate",
+"cover": "https://cdn-images.dzcdn.net/images/cover/247412143679a144d4464f85e15a731e/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+}
+],
+"releases": [
+{
+"title": "Silver Bath (Fish56Octagon Remix)",
+"date": "2026-11-20",
+"label": "Black Hole Recordings",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/22b45b56c6fe091f38907a7978b97af9/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Fish56octagon%20Silver%20Bath%20%28Fish56Octagon%20Remix%29",
+"beatport": "https://www.beatport.com/search?q=Fish56octagon%20Silver%20Bath%20%28Fish56Octagon%20Remix%29",
+"deezer": "https://www.deezer.com/album/1110052782"
+},
+"match": "verified"
+},
+{
+"title": "Sunchyme '26",
+"date": "2026-10-09",
+"label": "Octagon Discs",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/f7381017809b8b7eaff1d3e38052eda4/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Fish56octagon%20Sunchyme%20%2726",
+"beatport": "https://www.beatport.com/search?q=Fish56octagon%20Sunchyme%20%2726",
+"deezer": "https://www.deezer.com/album/1100611102"
+},
+"match": "verified"
+},
+{
+"title": "PM to AM",
+"date": "2026-02-06",
+"label": "Octagon Discs",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/a501c47aab56e867412a5996bf44cdb3/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Fish56octagon%20PM%20to%20AM",
+"beatport": "https://www.beatport.com/search?q=Fish56octagon%20PM%20to%20AM",
+"deezer": "https://www.deezer.com/album/893443412"
+},
+"match": "verified"
+},
+{
+"title": "Dreaming (Feelings) (Remixes)",
+"date": "2025-12-19",
+"label": "Octagon Discs",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/c9056c70bdc3aae2be2694168bcdf1a5/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Fish56octagon%20Dreaming%20%28Feelings%29%20%28Remixes%29",
+"beatport": "https://www.beatport.com/search?q=Fish56octagon%20Dreaming%20%28Feelings%29%20%28Remixes%29",
+"deezer": "https://www.deezer.com/album/853567852"
+},
+"match": "verified"
+},
+{
+"title": "I Wanna Know",
+"date": "2025-12-05",
+"label": "Octagon Discs",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/857ff38ce28d7da048fbf7d4dc05a9cf/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Fish56octagon%20I%20Wanna%20Know",
+"beatport": "https://www.beatport.com/search?q=Fish56octagon%20I%20Wanna%20Know",
+"deezer": "https://www.deezer.com/album/847530112"
+},
+"match": "verified"
+}
+]
+},
 "nora-en-pure": {
 "deezer": "https://www.deezer.com/artist/1018038",
 "match": "verified",
@@ -268,20 +732,11 @@
 "play": false
 },
 {
-"id": 80828012,
-"title": "Let the Light In (Original Mix)",
-"link": "https://www.deezer.com/track/80828012",
-"album": "True",
-"cover": "https://cdn-images.dzcdn.net/images/cover/d9b316563aa94fcd494747ea93db6c5a/250x250-000000-80-0-0.jpg",
-"with": [],
-"play": true
-},
-{
-"id": 4361309371,
-"title": "Big World",
-"link": "https://www.deezer.com/track/4361309371",
-"album": "Big World",
-"cover": "https://cdn-images.dzcdn.net/images/cover/6ea00057876f35092d8002e59c5969ab/250x250-000000-80-0-0.jpg",
+"id": 3832907971,
+"title": "Tibet",
+"link": "https://www.deezer.com/track/3832907971",
+"album": "Tibet",
+"cover": "https://cdn-images.dzcdn.net/images/cover/ca3ba4f5f0af1732c51cd173944b4266/250x250-000000-80-0-0.jpg",
 "with": [],
 "play": true
 },
@@ -295,6 +750,15 @@
 "play": false
 },
 {
+"id": 4361309371,
+"title": "Big World",
+"link": "https://www.deezer.com/track/4361309371",
+"album": "Big World",
+"cover": "https://cdn-images.dzcdn.net/images/cover/6ea00057876f35092d8002e59c5969ab/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
 "id": 64627716,
 "title": "Come with Me (Radio Mix)",
 "link": "https://www.deezer.com/track/64627716",
@@ -302,6 +766,124 @@
 "cover": "https://cdn-images.dzcdn.net/images/cover/c6636594e5c8b2ac8af2f7741b4c762b/250x250-000000-80-0-0.jpg",
 "with": [],
 "play": true
+}
+]
+},
+"welker": {
+"deezer": "https://www.deezer.com/artist/1092654",
+"match": "verified",
+"top": [
+{
+"id": 3442154541,
+"title": "Rarity",
+"link": "https://www.deezer.com/track/3442154541",
+"album": "Rarity",
+"cover": "https://cdn-images.dzcdn.net/images/cover/7dfbbfd2b5a73b70efeb9e4fdb649d94/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 3995939111,
+"title": "Tussy",
+"link": "https://www.deezer.com/track/3995939111",
+"album": "Tussy",
+"cover": "https://cdn-images.dzcdn.net/images/cover/b2c898e297c128df1a88ff2864067d3c/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 4366443151,
+"title": "Make You Sweat",
+"link": "https://www.deezer.com/track/4366443151",
+"album": "Make You Sweat",
+"cover": "https://cdn-images.dzcdn.net/images/cover/e10609d62b3e5ba917a96cab4dd48aaf/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 4170709352,
+"title": "LA TO IBIZA",
+"link": "https://www.deezer.com/track/4170709352",
+"album": "LA TO IBIZA",
+"cover": "https://cdn-images.dzcdn.net/images/cover/afdbeaf0a698ce07d656d020c7175313/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 3699129662,
+"title": "Ice In My Eyes",
+"link": "https://www.deezer.com/track/3699129662",
+"album": "Nexus 001",
+"cover": "https://cdn-images.dzcdn.net/images/cover/ca6b41a7c5b8d26376c92d6985a58184/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+}
+],
+"releases": [
+{
+"title": "No Rush",
+"date": "2026-11-20",
+"label": "Omakase Records",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/42f1f3871d58bc46454320a1e924fafc/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Welker%20No%20Rush",
+"beatport": "https://www.beatport.com/search?q=Welker%20No%20Rush",
+"deezer": "https://www.deezer.com/album/1137657901"
+},
+"match": "verified"
+},
+{
+"title": "Make You Sweat",
+"date": "2026-10-23",
+"label": "Realm Records",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/e10609d62b3e5ba917a96cab4dd48aaf/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Welker%20Make%20You%20Sweat",
+"beatport": "https://www.beatport.com/search?q=Welker%20Make%20You%20Sweat",
+"deezer": "https://www.deezer.com/album/1128688621"
+},
+"match": "verified"
+},
+{
+"title": "Hot Girl Walk",
+"date": "2026-10-02",
+"label": "IN / ROTATION (Insomniac Records)",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/0a34122dd1595370f305f48e938e869d/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Welker%20Hot%20Girl%20Walk",
+"beatport": "https://www.beatport.com/search?q=Welker%20Hot%20Girl%20Walk",
+"deezer": "https://www.deezer.com/album/1061930332"
+},
+"match": "verified"
+},
+{
+"title": "LA TO IBIZA",
+"date": "2026-07-31",
+"label": "Higher Ground",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/afdbeaf0a698ce07d656d020c7175313/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Welker%20LA%20TO%20IBIZA",
+"beatport": "https://www.beatport.com/search?q=Welker%20LA%20TO%20IBIZA",
+"deezer": "https://www.deezer.com/album/1035564502"
+},
+"match": "verified"
+},
+{
+"title": "Round the Block",
+"date": "2026-06-19",
+"label": "Thrive Music",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/df4b08eedf1731f3d2eba1bb87511c3c/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Welker%20Round%20the%20Block",
+"beatport": "https://www.beatport.com/search?q=Welker%20Round%20the%20Block",
+"deezer": "https://www.deezer.com/album/989304251"
+},
+"match": "verified"
 }
 ]
 },
@@ -451,117 +1033,6 @@
 "spotify": "https://open.spotify.com/search/Annika%20Wolfe%20Cold.%20Cruel.%20Force",
 "beatport": "https://www.beatport.com/search?q=Annika%20Wolfe%20Cold.%20Cruel.%20Force",
 "deezer": "https://www.deezer.com/album/683610131"
-},
-"match": "likely"
-}
-]
-},
-"kaiser": {
-"deezer": "https://www.deezer.com/artist/59649",
-"match": "likely",
-"top": [
-{
-"id": 4209928022,
-"title": "Dead Wrong (Remix)",
-"link": "https://www.deezer.com/track/4209928022",
-"album": "Dead Wrong (Remix)",
-"cover": "https://cdn-images.dzcdn.net/images/cover/491a9920835061d603b02fbdf3bf27ac/250x250-000000-80-0-0.jpg",
-"with": [
-"Halsen"
-],
-"play": false
-},
-{
-"id": 3254162971,
-"title": "Brotha",
-"link": "https://www.deezer.com/track/3254162971",
-"album": "2nd Sound",
-"cover": "https://cdn-images.dzcdn.net/images/cover/d266d2a32c8fd10e2a37e6813365db4c/250x250-000000-80-0-0.jpg",
-"with": [],
-"play": false
-},
-{
-"id": 3254163021,
-"title": "Awaken Monster",
-"link": "https://www.deezer.com/track/3254163021",
-"album": "2nd Sound",
-"cover": "https://cdn-images.dzcdn.net/images/cover/d266d2a32c8fd10e2a37e6813365db4c/250x250-000000-80-0-0.jpg",
-"with": [],
-"play": false
-},
-{
-"id": 3254162991,
-"title": "Meteorhead",
-"link": "https://www.deezer.com/track/3254162991",
-"album": "2nd Sound",
-"cover": "https://cdn-images.dzcdn.net/images/cover/d266d2a32c8fd10e2a37e6813365db4c/250x250-000000-80-0-0.jpg",
-"with": [],
-"play": false
-}
-],
-"releases": [
-{
-"title": "DIESEL",
-"date": "2026-11-13",
-"label": "KAISER",
-"type": "Album",
-"cover": "https://cdn-images.dzcdn.net/images/cover/33d8fcc0ba3ed87f251b05980f5c6acc/250x250-000000-80-0-0.jpg",
-"links": {
-"spotify": "https://open.spotify.com/search/Kaiser%20DIESEL",
-"beatport": "https://www.beatport.com/search?q=Kaiser%20DIESEL",
-"deezer": "https://www.deezer.com/album/1143568351"
-},
-"match": "likely"
-},
-{
-"title": "B4*DIESEL",
-"date": "2026-10-02",
-"label": "KAISER",
-"type": "Album",
-"cover": "https://cdn-images.dzcdn.net/images/cover/885f8c582cd983eb49e198c45877d421/250x250-000000-80-0-0.jpg",
-"links": {
-"spotify": "https://open.spotify.com/search/Kaiser%20B4%2ADIESEL",
-"beatport": "https://www.beatport.com/search?q=Kaiser%20B4%2ADIESEL",
-"deezer": "https://www.deezer.com/album/1108752412"
-},
-"match": "likely"
-},
-{
-"title": "Ich Regel das selbst",
-"date": "2026-09-29",
-"label": "MusicHub",
-"type": "Album",
-"cover": "https://cdn-images.dzcdn.net/images/cover/1c3589035267d399f2a1042afa0de407/250x250-000000-80-0-0.jpg",
-"links": {
-"spotify": "https://open.spotify.com/search/Kaiser%20Ich%20Regel%20das%20selbst",
-"beatport": "https://www.beatport.com/search?q=Kaiser%20Ich%20Regel%20das%20selbst",
-"deezer": "https://www.deezer.com/album/1109137962"
-},
-"match": "likely"
-},
-{
-"title": "tongue",
-"date": "2026-09-17",
-"label": "7720111 Records DK2",
-"type": "Album",
-"cover": "https://cdn-images.dzcdn.net/images/cover/16f83b15a435f3e49ca5af6d098b815e/250x250-000000-80-0-0.jpg",
-"links": {
-"spotify": "https://open.spotify.com/search/Kaiser%20tongue",
-"beatport": "https://www.beatport.com/search?q=Kaiser%20tongue",
-"deezer": "https://www.deezer.com/album/1071375552"
-},
-"match": "likely"
-},
-{
-"title": "RESIAK",
-"date": "2026-08-28",
-"label": "kaiserproductions",
-"type": "Album",
-"cover": "https://cdn-images.dzcdn.net/images/cover/44d80a4e1877bfb4c202ebb8a26f1b30/250x250-000000-80-0-0.jpg",
-"links": {
-"spotify": "https://open.spotify.com/search/Kaiser%20RESIAK",
-"beatport": "https://www.beatport.com/search?q=Kaiser%20RESIAK",
-"deezer": "https://www.deezer.com/album/1039886372"
 },
 "match": "likely"
 }
