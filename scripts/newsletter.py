@@ -68,7 +68,7 @@ def wrap_page(inner, bg, scheme, title):
 
 def card(ev, big):
     when = f"{weekday(ev['date'])[:3]} {dot(ev['date'])} · {ev.get('time', '')}" if big else ev.get('time', '')
-    title = ev['title'] if big else ', '.join(r.get('as') or r['name'] for r in ev.get('on_list', [])) or ev['title']
+    title = ev['title']  # the full bill, so one artist's three dates don't all read the same
     venue = a(f"{SITE}/venues/{ev['venue_slug']}/", ev['venue'], 'color:#3A2A29') if ev.get('venue_slug') else e_(ev['venue'])
     orgs = f" · {e_(ev['orgs'])}" if ev.get('orgs') else ''
     ours = ', '.join(a(page(r), r['name'], 'color:#8E2A30;font-weight:700') for r in ev.get('on_list', []))
@@ -154,7 +154,7 @@ def build(wid, unsub=True):
     if rest:
         text.append('ALSO ON THE RADAR')
         for ev in rest:
-            name = ', '.join(r.get('as') or r['name'] for r in ev.get('on_list', [])) or ev['title']
+            name = ev['title']
             text += [f"{weekday(ev['date'])[:3]} {dot(ev['date'])} {ev.get('time', '')} — {name} · {ev['venue']}, {ev.get('city')}", f"  Tickets: {ev['url']}"]
         text.append('')
     text.append(f'Read it on the site: {SITE}/weeks/{wid}/')
