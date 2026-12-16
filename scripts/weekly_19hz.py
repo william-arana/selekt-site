@@ -13,6 +13,9 @@ A name on our list that matched the wrong show ("Afterlife Afterparty" isn't Aft
 gets a line in "not": {"label:afterlife-records": ["Afterlife Afterparty"]}.
 A show Will picks by hand goes in "picks" as its ticket link (query string optional): it is always listed
 and always an SLKT Pick that week, whatever it scores.
+A show Will wants listed but not as a pick goes in "shows" the same way: always listed, never a pick.
+A listing with no end time gets a line in "times": {ticket link: "10pm-5am"}, from the ticket page.
+The PR also names any show still missing its closing time.
 Weeks run Monday to Sunday, Los Angeles time. Each week is archived to src/data/weeks/<monday>.json
 (the newsletter pages read these). Running again in the same week overwrites that week's file and keeps
 the shows from days already past, so an edit or a re-run never starts a new issue.
@@ -151,6 +154,8 @@ def load_la():
     la.setdefault('not', {})
     la.setdefault('add_orgs', [])
     la.setdefault('picks', [])
+    la.setdefault('shows', [])
+    la.setdefault('times', {})
     return la
 
 def exact_index(people):
@@ -198,9 +203,13 @@ def main():
                 for o in r['orgs']:
                     if o.lower() not in have: e['orgs'] = f"{e['orgs']}, {o}" if e['orgs'].strip() else o
     pins = {u.split('?')[0] for u in la['picks']}
+    listed = {u.split('?')[0] for u in la['shows']} - pins  # always on the list, never a pick
+    times = {u.split('?')[0]: t for u, t in la['times'].items()}
     hits = []
     for e in events:
-        pinned = e['url'].split('?')[0] in pins
+        link = e['url'].split('?')[0]
+        pinned = link in pins
+        e['time'] = times.get(link, e['time'])
         hay = ks(e['title'] + ' | ' + e['orgs']); raw = e['title'] + ' | ' + e['orgs']
         found, check = {}, []
         for p, n, k, strict in pats:
@@ -209,15 +218,16 @@ def main():
             if k in hay and (not strict or re.search(r'(?<![\w])' + re.escape(n) + r'(?![\w])', raw)):
                 found[(p['type'], p['slug'])] = p
                 if strict: check.append(p['name'])
-        if not pinned and (not found or len(check) == len(found)): continue  # common-word-only hits are too often someone else
+        if not pinned and link not in listed and (not found or len(check) == len(found)): continue  # common-word-only hits are too often someone else
         score = sum(PTS.get((p['type'], p['tier']), 0) for p in found.values()) + (10 if GENRE.search(e['tags']) else 0)
         e['on_list'] = [{'name': p['name'], 'slug': p['slug'], 'type': p['type']} for p in
                         sorted(found.values(), key=lambda p: -PTS.get((p['type'], p['tier']), 0))]
         e['check'] = check
         e['_s'] = score
         e['_pin'] = pinned
+        e['_list'] = link in listed
         hits.append(e)
-    ranked = sorted(hits, key=lambda e: -e['_s'])
+    ranked = sorted((e for e in hits if not e['_list']), key=lambda e: -e['_s'])
     top = {id(e) for e in ranked[:PICKS] if e['_s'] >= 40}
     for e in hits:
         e['pick'] = id(e) in top or e['_pin']
@@ -229,7 +239,7 @@ def main():
     old = ROOT / 'src/data/weeks' / f"{monday.isoformat()}.json"
     past = [e for e in json.loads(old.read_text())['events'] if e['date'] < today.isoformat()] if old.exists() else []
     week = {'from': monday.isoformat(), 'to': end.isoformat(), 'listings_read': len(events),
-            'events': past + [{k: v for k, v in e.items() if k not in ('_s', '_pin')} for e in hits]}
+            'events': past + [{k: v for k, v in e.items() if k not in ('_s', '_pin', '_list')} for e in hits]}
     (ROOT / 'src/data/this-week.json').write_text(json.dumps(week, ensure_ascii=False, indent=1))
     (ROOT / 'src/data/la.json').write_text(json.dumps(la, ensure_ascii=False, indent=1))
     archive(week)
@@ -239,6 +249,10 @@ def main():
     for e in hits:
         flag = 'PICK ' if e['pick'] else '     '
         print(flag, e['date'], e['title'][:60], '->', ', '.join(x['name'] for x in e['on_list']), ('CHECK: ' + ', '.join(e['check'])) if e['check'] else '')
+    open_end = [e for e in hits if '-' not in e['time']]
+    if open_end:
+        print('\nNo closing time on 19hz. Check the ticket page and add it to "times" in src/data/la.json:')
+        for e in open_end: print(f"  {e['date']} {e['time'] or 'no time'}  {e['title'][:60]}  {e['url']}")
     if new:
         print(f"\nNew pages ({len(new)}). Wrong one? Move its name into \"ignore\" in src/data/la.json:")
         for kind, n in new: print(f"  {kind[:-1]:9} {n}")

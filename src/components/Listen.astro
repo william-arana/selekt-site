@@ -51,7 +51,7 @@ for (const e of order) for (const r of e.on_list || []) {
     const tracks = (data[r.slug]?.top || []).slice(0, 3);
     if (!tracks.length && !own.length) continue;
     const l = latest(own, tracks);
-    items.push({ ...r, when: shortDay(e.date), venue: e.venue, tracks, rel: l ? [l] : [], deezer: data[r.slug]?.deezer || '' });
+    items.push({ ...r, when: `${shortDay(e.date)}${e.time ? ` · ${e.time}` : ''}`, venue: e.venue, tracks, rel: l ? [l] : [], deezer: data[r.slug]?.deezer || '' });
   } else if (r.type === 'label') {
     const lp = bySlug.get(key);
     if (!lp) continue;
@@ -61,7 +61,7 @@ for (const e of order) for (const r of e.on_list || []) {
     }
     rel.sort(byDate);
     if (!rel.length) continue;
-    items.push({ ...r, when: shortDay(e.date), venue: e.venue, tracks: [], rel: rel.slice(0, 3), deezer: '' });
+    items.push({ ...r, when: `${shortDay(e.date)}${e.time ? ` · ${e.time}` : ''}`, venue: e.venue, tracks: [], rel: rel.slice(0, 3), deezer: '' });
   }
 }
 ---

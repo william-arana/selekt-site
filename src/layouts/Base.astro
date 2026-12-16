@@ -104,6 +104,24 @@ const nav = [
       r.dataset.theme = next; try { localStorage.setItem('slkt-theme', next); } catch (e) {}
     });
   </script>
+  <script is:inline>
+    // COPY buttons (Address.astro): puts data-copy on the clipboard and says so for a moment.
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('[data-copy]'); if (!b) return;
+      ev.preventDefault();
+      var label = b.querySelector('span');
+      function say(t) { label.textContent = t; clearTimeout(b._t); b._t = setTimeout(function () { label.textContent = 'COPY'; }, 1800); }
+      function old() {  // in-app browsers without the clipboard API
+        var i = document.createElement('textarea'); i.value = b.dataset.copy; i.readOnly = true;
+        i.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(i);
+        i.select(); i.setSelectionRange(0, i.value.length);
+        var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        i.remove(); b.focus(); say(ok ? 'COPIED' : 'FAILED');
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.dataset.copy).then(function () { say('COPIED'); }, old);
+      else old();
+    });
+  </script>
   <FollowKit />
   <!-- GoatCounter: page counts with no cookies and no personal data (selekt.goatcounter.com) -->
   <script data-goatcounter="https://selekt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

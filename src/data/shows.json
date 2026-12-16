@@ -1676,5 +1676,80 @@
 "match": "verified"
 }
 ]
+},
+"possibly-sunny": {
+"deezer": "https://www.deezer.com/artist/343217331",
+"match": "likely",
+"top": [],
+"releases": [
+{
+"title": "De ja vu",
+"date": "2025-09-05",
+"label": "Possibly Famous Records",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/bc964b0eda3d4b97ee061c6c354b0c66/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Possibly%20Sunny%20De%20ja%20vu",
+"beatport": "https://www.beatport.com/search?q=Possibly%20Sunny%20De%20ja%20vu",
+"deezer": "https://www.deezer.com/album/811695451"
+},
+"match": "likely"
+}
+]
+},
+"tmple": {
+"deezer": "https://www.deezer.com/artist/146914692",
+"match": "verified",
+"top": [
+{
+"id": 2876598862,
+"title": "SHIMMER",
+"link": "https://www.deezer.com/track/2876598862",
+"album": "SHIMMER",
+"cover": "https://cdn-images.dzcdn.net/images/cover/9c6c299fe641c744488df5c9c9275c64/250x250-000000-80-0-0.jpg",
+"with": [
+"SOMMA",
+"Yuma.",
+"LE YORA"
+],
+"play": true
+},
+{
+"id": 4076985481,
+"title": "Black Cat",
+"link": "https://www.deezer.com/track/4076985481",
+"album": "Black Cat",
+"cover": "https://cdn-images.dzcdn.net/images/cover/f542d1316990789dd0bb94cffd55927a/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 3986263911,
+"title": "Up in Degrees",
+"link": "https://www.deezer.com/track/3986263911",
+"album": "Up in Degrees",
+"cover": "https://cdn-images.dzcdn.net/images/cover/29080e29f9e1cd225e1aa8f3497a2bf3/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 1532191352,
+"title": "Whispers",
+"link": "https://www.deezer.com/track/1532191352",
+"album": "Whispers EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/d721c62ad712077873854b95c5e26f68/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 2208606237,
+"title": "Eyes on Me",
+"link": "https://www.deezer.com/track/2208606237",
+"album": "Eyes on Me",
+"cover": "https://cdn-images.dzcdn.net/images/cover/7a579ee09f1a8bc66ac151909624b2b8/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+}
+]
 }
 }

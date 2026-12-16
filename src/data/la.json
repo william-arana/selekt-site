@@ -79,6 +79,10 @@
   "sleepy-cat": {
    "name": "Sleepy Cat",
    "first": "2026-12-19"
+  },
+  "possibly-sunny": {
+   "name": "Possibly Sunny",
+   "first": "2026-12-18"
   }
  },
  "promoters": {
@@ -289,7 +293,8 @@
  ],
  "titles": {
   "Bedouin: sagan": "Bedouin presents SAGA",
-  "999999999, Annika Wolfe, Boston 168 [Live], Kaiser": "999999999, Annika Wolfe, Kaiser, Sleepy Cat (Live)"
+  "999999999, Annika Wolfe, Boston 168 [Live], Kaiser": "999999999, Annika Wolfe, Kaiser, Sleepy Cat (Live)",
+  "Tmple": "TMPLE, Possibly Sunny"
  },
  "not": {
   "label:afterlife-records": [
@@ -325,5 +330,11 @@
   "https://dice.fm/event/6ae0dc713b359700011efe71",
   "https://www.tixr.com/groups/avalonhollywood/events/fish56octagon-210979",
   "https://dice.fm/event/pyxxqp-welker-19th-dec-the-spotlight-los-angeles-tickets"
- ]
+ ],
+ "shows": [
+  "https://dice.fm/event/ok2y2g-tmple-18th-dec-the-spotlight-los-angeles-tickets"
+ ],
+ "times": {
+  "https://dice.fm/event/aab3nd-winter-wonderland-w-ede-innervisions-hard-to-tell-innervisions-19th-dec-venue-tba-los-angeles-los-angeles-tickets": "10pm-5am"
+ }
 }

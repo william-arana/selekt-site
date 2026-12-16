@@ -15,7 +15,7 @@ type: venue
 checked: "2026-12-08"          # the day you researched it
 location: ""                   # artists/labels/promoters: city they're based in
 neighborhood: "Arts District"  # venues
-address: "..."                 # venues: street address, as the venue or ticket page lists it
+address: "..."                 # venues: street address, as the venue or ticket page lists it. Shows on every one of their shows, with a COPY button
 capacity: ""                   # venues, only if a source states it
 founded: ""                    # year, labels/promoters/venues
 run_by: ""                     # founders or owners, labels/promoters
