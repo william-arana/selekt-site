@@ -39,7 +39,7 @@ for (const d of onAirDates) { const k = afterIdx(d); radioAt.set(k, [...(radioAt
             <div class="mono muted when">{shortDay(e.date)}{e.time && <><br /><span class="hrs">{e.time}</span></>}<br />{e.venue_slug ? <a href={pageUrl({ type: 'venue', slug: e.venue_slug })}>{e.venue}</a> : e.venue}</div>
             <div>
               <div class="lineup">{segments(e, pageUrl).map((s) => s.href ? <a href={s.href}>{s.text}</a> : s.text)}</div>
-              <div class="ad"><Address e={e} /></div>
+              <div class="ad"><Address e={e} link={false} /></div>
               <div class="mono meta">{e.tags} · {e.price}</div>
               {e.promoters && e.promoters.length > 0 && <div class="mono who">Presented by {e.promoters.map((p, i) => <>{i > 0 && ', '}<a href={pageUrl(p)}>{p.name}</a></>)}</div>}
             </div>

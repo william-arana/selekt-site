@@ -104,21 +104,25 @@ const nav = [
       r.dataset.theme = next; try { localStorage.setItem('slkt-theme', next); } catch (e) {}
     });
   </script>
+  <span id="copy-live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>
   <script is:inline>
-    // COPY buttons (Address.astro): puts data-copy on the clipboard and says so for a moment.
+    // Copy icons (Address.astro): put data-copy on the clipboard, then show a check mark and tell screen readers.
     document.addEventListener('click', function (ev) {
       var b = ev.target.closest && ev.target.closest('[data-copy]'); if (!b) return;
       ev.preventDefault();
-      var label = b.querySelector('span');
-      function say(t) { label.textContent = t; clearTimeout(b._t); b._t = setTimeout(function () { label.textContent = 'COPY'; }, 1800); }
+      var live = document.getElementById('copy-live');
+      function say(ok) {
+        b.classList.toggle('ok', ok); live.textContent = ok ? 'Address copied' : 'Couldn’t copy';
+        clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove('ok'); live.textContent = ''; }, 1800);
+      }
       function old() {  // in-app browsers without the clipboard API
         var i = document.createElement('textarea'); i.value = b.dataset.copy; i.readOnly = true;
         i.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(i);
         i.select(); i.setSelectionRange(0, i.value.length);
         var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-        i.remove(); b.focus(); say(ok ? 'COPIED' : 'FAILED');
+        i.remove(); b.focus(); say(ok);
       }
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.dataset.copy).then(function () { say('COPIED'); }, old);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.dataset.copy).then(function () { say(true); }, old);
       else old();
     });
   </script>

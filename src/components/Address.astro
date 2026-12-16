@@ -1,22 +1,31 @@
 ---
-// A street address that opens in Maps, with a COPY button. Renders nothing without an address (TBA venues).
-// Pass a show (e) or an address string. The tap handler lives in Base.astro ([data-copy]).
+// A street address with a small copy icon right beside it. Renders nothing without an address (TBA venues).
+// Pass a show (e) or an address string. The address opens in Maps unless link={false} (the home page).
+// The tap handler lives in Base.astro ([data-copy]); it swaps the icon for a check mark for a moment.
 import { addressOf, mapUrl } from '../lib/address';
 import type { LaEv } from '../lib/la';
-interface Props { e?: LaEv; address?: string; onOx?: boolean }  // onOx: sits on an oxblood header
-const { e, address, onOx = false } = Astro.props;
+interface Props { e?: LaEv; address?: string; onOx?: boolean; link?: boolean }  // onOx: sits on an oxblood header
+const { e, address, onOx = false, link = true } = Astro.props;
 const a = address || (e ? await addressOf(e) : '');
+// The last word and the icon stay on one line, so the icon never wraps alone.
+const cut = a.lastIndexOf(' ') + 1;
+const head = a.slice(0, cut), tail = a.slice(cut);
 ---
 {a && <div class={`addr mono${onOx ? ' ox' : ''}`}>
-  <a href={mapUrl(a)} target="_blank" rel="noopener" aria-label={`${a}: open in Maps`}>{a} ↗</a>
-  <button type="button" class="pixel" data-copy={a} aria-label={`Copy address: ${a}`}><span aria-live="polite">COPY</span></button>
+  {link ? <a href={mapUrl(a)} target="_blank" rel="noopener" aria-label={`${a}: open in Maps`}>{head}</a> : head}<span class="end">{link ? <a href={mapUrl(a)} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{tail}</a> : tail}<button type="button" data-copy={a} aria-label={`Copy address: ${a}`} title="Copy address">
+    <svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" /><path d="M15 9V4H4v11h5" /></svg>
+    <svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7" /></svg>
+  </button></span>
 </div>}
 <style>
-  .addr { display: flex; align-items: center; gap: 12px; font-size: 13px; line-height: 1.4; color: var(--text-strong); }
+  .addr { font-size: 13px; line-height: 1.5; color: var(--text-strong); }
   .addr a { position: relative; z-index: 2; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rose); }
-  button { position: relative; z-index: 2; flex: none; min-width: 74px; min-height: 36px; padding: 0 10px; font-size: 11px; background: transparent; color: var(--text); border: 1px solid var(--line-strong); cursor: pointer; }
-  button::after { content: ''; position: absolute; inset: -5px; }  /* 44px+ tap area */
-  button:hover { background: var(--ox); color: #fff; border-color: var(--ox); }
-  .ox, .ox button { color: #fff; } .ox a { text-decoration-color: #EAD2CF; }
-  .ox button { border-color: #EAD2CF; } .ox button:hover { background: #EAD2CF; color: #4B1013; }
+  .end { white-space: nowrap; }
+  button { position: relative; z-index: 2; display: inline-block; vertical-align: -3px; width: 16px; height: 16px; margin-left: 9px; padding: 0; background: none; border: 0; color: var(--rose); cursor: pointer; }
+  button::after { content: ''; position: absolute; inset: -14px; }  /* 44px tap area */
+  button:hover { color: var(--text-strong); }
+  svg { display: block; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .i-ok, button.ok .i-copy { display: none; } button.ok .i-ok { display: block; }
+  button.ok { color: var(--text-strong); }
+  .ox, .ox button.ok { color: #fff; } .ox button { color: #EAD2CF; } .ox a { text-decoration-color: #EAD2CF; }
 </style>

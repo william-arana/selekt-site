@@ -48,7 +48,7 @@ const cols = [['artist', 'Artists'], ['label', 'Labels'], ['promoter', 'Promoter
     <h2 class="eyebrow">ALSO ON THE RADAR</h2>
     {byDay(rest).map(([d, list]) => <>
       <div class="day mono">{longDay(d)} {dotDate(d)}</div>
-      {list.map((e) => <EventCard e={e} size="small" />)}
+      {list.map((e) => <EventCard e={e} size="small" mapLink={!compact} />)}
     </>)}
   </section>
 )}
