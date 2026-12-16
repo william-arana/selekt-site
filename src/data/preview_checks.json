@@ -103,6 +103,19 @@
 "version": 1,
 "why": "no steady kick"
 },
+"1532191352": {
+"after": 0,
+"bass": 25.5,
+"by": "TMPLE",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 0.5,
+"kick": 0.52,
+"title": "Whispers",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "1549732952": {
 "after": 59,
 "bass": 17.5,
@@ -246,6 +259,19 @@
 "version": 1,
 "why": ""
 },
+"2208606237": {
+"after": 0,
+"bass": 7.5,
+"by": "TMPLE",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 5.0,
+"kick": 0.71,
+"title": "Eyes on Me",
+"v": "fail",
+"version": 1,
+"why": "bass for only 7.5s"
+},
 "2212766167": {
 "after": 0,
 "bass": 28.5,
@@ -320,6 +346,19 @@
 "gap": 0.0,
 "kick": 0.41,
 "title": "Remember the Music",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"2876598862": {
+"after": 0,
+"bass": 27.5,
+"by": "SOMMA, Yuma., TMPLE",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 1.5,
+"kick": 0.39,
+"title": "SHIMMER",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -818,6 +857,19 @@
 "version": 1,
 "why": ""
 },
+"3986263911": {
+"after": 0,
+"bass": 29.0,
+"by": "TMPLE",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 1.0,
+"kick": 0.29,
+"title": "Up in Degrees",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "3995939111": {
 "after": 76,
 "bass": 22.5,
@@ -882,6 +934,19 @@
 "v": "fail",
 "version": 1,
 "why": "no steady kick"
+},
+"4076985481": {
+"after": 0,
+"bass": 30.0,
+"by": "TMPLE",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 0.0,
+"kick": 0.34,
+"title": "Black Cat",
+"v": "pass",
+"version": 1,
+"why": ""
 },
 "4091752811": {
 "after": 51,

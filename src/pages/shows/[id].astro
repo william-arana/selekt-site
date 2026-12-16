@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Signup from '../../components/Signup.astro';
+import Address from '../../components/Address.astro';
 import Releases from '../../components/Releases.astro';
 import { allEvents, showId, segments, eventsFor, split, type LaEv, type Ref } from '../../lib/la';
 import { pageUrl, releases, findLabel, all, type Release } from '../../lib/people';
@@ -69,6 +70,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <span>{e.tags}</span>
         {e.price && <span>{e.price}</span>}
       </div>
+      <div class="ad"><Address e={e} onOx /></div>
       <a class="tix pixel" href={e.url} target="_blank" rel="noopener">TICKETS / INFO ↗</a>
     </div>
   </section>
@@ -162,6 +164,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   h1 a { color: #fff; text-decoration: underline; text-decoration-color: #EAD2CF; text-decoration-thickness: 3px; text-underline-offset: 6px; }
   h1 a:hover { background: #fff; color: var(--ox); text-decoration: none; }
   .facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 20px; font-size: 13px; }
+  .ad:has(.addr) { margin-top: 16px; }
   .facts a { color: #fff; text-decoration: underline; }
   .tix { display: inline-block; margin-top: 22px; background: #EAD2CF; color: var(--ox); padding: 10px 14px; font-size: 13px; }
   .tix:hover { background: #fff; }

@@ -1,0 +1,22 @@
+---
+// A street address that opens in Maps, with a COPY button. Renders nothing without an address (TBA venues).
+// Pass a show (e) or an address string. The tap handler lives in Base.astro ([data-copy]).
+import { addressOf, mapUrl } from '../lib/address';
+import type { LaEv } from '../lib/la';
+interface Props { e?: LaEv; address?: string; onOx?: boolean }  // onOx: sits on an oxblood header
+const { e, address, onOx = false } = Astro.props;
+const a = address || (e ? await addressOf(e) : '');
+---
+{a && <div class={`addr mono${onOx ? ' ox' : ''}`}>
+  <a href={mapUrl(a)} target="_blank" rel="noopener" aria-label={`${a}: open in Maps`}>{a} ↗</a>
+  <button type="button" class="pixel" data-copy={a} aria-label={`Copy address: ${a}`}><span aria-live="polite">COPY</span></button>
+</div>}
+<style>
+  .addr { display: flex; align-items: center; gap: 12px; font-size: 13px; line-height: 1.4; color: var(--text-strong); }
+  .addr a { position: relative; z-index: 2; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rose); }
+  button { position: relative; z-index: 2; flex: none; min-width: 74px; min-height: 36px; padding: 0 10px; font-size: 11px; background: transparent; color: var(--text); border: 1px solid var(--line-strong); cursor: pointer; }
+  button::after { content: ''; position: absolute; inset: -5px; }  /* 44px+ tap area */
+  button:hover { background: var(--ox); color: #fff; border-color: var(--ox); }
+  .ox, .ox button { color: #fff; } .ox a { text-decoration-color: #EAD2CF; }
+  .ox button { border-color: #EAD2CF; } .ox button:hover { background: #EAD2CF; color: #4B1013; }
+</style>

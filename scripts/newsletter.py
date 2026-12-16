@@ -15,7 +15,7 @@ it's a test send to NEWSLETTER_TO (comma-separated, default SENDER_EMAIL).
 --site-dir writes the issue for the signup worker (workers/signup), which sends this week's
 issue to anyone who signs up after Monday's broadcast went out. MAILING_ADDRESS goes in the footer.
 """
-import argparse, html, json, os, sys, urllib.request
+import argparse, html, json, os, re, sys, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -66,16 +66,26 @@ def wrap_page(inner, bg, scheme, title):
             f'<body style="margin:0;padding:0;background:{bg}" bgcolor="{bg}">{inner}</body></html>')
 
 
+def address(ev):
+    # The show's own address if the week has one, otherwise the venue profile's. Empty for TBA venues.
+    if ev.get('address'): return ev['address']
+    f = ROOT / 'src/content/profiles/venue' / f"{ev.get('venue_slug') or '-'}.md"
+    m = re.search(r'^address: "([^"]*)"', f.read_text(), re.M) if f.exists() else None
+    return m.group(1) if m else ''
+
+
 def card(ev, big):
     when = f"{weekday(ev['date'])[:3]} {dot(ev['date'])} · {ev.get('time', '')}" if big else ev.get('time', '')
     title = ev['title']  # the full bill, so one artist's three dates don't all read the same
     venue = a(f"{SITE}/venues/{ev['venue_slug']}/", ev['venue'], 'color:#3A2A29') if ev.get('venue_slug') else e_(ev['venue'])
+    ad = address(ev)
+    where = ('<div style="font-size:13px">' + a('https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(ad), ad, 'color:#3A2A29') + '</div>') if ad else ''
     orgs = f" · {e_(ev['orgs'])}" if ev.get('orgs') else ''
     ours = ', '.join(a(page(r), r['name'], 'color:#8E2A30;font-weight:700') for r in ev.get('on_list', []))
     return (f'<tr><td style="padding:12px 0;border-bottom:1px solid #EADBD8">'
             f'<div style="font:12px monospace;color:#8E2A30">{e_(when)}</div>'
             f'<div style="font-size:{18 if big else 15}px;font-weight:800;color:#1A1A1A;margin:2px 0">{a(ev["url"], title, "color:#1A1A1A;text-decoration:none")}</div>'
-            f'<div style="font-size:13px;color:#3A2A29">{venue}, {e_(ev.get("city"))}{orgs}</div>'
+            f'<div style="font-size:13px;color:#3A2A29">{venue}, {e_(ev.get("city"))}{orgs}</div>{where}'
             f'<div style="font-size:13px;color:#3A2A29">{e_(ev.get("tags"))} · {e_(ev.get("price"))}</div>'
             + (f'<div style="font-size:13px;margin-top:4px;color:#3A2A29">On our list: {ours}</div>' if ours else '')
             + f'<div style="margin-top:6px">{a(ev["url"], "TICKETS →", "font:12px monospace;color:#8E2A30")}</div></td></tr>')
@@ -149,13 +159,13 @@ def build(wid, unsub=True):
         text.append('[SLKT] PICKS')
         for ev in picks:
             text += [f"{weekday(ev['date'])[:3]} {dot(ev['date'])} {ev.get('time', '')} — {ev['title']}",
-                     f"  {ev['venue']}, {ev.get('city')} · {ev.get('tags')} · {ev.get('price')}", f"  Tickets: {ev['url']}"]
+                     f"  {ev['venue']}, {ev.get('city')} · {ev.get('tags')} · {ev.get('price')}"] + ([f"  {address(ev)}"] if address(ev) else []) + [f"  Tickets: {ev['url']}"]
         text.append('')
     if rest:
         text.append('ALSO ON THE RADAR')
         for ev in rest:
             name = ev['title']
-            text += [f"{weekday(ev['date'])[:3]} {dot(ev['date'])} {ev.get('time', '')} — {name} · {ev['venue']}, {ev.get('city')}", f"  Tickets: {ev['url']}"]
+            text += [f"{weekday(ev['date'])[:3]} {dot(ev['date'])} {ev.get('time', '')} — {name} · {ev['venue']}, {ev.get('city')}"] + ([f"  {address(ev)}"] if address(ev) else []) + [f"  Tickets: {ev['url']}"]
         text.append('')
     text.append(f'Read it on the site: {SITE}/weeks/{wid}/')
     if os.environ.get('MAILING_ADDRESS'): text += ['', os.environ['MAILING_ADDRESS']]

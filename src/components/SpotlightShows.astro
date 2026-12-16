@@ -6,6 +6,7 @@ import { showUrl, today } from '../lib/la';
 import { longDay } from '../lib/week';
 import type { Spot } from '../lib/spotlights';
 import showData from '../data/shows.json';
+import Address from './Address.astro';
 import TrackRow, { type Track } from './TrackRow.astro';
 interface Props { spot: Spot; soundcloud?: string }
 const { spot, soundcloud } = Astro.props;
@@ -33,6 +34,7 @@ const venue = (v: string) => v.replace(/\s+(indoors|outdoors|inside|outside)$/i,
             {e.promoters && e.promoters.length > 0 && <> · {e.promoters.map((x, i) => <>{i > 0 && ', '}<a href={pageUrl(x)}>{x.name}</a></>)}</>}
             {e.time && <> · {e.time}</>}{e.price && <> · {e.price}</>}
           </div>
+          <div class="ad"><Address e={e} /></div>
         </div>
         {e.url && e.date >= today && <a class="btn light tix" href={e.url} target="_blank" rel="noopener">Tickets ↗</a>}
       </article>
@@ -58,6 +60,7 @@ const venue = (v: string) => v.replace(/\s+(indoors|outdoors|inside|outside)$/i,
   .t { font-size: 20px; font-weight: 700; color: var(--text-strong); text-decoration: underline; text-decoration-color: var(--ox); text-underline-offset: 3px; }
   .meta { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
   .meta a { text-decoration: underline; text-underline-offset: 2px; }
+  .ad { margin-top: 8px; }
   .tix { white-space: nowrap; }
   @media (max-width: 640px) { .show { grid-template-columns: minmax(0, 1fr); gap: 6px; } .tix { justify-self: start; } }
   iframe { border: 0; display: block; margin-bottom: 14px; }

@@ -89751,5 +89751,76 @@
 },
 "match": "verified"
 }
+],
+"tmple": [
+{
+"title": "Black Cat (Avangart Tabldot Remix)",
+"date": "2026-12-04",
+"label": "TMPLE",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/f59d0886ff86fed470e038c77032e499/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/TMPLE%20Black%20Cat%20%28Avangart%20Tabldot%20Remix%29",
+"beatport": "https://www.beatport.com/search?q=TMPLE%20Black%20Cat%20%28Avangart%20Tabldot%20Remix%29",
+"deezer": "https://www.deezer.com/album/1148996831",
+"apple": "https://music.apple.com/us/album/black-cat-avangart-tabldot-remix-single/6835888555"
+},
+"match": "verified"
+},
+{
+"title": "Black Cat",
+"date": "2026-06-26",
+"label": "TMPLE",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/f542d1316990789dd0bb94cffd55927a/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/TMPLE%20Black%20Cat",
+"beatport": "https://www.beatport.com/search?q=TMPLE%20Black%20Cat",
+"deezer": "https://www.deezer.com/album/1002212251",
+"apple": "https://music.apple.com/us/album/black-cat-single/6778765895"
+},
+"match": "verified"
+},
+{
+"title": "Up in Degrees",
+"date": "2026-05-15",
+"label": "TMPLE",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/29080e29f9e1cd225e1aa8f3497a2bf3/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/TMPLE%20Up%20in%20Degrees",
+"beatport": "https://www.beatport.com/search?q=TMPLE%20Up%20in%20Degrees",
+"deezer": "https://www.deezer.com/album/970022921",
+"apple": "https://music.apple.com/us/album/up-in-degrees-single/1895575470"
+},
+"match": "verified"
+},
+{
+"title": "Can't Believe It",
+"date": "2025-12-11",
+"label": "Konflict Records",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/e5ac0c60233ac623a65cfe245e981a41/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/TMPLE%20Can%27t%20Believe%20It",
+"beatport": "https://www.beatport.com/search?q=TMPLE%20Can%27t%20Believe%20It",
+"deezer": "https://www.deezer.com/album/860440272"
+},
+"match": "verified"
+},
+{
+"title": "Thousand Eyes",
+"date": "2025-11-07",
+"label": "TMPLE",
+"type": "EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/17862f3a31054e329cb4b9008c4f7a30/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/TMPLE%20Thousand%20Eyes",
+"beatport": "https://www.beatport.com/search?q=TMPLE%20Thousand%20Eyes",
+"deezer": "https://www.deezer.com/album/797154691",
+"apple": "https://music.apple.com/us/album/thousand-eyes-ep/1830289702"
+},
+"match": "verified"
+}
 ]
 }
