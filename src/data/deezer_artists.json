@@ -1,9 +1,25 @@
 {
- "_about": "Deezer artist ids set by hand, by artist slug, for when the name search picks someone else. A number is the right Deezer profile; null means no Deezer profile is clearly them, so no tracks or releases are shown. Read by scripts/fetch_releases.py and scripts/fetch_show_data.py.",
+ "_about": "Deezer artist ids set by hand, by artist slug, for when the name search picks someone else. A number is the right Deezer profile; null means no Deezer profile is clearly them, so no tracks or releases are shown. Read by scripts/fetch_releases.py and scripts/fetch_show_data.py. own_only: slugs whose profile also holds someone else's albums; only albums filed under them count. albums: slug -> the only albums to show, newest first, when Deezer mixes two artists in one profile (their tracks then come only from pinned_tracks.json).",
  "artists": {
+  "drakk": 1331452,
   "ede": 188463577,
   "jia": null,
   "kaiser": null,
+  "leisan": 147752812,
+  "nina-j": 316751451,
   "tmple": 146914692
+ },
+ "own_only": [
+  "drakk",
+  "leisan"
+ ],
+ "albums": {
+  "nina-j": [
+   1073841482,
+   1055072892,
+   955796361,
+   636645011,
+   959052161
+  ]
  }
 }

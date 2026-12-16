@@ -58,6 +58,9 @@ for key, names in ov.get('aliases', {}).items():
     for x in rows:
         if x['type'] == t and x['slug'] == sl:
             x['aliases'] += [n for n in names if n not in x['aliases']]
+# Names Will added from chat that aren't in the thesaurus yet ("add" in overrides.json). The thesaurus wins once they are.
+for x in ov.get('add', []):
+    if (x['type'], x['slug']) not in {(r['type'], r['slug']) for r in rows}: rows.append(x)
 rows.sort(key=lambda x: x['name'].lower())
 if out.exists() and '--force' not in sys.argv:
     now = {(x['type'], x['slug']) for x in rows}

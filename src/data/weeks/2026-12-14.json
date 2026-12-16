@@ -71,6 +71,53 @@
   },
   {
    "date": "2026-12-18",
+   "time": "10pm-3am",
+   "title": "Taylor Torrence, Nina J, Drakk, Vangar",
+   "venue": "Exchange LA",
+   "city": "Los Angeles",
+   "tags": "tech trance, techno",
+   "price": "free w/rsvp b4 11pm / $15 | 21+",
+   "orgs": "",
+   "url": "https://www.ticketweb.com/event/taylor-torrence-exchange-la-tickets/15068993",
+   "on_list": [
+    {
+     "name": "Nina J",
+     "slug": "nina-j",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "exchange-la",
+   "lineup": [
+    {
+     "name": "Nina J",
+     "slug": "nina-j",
+     "type": "artist"
+    },
+    {
+     "name": "Taylor Torrence",
+     "slug": "taylor-torrence",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Drakk",
+     "slug": "drakk",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Vangar",
+     "slug": "vangar",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": []
+  },
+  {
+   "date": "2026-12-18",
    "time": "11pm-5am",
    "title": "999999999, Jia, & Trovarsi",
    "venue": "TBA",
@@ -218,18 +265,29 @@
   {
    "date": "2026-12-19",
    "time": "10pm-3am",
-   "title": "Welker",
+   "title": "Welker, Leisan",
    "venue": "The Spotlight",
    "city": "Los Angeles",
    "tags": "tech house, progressive house, indie dance",
    "price": "$24.93 | 21+",
    "orgs": "",
    "url": "https://dice.fm/event/pyxxqp-welker-19th-dec-the-spotlight-los-angeles-tickets",
-   "on_list": [],
+   "on_list": [
+    {
+     "name": "Leisan",
+     "slug": "leisan",
+     "type": "artist"
+    }
+   ],
    "check": [],
    "pick": true,
    "venue_slug": "the-spotlight",
    "lineup": [
+    {
+     "name": "Leisan",
+     "slug": "leisan",
+     "type": "artist"
+    },
     {
      "name": "Welker",
      "slug": "welker",

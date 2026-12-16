@@ -58,11 +58,12 @@ OWN = json.loads((ROOT / 'src/data/own_clips.json').read_text()) if (ROOT / 'src
 # Tracks Will picks by hand for an artist's show page and spotlight (src/data/pinned_tracks.json): listed first.
 PINNED = json.loads((ROOT / 'src/data/pinned_tracks.json').read_text()).get('artists', {}) if (ROOT / 'src/data/pinned_tracks.json').exists() else {}
 
-def top_tracks(artist_id, names, checker, n=5, pinned=()):
+def top_tracks(artist_id, names, checker, n=5, pinned=(), slug=''):
     out = []
     pinset = {str(i) for i in pinned}
     pins = [t for t in (fr.get(f'track/{i}') for i in pinned) if t.get('id')]  # Will's hand picks go first
-    for t in pins + fr.get(f'artist/{artist_id}/top?limit=25').get('data', []):
+    top = [] if slug in fr.ALBUMS else fr.get(f'artist/{artist_id}/top?limit=25').get('data', [])  # mixed-up profile: hand picks only
+    for t in pins + top:
         tid = str(t.get('id'))
         if tid not in pinset and not theirs(t, artist_id, names) and tid not in APPLE['tracks']: continue  # Will's approvals stay
         # one version per track: keep the first, unless a later one has a preview Will approved (a hand pick always stays)
@@ -74,7 +75,7 @@ def top_tracks(artist_id, names, checker, n=5, pinned=()):
         by = ', '.join(c['name'] for c in t.get('contributors', [])[:3]) or names[0]
         out.append({'id': t.get('id'), 'title': t.get('title', ''), 'link': t.get('link', ''),
                     'album': t.get('album', {}).get('title', ''), 'cover': t.get('album', {}).get('cover_medium', ''),
-                    'with': [c['name'] for c in t.get('contributors', []) if c.get('id') != artist_id and c.get('name', '').lower() not in {n.lower() for n in names}][:3],
+                    'with': [c['name'] for c in t.get('contributors', []) if c.get('id') != artist_id and c.get('name', '').strip().lower() not in {n.lower() for n in names}][:3],
                     'play': checker.playable(t.get('id'), t.get('title', ''), by)})
         if len(out) == n: break
     return out
@@ -101,7 +102,7 @@ def main():
             if slug in old and slug not in fr.OVERRIDE: out[slug] = old[slug]  # keep what we had (not if Will turned it off)
             continue
         how, rel = got
-        entry = {'deezer': c.get('link', ''), 'match': how, 'top': top_tracks(c['id'], [p['name']] + p.get('aliases', []), checker, pinned=PINNED.get(slug, []))}
+        entry = {'deezer': c.get('link', ''), 'match': how, 'top': top_tracks(c['id'], [p['name']] + p.get('aliases', []), checker, pinned=PINNED.get(slug, []), slug=slug)}
         if loose:
             for x in rel: x.pop('upc', None)
             entry['releases'] = rel

@@ -1751,5 +1751,428 @@
 "play": false
 }
 ]
+},
+"leisan": {
+"deezer": "https://www.deezer.com/artist/147752812",
+"match": "verified",
+"top": [
+{
+"id": 2926769521,
+"title": "Pappia",
+"link": "https://www.deezer.com/track/2926769521",
+"album": "Pappia",
+"cover": "https://cdn-images.dzcdn.net/images/cover/7e4c92377adc88c704a954979e549056/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 2651408652,
+"title": "Rover",
+"link": "https://www.deezer.com/track/2651408652",
+"album": "Rover",
+"cover": "https://cdn-images.dzcdn.net/images/cover/8b0d693e00fb4b905d740b15242d5805/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 4178861532,
+"title": "Appetite",
+"link": "https://www.deezer.com/track/4178861532",
+"album": "Appetite",
+"cover": "https://cdn-images.dzcdn.net/images/cover/5510b74b09cd2857eae687f1c070f533/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 1516034612,
+"title": "Naked",
+"link": "https://www.deezer.com/track/1516034612",
+"album": "Elements 10",
+"cover": "https://cdn-images.dzcdn.net/images/cover/af34ec026034f8b81121105005743a53/250x250-000000-80-0-0.jpg",
+"with": [
+"Sofia Vibes"
+],
+"play": false
+}
+]
+},
+"nina-j": {
+"deezer": "https://www.deezer.com/artist/316751451",
+"match": "verified",
+"top": [
+{
+"id": 2973335671,
+"title": "RIP Techno",
+"link": "https://www.deezer.com/track/2973335671",
+"album": "RIP Techno",
+"cover": "https://cdn-images.dzcdn.net/images/cover/4fc762dc5675317ffe1735531f70f44c/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 4273520622,
+"title": "Like Me",
+"link": "https://www.deezer.com/track/4273520622",
+"album": "Like Me",
+"cover": "https://cdn-images.dzcdn.net/images/cover/5a3c4c5f3a637a3584e59b9dc0438b6c/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 4225912982,
+"title": "Pretty Face, Big Bass",
+"link": "https://www.deezer.com/track/4225912982",
+"album": "Pretty Face, Big Bass",
+"cover": "https://cdn-images.dzcdn.net/images/cover/ad22aafa6d91c07d51d50f8f2150df5c/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 3945616101,
+"title": "Take Control",
+"link": "https://www.deezer.com/track/3945616101",
+"album": "Take Control",
+"cover": "https://cdn-images.dzcdn.net/images/cover/d0c29f31bd97d8ea3201be982900a691/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 3828062961,
+"title": "Playa Hatin'",
+"link": "https://www.deezer.com/track/3828062961",
+"album": "Club Circle VA001",
+"cover": "https://cdn-images.dzcdn.net/images/cover/a99d545598cf27d701a53fe612486e35/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+}
+]
+},
+"taylor-torrence": {
+"deezer": "https://www.deezer.com/artist/8517944",
+"match": "verified",
+"top": [
+{
+"id": 4209894302,
+"title": "3Ø3",
+"link": "https://www.deezer.com/track/4209894302",
+"album": "3Ø3",
+"cover": "https://cdn-images.dzcdn.net/images/cover/26c56d58251b5ea18a93988c09029275/250x250-000000-80-0-0.jpg",
+"with": [
+"Kyra Mastro"
+],
+"play": false
+},
+{
+"id": 2626287662,
+"title": "Flashpoint",
+"link": "https://www.deezer.com/track/2626287662",
+"album": "Convergence Vol. 3",
+"cover": "https://cdn-images.dzcdn.net/images/cover/e3a4b37de01bdc0beed3c88b1aac5f51/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 2660979702,
+"title": "Feed Me Pills",
+"link": "https://www.deezer.com/track/2660979702",
+"album": "Feed Me Pills",
+"cover": "https://cdn-images.dzcdn.net/images/cover/0b31902049e503ea864aefac4314dc11/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 3263310431,
+"title": "Mona Lisa",
+"link": "https://www.deezer.com/track/3263310431",
+"album": "Mona Lisa",
+"cover": "https://cdn-images.dzcdn.net/images/cover/dd60c5c04d8f63c5b9b274e3d32c4091/250x250-000000-80-0-0.jpg",
+"with": [
+"Kyra Mastro"
+],
+"play": false
+},
+{
+"id": 2813232302,
+"title": "Techno Redefined",
+"link": "https://www.deezer.com/track/2813232302",
+"album": "Techno Redefined",
+"cover": "https://cdn-images.dzcdn.net/images/cover/7c6ecdf8ea3559d76c3c51b298dbe5e7/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+}
+],
+"releases": [
+{
+"title": "3Ø3",
+"date": "2026-09-01",
+"label": "Revive Records",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/26c56d58251b5ea18a93988c09029275/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Taylor%20Torrence%203%C3%983",
+"beatport": "https://www.beatport.com/search?q=Taylor%20Torrence%203%C3%983",
+"deezer": "https://www.deezer.com/album/1048627082",
+"apple": "https://music.apple.com/us/album/3%C3%B83-single/6799129074"
+},
+"match": "verified"
+},
+{
+"title": "VIP",
+"date": "2026-07-10",
+"label": "Night Relics",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/63bc9e060ae99e6dab7f9b00e50c0286/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Taylor%20Torrence%20VIP",
+"beatport": "https://www.beatport.com/search?q=Taylor%20Torrence%20VIP",
+"deezer": "https://www.deezer.com/album/1014261801",
+"apple": "https://music.apple.com/us/album/vip-single/6784259273"
+},
+"match": "verified"
+},
+{
+"title": "3AM (Move to the Beat)",
+"date": "2026-04-17",
+"label": "no mercy",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/16c9b07a1467db93f07db43eaa8071bb/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Taylor%20Torrence%203AM%20%28Move%20to%20the%20Beat%29",
+"beatport": "https://www.beatport.com/search?q=Taylor%20Torrence%203AM%20%28Move%20to%20the%20Beat%29",
+"deezer": "https://www.deezer.com/album/948314091",
+"apple": "https://music.apple.com/us/album/3am-move-to-the-beat-single/1888303542"
+},
+"match": "verified"
+},
+{
+"title": "PTT (Peak To Techno)",
+"date": "2026-02-05",
+"label": "no mercy",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/c6e490f2f17ab137c142cdc5543ae8da/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Taylor%20Torrence%20PTT%20%28Peak%20To%20Techno%29",
+"beatport": "https://www.beatport.com/search?q=Taylor%20Torrence%20PTT%20%28Peak%20To%20Techno%29",
+"deezer": "https://www.deezer.com/album/883736632",
+"apple": "https://music.apple.com/us/album/ptt-peak-to-techno-single/1863814403"
+},
+"match": "verified"
+},
+{
+"title": "Want Your Body",
+"date": "2025-08-08",
+"label": "NCS",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/c1524a90b41aea2ad3e6d977eeba173d/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Taylor%20Torrence%20Want%20Your%20Body",
+"beatport": "https://www.beatport.com/search?q=Taylor%20Torrence%20Want%20Your%20Body",
+"deezer": "https://www.deezer.com/album/901554642",
+"apple": "https://music.apple.com/us/album/want-your-body-single/1869746601"
+},
+"match": "verified"
+}
+]
+},
+"drakk": {
+"deezer": "https://www.deezer.com/artist/1331452",
+"match": "verified",
+"top": [
+{
+"id": 4365345671,
+"title": "STFU",
+"link": "https://www.deezer.com/track/4365345671",
+"album": "Backstage",
+"cover": "https://cdn-images.dzcdn.net/images/cover/ffc5183c96f7f6f508bbc0be5c4cb2ac/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 4337978262,
+"title": "In The Crowd",
+"link": "https://www.deezer.com/track/4337978262",
+"album": "Syndicate IV",
+"cover": "https://cdn-images.dzcdn.net/images/cover/903d978b01d02a6e8c364a4dd7dbe47a/250x250-000000-80-0-0.jpg",
+"with": [
+"Otak"
+],
+"play": false
+},
+{
+"id": 715495682,
+"title": "Trust You",
+"link": "https://www.deezer.com/track/715495682",
+"album": "Trust You",
+"cover": "https://cdn-images.dzcdn.net/images/cover/9e469ab8ee6b7afce97da40615a7e80b/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 4139665741,
+"title": "Let The Bassline Get Ya!",
+"link": "https://www.deezer.com/track/4139665741",
+"album": "MAD HITZ",
+"cover": "https://cdn-images.dzcdn.net/images/cover/38669584f78589f4e86141d3b48c08a1/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 734555282,
+"title": "Take Me",
+"link": "https://www.deezer.com/track/734555282",
+"album": "Take Me",
+"cover": "https://cdn-images.dzcdn.net/images/cover/1f7b474c653523decc666b4e39fc289e/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+}
+],
+"releases": [
+{
+"title": "MAD HITZ",
+"date": "2026-07-31",
+"label": "KKULA",
+"type": "EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/38669584f78589f4e86141d3b48c08a1/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Drakk%20MAD%20HITZ",
+"beatport": "https://www.beatport.com/search?q=Drakk%20MAD%20HITZ",
+"deezer": "https://www.deezer.com/album/1023669151",
+"apple": "https://music.apple.com/us/album/mad-hitz-ep/6788558015"
+},
+"match": "verified"
+},
+{
+"title": "Gangstas",
+"date": "2025-08-22",
+"label": "44 LABEL GROUP",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/24deeb7eaea4545bbe6bed9f0f729386/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Drakk%20Gangstas",
+"beatport": "https://www.beatport.com/search?q=Drakk%20Gangstas",
+"deezer": "https://www.deezer.com/album/804753241",
+"apple": "https://music.apple.com/us/album/gangstas-single/1833196832"
+},
+"match": "verified"
+},
+{
+"title": "BLEED FOR ME",
+"date": "2024-10-30",
+"label": "KKULA",
+"type": "EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/8d58fda214c8ac46bdfa878c3e7e97f1/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Drakk%20BLEED%20FOR%20ME",
+"beatport": "https://www.beatport.com/search?q=Drakk%20BLEED%20FOR%20ME",
+"deezer": "https://www.deezer.com/album/664365851",
+"apple": "https://music.apple.com/us/album/bleed-for-me-single/1777461508"
+},
+"match": "verified"
+},
+{
+"title": "Platinum",
+"date": "2024-10-05",
+"label": "764397 Records DK2",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/f3b91e3958102055b485cf3bef8c63dc/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Drakk%20Platinum",
+"beatport": "https://www.beatport.com/search?q=Drakk%20Platinum",
+"deezer": "https://www.deezer.com/album/652342511",
+"apple": "https://music.apple.com/us/album/platinum-single/1771700691"
+},
+"match": "verified"
+},
+{
+"title": "HEART ATTACK",
+"date": "2024-06-28",
+"label": "AGONY",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/7d2eb4d95675f004569fb3d7d03c5bf5/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Drakk%20HEART%20ATTACK",
+"beatport": "https://www.beatport.com/search?q=Drakk%20HEART%20ATTACK",
+"deezer": "https://www.deezer.com/album/594053572",
+"apple": "https://music.apple.com/us/album/heart-attack-single/1749117808"
+},
+"match": "verified"
+}
+]
+},
+"vangar": {
+"deezer": "https://www.deezer.com/artist/151963802",
+"match": "likely",
+"top": [],
+"releases": [
+{
+"title": "You Changed Me (Sean Truby Remix)",
+"date": "2026-11-20",
+"label": "The Vanishing Point Recordings",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/778bbebca5a3a16f4772dd7b8913b67a/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Vangar%20You%20Changed%20Me%20%28Sean%20Truby%20Remix%29",
+"beatport": "https://www.beatport.com/search?q=Vangar%20You%20Changed%20Me%20%28Sean%20Truby%20Remix%29",
+"deezer": "https://www.deezer.com/album/1139520081",
+"apple": "https://music.apple.com/us/album/you-changed-me-sean-truby-remix-single/6830735187"
+},
+"match": "likely"
+},
+{
+"title": "You Changed Me",
+"date": "2026-03-02",
+"label": "The Vanishing Point Recordings",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/62e48de6b6d4463241e9416f3f4ffaa4/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Vangar%20You%20Changed%20Me",
+"beatport": "https://www.beatport.com/search?q=Vangar%20You%20Changed%20Me",
+"deezer": "https://www.deezer.com/album/902438102"
+},
+"match": "likely"
+},
+{
+"title": "Digital Playground",
+"date": "2024-12-06",
+"label": "High Voltage Recordings",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/896bfc15e25a5b23145b32d77216ddaa/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Vangar%20Digital%20Playground",
+"beatport": "https://www.beatport.com/search?q=Vangar%20Digital%20Playground",
+"deezer": "https://www.deezer.com/album/667067011",
+"apple": "https://music.apple.com/us/album/digital-playground-single/1778555398"
+},
+"match": "likely"
+},
+{
+"title": "Spark Plug",
+"date": "2024-09-20",
+"label": "Aria",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/56f0fd21b34ca340ef08042d48aaf865/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Vangar%20Spark%20Plug",
+"beatport": "https://www.beatport.com/search?q=Vangar%20Spark%20Plug",
+"deezer": "https://www.deezer.com/album/626087501",
+"apple": "https://music.apple.com/us/album/spark-plug-single/1761543186"
+},
+"match": "likely"
+},
+{
+"title": "Dual Resonance",
+"date": "2022-04-14",
+"label": "Psycon Records",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/4c7870ff0f1b4cf0ed500a35498bd9ad/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Vangar%20Dual%20Resonance",
+"beatport": "https://www.beatport.com/search?q=Vangar%20Dual%20Resonance",
+"deezer": "https://www.deezer.com/album/308953317",
+"apple": "https://music.apple.com/us/album/dual-resonance-single/1618057621"
+},
+"match": "likely"
+}
+]
 }
 }

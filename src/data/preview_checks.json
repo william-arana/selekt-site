@@ -103,6 +103,19 @@
 "version": 1,
 "why": "no steady kick"
 },
+"1516034612": {
+"after": 0,
+"bass": 10.5,
+"by": "Leisan, Sofia Vibes",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 19.0,
+"kick": 0.05,
+"title": "Naked",
+"v": "fail",
+"version": 1,
+"why": "bass for only 10.5s; no steady kick; 19s with no bass"
+},
 "1532191352": {
 "after": 0,
 "bass": 25.5,
@@ -324,6 +337,45 @@
 "version": 1,
 "why": ""
 },
+"2626287662": {
+"after": 0,
+"bass": 27.5,
+"by": "Taylor Torrence",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 2.0,
+"kick": 0.52,
+"title": "Flashpoint",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"2651408652": {
+"after": 0,
+"bass": 28.5,
+"by": "Leisan",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 1.5,
+"kick": 0.51,
+"title": "Rover",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"2660979702": {
+"after": 0,
+"bass": 27.0,
+"by": "Taylor Torrence",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 1.0,
+"kick": 0.37,
+"title": "Feed Me Pills",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "2737380111": {
 "after": 0,
 "bass": 29.5,
@@ -336,6 +388,19 @@
 "v": "pass",
 "version": 1,
 "why": ""
+},
+"2813232302": {
+"after": 0,
+"bass": 29.0,
+"by": "Taylor Torrence",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 0.5,
+"kick": 0.07,
+"title": "Techno Redefined",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
 },
 "2832400502": {
 "after": 0,
@@ -376,6 +441,19 @@
 "version": 1,
 "why": ""
 },
+"2926769521": {
+"after": 0,
+"bass": 29.5,
+"by": "Leisan",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 0.0,
+"kick": 0.13,
+"title": "Pappia",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
 "2933876491": {
 "after": 0,
 "bass": 29.5,
@@ -385,6 +463,19 @@
 "gap": 0.0,
 "kick": 0.11,
 "title": "Lift Me Up (feat. Kyozo)",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
+"2973335671": {
+"after": 0,
+"bass": 28.0,
+"by": "Nina J",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 1.5,
+"kick": 0.24,
+"title": "RIP Techno",
 "v": "fail",
 "version": 1,
 "why": "no steady kick"
@@ -492,6 +583,19 @@
 "v": "fail",
 "version": 1,
 "why": "bass for only 4s; no steady kick; 18.5s with no bass"
+},
+"3263310431": {
+"after": 0,
+"bass": 20.5,
+"by": "Taylor Torrence, Kyra Mastro",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 4.5,
+"kick": 0.23,
+"title": "Mona Lisa",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
 },
 "3302322211": {
 "after": 0,
@@ -714,6 +818,19 @@
 "version": 1,
 "why": ""
 },
+"3828062961": {
+"after": 0,
+"bass": 18.0,
+"by": "NINA J  ",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 11.5,
+"kick": 0.46,
+"title": "Playa Hatin'",
+"v": "fail",
+"version": 1,
+"why": "bass for only 18s; 11.5s with no bass"
+},
 "3832907971": {
 "after": 0,
 "bass": 30.0,
@@ -804,6 +921,19 @@
 "v": "pass",
 "version": 1,
 "why": ""
+},
+"3945616101": {
+"after": 0,
+"bass": 19.0,
+"by": "Nina J",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 10.5,
+"kick": 0.25,
+"title": "Take Control",
+"v": "fail",
+"version": 1,
+"why": "bass for only 19s; 10.5s with no bass"
 },
 "3952274831": {
 "after": 41,
@@ -987,6 +1117,19 @@
 "version": 1,
 "why": "bass for only 15s"
 },
+"4139665741": {
+"after": 0,
+"bass": 29.0,
+"by": "Drakk",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 0.5,
+"kick": 0.27,
+"title": "Let The Bassline Get Ya!",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "4153282322": {
 "after": 0,
 "bass": 22.5,
@@ -1012,6 +1155,19 @@
 "v": "pass",
 "version": 1,
 "why": ""
+},
+"4178861532": {
+"after": 0,
+"bass": 29.5,
+"by": "Leisan",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 0.0,
+"kick": 0.13,
+"title": "Appetite",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
 },
 "4192199712": {
 "after": 0,
@@ -1039,6 +1195,19 @@
 "version": 1,
 "why": ""
 },
+"4209894302": {
+"after": 0,
+"bass": 27.0,
+"by": "Taylor Torrence, Kyra Mastro",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 1.5,
+"kick": 0.12,
+"title": "3Ø3",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
 "4209928022": {
 "after": 0,
 "bass": 28.5,
@@ -1051,6 +1220,19 @@
 "v": "fail",
 "version": 1,
 "why": "no steady kick"
+},
+"4225912982": {
+"after": 0,
+"bass": 26.5,
+"by": "NINA J  ",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 3.0,
+"kick": 0.36,
+"title": "Pretty Face, Big Bass",
+"v": "pass",
+"version": 1,
+"why": ""
 },
 "422999052": {
 "after": 0,
@@ -1077,6 +1259,19 @@
 "v": "fail",
 "version": 1,
 "why": "bass for only 13s; 17s with no bass"
+},
+"4273520622": {
+"after": 0,
+"bass": 29.0,
+"by": "NINA J  ",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 0.5,
+"kick": 0.15,
+"title": "Like Me",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
 },
 "4295962382": {
 "after": 0,
@@ -1113,6 +1308,19 @@
 "gap": 0.0,
 "kick": 0.25,
 "title": "TRIP ON ACID",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
+"4337978262": {
+"after": 0,
+"bass": 29.5,
+"by": "Drakk, Otak",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 0.0,
+"kick": 0.18,
+"title": "In The Crowd",
 "v": "fail",
 "version": 1,
 "why": "no steady kick"
@@ -1155,6 +1363,19 @@
 "v": "pass",
 "version": 1,
 "why": ""
+},
+"4365345671": {
+"after": 0,
+"bass": 25.5,
+"by": "Drakk",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 4.0,
+"kick": 0.18,
+"title": "STFU",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
 },
 "4366443151": {
 "after": 0,
@@ -1334,6 +1555,32 @@
 "gap": 1.0,
 "kick": 0.32,
 "title": "Come with Me (Radio Mix)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"715495682": {
+"after": 0,
+"bass": 28.0,
+"by": "Drakk",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 1.0,
+"kick": 0.78,
+"title": "Trust You",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"734555282": {
+"after": 0,
+"bass": 28.0,
+"by": "Drakk",
+"checked": "2026-12-15",
+"drop": null,
+"gap": 1.0,
+"kick": 0.71,
+"title": "Take Me",
 "v": "pass",
 "version": 1,
 "why": ""
