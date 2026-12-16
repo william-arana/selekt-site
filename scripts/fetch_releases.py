@@ -102,7 +102,10 @@ def apple_links(out):
 # Deezer artist ids set by hand (src/data/deezer_artists.json), by slug: a number is the right profile when the
 # search picks someone else with the same name; null means none of Deezer's profiles is clearly them (no tracks, no releases).
 _OV = ROOT / 'src/data/deezer_artists.json'
-OVERRIDE = json.loads(_OV.read_text()).get('artists', {}) if _OV.exists() else {}
+_ov = json.loads(_OV.read_text()) if _OV.exists() else {}
+OVERRIDE = _ov.get('artists', {})
+OWN_ONLY = set(_ov.get('own_only', []))  # skip albums filed under another main artist
+ALBUMS = _ov.get('albums', {})            # only these albums, picked by hand
 
 def match(p, dir_labels, loose=False):
     """Find p on Deezer. loose=True (artists only seen on LA lineups, no tags to check against):
@@ -112,7 +115,14 @@ def match(p, dir_labels, loose=False):
         if not i: return p, None, [p['name'], p['slug'], 'off by hand', '; '.join(p.get('labels', []))], None
         c = get(f'artist/{i}')
         albums = sorted(get(f'artist/{i}/albums?limit=50').get('data', []), key=lambda a: a.get('release_date', ''), reverse=True)
-        return _releases(p, c, [get(f"album/{a['id']}") for a in albums[:5]], 'verified')
+        if p['slug'] in ALBUMS: albums = [{'id': a} for a in ALBUMS[p['slug']]]
+        details = []
+        for a in albums:
+            d = get(f"album/{a['id']}")
+            if p['slug'] in OWN_ONLY and d.get('artist', {}).get('id') != i: continue
+            details.append(d)
+            if len(details) == 5: break
+        return _releases(p, c, details, 'verified')
     names = {norm(n) for n in [p['name']] + p['aliases'] if norm(n)}
     res = get('search/artist?q=' + urllib.parse.quote(p['name']) + '&limit=10').get('data', [])
     cands = [c for c in res if norm(c.get('name', '')) in names]

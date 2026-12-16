@@ -6,7 +6,8 @@ Output has no scores and no crate counts (SLKT_RULES.md, rules 6-7).
 Also keeps src/data/la.json: every artist, promoter and venue on the shows we list, so each one
 gets a page. New names are listed in the PR. To drop a wrong one, move its name into "ignore".
 A listing with a typo or an event name read as an artist ("Bedouin: sagan" is Bedouin's SAGA)
-gets a line in "titles": the corrected title is used from then on.
+gets a line in "titles": the corrected title is used from then on. Key it by ticket link instead to fix
+only that one show (adding its support act, say). "venue_names" does the same for a venue 19hz shortens.
 A co-promoter 19hz leaves off (Goldenvoice on some re:frame nights) gets a line in "add_orgs":
 {"venue": ..., "match": text in the title, "orgs": [...], "until": last date, "source": url}.
 A name on our list that matched the wrong show ("Afterlife Afterparty" isn't Afterlife Records)
@@ -156,6 +157,7 @@ def load_la():
     la.setdefault('picks', [])
     la.setdefault('shows', [])
     la.setdefault('times', {})
+    la.setdefault('venue_names', {})
     return la
 
 def exact_index(people):
@@ -195,7 +197,8 @@ def main():
     events = [e for e in parse(fetch()) if today.isoformat() <= e['date'] <= end.isoformat() and not any(c in e['city'] for c in ('San Diego', 'Santa Barbara'))]
     la = load_la()
     for e in events:
-        e['title'] = la['titles'].get(e['title'], e['title'])
+        e['title'] = la['titles'].get(e['url'].split('?')[0]) or la['titles'].get(e['title'], e['title'])
+        e['venue'] = la['venue_names'].get(e['venue'], e['venue'])
         for r in la['add_orgs']:
             if r.get('until') and e['date'] > r['until']: continue
             if r['venue'].lower() in e['venue'].lower() and r['match'].lower() in e['title'].lower():

@@ -83,6 +83,18 @@
   "possibly-sunny": {
    "name": "Possibly Sunny",
    "first": "2026-12-18"
+  },
+  "taylor-torrence": {
+   "name": "Taylor Torrence",
+   "first": "2026-12-18"
+  },
+  "drakk": {
+   "name": "Drakk",
+   "first": "2026-12-18"
+  },
+  "vangar": {
+   "name": "Vangar",
+   "first": "2026-12-18"
   }
  },
  "promoters": {
@@ -281,6 +293,10 @@
   "avalon-hollywood": {
    "name": "Avalon Hollywood",
    "first": "2026-12-19"
+  },
+  "exchange-la": {
+   "name": "Exchange LA",
+   "first": "2026-12-18"
   }
  },
  "ignore": [
@@ -294,7 +310,9 @@
  "titles": {
   "Bedouin: sagan": "Bedouin presents SAGA",
   "999999999, Annika Wolfe, Boston 168 [Live], Kaiser": "999999999, Annika Wolfe, Kaiser, Sleepy Cat (Live)",
-  "Tmple": "TMPLE, Possibly Sunny"
+  "https://dice.fm/event/ok2y2g-tmple-18th-dec-the-spotlight-los-angeles-tickets": "TMPLE, Possibly Sunny",
+  "https://dice.fm/event/pyxxqp-welker-19th-dec-the-spotlight-los-angeles-tickets": "Welker, Leisan",
+  "https://www.ticketweb.com/event/taylor-torrence-exchange-la-tickets/15068993": "Taylor Torrence, Nina J, Drakk, Vangar"
  },
  "not": {
   "label:afterlife-records": [
@@ -332,9 +350,14 @@
   "https://dice.fm/event/pyxxqp-welker-19th-dec-the-spotlight-los-angeles-tickets"
  ],
  "shows": [
-  "https://dice.fm/event/ok2y2g-tmple-18th-dec-the-spotlight-los-angeles-tickets"
+  "https://dice.fm/event/ok2y2g-tmple-18th-dec-the-spotlight-los-angeles-tickets",
+  "https://www.ticketweb.com/event/taylor-torrence-exchange-la-tickets/15068993"
  ],
  "times": {
-  "https://dice.fm/event/aab3nd-winter-wonderland-w-ede-innervisions-hard-to-tell-innervisions-19th-dec-venue-tba-los-angeles-los-angeles-tickets": "10pm-5am"
+  "https://dice.fm/event/aab3nd-winter-wonderland-w-ede-innervisions-hard-to-tell-innervisions-19th-dec-venue-tba-los-angeles-los-angeles-tickets": "10pm-5am",
+  "https://www.ticketweb.com/event/taylor-torrence-exchange-la-tickets/15068993": "10pm-3am"
+ },
+ "venue_names": {
+  "Exchange": "Exchange LA"
  }
 }

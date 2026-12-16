@@ -7,5 +7,35 @@
   "artist:apache-fr": [
    "Apache"
   ]
- }
+ },
+ "add": [
+  {
+   "name": "Leisan",
+   "slug": "leisan",
+   "type": "artist",
+   "tier": "followed",
+   "aliases": [],
+   "location": "Los Angeles",
+   "genre": "house",
+   "labels": [
+    "Diynamic",
+    "ABRA X",
+    "Tranquilo"
+   ],
+   "bandcamp": ""
+  },
+  {
+   "name": "Nina J",
+   "slug": "nina-j",
+   "type": "artist",
+   "tier": "followed",
+   "aliases": [],
+   "location": "Southern California",
+   "genre": "techno",
+   "labels": [
+    "Club Circle"
+   ],
+   "bandcamp": ""
+  }
+ ]
 }
