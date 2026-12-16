@@ -37,7 +37,7 @@ const partners = isVenue
       <div class="eyebrow" style="color: #EAD2CF; margin-top: 28px">{isVenue ? 'LA VENUE' : 'LA PROMOTER'}</div>
       <h1>{org.name}</h1>
       <div class="mono sub">{es.length} {es.length === 1 ? 'show' : 'shows'} in our weekly lists{es.length ? ` since ${shortDay(es[0].date)}` : ''}</div>
-      {isVenue && profile?.data.address && <div class="ad"><Address address={profile.data.address} onOx /></div>}
+      {isVenue && profile?.data.address && <div class="ad"><Address address={profile.data.address} onOx link={false} /></div>}
       <FollowButton type={org.type} slug={org.slug} name={org.name} />
     </div>
   </section>

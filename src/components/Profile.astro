@@ -1,6 +1,7 @@
 ---
 // About text, key facts, links and sources from src/content/profiles/<type>/<slug>.md
 import { scLive } from '../lib/soundcloud';
+import Address from './Address.astro';
 import { render, type CollectionEntry } from 'astro:content';
 interface Props { profile: CollectionEntry<'profiles'>; part: 'about' | 'sources' | 'aside' }
 const { profile, part } = Astro.props;
@@ -13,7 +14,6 @@ const facts: [string, string][] = ([
   [d.type === 'venue' ? 'Neighborhood' : 'Based in', d.type === 'venue' ? d.neighborhood : d.location],
   ['Address', d.address], ['Capacity', d.capacity], ['Founded', d.founded], ['Run by', d.run_by],
 ] as [string, string][]).filter(([, v]) => v);
-const map = d.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.address)}` : '';
 const fmt = (x: string) => new Date(x + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 ---
 {part === 'about' ? hasBody && (
@@ -30,8 +30,7 @@ const fmt = (x: string) => new Date(x + 'T12:00:00').toLocaleDateString('en-US',
 ) : (facts.length > 0 || links.length > 0) && (
   <div class="pf-box">
     <div class="eyebrow">THE BASICS</div>
-    {facts.length > 0 && <dl class="mono">{facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>}
-    {map && <a class="mono lk" href={map} target="_blank" rel="noopener">Map ↗</a>}
+    {facts.length > 0 && <dl class="mono">{facts.map(([k, v]) => <><dt>{k}</dt><dd>{k === 'Address' ? <Address address={v} link={false} /> : v}</dd></>)}</dl>}
     {links.length > 0 && <div class="lks">{links.map((l) => <a class="mono lk" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</div>}
   </div>
 )}
