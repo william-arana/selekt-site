@@ -16,6 +16,7 @@ const showcases = defineCollection({
     roster: z.array(z.string()).default([]),
     tracks: z.array(z.object({ title: z.string(), artist: z.string(), genre: z.string().default('') })).default([]),
     catalog: z.array(z.object({ no: z.string(), title: z.string(), artist: z.string(), date: z.string().default(''), cover: z.string().default(''), links: z.object({ apple: z.string().optional(), spotify: z.string().optional(), beatport: z.string().optional(), bandcamp: z.string().optional() }).default({}) })).default([]),
+    todo: z.array(z.string()).default([]),  // notes to Will: never shown on the page, listed on the weekly review sheet
     photo: z.object({ src: z.string().default(''), credit: z.string().default('') }).default({ src: '', credit: '' }),
     take: z.string().default(''),
     sources: z.array(z.object({ label: z.string(), url: z.string() })).default([]),

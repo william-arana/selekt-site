@@ -16,7 +16,7 @@ These apply to every page, post, email and automated draft on the Selekt Collect
 
 ## Facts
 9. Every fact in a post needs a source listed at the bottom of the post.
-10. If a fact can't be found (for example who runs a label), leave a [ Confirm before publishing ] placeholder. Never guess.
+10. If a fact can't be found (for example who runs a label), leave it off the page and add it to Will's to-do list (a feature's `todo` field, or `data/todo.json`). Never guess, and never put a note to Will or an empty placeholder on a public page.
 11. Event listings come from 19hz.info, read once a week, credited and linked on every listing page and email.
 12. Common-word names (Ultra, Rossi, Hills, Malone...) need a manual check before they count as a match.
 

@@ -1,9 +1,12 @@
 ---
 // About text, key facts, links and sources from src/content/profiles/<type>/<slug>.md
+import { scLive } from '../lib/soundcloud';
 import { render, type CollectionEntry } from 'astro:content';
 interface Props { profile: CollectionEntry<'profiles'>; part: 'about' | 'sources' | 'aside' }
 const { profile, part } = Astro.props;
 const d = profile.data;
+// A SoundCloud link that's gone is left out.
+const links = (await Promise.all(d.links.map(async (l) => (!/soundcloud\.com/i.test(l.url) || await scLive(l.url)) ? [l] : []))).flat();
 const { Content } = await render(profile);
 const hasBody = (profile.body || '').trim().length > 0;
 const facts: [string, string][] = ([
@@ -24,12 +27,12 @@ const fmt = (x: string) => new Date(x + 'T12:00:00').toLocaleDateString('en-US',
       <ul class="mono">{d.sources.map((x) => <li>{x.url ? <a href={x.url} target="_blank" rel="noopener">{x.label}</a> : x.label}</li>)}</ul>
       <p class="mono muted">Checked {fmt(d.checked)}.</p>
     </section>
-) : (facts.length > 0 || d.links.length > 0) && (
+) : (facts.length > 0 || links.length > 0) && (
   <div class="pf-box">
     <div class="eyebrow">THE BASICS</div>
     {facts.length > 0 && <dl class="mono">{facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>}
     {map && <a class="mono lk" href={map} target="_blank" rel="noopener">Map ↗</a>}
-    {d.links.length > 0 && <div class="lks">{d.links.map((l) => <a class="mono lk" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</div>}
+    {links.length > 0 && <div class="lks">{links.map((l) => <a class="mono lk" href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</div>}
   </div>
 )}
 <style>

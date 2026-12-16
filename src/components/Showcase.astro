@@ -50,12 +50,10 @@ const cards = covers.slice(0, 4).map((src, i) => ({ src, tag: d.collage[i] || ''
       <div class="prose"><Content /></div>
       {d.agency.length > 0 && <p class="prose-p">The agency side represents {d.agency.map((a, i) => <><b>{a}</b>{i < d.agency.length - 2 ? ', ' : i === d.agency.length - 2 ? ' and ' : ''}</>)}.</p>}
 
-      <figure class="photo">
-        {d.photo.src
-          ? <img src={d.photo.src} alt={`${d.title} press photo`} />
-          : <div class="ph mono">[ Press photo from the {d.title} / artist press kit ]</div>}
-        <figcaption class="mono muted">Photo: {d.photo.credit || '[ photographer ]'} for {d.title} press kit</figcaption>
-      </figure>
+      {d.photo.src && <figure class="photo">
+        <img src={d.photo.src} alt={`${d.title} press photo`} />
+        {d.photo.credit && <figcaption class="mono muted">Photo: {d.photo.credit} for {d.title} press kit</figcaption>}
+      </figure>}
 
       <section>
         <h2 class="eyebrow">TEN TO START WITH</h2>
@@ -64,7 +62,6 @@ const cards = covers.slice(0, 4).map((src, i) => ({ src, tag: d.collage[i] || ''
             <li><span class="mono n">{String(i + 1).padStart(2, '0')}</span><span><b>{t.title}</b> — {t.artist.split(/, | & | x /).map((n, j) => { const a = findByName(n); return <>{j > 0 && ', '}{a ? <a class="al" href={pageUrl(a)}>{n}</a> : n}</>; })}</span><span class="mono muted g">{t.genre}</span></li>
           ))}
         </ol>
-        <p class="mono muted" style="font-size: 12px">Previews play through the official Bandcamp / Beatport embeds.</p>
       </section>
 
       {catalog.length > 0 && (
@@ -75,10 +72,10 @@ const cards = covers.slice(0, 4).map((src, i) => ({ src, tag: d.collage[i] || ''
         </section>
       )}
 
-      <section class="take">
+      {d.take && <section class="take">
         <h2 class="eyebrow">SLKT TAKE</h2>
-        <p class="serif">{d.take || '[ Two or three lines in your voice. ]'}</p>
-      </section>
+        <p class="serif">{d.take}</p>
+      </section>}
 
       <section class="sources mono muted">
         Sources: {d.sources.map((s, i) => <><a href={s.url} target="_blank" rel="noopener" style="text-decoration: underline">{s.label}</a>{i < d.sources.length - 1 ? ' · ' : ''}</>)}

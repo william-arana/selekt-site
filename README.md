@@ -24,7 +24,7 @@ The folder opens fine as an Obsidian vault.
 Read [`SLKT_RULES.md`](SLKT_RULES.md) before publishing. The short version:
 - Images only from official press kits, credited.
 - Crate counts and match scores never go in this repo or on the site.
-- No guessing. Unknown facts get a `[ Confirm before publishing ]` placeholder.
+- No guessing. Unknown facts stay off the page and go on the to-do list (`scripts/todo.py`, shown on the weekly review sheet).
 
 ## Local
 

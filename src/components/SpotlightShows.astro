@@ -5,6 +5,7 @@ import { pageUrl } from '../lib/people';
 import { showUrl, today } from '../lib/la';
 import { longDay } from '../lib/week';
 import type { Spot } from '../lib/spotlights';
+import { scClean, scLive } from '../lib/soundcloud';
 import showData from '../data/shows.json';
 import Address from './Address.astro';
 import TrackRow, { type Track } from './TrackRow.astro';
@@ -17,7 +18,8 @@ const md = (d: string) => { const [, m, dd] = d.split('-').map(Number); return `
 const upcoming = spot.shows.filter((e) => e.date >= today);
 const list = upcoming.length ? upcoming : spot.last ? [spot.last] : [];
 // The widget only accepts bare soundcloud.com profile URLs (no www, no trailing slash).
-const scUrl = soundcloud ? soundcloud.replace(/^http:/, 'https:').replace('//www.soundcloud.com', '//soundcloud.com').replace(/\/$/, '') : '';
+// No SoundCloud page, or it's gone: no player.
+const scUrl = soundcloud && await scLive(soundcloud) ? scClean(soundcloud) : '';
 const sc = scUrl ? `https://w.soundcloud.com/player/?url=${encodeURIComponent(scUrl)}&color=%234b1013&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false` : '';
 const venue = (v: string) => v.replace(/\s+(indoors|outdoors|inside|outside)$/i, '');
 ---

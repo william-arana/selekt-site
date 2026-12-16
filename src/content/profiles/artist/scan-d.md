@@ -7,7 +7,7 @@ links:
   - { label: "Instagram", url: "https://www.instagram.com/dara_ashrafi" }
   - { label: "Resident Advisor", url: "https://ra.co/dj/daraashrafi" }
   - { label: "Bandcamp", url: "https://scan-d.bandcamp.com" }
-  - { label: "SoundCloud", url: "https://www.soundcloud.com/dara_ashrafi" }
+  - { label: "SoundCloud", url: "https://soundcloud.com/scan-d" }
 sources:
   - { label: "Resident Advisor: Dara Ashrafi (LA-based, Toronto-born techno producer and DJ, links, past LA shows)", url: "https://ra.co/dj/daraashrafi" }
   - { label: "RA: SCR presents Scan D, Nov 29, 2026 (formerly Dara Ashrafi)", url: "https://ra.co/events/2592100" }

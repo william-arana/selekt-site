@@ -111,7 +111,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                 </div>
               )}
             </div>
-            {a.top.length === 0 && a.rel.length === 0 && <p class="muted mono" style="font-size: 13px; margin: 6px 0 0">No tracks we could match with confidence yet.</p>}
+            {a.top.length === 0 && a.rel.length === 0 && <p class="muted mono" style="font-size: 13px; margin: 6px 0 0">Tracks land here soon.</p>}
             {(() => { const nx = others(a.r); return nx.length > 0 && <div class="also mono">Also in LA: {nx.map((x, i) => <>{i > 0 && ' · '}<a href={`${base}/shows/${showId(x)}/`}>{shortDay(x.date)} {x.venue}</a></>)}</div>; })()}
           </article>
         ))}
