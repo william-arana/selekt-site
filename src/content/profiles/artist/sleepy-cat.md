@@ -7,7 +7,6 @@ links:
   - { label: "Instagram", url: "https://www.instagram.com/imsleepycat" }
   - { label: "Resident Advisor", url: "https://ra.co/dj/sleepycat" }
   - { label: "Bandcamp", url: "https://imsleepycat.bandcamp.com" }
-  - { label: "SoundCloud", url: "https://www.soundcloud.com/imsleepycat" }
   - { label: "Beatport", url: "https://www.beatport.com/artist/sleepy-cat/480286" }
 sources:
   - { label: "RA: WORK presents 999999999 Invites, Dec 19 (local live modular techno act)", url: "https://ra.co/events/2556546" }

@@ -7,12 +7,17 @@ One page to go through each week:
   2. new Deezer previews: already playing on the site; Will can kill any
   3. Apple Music clips that passed the check: nothing plays until Will approves it
   4. shopping list: featured this week, not in his library yet
+  5. to do on the site: facts, photos and takes only he can fill in (scripts/todo.py)
+Run again outside the Monday job, it keeps the lists already on the sheet and refreshes the to-dos.
 "Copy my picks" gives one block of text to paste to Claude, who updates the blocklist / approvals.
 Choices are remembered in the browser until he copies them.
 """
-import html, json, subprocess, sys
+import html, json, os, re, subprocess, sys
 from datetime import date
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import todo
 
 ROOT = Path(__file__).resolve().parent.parent
 HZ = 'https://19hz.info/eventlisting_LosAngeles.php'
@@ -23,15 +28,20 @@ def load(p, default=None):
 
 def main():
     week = load('src/data/this-week.json')
-    deezer = load('.cache/previews_new.json', [])
-    apple = load('.cache/apple_candidates.json', [])
+    out = ROOT / 'public' / 'review' / week['from'] / 'index.html'
+    old = out.read_text() if out.exists() else ''
+    was = re.search(r'^const D = (.*);$', old, re.M)
+    was = json.loads(was.group(1)) if was else {}
+    deezer = load('.cache/previews_new.json', was.get('deezer', []))
+    apple = load('.cache/apple_candidates.json', was.get('apple', []))
     shop = subprocess.run([sys.executable, str(ROOT / 'scripts/shopping_list.py')], capture_output=True, text=True).stdout
     shop = '\n'.join(l for l in shop.splitlines() if '19hz' not in l).strip()
+    kept = re.search(r'<pre id="shop">(.*?)</pre>', old, re.S)
+    if kept and not os.environ.get('LIBRARY_SALT'): shop = html.unescape(kept.group(1))  # can't see his library from here
     d1, d2 = date.fromisoformat(week['from']), date.fromisoformat(week['to'])
     span = f"{d1:%b} {d1.day} – {d2:%b} {d2.day}" if d1.month != d2.month else f"{d1:%b} {d1.day}–{d2.day}"
-    data = json.dumps({'week': week['from'], 'deezer': deezer, 'apple': apple}, ensure_ascii=False).replace('</', '<\\/')
+    data = json.dumps({'week': week['from'], 'deezer': deezer, 'apple': apple, 'todo': todo.items()}, ensure_ascii=False).replace('</', '<\\/')
     page = TEMPLATE.replace('__SPAN__', html.escape(span)).replace('__HZ__', HZ).replace('__SHOP__', html.escape(shop)).replace('__DATA__', data)
-    out = ROOT / 'public' / 'review' / week['from'] / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page)
     print(f'Review sheet: https://selektcollection.com/review/{week["from"]}/ ({len(deezer)} Deezer, {len(apple)} Apple)')
@@ -89,6 +99,10 @@ textarea{position:fixed;left:-9999px}
 <p class="hint">Featured on the site this week, not in your library yet.</p>
 <pre id="shop">__SHOP__</pre>
 <button class="copy" id="copyshop" type="button">Copy list</button>
+
+<h2>5. To do on the site</h2>
+<p class="hint">Only you can fill these in. Nothing here shows on the public pages. Reply to Claude with the answer and it goes up.</p>
+<div id="td"></div>
 <section class="notes">
 <h2>How this sheet works</h2>
 <ul>
@@ -122,6 +136,8 @@ function row(x, kind) {
 }
 document.getElementById('dz').innerHTML = D.deezer.length ? D.deezer.map(x => row(x, 'deezer')).join('') : '<li class="none">Nothing new this week.</li>';
 document.getElementById('ap').innerHTML = D.apple.length ? D.apple.map(x => row(x, 'apple')).join('') : '<li class="none">Nothing new this week.</li>';
+document.getElementById('td').innerHTML = (D.todo || []).length ? D.todo.map(t => `<label class="todo" style="margin-bottom:8px;font-size:15px;line-height:1.35"><input type="checkbox" data-td="${esc(t)}" ${st['todo:' + t] ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('') : '<p class="none">Nothing to do this week.</p>';
+document.addEventListener('change', e => { const t = e.target.dataset.td; if (t) { st['todo:' + t] = e.target.checked; save(); } });
 const hz = document.getElementById('hz'); hz.checked = !!st.hz; hz.onchange = () => { st.hz = hz.checked; save(); };
 document.addEventListener('click', e => {
   const s = e.target.closest('.seg button');

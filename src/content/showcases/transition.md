@@ -34,6 +34,7 @@ catalog:
   - { no: "TRSN047", title: "Human In The Loop", artist: "SERA J", date: "2026-05-29", cover: "/covers/trsn/trsn047.jpg", links: { bandcamp: "https://transitionofc.bandcamp.com/album/trsn047-human-in-the-loop", apple: "https://music.apple.com/us/album/human-in-the-loop-ep/1891745204" } }
 photo: { src: "", credit: "" }
 take: ""
+todo: ["find out who runs it (not on their site, Bandcamp or RA: ask the label or check their press kit)"]
 sources:
   - { label: "transitionofc.com", url: "https://transitionofc.com" }
   - { label: "Transition on Bandcamp", url: "https://transitionofc.bandcamp.com" }
@@ -49,7 +50,3 @@ Transition calls itself an independent label, promoter and agency, born in Melbo
 The digital catalog came first and moved fast. By the time Groef's solo debut turned into the label's first vinyl, the music had support from FJAAK, Anetha, Daria Kolosova, VTSS and Boys Noize. Over the last year TRSN has ranked #14 among Raw & Hypnotic Techno labels on Beatport's charts, with 23 artists charting.
 
 Alongside the main TRSN catalog there's a sister imprint, TRSNX, plus events and an Odyssey series on the label's site.
-
-## Who runs it
-
-[ Confirm before publishing: Transition doesn't name its founders on its site, Bandcamp or RA. Ask the label or check their press kit. ]

@@ -1,0 +1,7 @@
+{
+ "_about": "To-dos Will adds by hand (or asks Claude to). Shown on the weekly review sheet until removed from here.",
+ "items": [
+  "Newsletter: get a PO box or other mailing address and add it as the MAILING_ADDRESS secret on GitHub (required on marketing email)",
+  "Sleepy Cat: find a working SoundCloud link (the one on Resident Advisor is dead)"
+ ]
+}
