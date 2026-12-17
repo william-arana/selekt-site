@@ -16,10 +16,6 @@
    "name": "Sabo",
    "first": "2026-12-12"
   },
-  "jia": {
-   "name": "Jia",
-   "first": "2026-12-18"
-  },
   "trovarsi": {
    "name": "Trovarsi",
    "first": "2026-12-18"
@@ -56,21 +52,9 @@
    "name": "Locky",
    "first": "2026-12-19"
   },
-  "fish56octagon": {
-   "name": "Fish56octagon",
-   "first": "2026-12-19"
-  },
-  "welker": {
-   "name": "Welker",
-   "first": "2026-12-19"
-  },
   "xandivy": {
    "name": "X & Ivy",
    "first": "2026-12-19"
-  },
-  "nekter": {
-   "name": "NEKTER",
-   "first": "2026-12-20"
   },
   "scan-d": {
    "name": "Scan D",
@@ -102,19 +86,22 @@
    "name": "6AM Group",
    "first": "2026-12-05",
    "watch": true,
-   "instagram": "https://www.instagram.com/6amgroup/"
+   "instagram": "https://www.instagram.com/6amgroup/",
+   "ours": true
   },
   "synthetik-minds": {
    "name": "Synthetik Minds",
    "first": "2026-12-05",
    "watch": true,
-   "instagram": "https://www.instagram.com/synthetikminds/"
+   "instagram": "https://www.instagram.com/synthetikminds/",
+   "ours": true
   },
   "work": {
    "name": "Work",
    "first": "2026-12-05",
    "watch": true,
-   "instagram": "https://www.instagram.com/worklapresents/"
+   "instagram": "https://www.instagram.com/worklapresents/",
+   "ours": true
   },
   "insomniac": {
    "name": "Insomniac",
@@ -122,7 +109,8 @@
   },
   "framework": {
    "name": "Framework",
-   "first": "2026-12-10"
+   "first": "2026-12-10",
+   "ours": true
   },
   "we-are-definition": {
    "name": "We Are Definition",
@@ -232,7 +220,8 @@
   },
   "reframe-studios": {
    "name": "Reframe Studios",
-   "first": "2026-12-10"
+   "first": "2026-12-10",
+   "ours": true
   },
   "los-angeles-memorial-coliseum": {
    "name": "Los Angeles Memorial Coliseum",
@@ -254,7 +243,8 @@
    "name": "Sound Nightclub",
    "first": "2026-12-12",
    "watch": true,
-   "instagram": "https://www.instagram.com/sound_nightclub/"
+   "instagram": "https://www.instagram.com/sound_nightclub/",
+   "ours": true
   },
   "the-echo": {
    "name": "The Echo",
@@ -266,7 +256,8 @@
    "name": "The Spotlight",
    "first": "2026-12-08",
    "watch": true,
-   "instagram": "https://www.instagram.com/spotlight.la/"
+   "instagram": "https://www.instagram.com/spotlight.la/",
+   "ours": true
   },
   "spin-nightclub": {
    "name": "Spin Nightclub",

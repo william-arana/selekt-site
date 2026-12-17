@@ -5,7 +5,7 @@ import Listen from './Listen.astro';
 import { pageUrl } from '../lib/people';
 import { byDay, longDay, dotDate } from '../lib/week';
 import type { Week, Ref } from '../lib/la';
-import { issueLine } from '../lib/la';
+import { issueLine, orgOurs } from '../lib/la';
 // compact: for the homepage, which already lists the date range and the picks above it.
 interface Props { w: Week; compact?: boolean }
 const { w, compact = false } = Astro.props;
@@ -17,8 +17,8 @@ const rest = w.events.filter((e) => !e.pick);
 const groups: Record<string, Map<string, Ref & { ours: boolean }>> = { artist: new Map(), label: new Map(), promoter: new Map(), venue: new Map() };
 for (const e of w.events) {
   for (const r of e.on_list || []) groups[r.type]?.set(r.slug, { ...r, ours: true });
-  for (const r of [...(e.lineup || []), ...(e.promoters || [])]) if (!groups[r.type]?.has(r.slug)) groups[r.type]?.set(r.slug, { ...r, ours: !r.la && r.type !== 'promoter' });
-  if (e.venue_slug && !groups.venue.has(e.venue_slug)) groups.venue.set(e.venue_slug, { name: e.venue, slug: e.venue_slug, type: 'venue', ours: false });
+  for (const r of [...(e.lineup || []), ...(e.promoters || [])]) if (!groups[r.type]?.has(r.slug)) groups[r.type]?.set(r.slug, { ...r, ours: r.type === 'promoter' ? orgOurs('promoter', r.slug) : !r.la });
+  if (e.venue_slug && !groups.venue.has(e.venue_slug)) groups.venue.set(e.venue_slug, { name: e.venue, slug: e.venue_slug, type: 'venue', ours: orgOurs('venue', e.venue_slug) });
 }
 const cols = [['artist', 'Artists'], ['label', 'Labels'], ['promoter', 'Promoters'], ['venue', 'Venues']]
   .map(([k, t]) => ({ t, items: [...groups[k].values()].sort((a, b) => a.name.localeCompare(b.name)) }))

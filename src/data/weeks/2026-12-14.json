@@ -131,6 +131,11 @@
      "name": "999999999",
      "slug": "999999999",
      "type": "artist"
+    },
+    {
+     "name": "Jia",
+     "slug": "jia",
+     "type": "artist"
     }
    ],
    "check": [],
@@ -145,8 +150,7 @@
     {
      "name": "Jia",
      "slug": "jia",
-     "type": "artist",
-     "la": true
+     "type": "artist"
     },
     {
      "name": "Trovarsi",
@@ -213,7 +217,13 @@
    "price": "$15+ | 21+",
    "orgs": "",
    "url": "https://www.tixr.com/groups/avalonhollywood/events/fish56octagon-210979",
-   "on_list": [],
+   "on_list": [
+    {
+     "name": "Fish56octagon",
+     "slug": "fish56octagon",
+     "type": "artist"
+    }
+   ],
    "check": [],
    "pick": true,
    "venue_slug": "avalon-hollywood",
@@ -221,8 +231,7 @@
     {
      "name": "Fish56octagon",
      "slug": "fish56octagon",
-     "type": "artist",
-     "la": true
+     "type": "artist"
     }
    ],
    "promoters": []
@@ -277,6 +286,11 @@
      "name": "Leisan",
      "slug": "leisan",
      "type": "artist"
+    },
+    {
+     "name": "Welker",
+     "slug": "welker",
+     "type": "artist"
     }
    ],
    "check": [],
@@ -291,8 +305,7 @@
     {
      "name": "Welker",
      "slug": "welker",
-     "type": "artist",
-     "la": true
+     "type": "artist"
     }
    ],
    "promoters": []
@@ -447,6 +460,11 @@
      "name": "999999999",
      "slug": "999999999",
      "type": "artist"
+    },
+    {
+     "name": "NEKTER",
+     "slug": "nekter",
+     "type": "artist"
     }
    ],
    "check": [],
@@ -461,8 +479,7 @@
     {
      "name": "NEKTER",
      "slug": "nekter",
-     "type": "artist",
-     "la": true
+     "type": "artist"
     },
     {
      "name": "Scan D",
