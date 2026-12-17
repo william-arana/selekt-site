@@ -66,6 +66,12 @@ def wrap_page(inner, bg, scheme, title):
             f'<body style="margin:0;padding:0;background:{bg}" bgcolor="{bg}">{inner}</body></html>')
 
 
+def org_ours(kind, slug):
+    # Promoters and venues Will likes ("ours": true in la.json), bold like the artists on our list.
+    la = json.loads((ROOT / 'src/data/la.json').read_text())
+    return bool(la[kind].get(slug, {}).get('ours'))
+
+
 def address(ev):
     # The show's own address if the week has one, otherwise the venue profile's. Empty for TBA venues.
     if ev.get('address'): return ev['address']
@@ -111,9 +117,9 @@ def build(wid, unsub=True):
             groups.setdefault(r['type'], {})[r['slug']] = {**r, 'ours': True}
         for r in ev.get('lineup', []) + ev.get('promoters', []):
             g = groups.setdefault(r['type'], {})
-            if r['slug'] not in g: g[r['slug']] = {**r, 'ours': not r.get('la') and r['type'] != 'promoter'}
+            if r['slug'] not in g: g[r['slug']] = {**r, 'ours': org_ours('promoters', r['slug']) if r['type'] == 'promoter' else not r.get('la')}
         if ev.get('venue_slug') and ev['venue_slug'] not in groups['venue']:
-            groups['venue'][ev['venue_slug']] = {'name': ev['venue'], 'slug': ev['venue_slug'], 'type': 'venue', 'ours': False}
+            groups['venue'][ev['venue_slug']] = {'name': ev['venue'], 'slug': ev['venue_slug'], 'type': 'venue', 'ours': org_ours('venues', ev['venue_slug'])}
 
     out = [f'<table width="100%" cellpadding="0" cellspacing="0" bgcolor="#F4ECEA" style="font-family:Helvetica,Arial,sans-serif"><tr><td style="padding:0">'
            f'<table width="100%" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="max-width:600px;margin:0 auto;border-top:6px solid #8e2a30;table-layout:fixed">'

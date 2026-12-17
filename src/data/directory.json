@@ -8855,6 +8855,19 @@
 "bandcamp": ""
 },
 {
+"name": "Fish56octagon",
+"slug": "fish56octagon",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "Southeast England",
+"genre": "speed garage",
+"labels": [
+"Octagon Discs"
+],
+"bandcamp": ""
+},
+{
 "name": "Fisher",
 "slug": "fisher",
 "type": "artist",
@@ -12001,6 +12014,19 @@
 "Knee Deep In Sound",
 "Crib Records"
 ],
+"bandcamp": ""
+},
+{
+"name": "Jia",
+"slug": "jia",
+"type": "artist",
+"tier": "followed",
+"aliases": [
+"JIA"
+],
+"location": "Los Angeles",
+"genre": "techno",
+"labels": [],
 "bandcamp": ""
 },
 {
@@ -17019,6 +17045,17 @@
 "tier": "followed",
 "aliases": [],
 "location": "",
+"genre": "techno",
+"labels": [],
+"bandcamp": ""
+},
+{
+"name": "NEKTER",
+"slug": "nekter",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "Los Angeles",
 "genre": "techno",
 "labels": [],
 "bandcamp": ""
@@ -25001,6 +25038,21 @@
 "HIFN",
 "Sway",
 "Tronic"
+],
+"bandcamp": ""
+},
+{
+"name": "Welker",
+"slug": "welker",
+"type": "artist",
+"tier": "followed",
+"aliases": [],
+"location": "Los Angeles",
+"genre": "indie dance",
+"labels": [
+"Diynamic",
+"1001 Recordings",
+"Three Six Zero Recordings"
 ],
 "bandcamp": ""
 },

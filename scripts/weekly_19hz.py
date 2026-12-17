@@ -15,6 +15,8 @@ gets a line in "not": {"label:afterlife-records": ["Afterlife Afterparty"]}.
 A show Will picks by hand goes in "picks" as its ticket link (query string optional): it is always listed
 and always an SLKT Pick that week, whatever it scores.
 A show Will wants listed but not as a pick goes in "shows" the same way: always listed, never a pick.
+A promoter or venue Will likes gets "ours": true in its la.json entry: bold in the weekly names list. It never
+lists a show or makes a pick by itself.
 A listing with no end time gets a line in "times": {ticket link: "10pm-5am"}, from the ticket page.
 The PR also names any show still missing its closing time.
 Weeks run Monday to Sunday, Los Angeles time. Each week is archived to src/data/weeks/<monday>.json
@@ -170,14 +172,14 @@ def exact_index(people):
 
 def prune(la):
     """Drop artists, promoters and venues no archived show points to any more (a show taken off the list).
-    Promoters and venues marked "watch" (ones Will follows) stay, so their pages wait for their next show."""
+    Promoters and venues marked "watch" (ones Will follows) or "ours" stay, so their pages wait for their next show."""
     used = set()
     for f in (ROOT / 'src/data/weeks').glob('*.json'):
         for e in json.loads(f.read_text())['events']:
             for r in e.get('lineup', []) + e.get('promoters', []): used.add((r['type'], r['slug']))
             if e.get('venue_slug'): used.add(('venue', e['venue_slug']))
     for kind, t in (('artists', 'artist'), ('promoters', 'promoter'), ('venues', 'venue')):
-        for k in [k for k in la[kind] if (t, k) not in used and not la[kind][k].get('watch')]: del la[kind][k]
+        for k in [k for k in la[kind] if (t, k) not in used and not (la[kind][k].get('watch') or la[kind][k].get('ours'))]: del la[kind][k]
 
 def archive(week):
     d = ROOT / 'src/data/weeks'; d.mkdir(parents=True, exist_ok=True)

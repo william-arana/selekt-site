@@ -34,10 +34,12 @@ for (const w of weeks) for (const e of w.events) {
 }
 allEvents.sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
 
-type Book = Record<string, { name: string; first: string }>;
+type Book = Record<string, { name: string; first: string; ours?: boolean }>;
 const list = (b: Book, type: string) => Object.entries(b).map(([slug, v]) => ({ slug, name: v.name, type, first: v.first }));
 export const promoters = list(la.promoters as Book, 'promoter').sort((a, b) => a.name.localeCompare(b.name));
 export const venues = list(la.venues as Book, 'venue').sort((a, b) => a.name.localeCompare(b.name));
+/** Promoters and venues Will likes ("ours": true in la.json): bold in the weekly names list. */
+export const orgOurs = (type: string, slug: string) => !!(type === 'venue' ? la.venues as Book : la.promoters as Book)[slug]?.ours;
 export const laArtists = list(la.artists as Book, 'artist');
 
 export const refsOf = (e: LaEv): Ref[] => [...(e.lineup || []), ...(e.on_list || []), ...(e.promoters || [])];
