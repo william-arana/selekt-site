@@ -1,6 +1,6 @@
 ---
 // "Your follows": what this device follows, alerts and weekly switches, and the landing page for
-// the emailed link (?e=&m=), which links this device. Logic shares FollowKit's helpers (window.SLKTF).
+// the emailed link (?e=&m=). A 6-digit code or that link is what links this device. Logic shares FollowKit's helpers (window.SLKTF).
 import Base from '../layouts/Base.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -21,11 +21,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     :global(.fl-row .btn) { min-height: 40px; padding: 0 14px; font-size: 11px; }
     :global(.fl-switch) { display: flex; align-items: center; gap: 12px; padding: 8px 0; font-size: 16px; }
     :global(.fl-switch input) { width: 22px; height: 22px; accent-color: #8E2A30; }
+    :global(.input.fl-digits) { font-size: 22px; letter-spacing: 0.2em; }
     :global(.fl-p) { margin: 0 0 14px; line-height: 1.55; }
   </style>
   <script is:inline define:vars={{ base }}>
     (function () {
-      var started = false, state = null, sentTo = null;
+      var started = false, state = null;
       var DIR = { artist: 'artists', label: 'labels', promoter: 'promoters', venue: 'venues' };
       var GROUP = [['artist', 'ARTISTS'], ['label', 'LABELS'], ['promoter', 'PROMOTERS'], ['venue', 'VENUES']];
       var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -47,7 +48,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           if (e && m) {
             history.replaceState(null, '', location.pathname);
             F.post('/me', { email: e, t: m }).then(function (r) {
-              if (!r.ok) { body().innerHTML = '<p class="fl-p">That link didn’t work. Ask for a new one below.</p>'; F.forget(); return; }
+              if (!r.ok) { body().innerHTML = '<p class="fl-p">That link didn’t work.</p>'; F.forget(); F.toast('That link didn’t work. Get a code instead.'); return; }
               F.ls('slkt-email', r.email); F.ls('slkt-mt', m); state = r; F.remember(r);
               F.toast('This device is linked to ' + r.email + '.');
             });
@@ -62,14 +63,40 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         var F = window.SLKTF, el = body(); if (!F || !F.API) return;
         var e = F.email();
         if (!e) {
-          el.innerHTML = '<div class="fl-card"><p class="fl-p">Enter the email you follow with. We’ll email you a link that opens your follows on this device.</p>' +
-            '<form class="signup" id="fl-link" style="padding:0;background:none"><div class="row"><input class="input" type="email" name="email" placeholder="you@email.com" required /><button class="btn" type="submit">EMAIL ME A LINK</button></div><p class="note" hidden></p></form></div>';
-          return wireLink();
+          el.innerHTML = '<div class="fl-card"><p class="fl-p">Enter the email you follow with. We’ll email you a 6-digit code that opens your follows on this device.</p>' +
+            '<form class="signup" id="fl-link" style="padding:0;background:none"><div class="row"><input class="input" type="email" name="email" aria-label="Email" placeholder="you@email.com" autocomplete="email" required /><button class="btn" type="submit">EMAIL ME A CODE</button></div><p class="note" role="status" hidden></p></form></div>';
+          var lf = document.getElementById('fl-link');
+          lf.onsubmit = function (ev) { ev.preventDefault(); askCode(lf.email.value.trim().toLowerCase(), lf); };
+          return;
         }
         if (!F.token()) {
-          el.innerHTML = '<div class="fl-card"><p class="fl-p">' + (sentTo === e ? 'Sent. Open the link we emailed to <b>' + esc(e) + '</b> on this device to see and change your follows.' : 'Your follows are saved to <b>' + esc(e) + '</b>. To see and change them on this device, we’ll email you a link. You only need it once per device.') + '</p>' +
-            '<p class="fl-p"><button class="btn" id="fl-resend" type="button">' + (sentTo === e ? 'EMAIL THE LINK AGAIN' : 'EMAIL ME A LINK') + '</button></p><p class="fl-p mono muted" style="font-size:13px">Not you? <button class="linkish" id="fl-forget" type="button">Use a different email</button></p></div>';
-          document.getElementById('fl-resend').onclick = function () { F.post('/manage-link', { email: e }).then(function () { sentTo = e; render(); F.toast('Sent. Check your email.'); }); };
+          var notYou = '<p class="fl-p mono muted" style="font-size:13px;margin:14px 0 0">Not you? <button class="linkish" id="fl-forget" type="button">Use a different email</button></p></div>';
+          if (waiting()) {
+            if (document.getElementById('fl-code')) return;   // don't wipe what they're typing
+            el.innerHTML = '<div class="fl-card"><p class="fl-p">Type the 6-digit code we emailed to <b>' + esc(e) + '</b>. It works for 10 minutes.</p>' +
+              '<form class="signup" id="fl-code" style="padding:0;background:none"><div class="row"><input class="input fl-digits" name="code" aria-label="6-digit code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000" required /><button class="btn" type="submit">LINK THIS DEVICE</button></div><p class="note" role="status" hidden></p></form>' +
+              '<p class="fl-p mono muted" style="font-size:13px;margin:14px 0 0">Nothing there? Check spam, and that it’s the email you signed up with. <button class="linkish" id="fl-resend" type="button">Email a new code</button></p>' + notYou;
+            var cf = document.getElementById('fl-code'), busy = false;
+            var check = function () {
+              var code = cf.code.value.replace(/\D/g, ''); if (busy) return;
+              if (code.length !== 6) { note(cf, 'The code is 6 digits.'); return; }
+              busy = true; note(cf, 'Checking…');
+              F.post('/code-check', { email: e, code: code }).then(function (r) {
+                busy = false;
+                if (!r.ok) { note(cf, r.error || 'That didn’t work.'); cf.code.value = ''; cf.code.focus(); return; }
+                F.ls('slkt-mt', r.mt); F.ls('slkt-code', null); state = r; F.remember(r); F.toast('This device is linked to ' + r.email + '.');
+              }).catch(function () { busy = false; note(cf, 'Couldn’t reach the server. Try again in a minute.'); });
+            };
+            cf.onsubmit = function (ev) { ev.preventDefault(); check(); };
+            cf.code.oninput = function () { if (cf.code.value.replace(/\D/g, '').length === 6) check(); };
+            document.getElementById('fl-resend').onclick = function () { askCode(e, cf); };
+            cf.code.focus();
+          } else {
+            el.innerHTML = '<div class="fl-card"><p class="fl-p">Your follows are saved to <b>' + esc(e) + '</b>. To see and change them on this device, we’ll email you a 6-digit code. You only need it once per device.</p>' +
+              '<form class="signup" id="fl-link" style="padding:0;background:none"><button class="btn" type="submit" style="align-self:flex-start">EMAIL ME A CODE</button><p class="note" role="status" hidden></p></form>' + notYou;
+            var kf = document.getElementById('fl-link');
+            kf.onsubmit = function (ev) { ev.preventDefault(); askCode(e, kf); };
+          }
           document.getElementById('fl-forget').onclick = function () { F.forget(); };
           return;
         }
@@ -106,15 +133,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         var w = document.getElementById('fl-weekly'); if (w) w.onchange = function () { setting('weekly', w.checked, w); };
         document.getElementById('fl-forget').onclick = function () { F.forget(); state = null; };
       }
-      function wireLink() {
-        var f = document.getElementById('fl-link'), n = f.querySelector('.note');
-        f.onsubmit = function (ev) {
-          ev.preventDefault(); var F = window.SLKTF, addr = f.email.value.trim();
-          F.post('/manage-link', { email: addr }).then(function (r) {
-            if (!r.ok) { n.textContent = r.error || 'That didn’t work.'; n.hidden = false; return; }
-            F.ls('slkt-email', addr.toLowerCase()); sentTo = addr.toLowerCase(); render();
-          });
-        };
+      function note(f, t) { var n = f.querySelector('.note'); n.textContent = t; n.hidden = !t; }
+      // Remembered on the device, so leaving for the Mail app and coming back still shows the code box.
+      function waiting() { return Date.now() - Number(window.SLKTF.ls('slkt-code') || 0) < 10 * 60e3; }
+      function askCode(addr, f) {
+        var F = window.SLKTF, b = f.querySelector('button'); b.disabled = true;
+        F.post('/manage-link', { email: addr }).then(function (r) {
+          b.disabled = false;
+          if (!r.ok) { note(f, r.error || 'That didn’t work.'); return; }
+          F.ls('slkt-email', addr); F.ls('slkt-code', String(Date.now()));
+          if (f.id === 'fl-code') { f.code.value = ''; note(f, r.recent ? 'We just sent one. Give it a few seconds.' : 'New code sent. The old one no longer works.'); f.code.focus(); return; }
+          render();
+        }).catch(function () { b.disabled = false; note(f, 'Couldn’t reach the server. Try again in a minute.'); });
       }
     })();
   </script>

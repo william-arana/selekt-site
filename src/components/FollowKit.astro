@@ -2,15 +2,15 @@
 // Follows and signups for every page (loaded once from Base). Talks to the signup worker.
 //
 // This browser remembers (localStorage): slkt-email, slkt-ft (token the worker hands a browser
-// that typed a brand-new email, or that opened the emailed link), slkt-mt (emailed-link token:
-// can also switch the weekly email), slkt-follows (["artist:adam-beyer", ...]).
+// that typed a brand-new email, or that was linked), slkt-mt (token from the emailed code or link:
+// can also switch the weekly email), slkt-code (when a code was last asked for), slkt-follows (["artist:adam-beyer", ...]).
 //
 // - [data-fl] buttons (Index "+ FOLLOW"): one tap once the email is known; otherwise a small box asks once.
 // - [data-fl-form] forms (artist/label/promoter/venue pages): same, as a form.
 // - [data-nl] forms: SLKT Weekly signup.
 // - #fl-page: the "Your follows" page (/following).
 // An email that already has follows, typed on a new device, is followed but not linked (so nobody can
-// read someone else's follows). Following never emails a link; people ask for it on /following.
+// read someone else's follows). Following never emails anything; people ask for a code on /following.
 const API = (import.meta.env.PUBLIC_SIGNUP_URL || '').replace(/\/$/, '');
 ---
 <div class="flk" id="flk" hidden>
@@ -64,7 +64,7 @@ const API = (import.meta.env.PUBLIC_SIGNUP_URL || '').replace(/\/$/, '');
       if (r.follows) { follows = new Set(r.follows.map(keyOf)); saveFollows(); }
       paint();
     }
-    function forget() { ['slkt-email', 'slkt-ft', 'slkt-mt', 'slkt-follows'].forEach(function (k) { ls(k, null); }); follows = new Set(); paint(); }
+    function forget() { ['slkt-email', 'slkt-ft', 'slkt-mt', 'slkt-follows', 'slkt-code'].forEach(function (k) { ls(k, null); }); follows = new Set(); paint(); }
 
     function itemOf(el) { return { type: el.dataset.flType, slug: el.dataset.flSlug, name: el.dataset.flName }; }
     function paint() {
