@@ -1,6 +1,7 @@
 {
   "shows/2026-12-11-drumcode-adam-beyer-dreya-v-marco-faraone": {
     "heading": "PHOTOS FROM THE NIGHT",
+    "layout": "carousel",
     "credit": "@itskinderella",
     "via": "Framework",
     "dir": "drumcode-2026-12-11",
@@ -8,10 +9,10 @@
       { "src": "022611-9424", "w": 3, "h": 2, "alt": "View from behind the decks: a DJ faces a packed crowd under glowing blue diamond-shaped lights" },
       { "src": "231733-3382", "w": 2, "h": 3, "alt": "A DJ in a red jacket points up from the decks, with the Drumcode logo on the screen behind" },
       { "src": "011415-8869", "w": 2, "h": 3, "alt": "A DJ smiles while working the mixer under teal light" },
-      { "src": "015659-9011", "w": 2, "h": 3, "alt": "A DJ at the decks under two long rows of blue light panels" },
-      { "src": "032719-9990", "w": 2, "h": 3, "alt": "Hands up in the crowd as white and red lasers fan out from the stage" },
       { "src": "015459-3879-2", "w": 3, "h": 2, "alt": "Side profile of a DJ with headphones around his neck, lit from behind" },
-      { "src": "020037-9104", "w": 3, "h": 2, "alt": "A DJ points out over the decks as blue lasers cross the room" }
+      { "src": "015659-9011", "w": 2, "h": 3, "alt": "A DJ at the decks under two long rows of blue light panels" },
+      { "src": "020037-9104", "w": 3, "h": 2, "alt": "A DJ points out over the decks as blue lasers cross the room" },
+      { "src": "032719-9990", "w": 2, "h": 3, "alt": "Hands up in the crowd as white and red lasers fan out from the stage" }
     ]
   },
   "venues/reframe-studios": {
