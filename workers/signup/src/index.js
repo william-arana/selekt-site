@@ -16,7 +16,7 @@
 //   POST /unfollow    { email, t, type, slug }
 //   POST /me          { email, t }                              who you follow (t from a follow, or the emailed link)
 //   POST /settings    { email, t, alerts?, weekly? }            weekly needs the emailed-link token
-//   POST /manage-link { email }                                 emails a link to selektcollection.com/following
+//   POST /manage-link { email }                                 emails a link to selektcollection.com/following, only when asked
 //   GET|POST /unsubscribe?e=&t=     stop the weekly (signed link)
 //   GET|POST /alerts-off?e=&t=      stop alerts (signed link, also List-Unsubscribe on alerts)
 //   POST /run-alerts  { week, dry? }  Authorization: Bearer <run key>   called by the Monday workflow
@@ -223,9 +223,9 @@ async function follow(b, env) {
     await ensureContact(env, email, true);   // new emails also get the weekly (one unsubscribe away)
     catchup = await welcome(env, email, { weekly: true, followed: u.follows });
   } else if (!await power(env, email, b.t)) {
-    // An email that already has follows, typed into a new browser: the follow is saved, but this
-    // browser only gets linked through the link we email them (so nobody can read someone else's follows).
-    await manageLink({ email }, env);
+    // An email that already has follows, typed into a new browser: the follow is saved, nothing is
+    // emailed, and this browser stays unlinked (so nobody can read someone else's follows). To link it,
+    // they ask for the link on selektcollection.com/following (POST /manage-link).
     return { ok: true, status: 'following', linked: false, email };
   }
   return { ok: true, status: 'following', linked: true, isNew: !existed, catchup, email, token: await ftok(env, email), ...publicUser(u) };
