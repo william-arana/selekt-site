@@ -2,7 +2,7 @@
 // Press photos for a show or venue page, always with the photographer's credit. Renders nothing if there are none.
 // Data: src/data/photos.json, keyed by page ("shows/<id>", "venues/<slug>"). Files: public/photos/<dir>/<src>-800.webp and -1600.webp.
 // Every set is the slow carousel. One or two photos are too few to loop, so those just sit side by side.
-// Don't name anyone in alt text until the press contact confirms who it is.
+// Don't name anyone in alt text until Will or the press contact confirms who it is.
 import photos from '../data/photos.json';
 import PhotoCarousel from './PhotoCarousel.astro';
 interface Item { src: string; w: number; h: number; alt: string }
