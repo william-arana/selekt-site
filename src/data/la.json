@@ -79,6 +79,14 @@
   "vangar": {
    "name": "Vangar",
    "first": "2026-12-18"
+  },
+  "cam-stockman": {
+   "name": "Cam Stockman",
+   "first": "2026-12-18"
+  },
+  "trainer-red": {
+   "name": "Trainer Red",
+   "first": "2026-12-18"
   }
  },
  "promoters": {
@@ -304,7 +312,8 @@
   "999999999, Annika Wolfe, Boston 168 [Live], Kaiser": "999999999, Annika Wolfe, Kaiser, Sleepy Cat (Live)",
   "https://dice.fm/event/ok2y2g-tmple-18th-dec-the-spotlight-los-angeles-tickets": "TMPLE, Possibly Sunny",
   "https://dice.fm/event/pyxxqp-welker-19th-dec-the-spotlight-los-angeles-tickets": "Welker, Leisan",
-  "https://www.ticketweb.com/event/taylor-torrence-exchange-la-tickets/15068993": "Taylor Torrence, Nina J, Drakk, Vangar"
+  "https://www.ticketweb.com/event/taylor-torrence-exchange-la-tickets/15068993": "Taylor Torrence, Nina J, Drakk, Vangar",
+  "https://dice.fm/event/ryowlv-tommy-phillips-cam-stockman-18th-dec-sound-nightclub-los-angeles-tickets": "Tommy Phillips, Cam Stockman, Trainer Red"
  },
  "not": {
   "label:afterlife-records": [
