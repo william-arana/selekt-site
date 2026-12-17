@@ -1,5 +1,5 @@
 ---
-// Slow photo carousel (Photos.astro uses it when a set has "layout": "carousel").
+// Slow photo carousel (Photos.astro uses it for every set of three or more).
 // Drifts by itself, one photo every SEC seconds. An arrow, swipe or arrow key glides to a photo and holds it;
 // the drift picks back up after WAIT seconds. Reduced motion: no drift. No JavaScript: a plain sideways scroller.
 interface Shot { src: string; srcset: string; w: number; h: number; alt: string }
