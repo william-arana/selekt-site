@@ -1,4 +1,5 @@
 ---
+import { wordEm } from '../lib/fit';
 import Base from '../layouts/Base.astro';
 import Signup from './Signup.astro';
 import FollowButton from './FollowButton.astro';
@@ -60,7 +61,7 @@ const tab = isLabel ? 'labels' : 'artists';
     <div class="wrap">
       <a class="pixel back" href={`${base}/${tab}/`}>← {tab.toUpperCase()}</a>
       <div class="eyebrow" style="color: #EAD2CF; margin-top: 28px">{isLabel ? 'LABEL' : 'ARTIST'}{spot ? <> SPOTLIGHT · WEEK OF {wk(spot.latest)}</> : onlyLA ? ' · ON AN LA LINEUP' : onRadio && ' · ON AIR'}</div>
-      <h1>{p.name}</h1>
+      <h1 style={`--w: ${wordEm(p.name)}`}>{p.name}</h1>
       {spot && <p class="standfirst">{spot.data.standfirst}</p>}
       <div class="chips">
         {p.location && <span class="chip-h mono">{p.location}</span>}
@@ -166,7 +167,7 @@ const tab = isLabel ? 'labels' : 'artists';
 <style>
   .hero { background: var(--ox); color: #EAD2CF; padding: 28px 0 40px; }
   .back { font-size: 12px; color: #EAD2CF; }
-  h1 { margin: 6px 0 0; font-size: clamp(52px, 9vw, 120px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.9; color: #fff; overflow-wrap: anywhere; }
+  h1 { margin: 6px 0 0; font-size: min(clamp(52px, 9vw, 120px), (100vw - 48px) / var(--w)); font-weight: 900; letter-spacing: -0.045em; line-height: 0.9; color: #fff; overflow-wrap: anywhere; }
   .standfirst { font-family: var(--serif); font-size: clamp(19px, 2.2vw, 24px); line-height: 1.4; color: #fff; max-width: 760px; margin: 18px 0 0; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
   .chip-h { font-size: 12px; background: #120A0A; color: #EAD2CF; padding: 6px 10px; }
