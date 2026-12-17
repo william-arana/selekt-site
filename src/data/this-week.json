@@ -6,11 +6,11 @@
   {
    "date": "2026-12-18",
    "time": "10pm-2:30am",
-   "title": "Tommy Phillips",
+   "title": "Tommy Phillips, Cam Stockman, Trainer Red",
    "venue": "Sound Nightclub",
    "city": "Los Angeles",
    "tags": "house",
-   "price": "$30.6 | 21+",
+   "price": "sold out, waitlist on DICE ($39.89) | 21+",
    "orgs": "",
    "url": "https://dice.fm/event/ryowlv-tommy-phillips-cam-stockman-18th-dec-sound-nightclub-los-angeles-tickets",
    "on_list": [
@@ -28,6 +28,18 @@
      "name": "Tommy Phillips",
      "slug": "tommy-phillips",
      "type": "artist"
+    },
+    {
+     "name": "Cam Stockman",
+     "slug": "cam-stockman",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Trainer Red",
+     "slug": "trainer-red",
+     "type": "artist",
+     "la": true
     }
    ],
    "promoters": []

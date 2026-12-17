@@ -623,6 +623,19 @@
 "version": 1,
 "why": ""
 },
+"3357487681": {
+"after": 53,
+"bass": 16.5,
+"by": "Trainer RED",
+"checked": "2026-12-16",
+"drop": 13.5,
+"gap": 7.0,
+"kick": 0.42,
+"title": "Ruffneck! (Radio Edit)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "3366864931": {
 "after": 0,
 "bass": 20.5,
@@ -727,6 +740,19 @@
 "version": 1,
 "why": "no steady kick"
 },
+"3552361181": {
+"after": 0,
+"bass": 29.5,
+"by": "Cam Stockman",
+"checked": "2026-12-16",
+"drop": null,
+"gap": 0.0,
+"kick": 0.29,
+"title": "Get Close",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "3579419401": {
 "after": 0,
 "bass": 26.5,
@@ -817,6 +843,19 @@
 "v": "pass",
 "version": 1,
 "why": ""
+},
+"3765891612": {
+"after": 0,
+"bass": 11.5,
+"by": "Cam Stockman, Joyce Sims",
+"checked": "2026-12-16",
+"drop": null,
+"gap": 6.0,
+"kick": 0.18,
+"title": "Into My Life (feat. Joyce Sims)",
+"v": "fail",
+"version": 1,
+"why": "bass for only 11.5s; no steady kick; 6s with no bass"
 },
 "3828062961": {
 "after": 0,
@@ -1065,6 +1104,19 @@
 "version": 1,
 "why": "no steady kick"
 },
+"4059402601": {
+"after": 0,
+"bass": 1.5,
+"by": "Cam Stockman",
+"checked": "2026-12-16",
+"drop": null,
+"gap": 28.5,
+"kick": 0.46,
+"title": "Mesmerize",
+"v": "fail",
+"version": 1,
+"why": "bass for only 1.5s; 28.5s with no bass"
+},
 "4076985481": {
 "after": 0,
 "bass": 30.0,
@@ -1077,6 +1129,19 @@
 "v": "pass",
 "version": 1,
 "why": ""
+},
+"4091657521": {
+"after": 0,
+"bass": 27.5,
+"by": "Cam Stockman",
+"checked": "2026-12-16",
+"drop": null,
+"gap": 2.0,
+"kick": 0.14,
+"title": "Back To The 10s",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
 },
 "4091752811": {
 "after": 51,
@@ -1321,6 +1386,19 @@
 "gap": 0.0,
 "kick": 0.18,
 "title": "In The Crowd",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
+"4346014162": {
+"after": 0,
+"bass": 28.0,
+"by": "Cam Stockman",
+"checked": "2026-12-16",
+"drop": null,
+"gap": 1.5,
+"kick": 0.25,
+"title": "Freakiness",
 "v": "fail",
 "version": 1,
 "why": "no steady kick"

@@ -41,6 +41,208 @@
 }
 ]
 },
+"cam-stockman": {
+"deezer": "https://www.deezer.com/artist/189997747",
+"match": "verified",
+"top": [
+{
+"id": 3765891612,
+"title": "Into My Life (feat. Joyce Sims)",
+"link": "https://www.deezer.com/track/3765891612",
+"album": "Into My Life (feat. Joyce Sims)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/d75dd0488ca38b7ff17fdccc074b12fa/250x250-000000-80-0-0.jpg",
+"with": [
+"Joyce Sims"
+],
+"play": false
+},
+{
+"id": 4346014162,
+"title": "Freakiness",
+"link": "https://www.deezer.com/track/4346014162",
+"album": "Freakiness",
+"cover": "https://cdn-images.dzcdn.net/images/cover/e8a1f3ae0ce17272d9fddc28a6cb4355/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 3552361181,
+"title": "Get Close",
+"link": "https://www.deezer.com/track/3552361181",
+"album": "Get Close",
+"cover": "https://cdn-images.dzcdn.net/images/cover/8c3015314bfbfc90c8949999681cc85a/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 4059402601,
+"title": "Mesmerize",
+"link": "https://www.deezer.com/track/4059402601",
+"album": "Mesmerize",
+"cover": "https://cdn-images.dzcdn.net/images/cover/f1a5aa10e97b126f4461e2faececaad4/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 4091657521,
+"title": "Back To The 10s",
+"link": "https://www.deezer.com/track/4091657521",
+"album": "Fascination EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/9da1dd1e2e5a8de764e98ca488b09528/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+}
+],
+"releases": [
+{
+"title": "More Than A Friend",
+"date": "2026-11-27",
+"label": "Three Six Zero Recordings",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/4f635cc43671ade5238ac721ebc00312/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Cam%20Stockman%20More%20Than%20A%20Friend",
+"beatport": "https://www.beatport.com/search?q=Cam%20Stockman%20More%20Than%20A%20Friend",
+"deezer": "https://www.deezer.com/album/1142869381"
+},
+"match": "verified"
+},
+{
+"title": "Freakiness",
+"date": "2026-10-23",
+"label": "Three Six Zero Recordings",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/e8a1f3ae0ce17272d9fddc28a6cb4355/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Cam%20Stockman%20Freakiness",
+"beatport": "https://www.beatport.com/search?q=Cam%20Stockman%20Freakiness",
+"deezer": "https://www.deezer.com/album/1120688972"
+},
+"match": "verified"
+},
+{
+"title": "Warm Welcome",
+"date": "2026-07-24",
+"label": "Pilot (UK)",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/75f0fee8da89feea54de7098ceedb759/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Cam%20Stockman%20Warm%20Welcome",
+"beatport": "https://www.beatport.com/search?q=Cam%20Stockman%20Warm%20Welcome",
+"deezer": "https://www.deezer.com/album/1034440562"
+},
+"match": "verified"
+},
+{
+"title": "Mesmerize",
+"date": "2026-06-19",
+"label": "Three Six Zero Recordings",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/f1a5aa10e97b126f4461e2faececaad4/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Cam%20Stockman%20Mesmerize",
+"beatport": "https://www.beatport.com/search?q=Cam%20Stockman%20Mesmerize",
+"deezer": "https://www.deezer.com/album/996626601"
+},
+"match": "verified"
+},
+{
+"title": "Fascination EP",
+"date": "2026-04-17",
+"label": "neXup recz",
+"type": "EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/9da1dd1e2e5a8de764e98ca488b09528/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Cam%20Stockman%20Fascination%20EP",
+"beatport": "https://www.beatport.com/search?q=Cam%20Stockman%20Fascination%20EP",
+"deezer": "https://www.deezer.com/album/1007261801"
+},
+"match": "verified"
+}
+]
+},
+"trainer-red": {
+"deezer": "https://www.deezer.com/artist/321981821",
+"match": "likely",
+"top": [
+{
+"id": 3357487681,
+"title": "Ruffneck! (Radio Edit)",
+"link": "https://www.deezer.com/track/3357487681",
+"album": "Ruffneck!",
+"cover": "https://cdn-images.dzcdn.net/images/cover/5bdcc6dc5ad9ec9cad01eede0e3c4233/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+}
+],
+"releases": [
+{
+"title": "Not My Thing",
+"date": "2026-12-04",
+"label": "Earth Tones",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/48173d4b3b8d057ad37989ffec5b0a34/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Trainer%20Red%20Not%20My%20Thing",
+"beatport": "https://www.beatport.com/search?q=Trainer%20Red%20Not%20My%20Thing",
+"deezer": "https://www.deezer.com/album/1145459981"
+},
+"match": "likely"
+},
+{
+"title": "Free Me",
+"date": "2026-10-30",
+"label": "Psicodelica",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/75b5ac46155628e3916e0ef5a1b00f08/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Trainer%20Red%20Free%20Me",
+"beatport": "https://www.beatport.com/search?q=Trainer%20Red%20Free%20Me",
+"deezer": "https://www.deezer.com/album/1109735102"
+},
+"match": "likely"
+},
+{
+"title": "GET THA GAT",
+"date": "2026-06-19",
+"label": "ClubView Records",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/895d4436c1967868608b76d8501373d1/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Trainer%20Red%20GET%20THA%20GAT",
+"beatport": "https://www.beatport.com/search?q=Trainer%20Red%20GET%20THA%20GAT",
+"deezer": "https://www.deezer.com/album/988795771"
+},
+"match": "likely"
+},
+{
+"title": "SUPA FLY (Jaden Thompson Remix)",
+"date": "2026-02-27",
+"label": "Seduction Records",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/f4672495a146c75edff3a8eab0bbdd37/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Trainer%20Red%20SUPA%20FLY%20%28Jaden%20Thompson%20Remix%29",
+"beatport": "https://www.beatport.com/search?q=Trainer%20Red%20SUPA%20FLY%20%28Jaden%20Thompson%20Remix%29",
+"deezer": "https://www.deezer.com/album/915856701"
+},
+"match": "likely"
+},
+{
+"title": "SUPA FLY",
+"date": "2025-12-05",
+"label": "Seduction Records",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/11c063700e87636cf09e6c49d25b7490/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Trainer%20Red%20SUPA%20FLY",
+"beatport": "https://www.beatport.com/search?q=Trainer%20Red%20SUPA%20FLY",
+"deezer": "https://www.deezer.com/album/841078252"
+},
+"match": "likely"
+}
+]
+},
 "999999999": {
 "deezer": "https://www.deezer.com/artist/5584486",
 "match": "likely",

@@ -16,6 +16,8 @@ export default defineConfig({
     '/artists/dimo-bg-2/': '/artists/dimo-bg/',
     '/artists/sosa-uk-2/': '/artists/sosa-uk/',
     '/artists/sagan/': '/artists/bedouin/',
+    // Cam Stockman and Trainer Red added to this bill. Keeps the old show link working.
+    '/shows/2026-12-18-tommy-phillips/': '/shows/2026-12-18-tommy-phillips-cam-stockman-trainer-red/',
     // Boston 168 dropped off this bill (visa), Sleepy Cat added. Keeps the old show link working.
     '/shows/2026-12-19-999999999-annika-wolfe-boston-168-live-kaiser/': '/shows/2026-12-19-999999999-annika-wolfe-kaiser-sleepy-cat-live/'
   },
