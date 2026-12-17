@@ -41,7 +41,7 @@ const cols = [['artist', 'Artists'], ['label', 'Labels'], ['promoter', 'Promoter
   </section>
 )}
 
-<Listen w={w} />
+{!compact && <Listen w={w} />}
 
 {rest.length > 0 && (
   <section>
@@ -52,6 +52,9 @@ const cols = [['artist', 'Artists'], ['label', 'Labels'], ['promoter', 'Promoter
     </>)}
   </section>
 )}
+
+{/* Homepage: all the shows first, then the music. */}
+{compact && <Listen w={w} />}
 
 <section class="names">
   <h2 class="eyebrow">EVERYONE IN THIS WEEK</h2>
