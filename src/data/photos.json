@@ -3,7 +3,7 @@
     "heading": "PHOTOS FROM THE NIGHT",
     "note": "Drumcode at Reframe Studios, Dec 11, 2026",
     "credit": "@itskinderella",
-    "via": "Framework",
+    "via": "Framework/re:frame",
     "dir": "drumcode-2026-12-11",
     "items": [
       { "src": "022611-9424", "w": 3, "h": 2, "alt": "View from behind the decks: Adam Beyer faces a packed crowd under glowing blue diamond-shaped lights" },
@@ -18,7 +18,7 @@
   "venues/reframe-studios": {
     "heading": "THE ROOM",
     "credit": "@itskinderella",
-    "via": "Framework",
+    "via": "Framework/re:frame",
     "note": "Drumcode at Reframe Studios, Dec 11, 2026",
     "dir": "drumcode-2026-12-11",
     "items": [
@@ -30,7 +30,7 @@
   "artists/adam-beyer": {
     "heading": "PHOTOS",
     "credit": "@itskinderella",
-    "via": "Framework",
+    "via": "Framework/re:frame",
     "note": "Drumcode at Reframe Studios, Dec 11, 2026",
     "dir": "drumcode-2026-12-11",
     "hero": { "src": "015459-3879-2", "alt": "Side profile of Adam Beyer with headphones around his neck, lit from behind", "pos": "50% 30%", "phone": "46% 0%" },
@@ -44,7 +44,7 @@
   "artists/dreya-v": {
     "heading": "PHOTOS",
     "credit": "@itskinderella",
-    "via": "Framework",
+    "via": "Framework/re:frame",
     "note": "Drumcode at Reframe Studios, Dec 11, 2026",
     "dir": "drumcode-2026-12-11",
     "hero": { "src": "231733-3382", "alt": "Dreya V in a red jacket points up from the decks, with the Drumcode logo on the screen behind", "pos": "50% 42%", "phone": "70% 52%" },
@@ -53,7 +53,7 @@
   "artists/marco-faraone": {
     "heading": "PHOTOS",
     "credit": "@itskinderella",
-    "via": "Framework",
+    "via": "Framework/re:frame",
     "note": "Drumcode at Reframe Studios, Dec 11, 2026",
     "dir": "drumcode-2026-12-11",
     "hero": { "src": "011415-8869", "alt": "Marco Faraone smiles while working the mixer under teal light", "pos": "50% 22%", "phone": "40% 20%" },
