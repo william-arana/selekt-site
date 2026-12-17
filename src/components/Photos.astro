@@ -1,23 +1,20 @@
 ---
 // Press photos for a show or venue page, always with the photographer's credit. Renders nothing if there are none.
-// Data: src/data/photos.json, keyed by page ("shows/<id>", "venues/<slug>"). Files: public/photos/<dir>/<src>-800.webp and -1600.webp.
+// Data: src/data/photos.json, keyed by page ("shows/<id>", "venues/<slug>", "artists/<slug>"). Files: public/photos/<dir>/<src>-800.webp and -1600.webp.
 // Every set is the slow carousel. One or two photos are too few to loop, so those just sit side by side.
 // Don't name anyone in alt text until Will or the press contact confirms who it is.
-import photos from '../data/photos.json';
+import { photosFor, photoUrl, creditOf, type Shot } from '../lib/photos';
 import PhotoCarousel from './PhotoCarousel.astro';
-interface Item { src: string; w: number; h: number; alt: string }
-interface Set { heading: string; credit: string; via?: string; note?: string; dir: string; items: Item[] }
 interface Props { page: string }
-const set = (photos as Record<string, Set>)[Astro.props.page];
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const url = (i: Item, w: number) => `${base}/photos/${set.dir}/${i.src}-${w}.webp`;
+const set = photosFor(Astro.props.page);
+const url = (i: Shot, w: 800 | 1600) => photoUrl(set, i.src, w);
 const shots = (set?.items || []).map((i) => ({ src: url(i, 800), srcset: `${url(i, 800)} 800w, ${url(i, 1600)} 1600w`, w: i.w, h: i.h, alt: i.alt }));
 ---
-{set && <section>
+{set && shots.length > 0 && <section>
   <h2 class="eyebrow">{set.heading}</h2>
   {shots.length > 2 ? <PhotoCarousel label={`Photos by ${set.credit}`} shots={shots} />
     : <div class="few">{shots.map((s) => <img src={s.src} srcset={s.srcset} sizes="(max-width: 900px) 94vw, 780px" width={s.w * 400} height={s.h * 400} style={`flex: ${s.w / s.h}`} alt={s.alt} decoding="async" />)}</div>}
-  <p class="mono muted">{set.note && `${set.note}. `}Photos: {set.credit}{set.via && `, courtesy of ${set.via}`}</p>
+  <p class="mono muted">{set.note && `${set.note} · `}{creditOf(set, 'Photos')}</p>
 </section>}
 <style>
   h2.eyebrow { font-weight: 400; margin: 0 0 12px; }

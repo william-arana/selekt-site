@@ -3,7 +3,7 @@
 These apply to every page, post, email and automated draft on the Selekt Collection site.
 
 ## Images
-1. Artist and label photos come only from official press kits (EPKs), with the photographer credited.
+1. Artist and label photos come only from official press kits (EPKs), with the photographer credited. Credit line: show at venue, date · Photo: @photographer, courtesy of promoter.
 2. Cover art comes from the official store page of that release (the label's Bandcamp, Apple Music, Deezer), shown next to a link back to it. Audio only through official Bandcamp, Beatport or SoundCloud embeds, Will's own clips, or Deezer's and Apple Music's official 30-second previews (rules below).
 3. Photos Will takes himself are fine.
 4. Never use images pulled from Instagram, Google Images, other publications or fan pages.

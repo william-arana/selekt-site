@@ -1,4 +1,6 @@
 ---
+import Photos from './Photos.astro';
+import { photosFor, photoUrl, creditOf } from '../lib/photos';
 import { wordEm } from '../lib/fit';
 import Base from '../layouts/Base.astro';
 import Signup from './Signup.astro';
@@ -22,6 +24,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const isLabel = p.type === 'label';
 const kind = isLabel ? 'label' : 'artist';
 const fam = genreOf(p);
+const pics = photosFor(`${kind}s/${p.slug}`);  // press photo behind the name, if we have one
+const hero = pics?.hero;
 
 let list: (Release & { artist?: string })[] = [];
 if (isLabel) {
@@ -57,7 +61,8 @@ const wk = (d: string) => { const [, m, dd] = d.split('-').map(Number); return `
 const tab = isLabel ? 'labels' : 'artists';
 ---
 <Base title={`${p.name} · ${isLabel ? 'Label' : 'Artist'}${spot ? ' spotlight' : ''} · Selekt Collection`} description={spot ? spot.data.standfirst : `${p.name} on Selekt Collection: releases, LA dates and alerts.`} current={tab} ogImage="directory">
-  <section class="hero">
+  <section class={`hero${hero ? ' has-ph' : ''}`}>
+    {hero && <div class="ph"><img src={photoUrl(pics, hero.src, 1600)} srcset={`${photoUrl(pics, hero.src, 800)} 800w, ${photoUrl(pics, hero.src, 1600)} 1600w`} sizes="(max-width: 700px) 100vw, 68vw" alt={hero.alt} style={`--pos: ${hero.pos}; --phone: ${hero.phone}`} fetchpriority="high" /></div>}
     <div class="wrap">
       <a class="pixel back" href={`${base}/${tab}/`}>← {tab.toUpperCase()}</a>
       <div class="eyebrow" style="color: #EAD2CF; margin-top: 28px">{isLabel ? 'LABEL' : 'ARTIST'}{spot ? <> SPOTLIGHT · WEEK OF {wk(spot.latest)}</> : onlyLA ? ' · ON AN LA LINEUP' : onRadio && ' · ON AIR'}</div>
@@ -69,6 +74,7 @@ const tab = isLabel ? 'labels' : 'artists';
         {!isLabel && (p.labels || []).map((l) => { const lp = findLabel(l); return lp ? <a class="chip-h mono" href={pageUrl(lp)}>{l} →</a> : <span class="chip-h mono">{l}</span>; })}
       </div>
       <FollowButton type={p.type} slug={p.slug} name={p.name} />
+      {hero && <p class="cr mono">{pics.note && <><span class="nb">{pics.note}</span> <span class="dot">·</span> </>}<span class="nb">{creditOf(pics)}</span></p>}
     </div>
   </section>
   <div class="bar black"></div>
@@ -85,6 +91,8 @@ const tab = isLabel ? 'labels' : 'artists';
       )}
 
       {!bio && profile && <Profile profile={profile} part="about" />}
+
+      {pics && <Photos page={`${kind}s/${p.slug}`} />}
 
       {bio && bio.data.tracks.length > 0 && (
         <section>
@@ -167,6 +175,30 @@ const tab = isLabel ? 'labels' : 'artists';
 <style>
   .hero { background: var(--ox); color: #EAD2CF; padding: 28px 0 40px; }
   .back { font-size: 12px; color: #EAD2CF; }
+  /* With a press photo: it fills the right side and fades into the dark behind the name. On phones it sits on top. */
+  .has-ph { position: relative; background: #0b0505; padding-bottom: 20px; }
+  .ph { position: absolute; inset: 0 0 0 32%; }
+  .ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); }
+  .ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0b0505 0%, rgba(11, 5, 5, 0.86) 18%, rgba(11, 5, 5, 0.5) 34%, transparent 58%), linear-gradient(0deg, rgba(11, 5, 5, 0.8), transparent 26%); }
+  .has-ph .wrap { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 560px; }
+  .has-ph .eyebrow { margin-top: auto !important; padding-top: 28px; }
+  /* Names stay in the left half, off the artist's face: they wrap, and one long word shrinks. */
+  .has-ph h1 { max-width: min(50vw, 720px); font-size: min(clamp(52px, 9vw, 120px), 50vw / var(--w), 720px / var(--w)); }
+  .has-ph .standfirst { max-width: min(460px, 44vw); }
+  .has-ph .chips { max-width: 520px; }
+  .cr { align-self: flex-end; text-align: right; font-size: 12px; line-height: 1.6; margin: 24px 0 0; color: #EAD2CF; }
+  .cr .nb { display: inline-block; }
+  @media (max-width: 700px) {
+    .ph { inset: 0 0 auto; height: 440px; }
+    .ph img { object-position: var(--phone); }
+    .ph::after { background: linear-gradient(0deg, #0b0505 0%, rgba(11, 5, 5, 0.55) 34%, transparent 62%), linear-gradient(180deg, rgba(11, 5, 5, 0.6), transparent 18%); }
+    .has-ph .wrap { align-items: stretch; min-height: 0; }
+    .has-ph .eyebrow { margin-top: 256px !important; }
+    .has-ph h1 { max-width: none; font-size: min(52px, (100vw - 48px) / var(--w)); }
+    .has-ph .standfirst, .has-ph .chips { max-width: none; }
+    .cr { align-self: auto; text-align: left; margin-top: 18px; }
+    .cr .dot { display: none; } .cr .nb { display: block; }
+  }
   h1 { margin: 6px 0 0; font-size: min(clamp(52px, 9vw, 120px), (100vw - 48px) / var(--w)); font-weight: 900; letter-spacing: -0.045em; line-height: 0.9; color: #fff; overflow-wrap: anywhere; }
   .standfirst { font-family: var(--serif); font-size: clamp(19px, 2.2vw, 24px); line-height: 1.4; color: #fff; max-width: 760px; margin: 18px 0 0; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
