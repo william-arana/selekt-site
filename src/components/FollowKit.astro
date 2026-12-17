@@ -9,8 +9,8 @@
 // - [data-fl-form] forms (artist/label/promoter/venue pages): same, as a form.
 // - [data-nl] forms: SLKT Weekly signup.
 // - #fl-page: the "Your follows" page (/following).
-// An email that already has follows, typed on a new device, is followed but not linked: the worker
-// emails a link that links this browser (so nobody can read someone else's follows).
+// An email that already has follows, typed on a new device, is followed but not linked (so nobody can
+// read someone else's follows). Following never emails a link; people ask for it on /following.
 const API = (import.meta.env.PUBLIC_SIGNUP_URL || '').replace(/\/$/, '');
 ---
 <div class="flk" id="flk" hidden>
@@ -92,16 +92,16 @@ const API = (import.meta.env.PUBLIC_SIGNUP_URL || '').replace(/\/$/, '');
           if (!r.ok) { toast(r.error || 'That didn’t work. Try again?'); return done && done(r); }
           follows.add(keyOf(item)); saveFollows();
           if (r.linked) { remember(r); toast(r.isNew ? 'Following ' + item.name + '. Check your email: a note from Will is on its way.' : 'Following ' + item.name + '.'); }
-          else { ls('slkt-email', r.email || addr); paint(); toast('Following ' + item.name + '. We emailed you a link to see all your follows on this device.'); }
+          else { ls('slkt-email', r.email || addr); paint(); toast('Following ' + item.name + '.'); }
           done && done(r);
         })
         .catch(function () { toast('Couldn’t reach the server. Try again in a minute.'); done && done({ ok: false }); });
     }
     function unfollow(item) {
-      if (!token()) { toast('To unfollow on this device, open the link we emailed you, or go to Your follows.'); return; }
+      if (!token()) { toast('To unfollow on this device, link it first: go to Your follows.'); return; }
       post('/unfollow', { email: email(), t: token(), type: item.type, slug: item.slug })
         .then(function (r) {
-          if (r.relink) { ls('slkt-ft', null); ls('slkt-mt', null); toast('This device needs relinking. Use the link we email you.'); return; }
+          if (r.relink) { ls('slkt-ft', null); ls('slkt-mt', null); toast('This device needs relinking. Go to Your follows.'); return; }
           if (!r.ok) { toast(r.error || 'That didn’t work.'); return; }
           follows.delete(keyOf(item)); remember(r); toast('Unfollowed ' + item.name + '.');
         })

@@ -67,8 +67,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           return wireLink();
         }
         if (!F.token()) {
-          el.innerHTML = '<div class="fl-card"><p class="fl-p">' + (sentTo === e ? 'Sent. ' : '') + 'Open the link we emailed to <b>' + esc(e) + '</b> on this device to see and change your follows. Your follows are already saved.</p>' +
-            '<p class="fl-p"><button class="btn" id="fl-resend" type="button">EMAIL THE LINK AGAIN</button></p><p class="fl-p mono muted" style="font-size:13px">Not you? <button class="linkish" id="fl-forget" type="button">Use a different email</button></p></div>';
+          el.innerHTML = '<div class="fl-card"><p class="fl-p">' + (sentTo === e ? 'Sent. Open the link we emailed to <b>' + esc(e) + '</b> on this device to see and change your follows.' : 'Your follows are saved to <b>' + esc(e) + '</b>. To see and change them on this device, we’ll email you a link. You only need it once per device.') + '</p>' +
+            '<p class="fl-p"><button class="btn" id="fl-resend" type="button">' + (sentTo === e ? 'EMAIL THE LINK AGAIN' : 'EMAIL ME A LINK') + '</button></p><p class="fl-p mono muted" style="font-size:13px">Not you? <button class="linkish" id="fl-forget" type="button">Use a different email</button></p></div>';
           document.getElementById('fl-resend').onclick = function () { F.post('/manage-link', { email: e }).then(function () { sentTo = e; render(); F.toast('Sent. Check your email.'); }); };
           document.getElementById('fl-forget').onclick = function () { F.forget(); };
           return;
