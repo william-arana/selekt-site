@@ -16,14 +16,15 @@
 //   POST /unfollow    { email, t, type, slug }
 //   POST /me          { email, t }                              who you follow (t from a follow, or the emailed link)
 //   POST /settings    { email, t, alerts?, weekly? }            weekly needs the emailed-link token
-//   POST /manage-link { email }                                 emails a link to selektcollection.com/following, only when asked
+//   POST /manage-link { email }                                 emails a 6-digit code (and a link), only when asked
+//   POST /code-check  { email, code }                          right code: links the browser that typed it
 //   GET|POST /unsubscribe?e=&t=     stop the weekly (signed link)
 //   GET|POST /alerts-off?e=&t=      stop alerts (signed link, also List-Unsubscribe on alerts)
 //   POST /run-alerts  { week, dry? }  Authorization: Bearer <run key>   called by the Monday workflow
 //
 // Tokens are HMACs of the email with UNSUB_SECRET, with a different prefix per power:
 //   f: returned to the browser that typed the email: follow/unfollow, list, alerts on/off
-//   m: only ever sent by email (the manage link): everything, including the weekly on/off
+//   m: given only to someone who can read the inbox (the emailed link or code): everything, including the weekly on/off
 //   (none): weekly unsubscribe links; a: alerts-off links; run-alerts: the Monday run key
 //
 // Secrets: RESEND_API_KEY, RESEND_SEGMENT_ID, UNSUB_SECRET, SENDER_EMAIL. Vars: SITE, SELF, WEEKS_RAW.
@@ -55,7 +56,7 @@ export default {
 
 const ROUTES = {
   '/subscribe': subscribe, '/follow': follow, '/unfollow': unfollow, '/me': me,
-  '/settings': settings, '/manage-link': manageLink, '/run-alerts': runAlertsRoute,
+  '/settings': settings, '/manage-link': manageLink, '/code-check': codeCheck, '/run-alerts': runAlertsRoute,
 };
 
 function corsHeaders(req, env) {
@@ -74,7 +75,7 @@ async function body(req) {
 }
 const cleanEmail = (raw) => { const e = String(raw || '').trim().toLowerCase(); return EMAIL_RE.test(e) && e.length <= 254 ? e : null; };
 const BAD_EMAIL = { ok: false, error: 'That email doesn’t look right.' };
-const BAD_TOKEN = { ok: false, error: 'This browser isn’t linked to that email. Use the link we email you.', relink: true };
+const BAD_TOKEN = { ok: false, error: 'This browser isn’t linked to that email. Go to Your follows.', relink: true };
 
 // Resend, with a short wait and retry when it rate-limits us
 async function resend(env, path, method = 'GET', payload, extra = {}) {
@@ -257,7 +258,7 @@ async function settings(b, env) {
   await putUser(env, u);
   let weekly;
   if (b.weekly !== undefined) {
-    if (pw !== 'manage') return { ok: false, error: 'Use the link we email you to change the weekly email.', relink: true };
+    if (pw !== 'manage') return { ok: false, error: 'Link this device on Your follows to change the weekly email.', relink: true };
     weekly = b.weekly === true || b.weekly === 'true';
     if (weekly) await ensureContact(env, email, true);
     else await resend(env, `/contacts/${encodeURIComponent(email)}`, 'PATCH', { unsubscribed: true });
@@ -265,24 +266,76 @@ async function settings(b, env) {
   return { ok: true, ...publicUser(u, weekly) };
 }
 
+// Emails a 6-digit code (and the link, for anyone who'd rather tap). The code works in the app or
+// browser that asked, which matters for the home-screen app: links open in Safari instead.
 async function manageLink(b, env) {
   if (b.xq_hp) return { ok: true };
   const email = cleanEmail(b.email); if (!email) return BAD_EMAIL;
+  const c = await codes(env, email, { op: 'issue' });
+  if (c.limited) return { ok: false, error: 'That’s a lot of codes. Try again later, or use the link in one of the emails.' };
+  if (c.recent) return { ok: true, sent: true, recent: true };   // sent seconds ago and still good
   const u = await getUser(env, email);
   const contact = u ? null : await resend(env, `/contacts/${encodeURIComponent(email)}`);
   // Same answer either way, so the form can't be used to find out who is on the list.
   if (u || (contact && contact.status === 200 && contact.data && contact.data.email)) {
     const link = await manageUrl(env, email);
-    const hour = new Date().toISOString().slice(0, 13);
-    await resend(env, '/emails', 'POST', {
-      from: senders(env).alerts, to: [email], reply_to: senders(env).reply, subject: 'Your SLKT follows link',
-      html: simpleEmail(env, ['Here’s your link to see and change who you follow on Selekt Collection, and which emails you get:',
-        `<a href="${link}" style="color:#8E2A30;font-weight:700">Open my follows →</a>`,
-        'It also links this browser, so the Follow buttons work with one tap. If you didn’t ask for this, you can ignore it.']),
-      text: `Your SLKT follows: ${link}`,
-    }, { 'Idempotency-Key': `manage-${email}-${hour}` });
+    const r = await resend(env, '/emails', 'POST', {
+      from: senders(env).alerts, to: [email], reply_to: senders(env).reply, subject: `${c.code} is your SLKT code`,
+      html: simpleEmail(env, ['Your code for Selekt Collection:',
+        `<span style="font:bold 34px/1.2 monospace;letter-spacing:.14em;color:#8E2A30">${c.code}</span>`,
+        'Type it on the Your follows page where you asked for it. It works for 10 minutes and links that device, so you can see and change who you follow.',
+        `Or skip the code and <a href="${link}" style="color:#8E2A30;font-weight:700">open your follows in your browser →</a>`,
+        'If you didn’t ask for this, you can ignore it. Don’t share the code with anyone.']),
+      text: `Your SLKT code: ${c.code}\n\nType it on the Your follows page where you asked for it. It works for 10 minutes.\n\nOr open your follows on this device: ${link}\n\nIf you didn’t ask for this, you can ignore it.`,
+    });
+    if (r.status >= 300) throw new Error(`code email ${r.status}: ${JSON.stringify(r.data)}`);
   }
   return { ok: true, sent: true };
+}
+
+// The code proves they can read that inbox, so it gives the same power as the emailed link.
+async function codeCheck(b, env) {
+  const email = cleanEmail(b.email); if (!email) return BAD_EMAIL;
+  const code = String(b.code || '').replace(/\D/g, '');
+  if (code.length !== 6) return { ok: false, error: 'The code is 6 digits.' };
+  const c = await codes(env, email, { op: 'check', code });
+  if (c.result !== 'ok') return { ok: false, gone: c.result === 'gone', error: c.result === 'gone' ? 'That code has run out. Get a new one.' : 'That’s not the code. Check the newest email.' };
+  const u = (await getUser(env, email)) || newUser(email);
+  return { ok: true, email, token: await ftok(env, email), mt: await mtok(env, email), manage: true, ...publicUser(u, await weeklyOn(env, email)) };
+}
+
+const codes = async (env, email, msg) => (await env.CODES.get(env.CODES.idFromName(email)).fetch('https://codes/', { method: 'POST', body: JSON.stringify(msg) })).json();
+
+// One per email. A Durable Object handles one request at a time, so the try limit can't be raced
+// the way a KV counter could. Keep the only awaits here on storage: that's what makes it one at a time.
+const CODE_LIFE = 10 * 60e3, CODE_TRIES = 5, RESEND_WAIT = 30e3, HOUR = 3600e3, PER_HOUR = 5, PER_DAY = 10;
+export class Codes {
+  constructor(state) { this.store = state.storage; }
+  async fetch(req) {
+    const m = await req.json(), now = Date.now();
+    return Response.json(m.op === 'issue' ? await this.issue(now) : await this.check(String(m.code), now));
+  }
+  async issue(now) {
+    const r = (await this.store.get('r')) || { sent: [] };
+    r.sent = r.sent.filter((t) => now - t < 24 * HOUR);
+    if (r.code && r.tries < CODE_TRIES && now - r.sent[r.sent.length - 1] < RESEND_WAIT) return { recent: true };
+    if (r.sent.length >= PER_DAY || r.sent.filter((t) => now - t < HOUR).length >= PER_HOUR) return { limited: true };
+    r.code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, '0');
+    r.exp = now + CODE_LIFE; r.tries = 0; r.sent.push(now);
+    await this.store.put('r', r);
+    await this.store.setAlarm(now + 25 * HOUR);
+    return { code: r.code };
+  }
+  async check(code, now) {
+    const r = await this.store.get('r');
+    if (!r || !r.code || now > r.exp || r.tries >= CODE_TRIES) return { result: 'gone' };
+    r.tries++;
+    const good = r.code === code;
+    if (good) r.code = null;   // one use
+    await this.store.put('r', r);
+    return { result: good ? 'ok' : r.tries >= CODE_TRIES ? 'gone' : 'wrong' };
+  }
+  async alarm() { await this.store.deleteAll(); }
 }
 
 // ---- signed one-click pages ----

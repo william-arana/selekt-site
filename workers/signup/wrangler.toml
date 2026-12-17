@@ -16,3 +16,12 @@ WEEKS_RAW = "https://raw.githubusercontent.com/william-arana/selekt-site/main/sr
 [[kv_namespaces]]
 binding = "FOLLOWS"
 id = "8cd039cb8b0d4bc0b23f65fb2540a9a5"
+
+# The 6-digit codes for linking a device: one small object per email (src/index.js, class Codes).
+[[durable_objects.bindings]]
+name = "CODES"
+class_name = "Codes"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Codes"]
