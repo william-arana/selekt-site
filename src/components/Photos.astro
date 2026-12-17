@@ -1,10 +1,12 @@
 ---
 // Press photos for a show or venue page, always with the photographer's credit. Renders nothing if there are none.
 // Data: src/data/photos.json, keyed by page ("shows/<id>", "venues/<slug>"). Files: public/photos/<dir>/<src>-800.webp and -1600.webp.
-// First photo runs full width. Don't name anyone in alt text until the press contact confirms who it is.
+// "layout": "carousel" shows them in PhotoCarousel.astro; otherwise a grid with the first photo full width.
+// Don't name anyone in alt text until the press contact confirms who it is.
 import photos from '../data/photos.json';
+import PhotoCarousel from './PhotoCarousel.astro';
 interface Item { src: string; w: number; h: number; alt: string }
-interface Set { heading: string; credit: string; via?: string; note?: string; dir: string; items: Item[] }
+interface Set { heading: string; layout?: string; credit: string; via?: string; note?: string; dir: string; items: Item[] }
 interface Props { page: string }
 const set = (photos as Record<string, Set>)[Astro.props.page];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -12,11 +14,11 @@ const url = (i: Item, w: number) => `${base}/photos/${set.dir}/${i.src}-${w}.web
 ---
 {set && <section>
   <h2 class="eyebrow">{set.heading}</h2>
-  <div class="grid">
+  {set.layout === 'carousel' ? <PhotoCarousel label={`Photos by ${set.credit}`} shots={set.items.map((i) => ({ src: url(i, 800), srcset: `${url(i, 800)} 800w, ${url(i, 1600)} 1600w`, w: i.w, h: i.h, alt: i.alt }))} /> : <div class="grid">
     {set.items.map((i, n) => <img class={n === 0 ? 'lead' : i.h > i.w ? 'tall' : 'wide'} src={url(i, 800)} srcset={`${url(i, 800)} 800w, ${url(i, 1600)} 1600w`}
       sizes={n === 0 ? '(max-width: 900px) 94vw, 780px' : i.h > i.w ? '(max-width: 700px) 46vw, 200px' : '(max-width: 700px) 94vw, 390px'}
       width={i.w * 400} height={i.h * 400} alt={i.alt} loading={n === 0 ? 'eager' : 'lazy'} decoding="async" />)}
-  </div>
+  </div>}
   <p class="mono muted">{set.note && `${set.note}. `}Photos: {set.credit}{set.via && `, courtesy of ${set.via}`}</p>
 </section>}
 <style>
