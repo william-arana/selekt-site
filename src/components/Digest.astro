@@ -41,20 +41,18 @@ const cols = [['artist', 'Artists'], ['label', 'Labels'], ['promoter', 'Promoter
   </section>
 )}
 
-{!compact && <Listen w={w} />}
-
 {rest.length > 0 && (
   <section>
     <h2 class="eyebrow">ALSO ON THE RADAR</h2>
     {byDay(rest).map(([d, list]) => <>
-      <div class="day mono">{longDay(d)} {dotDate(d)}</div>
+      <div class="day mono">{`${longDay(d)} ${dotDate(d)}`}</div>
       {list.map((e) => <EventCard e={e} size="small" mapLink={!compact} />)}
     </>)}
   </section>
 )}
 
-{/* Homepage: all the shows first, then the music. */}
-{compact && <Listen w={w} />}
+{/* All the shows first, then the music. */}
+<Listen w={w} />
 
 <section class="names">
   <h2 class="eyebrow">EVERYONE IN THIS WEEK</h2>
