@@ -1,0 +1,262 @@
+---
+// Swipe to follow: rough, unlisted prototype for Will. Not linked anywhere and marked noindex.
+// Test mode: an email starts it, but swipes stay in this browser; nothing is sent to the follow list.
+// Names only for now. Photos and 3–5 track previews come once artists and labels say yes.
+import Base from '../../layouts/Base.astro';
+import people from '../../data/directory.json';
+import { FAMILIES, family } from '../../lib/genre';
+const cards = people.filter((p) => p.type === 'artist' || p.type === 'label').map((p) => ({
+  n: p.name, s: p.slug, t: p.type === 'label' ? 'l' : 'a', g: family(p.genre) || 'Other',
+  m: [p.location.split(',')[0], p.type === 'artist' ? (p.labels || [])[0] : ''].filter(Boolean).join(' · '),
+}));
+const counts = new Map<string, number>();
+for (const c of cards) counts.set(c.g, (counts.get(c.g) || 0) + 1);
+const genres = FAMILIES.filter((f) => counts.get(f));
+---
+<Base title="Swipe · Selekt Collection (test)" noindex inAppNotice={false}>
+  <div class="sw">
+    <header class="top">
+      <div class="eyebrow">SLKT · SWIPE TO FOLLOW · TEST</div>
+      <div class="filters">
+        <div class="seg" role="group" aria-label="Show">
+          <button type="button" class="pixel" data-type="both" aria-pressed="true">BOTH</button>
+          <button type="button" class="pixel" data-type="a" aria-pressed="false">ARTISTS</button>
+          <button type="button" class="pixel" data-type="l" aria-pressed="false">LABELS</button>
+        </div>
+        <label class="sel"><span class="sr">Genre</span>
+          <select id="genre"><option value="">All genres</option>{genres.map((g) => <option value={g}>{g}</option>)}</select>
+        </label>
+        <label class="sel"><span class="sr">Order</span>
+          <select id="order"><option value="random">Random</option><option value="az">A to Z</option></select>
+        </label>
+      </div>
+    </header>
+
+    <section id="gate" class="gate">
+      <h1>Find who to follow.</h1>
+      <p>Swipe right to follow, left to skip. Tap the right side of the card for the next track, the left side to go back. We email you when someone you follow plays LA.</p>
+      <form id="gate-form" class="row">
+        <input class="input" type="email" id="gate-email" placeholder="you@email.com" required autocomplete="email" />
+        <button class="btn" type="submit">START</button>
+      </form>
+      <p class="mono muted small">Test mode: nothing is sent. Swipes stay in this browser.</p>
+    </section>
+
+    <section id="deck-wrap" class="deck-wrap" hidden>
+      <div class="deck" id="deck" aria-live="polite"></div>
+      <div class="actions">
+        <button type="button" class="act skip" id="b-skip" aria-label="Skip">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        <button type="button" class="act back" id="b-back" aria-label="Undo last swipe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5" /><path d="M4 9h10a6 6 0 010 12h-3" /></svg>
+        </button>
+        <button type="button" class="act fol" id="b-follow" aria-label="Follow">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        </button>
+      </div>
+      <p class="mono muted small center" id="tally"></p>
+    </section>
+
+    <section id="done" class="gate" hidden>
+      <h1>That’s everyone.</h1>
+      <p id="done-p"></p>
+      <ul id="done-list" class="done-list"></ul>
+      <p><button type="button" class="btn" id="b-reset">START OVER</button></p>
+    </section>
+  </div>
+</Base>
+
+<script is:inline define:vars={{ cards }}>
+(function () {
+  var KEY = 'slkt-swipe-test';
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  var st = load(); st.seen = st.seen || {}; st.followed = st.followed || []; st.hist = st.hist || [];
+  var TRACKS = 5;
+  var f = { type: 'both', genre: '', order: 'random' };
+  var deck = [], i = 0, track = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  var key = function (c) { return c.t + ':' + c.s; };
+
+  function shuffle(a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var x = a[k]; a[k] = a[j]; a[j] = x; } return a; }
+  function build() {
+    deck = cards.filter(function (c) {
+      return !st.seen[key(c)] && (f.type === 'both' || c.t === f.type) && (!f.genre || c.g === f.genre);
+    });
+    if (f.order === 'random') shuffle(deck); else deck.sort(function (a, b) { return a.n.localeCompare(b.n); });
+    i = 0; track = 0; render();
+  }
+
+  function cardEl(c, top) {
+    var el = document.createElement('article');
+    el.className = 'card' + (top ? ' top' : ' under');
+    var bars = ''; for (var k = 0; k < TRACKS; k++) bars += '<i class="' + (top && k <= track ? 'on' : '') + '"></i>';
+    el.innerHTML =
+      '<div class="bars">' + bars + '</div>' +
+      '<div class="photo"><span class="init" aria-hidden="true"></span><span class="ph mono">Photo + previews once approved</span></div>' +
+      '<div class="stamp yes pixel">FOLLOW</div><div class="stamp no pixel">SKIP</div>' +
+      '<div class="info"><span class="kind pixel"></span><h2 class="nm"></h2><p class="meta mono"></p>' +
+      '<p class="tr mono"></p></div>';
+    el.querySelector('.init').textContent = c.n.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || '·';
+    el.querySelector('.kind').textContent = (c.t === 'l' ? 'LABEL' : 'ARTIST') + ' · ' + c.g.toUpperCase();
+    el.querySelector('.nm').textContent = c.n;
+    el.querySelector('.meta').textContent = c.m;
+    el.querySelector('.tr').textContent = 'Track ' + (track + 1) + ' of ' + TRACKS + ' · preview coming';
+    return el;
+  }
+
+  function render() {
+    var d = $('deck'); d.innerHTML = '';
+    if (i >= deck.length) return finish();
+    if (deck[i + 1]) d.appendChild(cardEl(deck[i + 1], false));
+    var top = cardEl(deck[i], true); d.appendChild(top); wire(top);
+    var left = deck.length - i;
+    $('tally').textContent = left.toLocaleString() + ' to go · following ' + st.followed.length;
+    $('b-back').disabled = !st.hist.length;
+  }
+
+  function setTrack(n) {
+    track = Math.max(0, Math.min(TRACKS - 1, n));
+    var top = $('deck').querySelector('.card.top'); if (!top) return;
+    top.querySelectorAll('.bars i').forEach(function (b, k) { b.className = k <= track ? 'on' : ''; });
+    top.querySelector('.tr').textContent = 'Track ' + (track + 1) + ' of ' + TRACKS + ' · preview coming';
+  }
+
+  function decide(dir) {
+    var c = deck[i]; if (!c) return;
+    var top = $('deck').querySelector('.card.top');
+    st.seen[key(c)] = dir; st.hist.push(key(c));
+    if (dir === 'follow') st.followed.push({ k: key(c), n: c.n });
+    save();
+    var go = function () { i++; track = 0; render(); };
+    if (!top || matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
+    top.style.transition = 'transform .28s ease-out, opacity .28s';
+    top.style.transform = 'translateX(' + (dir === 'follow' ? 1 : -1) * 140 + '%) rotate(' + (dir === 'follow' ? 18 : -18) + 'deg)';
+    top.style.opacity = '0';
+    setTimeout(go, 260);
+  }
+
+  function undo() {
+    var k = st.hist.pop(); if (!k) return;
+    delete st.seen[k];
+    st.followed = st.followed.filter(function (x) { return x.k !== k; });
+    save();
+    var c = cards.find(function (x) { return key(x) === k; });
+    if (!c) return render();
+    if (deck[i - 1] && key(deck[i - 1]) === k) i--; else deck.splice(i, 0, c);
+    track = 0; render();
+  }
+
+  function wire(el) {
+    var x0 = 0, y0 = 0, dx = 0, dy = 0, down = false, id = null;
+    var yes = el.querySelector('.stamp.yes'), no = el.querySelector('.stamp.no');
+    el.addEventListener('pointerdown', function (e) {
+      down = true; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; dx = dy = 0;
+      el.setPointerCapture(id); el.style.transition = 'none';
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!down) return; dx = e.clientX - x0; dy = e.clientY - y0;
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      el.style.transform = 'translate(' + dx + 'px,' + dy * 0.25 + 'px) rotate(' + dx / 18 + 'deg)';
+      var p = Math.min(1, Math.abs(dx) / 110);
+      yes.style.opacity = dx > 0 ? p : 0; no.style.opacity = dx < 0 ? p : 0;
+    });
+    function end(e) {
+      if (!down) return; down = false;
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
+        el.style.transform = '';
+        var r = el.getBoundingClientRect();
+        if (e && e.clientY < r.top + r.height * 0.78) setTrack(track + (e.clientX > r.left + r.width / 2 ? 1 : -1));
+        return;
+      }
+      if (Math.abs(dx) > 110) return decide(dx > 0 ? 'follow' : 'skip');
+      el.style.transition = 'transform .2s'; el.style.transform = ''; yes.style.opacity = no.style.opacity = 0;
+    }
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', function () { end(null); });
+  }
+
+  function finish() {
+    $('deck-wrap').hidden = true; $('done').hidden = false;
+    $('done-p').textContent = st.followed.length ? 'In test mode you’d now follow these ' + st.followed.length + ':' : 'You skipped everyone in this filter.';
+    var ul = $('done-list'); ul.innerHTML = '';
+    st.followed.forEach(function (x) { var li = document.createElement('li'); li.textContent = x.n; ul.appendChild(li); });
+  }
+
+  // start
+  var em = null; try { em = localStorage.getItem('slkt-email'); } catch (e) {}
+  if (em) $('gate-email').value = em;
+  function start() { $('gate').hidden = true; $('deck-wrap').hidden = false; build(); }
+  if (st.email) start();
+  $('gate-form').addEventListener('submit', function (e) { e.preventDefault(); st.email = $('gate-email').value.trim(); save(); start(); });
+
+  document.querySelectorAll('[data-type]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('[data-type]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      f.type = b.dataset.type; if (!$('deck-wrap').hidden) build();
+    });
+  });
+  $('genre').addEventListener('change', function (e) { f.genre = e.target.value; if (!$('deck-wrap').hidden) build(); });
+  $('order').addEventListener('change', function (e) { f.order = e.target.value; if (!$('deck-wrap').hidden) build(); });
+  $('b-skip').addEventListener('click', function () { decide('skip'); });
+  $('b-follow').addEventListener('click', function () { decide('follow'); });
+  $('b-back').addEventListener('click', undo);
+  $('b-reset').addEventListener('click', function () {
+    st = { email: st.email, seen: {}, followed: [], hist: [] }; save();
+    $('done').hidden = true; $('deck-wrap').hidden = false; build();
+  });
+  document.addEventListener('keydown', function (e) {
+    if ($('deck-wrap').hidden || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') decide('follow');
+    else if (e.key === 'ArrowLeft') decide('skip');
+    else if (e.key === '.') setTrack(track + 1);
+    else if (e.key === ',') setTrack(track - 1);
+  });
+})();
+</script>
+
+<style is:global>
+  .sw { max-width: 460px; margin: 0 auto; padding: 16px 16px 40px; }
+  .sw .top { display: grid; gap: 12px; margin-bottom: 16px; }
+  .sw .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sw .seg { display: flex; }
+  .sw .seg button { font-size: 11px; padding: 0 12px; min-height: 44px; background: var(--chip-bg); color: var(--text); border: 1px solid var(--line-strong); cursor: pointer; }
+  .sw .seg button + button { border-left: 0; }
+  .sw .seg button[aria-pressed='true'] { background: var(--ox); color: #fff; border-color: var(--ox); }
+  .sw .sel select { min-height: 44px; padding: 0 10px; background: var(--chip-bg); color: var(--text); border: 1px solid var(--line-strong); font: 14px var(--mono); }
+  .sw .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .sw .gate h1 { font-size: clamp(40px, 10vw, 56px); font-weight: 900; letter-spacing: -0.04em; line-height: 0.95; margin: 24px 0 12px; color: var(--text-strong); }
+  .sw .gate p { font-size: 17px; line-height: 1.5; }
+  .sw .row { display: flex; gap: 8px; margin: 18px 0 8px; }
+  .sw .row .input { flex: 1; min-width: 0; }
+  .sw .small { font-size: 12px; }
+  .sw .center { text-align: center; }
+
+  .sw .deck { position: relative; height: min(calc(100svh - 330px), 600px); min-height: 380px; touch-action: none; user-select: none; }
+  .sw .card { position: absolute; inset: 0; background: var(--ox); color: #fff; overflow: hidden; display: flex; flex-direction: column; cursor: grab; }
+  .sw .card.under { transform: scale(0.95) translateY(10px); filter: brightness(0.75); pointer-events: none; }
+  .sw .bars { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 4px; z-index: 2; }
+  .sw .bars i { flex: 1; height: 4px; background: rgba(255, 255, 255, 0.3); }
+  .sw .bars i.on { background: #fff; }
+  .sw .photo { flex: 1; display: grid; place-items: center; position: relative; background: #2A0B0D; }
+  .sw .init { font-size: clamp(110px, 32vw, 180px); font-weight: 900; letter-spacing: -0.06em; color: #4B1013; line-height: 1; }
+  .sw .ph { position: absolute; bottom: 12px; font-size: 11px; color: #C98A8D; }
+  .sw .info { padding: 16px 18px 20px; display: grid; gap: 6px; background: #4B1013; }
+  .sw .kind { font-size: 11px; color: #EAD2CF; }
+  .sw .nm { margin: 0; font-size: clamp(30px, 8vw, 42px); font-weight: 900; letter-spacing: -0.035em; line-height: 1; overflow-wrap: anywhere; }
+  .sw .meta { margin: 0; font-size: 13px; color: #EAD2CF; min-height: 1em; }
+  .sw .tr { margin: 4px 0 0; font-size: 12px; color: #C98A8D; }
+  .sw .stamp { position: absolute; top: 44px; z-index: 3; font-size: 26px; padding: 6px 12px; border: 3px solid; opacity: 0; pointer-events: none; }
+  .sw .stamp.yes { left: 18px; color: #EAD2CF; transform: rotate(-12deg); }
+  .sw .stamp.no { right: 18px; color: #fff; transform: rotate(12deg); }
+
+  .sw .actions { display: flex; justify-content: center; align-items: center; gap: 22px; margin: 18px 0 8px; }
+  .sw .act { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--panel); border: 1px solid var(--line-strong); color: var(--text-strong); }
+  .sw .act svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .sw .act.back { width: 48px; height: 48px; }
+  .sw .act.back svg { width: 20px; height: 20px; }
+  .sw .act.fol { background: #EAD2CF; color: #4B1013; border-color: #EAD2CF; }
+  .sw .act:disabled { opacity: 0.35; cursor: default; }
+  .sw .done-list { columns: 2; padding-left: 18px; font-size: 16px; line-height: 1.6; }
+</style>

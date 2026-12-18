@@ -3,8 +3,8 @@ import '../styles/site.css';
 import FollowKit from '../components/FollowKit.astro';
 import PlayerBar from '../components/PlayerBar.astro';
 import InAppNotice from '../components/InAppNotice.astro';
-interface Props { title: string; description?: string; current?: string; bodyClass?: string; ogImage?: string; inAppNotice?: boolean; }
-const { title, description = 'Selekt Collection: LA shows, artist and label spotlights, and the artists and labels we follow.', current = '', bodyClass = '', ogImage = 'home', inAppNotice = true } = Astro.props;
+interface Props { title: string; description?: string; current?: string; bodyClass?: string; ogImage?: string; inAppNotice?: boolean; noindex?: boolean; }
+const { title, description = 'Selekt Collection: LA shows, artist and label spotlights, and the artists and labels we follow.', current = '', bodyClass = '', ogImage = 'home', inAppNotice = true, noindex = false } = Astro.props;
 const site = (Astro.site?.toString() ?? 'https://selektcollection.com/').replace(/\/$/, '');
 const pageUrl = site + Astro.url.pathname;
 const ogUrl = `${site}/og/${ogImage}.png`;
@@ -26,6 +26,7 @@ const nav = [
   <title>{title}</title>
   <link rel="alternate" type="application/rss+xml" title="SLKT Weekly" href="https://selektcollection.com/weeks/rss.xml" />
   <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
   <link rel="canonical" href={pageUrl} />
   <link rel="icon" href={`${base}/favicon.ico`} sizes="48x48" />
   <link rel="icon" href={`${base}/favicon.png`} type="image/png" sizes="32x32" />

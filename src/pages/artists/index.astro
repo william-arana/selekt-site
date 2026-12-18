@@ -1,21 +1,27 @@
 ---
-// Artists tab: features, then every artist A–Z.
+// Artists tab: spotlights and features only. Everyone we follow lives on the Index (/directory/).
 import Base from '../../layouts/Base.astro';
-import AZ from '../../components/AZ.astro';
+import SpotlightGrid from '../../components/SpotlightGrid.astro';
 import FeatureList from '../../components/FeatureList.astro';
+import { spotlights } from '../../lib/spotlights';
+const spots = await spotlights('artist');
+const now = spots.filter((s) => s.current), earlier = spots.filter((s) => !s.current);
 ---
 <Base title="Artists · Selekt Collection" ogImage="directory" current="artists">
-  <div class="wrap top">
+  <div class="wrap" style="padding-top: 24px">
     <div class="eyebrow">ARTIST SPOTLIGHTS + FEATURES</div>
     <h1>Artists</h1>
-    <p class="lede">Every artist playing an LA show we list gets a spotlight that week: who they are, the show, and where to listen. Features are the longer, hand-made deep dives.</p>
+    <p class="lede">Every artist playing an LA show we list gets a spotlight that week: who they are, the show, and where to listen. Features are the longer, hand-made deep dives. Looking for someone else? Everyone we follow is in the <a href="/directory/">Index</a>.</p>
+    <div class="bar edge"></div>
     <FeatureList kind="artist" />
+    <SpotlightGrid items={now} heading="IN LA THIS WEEK" id="this-week" />
+    <SpotlightGrid items={earlier} heading="EARLIER SPOTLIGHTS" id="earlier" />
   </div>
-  <div class="bar" style="margin-top: 40px"></div>
-  <AZ types={['artist']} />
 </Base>
 <style>
-  .top { padding-top: 24px; display: flex; flex-direction: column; gap: 28px; }
-  h1 { margin: -20px 0 0; font-size: clamp(56px, 8vw, 96px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.9; color: var(--text-strong); }
-  .lede { margin: -12px 0 0; font-size: 18px; line-height: 1.5; max-width: 640px; }
+  h1 { margin: 8px 0 0; font-size: clamp(56px, 8vw, 96px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.9; color: var(--text-strong); }
+  .lede { font-size: 18px; line-height: 1.5; max-width: 640px; margin: 14px 0 0; }
+  .lede a { text-decoration: underline; }
+  .edge { margin: 14px -40px 28px; }
+  @media (max-width: 700px) { .edge { margin: 14px -20px 24px; } }
 </style>
