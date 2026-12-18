@@ -1,0 +1,96 @@
+---
+// Spotlights, one per row (style B, after Dekmantel's editorial layout). Used on Artists and Labels.
+// A row with a press photo puts it on the left; without one, the text starts at the margin.
+// Tracks play through the site's player bar (TrackRow), same previews as the spotlight page.
+import { pageUrl, bySlug } from '../lib/people';
+import { shortDay } from '../lib/week';
+import { photosFor, photoUrl, creditOf } from '../lib/photos';
+import { getProfile } from '../lib/profiles';
+import showData from '../data/shows.json';
+import TrackRow, { type Track } from './TrackRow.astro';
+import type { Spot } from '../lib/spotlights';
+interface Props { items: Spot[]; heading: string; id?: string }
+const { items, heading, id } = Astro.props;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const md = (d: string) => { const [, m, dd] = d.split('-').map(Number); return `${MON[m - 1]} ${dd}`; };
+const venue = (v: string) => v.replace(/\s+(indoors|outdoors|inside|outside)$/i, '');
+const price = (p?: string) => (p || '').split('|')[0].trim();
+const rows = await Promise.all(items.map(async (s) => {
+  const person = bySlug.get(`${s.data.type}:${s.slug}`);
+  const profile = await getProfile(s.data.type, s.slug);
+  const pics = photosFor(`${s.data.type}s/${s.slug}`);
+  const hero = pics?.hero;
+  const loc = (profile?.data.location || person?.location || '').split(',')[0].trim();
+  const genre = (person?.genre || '').toUpperCase();
+  const top: Track[] = ((showData as Record<string, { top?: Track[] }>)[s.slug]?.top || []).slice(0, 3);
+  const upcoming = s.shows.filter((e) => s.next && e.date >= s.next.date);
+  const show = s.next || s.last;
+  const n = s.shows.length;
+  return { s, pics, hero, loc, genre, top, show, past: !s.next, more: Math.max(0, upcoming.length - 1), labels: (person?.labels || []).slice(0, 3),
+    la: n <= 1 ? (s.next ? '1st time on our LA list' : '') : `${n} LA dates on our list` };
+}));
+---
+{rows.length > 0 && (
+  <section id={id} class="sl">
+    <h2 class="eyebrow">{heading} ({rows.length})</h2>
+    {rows.map((r) => (
+      <article class={`row${r.hero ? ' has-ph' : ''}`}>
+        {r.hero && r.pics && (
+          <a class="ph" href={pageUrl({ type: r.s.data.type, slug: r.s.slug })} tabindex="-1" aria-hidden="true">
+            <img src={photoUrl(r.pics, r.hero.src, 800)} alt="" loading="lazy" style={`object-position: ${r.hero.pos}`} />
+            <span class="cr mono">{creditOf(r.pics)}</span>
+          </a>
+        )}
+        <div class="txt">
+          <div class="k pixel">{r.s.data.type === 'label' ? 'LABEL' : 'ARTIST'} SPOTLIGHT{r.genre && ` · ${r.genre}`}{r.loc && ` · ${r.loc.toUpperCase()}`}</div>
+          <h3 class="nm"><a href={pageUrl({ type: r.s.data.type, slug: r.s.slug })}>{r.s.data.name}</a></h3>
+          {r.s.data.standfirst && <p class="sf">{r.s.data.standfirst}</p>}
+          {r.top.length > 0 && <>
+            <div class="sw pixel">START WITH</div>
+            <ol class="tks" data-playlist>{r.top.map((t) => <TrackRow t={t} by={r.s.data.name} size={32} />)}</ol>
+          </>}
+          <div class="foot">
+            {r.show && <span class="show mono">{r.past ? `Last in LA ${md(r.show.date)}` : shortDay(r.show.date)}{!r.past && r.show.time && ` · ${r.show.time}`} · {venue(r.show.venue)}{!r.past && price(r.show.price) && ` · ${price(r.show.price)}`}{r.more > 0 && <span class="more"> +{r.more} more</span>}</span>}
+            {r.la && <span class="la mono">{r.la}</span>}
+            <button class="follow pixel" type="button" aria-label={`Follow ${r.s.data.name}`} data-fl data-fl-type={r.s.data.type} data-fl-slug={r.s.slug} data-fl-name={r.s.data.name}>+ FOLLOW</button>
+            <a class="read mono" href={pageUrl({ type: r.s.data.type, slug: r.s.slug })}>Read spotlight →</a>
+          </div>
+          {r.labels.length > 0 && <div class="labs mono">{r.labels.join(' · ')}</div>}
+        </div>
+      </article>
+    ))}
+  </section>
+)}
+<style>
+  .sl { margin: 28px 0 48px; scroll-margin-top: 80px; }
+  h2.eyebrow { font-weight: 400; margin: 0 0 4px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 30px 0; border-top: 1px solid var(--line-strong); }
+  .row.has-ph { grid-template-columns: 260px minmax(0, 1fr); }
+  .ph { display: block; position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--panel); align-self: start; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph .cr { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 6px; font-size: 10px; line-height: 1.35; color: #EAD2CF; background: linear-gradient(transparent, rgba(0, 0, 0, 0.75)); }
+  .txt { min-width: 0; }
+  .k { font-size: 11px; color: var(--rose); }
+  .nm { margin: 8px 0 12px; font-size: 44px; font-weight: 900; line-height: 1; letter-spacing: -0.035em; color: var(--text-strong); overflow-wrap: anywhere; }
+  .nm a:hover { color: var(--rose); }
+  .sf { font-family: var(--serif); font-size: 21px; line-height: 1.45; max-width: 58ch; margin: 0 0 18px; color: var(--text-strong); }
+  .sw { font-size: 11px; color: var(--rose); margin: 0 0 2px; }
+  .tks { list-style: none; margin: 0 0 18px; padding: 0; max-width: 520px; }
+  .tks :global(.trk) { border-bottom: 1px solid var(--line); }
+  .foot { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .show { font-size: 13px; background: var(--panel); padding: 10px 12px; }
+  .more { color: var(--rose); }
+  .la { font-size: 12px; color: var(--muted); }
+  .follow { font-size: 11px; background: transparent; color: var(--text); border: 1px solid var(--ox-mid); min-height: 44px; padding: 0 14px; cursor: pointer; white-space: nowrap; }
+  .follow:hover { border-color: #EAD2CF; color: var(--text-strong); }
+  .follow.on { background: #EAD2CF; color: var(--ox); border-color: #EAD2CF; }
+  .read { font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+  .read:hover { color: var(--text-strong); }
+  .labs { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  @media (max-width: 760px) {
+    .row.has-ph { grid-template-columns: 110px minmax(0, 1fr); gap: 16px; }
+    .ph .cr { display: none; }
+    .nm { font-size: 32px; }
+    .sf { font-size: 17px; }
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
 // Artists tab: spotlights and features only. Everyone we follow lives on the Index (/directory/).
 import Base from '../../layouts/Base.astro';
-import SpotlightGrid from '../../components/SpotlightGrid.astro';
+import SpotlightList from '../../components/SpotlightList.astro';
 import FeatureList from '../../components/FeatureList.astro';
 import { spotlights } from '../../lib/spotlights';
 const spots = await spotlights('artist');
@@ -14,8 +14,8 @@ const now = spots.filter((s) => s.current), earlier = spots.filter((s) => !s.cur
     <p class="lede">Every artist playing an LA show we list gets a spotlight that week: who they are, the show, and where to listen. Features are the longer, hand-made deep dives. Looking for someone else? Everyone we follow is in the <a href="/directory/">Index</a>.</p>
     <div class="bar edge"></div>
     <FeatureList kind="artist" />
-    <SpotlightGrid items={now} heading="IN LA THIS WEEK" id="this-week" />
-    <SpotlightGrid items={earlier} heading="EARLIER SPOTLIGHTS" id="earlier" />
+    <SpotlightList items={now} heading="IN LA THIS WEEK" id="this-week" />
+    <SpotlightList items={earlier} heading="EARLIER SPOTLIGHTS" id="earlier" />
   </div>
 </Base>
 <style>
