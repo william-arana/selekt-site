@@ -14,7 +14,8 @@ const single = types.length === 1;
 const features = new Set((await getCollection('showcases')).map((s) => `${s.data.kind}:${s.id}`));
 const profiles = new Map((await getCollection('profiles')).map((x) => [x.id, x.data]));
 
-type Row = { name: string; slug: string; type: T; genre: string; meta: string };
+type Row = { name: string; slug: string; type: T; genre: string; meta: string; q: string };
+const norm = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const META: Record<T, { title: string; key: string; pre: string }> = {
   artist: { title: 'Artists', key: 'artists', pre: 'a-' },
   label: { title: 'Labels', key: 'labels', pre: 'l-' },
@@ -25,10 +26,12 @@ const rowsFor = (t: T): Row[] => {
   if (t === 'artist' || t === 'label') return people.filter((p) => p.type === t).map((p) => ({
     name: p.name, slug: p.slug, type: t, genre: p.genre,
     meta: [p.location.split(',')[0], ...(p.labels || []).slice(0, 1), p.genre].filter(Boolean).join(' · '),
+    q: norm([p.name, ...(p.aliases || []), ...(p.labels || [])].join(' ')),
   }));
   return (t === 'promoter' ? promoters : venues).map((o) => {
     const pf = profiles.get(`${t}/${o.slug}`);
-    return { name: o.name, slug: o.slug, type: t, genre: '', meta: (t === 'venue' ? pf?.neighborhood : pf?.location) || '' };
+    const meta = (t === 'venue' ? pf?.neighborhood : pf?.location) || '';
+    return { name: o.name, slug: o.slug, type: t, genre: '', meta, q: norm(`${o.name} ${meta}`) };
   });
 };
 const letter = (n: string) => { const c = n.normalize('NFKD').replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
@@ -48,6 +51,11 @@ const followable = (_t: T) => true;   // artists, labels, promoters and venues c
 ---
 <div class="toolbar">
   <div class="wrap tools">
+    <div class="find">
+      <label class="sr" for="az-q">Search names</label>
+      <input class="input" id="az-q" type="search" placeholder={`Search ${total.toLocaleString()} names, aliases and labels`} autocomplete="off" spellcheck="false" />
+      <span class="mono muted hits" id="az-hits" aria-live="polite"></span>
+    </div>
     {!single && (
       <div class="seg" role="group" aria-label="Show">
         <button type="button" class="pixel" data-show="all" aria-pressed="true">ALL <span>{total.toLocaleString()}</span></button>
@@ -74,7 +82,7 @@ const followable = (_t: T) => true;   // artists, labels, promoters and venues c
           <div class="letter pixel" id={`${c.pre}${l}`}>{l}</div>
           <ul>
             {list.map((p) => (
-              <li id={`${p.type}-${p.slug}`} data-g={slugify(family(p.genre))}>
+              <li id={`${p.type}-${p.slug}`} data-g={slugify(family(p.genre))} data-q={p.q}>
                 <div>
                   <a class="name" href={pageUrl(p)}>{p.name}
                     {features.has(`${p.type}:${p.slug}`) && <span class="pick-tag" style="margin-left: 8px">FEATURE</span>}
@@ -100,6 +108,10 @@ const followable = (_t: T) => true;   // artists, labels, promoters and venues c
   .seg button span { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 6px; }
   .seg button[aria-pressed='true'] { background: #EAD2CF; color: var(--ox); }
   .seg button[aria-pressed='true'] span { color: var(--ox); }
+  .find { display: flex; align-items: center; gap: 12px; }
+  .find .input { flex: 1; max-width: 520px; min-height: 44px; }
+  .hits { font-size: 12px; white-space: nowrap; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .letters { display: flex; flex-wrap: wrap; gap: 4px; font-family: var(--pixel); font-size: 15px; }
   .letters a { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
   .letters a:hover { background: #EAD2CF; color: var(--ox); }
@@ -136,20 +148,23 @@ const followable = (_t: T) => true;   // artists, labels, promoters and venues c
   (function () {
     var list = document.getElementById('list');
     var cols = [].slice.call(document.querySelectorAll('[data-col]'));
-    var show = 'all', genre = 'all';
+    var show = 'all', genre = 'all', query = '';
+    var norm = function (s) { return s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
     function visibleCols() { return cols.filter(function (c) { return !c.hidden; }); }
     function applyGenre() {
       cols.forEach(function (col) {
         var any = false;
         col.querySelectorAll('.grp').forEach(function (g) {
           var vis = 0;
-          g.querySelectorAll('li').forEach(function (li) { var ok = genre === 'all' || li.dataset.g === genre; li.hidden = !ok; if (ok) vis++; });
+          g.querySelectorAll('li').forEach(function (li) { var ok = (genre === 'all' || li.dataset.g === genre) && (!query || (' ' + li.dataset.q).indexOf(' ' + query) >= 0 || li.dataset.q.indexOf(query) >= 0); li.hidden = !ok; if (ok) vis++; });
           g.hidden = vis === 0; if (vis) any = true;
         });
         var e = col.querySelector('.empty');
-        if (!any && !e) { e = document.createElement('p'); e.className = 'empty'; e.textContent = 'Nothing in this genre yet.'; col.appendChild(e); }
-        if (e) e.hidden = any;
+        if (!any && !e) { e = document.createElement('p'); e.className = 'empty'; e.textContent = query ? 'No matches.' : 'Nothing in this genre yet.'; col.appendChild(e); }
+        if (e) { e.hidden = any; e.textContent = query ? 'No matches.' : 'Nothing in this genre yet.'; }
       });
+      var n = 0; visibleCols().forEach(function (c) { n += c.querySelectorAll('li:not([hidden])').length; });
+      var h = document.getElementById('az-hits'); if (h) h.textContent = query ? n.toLocaleString() + (n === 1 ? ' match' : ' matches') : '';
     }
     function target(l) {
       var vc = visibleCols();
@@ -181,7 +196,13 @@ const followable = (_t: T) => true;   // artists, labels, promoters and venues c
       document.querySelectorAll('[data-genre]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.genre === g ? 'true' : 'false'); });
       applyGenre(); setShow(show, scroll);
     }
-    document.querySelectorAll('[data-show]').forEach(function (b) { b.addEventListener('click', function () { setShow(b.dataset.show, true); }); });
+    document.querySelectorAll('[data-show]').forEach(function (b) { b.addEventListener('click', function () { setShow(b.dataset.show, true); applyGenre(); }); });
+    var qi = document.getElementById('az-q'), tmr;
+    if (qi) {
+      qi.addEventListener('input', function () { clearTimeout(tmr); tmr = setTimeout(function () { query = norm(qi.value); applyGenre(); setShow(show, false); }, 120); });
+      qi.addEventListener('keydown', function (e) { if (e.key === 'Escape') { qi.value = ''; query = ''; applyGenre(); setShow(show, false); } });
+      document.addEventListener('keydown', function (e) { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); qi.focus(); } });
+    }
     document.querySelectorAll('[data-genre]').forEach(function (b) { b.addEventListener('click', function () { setGenre(b.dataset.genre, true); }); });
     document.querySelectorAll('.letters a').forEach(function (a) {
       a.addEventListener('click', function (e) { var t = target(a.dataset.l); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); } });
