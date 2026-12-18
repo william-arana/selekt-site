@@ -1,0 +1,35 @@
+---
+// Spotlights as a follow grid, the same look as the Promoters page. Used on Artists and Labels.
+import { pageUrl } from '../lib/people';
+import { shortDay } from '../lib/week';
+import type { Spot } from '../lib/spotlights';
+interface Props { items: Spot[]; heading: string; id?: string }
+const { items, heading, id } = Astro.props;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const md = (d: string) => { const [, m, dd] = d.split('-').map(Number); return `${MON[m - 1]} ${dd}`; };
+const venue = (v: string) => v.replace(/\s+(indoors|outdoors|inside|outside)$/i, '');
+const line = (s: Spot) => s.next ? `${shortDay(s.next.date)} · ${venue(s.next.venue)}` : s.last ? `Last in LA ${md(s.last.date)}` : `Week of ${md(s.latest)}`;
+---
+{items.length > 0 && (
+  <section id={id}>
+    <h2 class="eyebrow">{heading} ({items.length})</h2>
+    <ul class="grid">{items.map((s) => (
+      <li><a href={pageUrl({ type: s.data.type, slug: s.slug })}><b>{s.data.name}</b><span class="mono muted">{line(s)}</span></a><button class="follow pixel" type="button" aria-label={`Follow ${s.data.name}`} data-fl data-fl-type={s.data.type} data-fl-slug={s.slug} data-fl-name={s.data.name}>+ FOLLOW</button></li>
+    ))}</ul>
+  </section>
+)}
+<style>
+  section { margin-bottom: 40px; scroll-margin-top: 80px; }
+  h2.eyebrow { font-weight: 400; margin: 0 0 12px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+  .grid li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; background: var(--panel); padding-right: 12px; }
+  .grid a { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; height: 100%; min-width: 0; }
+  .grid li:hover { background: var(--ox); }
+  .grid li:hover .follow:not(.on) { color: #fff; border-color: #EAD2CF; }
+  .follow { font-size: 11px; background: transparent; color: var(--text); border: 1px solid var(--ox); padding: 9px 12px; min-height: 44px; cursor: pointer; white-space: nowrap; }
+  .follow.on { background: #EAD2CF; color: var(--ox); }
+  .grid b { font-size: 19px; color: var(--text-strong); overflow-wrap: anywhere; }
+  .grid li:hover b, .grid li:hover a span { color: #fff; }
+  .grid span { font-size: 12px; }
+</style>

@@ -5,7 +5,6 @@ import { getCollection } from 'astro:content';
 import { pageUrl } from '../lib/people';
 import { promoters, venues } from '../lib/la';
 import { family, FAMILIES, slugify } from '../lib/genre';
-import { spotlights } from '../lib/spotlights';
 
 type T = 'artist' | 'label' | 'promoter' | 'venue';
 interface Props { types: T[] }
@@ -13,7 +12,6 @@ const { types } = Astro.props;
 const single = types.length === 1;
 
 const features = new Set((await getCollection('showcases')).map((s) => `${s.data.kind}:${s.id}`));
-const spots = new Set((await spotlights()).map((s) => `${s.data.type}:${s.slug}`));
 const profiles = new Map((await getCollection('profiles')).map((x) => [x.id, x.data]));
 
 type Row = { name: string; slug: string; type: T; genre: string; meta: string };
@@ -79,7 +77,6 @@ const followable = (_t: T) => true;   // artists, labels, promoters and venues c
               <li id={`${p.type}-${p.slug}`} data-g={slugify(family(p.genre))}>
                 <div>
                   <a class="name" href={pageUrl(p)}>{p.name}
-                    {spots.has(`${p.type}:${p.slug}`) && <span class="pick-tag" style="margin-left: 8px">SPOTLIGHT</span>}
                     {features.has(`${p.type}:${p.slug}`) && <span class="pick-tag" style="margin-left: 8px">FEATURE</span>}
                   </a>
                   {p.meta && <div class="mono muted sub">{p.meta}</div>}
