@@ -234,10 +234,10 @@ const genres = FAMILIES.filter((f) => counts.get(f));
   .sw .center { text-align: center; }
 
   .sw .deck { position: relative; height: min(calc(100svh - 330px), 600px); min-height: 380px; touch-action: none; user-select: none; }
-  .sw .card { position: absolute; inset: 0; background: var(--ox); color: #fff; overflow: hidden; display: flex; flex-direction: column; cursor: grab; }
+  .sw .card { position: absolute; inset: 0; border-radius: 18px; background: var(--ox); color: #fff; overflow: hidden; display: flex; flex-direction: column; cursor: grab; }
   .sw .card.under { transform: scale(0.95) translateY(10px); filter: brightness(0.75); pointer-events: none; }
-  .sw .bars { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 4px; z-index: 2; }
-  .sw .bars i { flex: 1; height: 4px; background: rgba(255, 255, 255, 0.3); }
+  .sw .bars { position: absolute; top: 12px; left: 14px; right: 14px; display: flex; gap: 4px; z-index: 2; }
+  .sw .bars i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.3); }
   .sw .bars i.on { background: #fff; }
   .sw .photo { flex: 1; display: grid; place-items: center; position: relative; background: #2A0B0D; }
   .sw .init { font-size: clamp(110px, 32vw, 180px); font-weight: 900; letter-spacing: -0.06em; color: #4B1013; line-height: 1; }
