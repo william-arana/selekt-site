@@ -16,6 +16,7 @@ const shortD = (iso: string) => iso.slice(5).replace('-', '.');
     <h1>Promoters</h1>
     <p class="lede">The crews and rooms behind the shows we list each week. Every one gets a page that fills in as they keep showing up. Follow any of them and we’ll email you when they have a show on our list.</p>
     <div class="bar edge"></div>
+    <nav class="jump mono" aria-label="Jump to"><a href="#promoters">Promoters ({ps.length})</a><a href="#venues">Venues ({vs.length})</a></nav>
 
     {showcases.length > 0 && (
       <section>
@@ -24,7 +25,7 @@ const shortD = (iso: string) => iso.slice(5).replace('-', '.');
       </section>
     )}
 
-    <section>
+    <section id="promoters">
       <h2 class="eyebrow">PROMOTERS ({ps.length})</h2>
       <ul class="grid">{ps.map((p) => <li><a href={pageUrl(p)}><b>{p.name}</b><span class="mono muted">{p.n} {p.n === 1 ? 'show' : 'shows'}{p.next && ` · next ${shortD(p.next.date)}`}</span></a><button class="follow pixel" type="button" aria-label={`Follow ${p.name}`} data-fl data-fl-type={p.type} data-fl-slug={p.slug} data-fl-name={p.name}>+ FOLLOW</button></li>)}</ul>
     </section>
@@ -42,7 +43,10 @@ const shortD = (iso: string) => iso.slice(5).replace('-', '.');
   @media (max-width: 700px) { .edge { margin: 14px -20px 24px; } }
   section { margin-bottom: 40px; }
   h2.eyebrow { font-weight: 400; margin: 0 0 12px; scroll-margin-top: 80px; }
-  #venues { scroll-margin-top: 80px; }
+  #venues, #promoters { scroll-margin-top: 80px; }
+  .jump { display: flex; gap: 8px; margin: -8px 0 28px; }
+  .jump a { font-size: 13px; padding: 10px 14px; border: 1px solid var(--line-strong); min-height: 44px; display: inline-flex; align-items: center; }
+  .jump a:hover { background: var(--ox); color: #fff; border-color: var(--ox); }
   ul { list-style: none; margin: 0; padding: 0; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
   .grid li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; background: var(--panel); padding-right: 12px; }

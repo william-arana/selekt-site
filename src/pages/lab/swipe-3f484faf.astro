@@ -5,9 +5,23 @@
 import Base from '../../layouts/Base.astro';
 import people from '../../data/directory.json';
 import { FAMILIES, family } from '../../lib/genre';
+import showData from '../../data/shows.json';
+import { allEvents, refsOf, today } from '../../lib/la';
+const root = import.meta.env.BASE_URL.replace(/\/$/, '');
+type Tk = { id?: number; title: string; link: string; play?: boolean; apple?: string; apple_url?: string; clip?: string };
+// Playable previews only, same order of trust as the site: Will's own clip, then an approved Apple clip, then Deezer.
+const tracksOf = (slug: string) => (((showData as Record<string, { top?: Tk[] }>)[slug]?.top) || [])
+  .map((x) => x.clip ? { n: x.title, src: `${root}/previews/${x.clip}.mp3` }
+    : x.apple ? { n: x.title, src: x.apple, cr: 'Apple Music', h: x.apple_url }
+    : x.play && x.id ? { n: x.title, dz: String(x.id), cr: 'Deezer', h: x.link } : null)
+  .filter(Boolean).slice(0, 5);
+// Names with a show on our LA list from today on (the site rebuilds every morning).
+const soon = new Set<string>();
+for (const e of allEvents) if (e.date >= today) for (const x of refsOf(e)) soon.add(`${x.type}:${x.slug}`);
 const cards = people.filter((p) => p.type === 'artist' || p.type === 'label').map((p) => ({
   n: p.name, s: p.slug, t: p.type === 'label' ? 'l' : 'a', g: family(p.genre) || 'Other',
   m: [p.location.split(',')[0], p.type === 'artist' ? (p.labels || [])[0] : ''].filter(Boolean).join(' · '),
+  c: p.tier === 'core' ? 1 : 0, la: soon.has(`${p.type}:${p.slug}`) ? 1 : 0, tk: tracksOf(p.slug),
 }));
 const counts = new Map<string, number>();
 for (const c of cards) counts.set(c.g, (counts.get(c.g) || 0) + 1);
@@ -17,6 +31,8 @@ const genres = FAMILIES.filter((f) => counts.get(f));
   <div class="sw">
     <header class="top">
       <div class="eyebrow">SLKT · SWIPE TO FOLLOW · TEST</div>
+      <details class="fdrop" id="fdrop">
+      <summary class="mono"><span class="pixel">FILTERS</span> <span id="fsum">Artists + labels · All genres · Everyone · Any time · Random</span></summary>
       <div class="filters">
         <div class="seg" role="group" aria-label="Show">
           <button type="button" class="pixel" data-type="both" aria-pressed="true">BOTH</button>
@@ -26,20 +42,30 @@ const genres = FAMILIES.filter((f) => counts.get(f));
         <label class="sel"><span class="sr">Genre</span>
           <select id="genre"><option value="">All genres</option>{genres.map((g) => <option value={g}>{g}</option>)}</select>
         </label>
+        <label class="sel"><span class="sr">Whose</span>
+          <select id="whose"><option value="">Everyone</option><option value="core">Our list</option></select>
+        </label>
+        <label class="sel"><span class="sr">When</span>
+          <select id="when"><option value="">Any time</option><option value="soon">Playing LA soon</option></select>
+        </label>
+        <label class="sel"><span class="sr">Previews</span>
+          <select id="pv"><option value="">With or without previews</option><option value="yes">With previews</option></select>
+        </label>
         <label class="sel"><span class="sr">Order</span>
           <select id="order"><option value="random">Random</option><option value="az">A to Z</option></select>
         </label>
       </div>
+      </details>
     </header>
 
     <section id="gate" class="gate">
       <h1>Find who to follow.</h1>
-      <p>Swipe right to follow, left to skip. Tap the right side of the card for the next track, the left side to go back. We email you when someone you follow plays LA.</p>
+      <p>Swipe right to follow, left to skip. Tap the right side of the card for the next track, the left side for the one before. We email you when someone you follow plays LA.</p>
       <form id="gate-form" class="row">
         <input class="input" type="email" id="gate-email" placeholder="you@email.com" required autocomplete="email" />
         <button class="btn" type="submit">START</button>
       </form>
-      <p class="mono muted small">Test mode: nothing is sent. Swipes stay in this browser.</p>
+      <p class="mono muted small">Test mode: nothing is sent. Swipes stay in this browser. Sound on: previews play as each card comes up.</p>
     </section>
 
     <section id="deck-wrap" class="deck-wrap" hidden>
@@ -56,6 +82,7 @@ const genres = FAMILIES.filter((f) => counts.get(f));
         </button>
       </div>
       <p class="mono muted small center" id="tally"></p>
+      <div class="grace" id="grace" hidden><span id="grace-t"></span><button type="button" class="pixel" id="grace-undo">UNDO</button><i id="grace-bar"></i></div>
     </section>
 
     <section id="done" class="gate" hidden>
@@ -74,15 +101,21 @@ const genres = FAMILIES.filter((f) => counts.get(f));
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   var st = load(); st.seen = st.seen || {}; st.followed = st.followed || []; st.hist = st.hist || [];
   var TRACKS = 5;
-  var f = { type: 'both', genre: '', order: 'random' };
+  var f = { type: 'both', genre: '', order: 'random', whose: '', when: '', pv: '' };
+  var GRACE = 5000, pending = null;
   var deck = [], i = 0, track = 0;
   var $ = function (id) { return document.getElementById(id); };
   var key = function (c) { return c.t + ':' + c.s; };
 
   function shuffle(a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var x = a[k]; a[k] = a[j]; a[j] = x; } return a; }
+  function sum() {
+    var o = function (id) { var s = $(id); return s.options[s.selectedIndex].text; };
+    $('fsum').textContent = [f.type === 'both' ? 'Artists + labels' : f.type === 'a' ? 'Artists' : 'Labels', o('genre'), o('whose'), o('when'), f.pv ? 'With previews' : '', o('order')].filter(Boolean).join(' · ');
+  }
   function build() {
+    sum();
     deck = cards.filter(function (c) {
-      return !st.seen[key(c)] && (f.type === 'both' || c.t === f.type) && (!f.genre || c.g === f.genre);
+      return !st.seen[key(c)] && (f.type === 'both' || c.t === f.type) && (!f.genre || c.g === f.genre) && (!f.whose || c.c) && (!f.when || c.la) && (!f.pv || c.tk.length);
     });
     if (f.order === 'random') shuffle(deck); else deck.sort(function (a, b) { return a.n.localeCompare(b.n); });
     i = 0; track = 0; render();
@@ -91,10 +124,10 @@ const genres = FAMILIES.filter((f) => counts.get(f));
   function cardEl(c, top) {
     var el = document.createElement('article');
     el.className = 'card' + (top ? ' top' : ' under');
-    var bars = ''; for (var k = 0; k < TRACKS; k++) bars += '<i class="' + (top && k <= track ? 'on' : '') + '"></i>';
+    var NT = c.tk.length || TRACKS, bars = ''; for (var k = 0; k < NT; k++) bars += '<i class="' + (top && k <= track ? 'on' : '') + '"></i>';
     el.innerHTML =
       '<div class="bars">' + bars + '</div>' +
-      '<div class="photo"><span class="init" aria-hidden="true"></span><span class="ph mono">Photo + previews once approved</span></div>' +
+      '<div class="photo"><span class="init" aria-hidden="true"></span><span class="ph mono">Photo once approved</span></div>' +
       '<div class="stamp yes pixel">FOLLOW</div><div class="stamp no pixel">SKIP</div>' +
       '<div class="info"><span class="kind pixel"></span><h2 class="nm"></h2><p class="meta mono"></p>' +
       '<p class="tr mono"></p></div>';
@@ -102,7 +135,8 @@ const genres = FAMILIES.filter((f) => counts.get(f));
     el.querySelector('.kind').textContent = (c.t === 'l' ? 'LABEL' : 'ARTIST') + ' · ' + c.g.toUpperCase();
     el.querySelector('.nm').textContent = c.n;
     el.querySelector('.meta').textContent = c.m;
-    el.querySelector('.tr').textContent = 'Track ' + (track + 1) + ' of ' + TRACKS + ' · preview coming';
+    el.querySelector('.tr').textContent = top ? trackLine(c) : '';
+    if (c.la) el.querySelector('.kind').textContent += ' · PLAYING LA SOON';
     return el;
   }
 
@@ -114,21 +148,36 @@ const genres = FAMILIES.filter((f) => counts.get(f));
     var left = deck.length - i;
     $('tally').textContent = left.toLocaleString() + ' to go · following ' + st.followed.length;
     $('b-back').disabled = !st.hist.length;
+    playNow();
   }
 
+  function trackLine(c) { return c.tk.length ? '▶ ' + c.tk[track].n + '  ·  ' + (track + 1) + '/' + c.tk.length : 'No preview yet'; }
+  // Plays through the site's player bar: a hidden [data-play] button, same as the track rows.
+  // A fresh button for every play: the player treats a second tap on the same button as pause.
+  var pb = null, started = false;
+  function playNow() {
+    var c = deck[i]; if (!started || !c) return;
+    if (!c.tk.length) { document.querySelectorAll('audio').forEach(function (a) { a.pause(); }); return; }
+    var x = c.tk[track];
+    if (pb) pb.remove();
+    pb = document.createElement('button'); pb.type = 'button'; pb.hidden = true; pb.setAttribute('data-play', ''); document.body.appendChild(pb);
+    if (x.src) pb.dataset.src = x.src; if (x.dz) pb.dataset.dz = x.dz; if (x.cr) pb.dataset.credit = x.cr; if (x.h) pb.dataset.href = x.h;
+    pb.dataset.title = x.n; pb.dataset.by = c.n; pb.click();
+  }
   function setTrack(n) {
-    track = Math.max(0, Math.min(TRACKS - 1, n));
+    var c = deck[i], NT = (c && c.tk.length) || TRACKS;
+    track = Math.max(0, Math.min(NT - 1, n));
     var top = $('deck').querySelector('.card.top'); if (!top) return;
     top.querySelectorAll('.bars i').forEach(function (b, k) { b.className = k <= track ? 'on' : ''; });
-    top.querySelector('.tr').textContent = 'Track ' + (track + 1) + ' of ' + TRACKS + ' · preview coming';
+    top.querySelector('.tr').textContent = trackLine(deck[i]);
+    playNow();
   }
 
   function decide(dir) {
     var c = deck[i]; if (!c) return;
     var top = $('deck').querySelector('.card.top');
-    st.seen[key(c)] = dir; st.hist.push(key(c));
-    if (dir === 'follow') st.followed.push({ k: key(c), n: c.n });
-    save();
+    st.seen[key(c)] = dir; st.hist.push(key(c)); save();
+    if (dir === 'follow') hold(c);
     var go = function () { i++; track = 0; render(); };
     if (!top || matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
     top.style.transition = 'transform .28s ease-out, opacity .28s';
@@ -137,7 +186,18 @@ const genres = FAMILIES.filter((f) => counts.get(f));
     setTimeout(go, 260);
   }
 
+  // A follow waits GRACE ms before it counts, so UNDO can take it back without an unfollow.
+  // Test mode: "counts" means saved in this browser. Live, commit() would call the follow endpoint.
+  function commit(p) { st.followed.push({ k: key(p.c), n: p.c.n }); save(); $('tally').textContent = Math.max(0, deck.length - i).toLocaleString() + ' to go · following ' + st.followed.length; }
+  function hold(c) {
+    if (pending) { clearTimeout(pending.tm); commit(pending); }
+    pending = { c: c, tm: setTimeout(function () { var p = pending; pending = null; $('grace').hidden = true; commit(p); }, GRACE) };
+    $('grace-t').textContent = 'Following ' + c.n;
+    var b = $('grace-bar'); b.style.transition = 'none'; b.style.transform = 'scaleX(1)';
+    $('grace').hidden = false; void b.offsetWidth; b.style.transition = 'transform ' + GRACE + 'ms linear'; b.style.transform = 'scaleX(0)';
+  }
   function undo() {
+    if (pending && st.hist[st.hist.length - 1] === key(pending.c)) { clearTimeout(pending.tm); pending = null; $('grace').hidden = true; }
     var k = st.hist.pop(); if (!k) return;
     delete st.seen[k];
     st.followed = st.followed.filter(function (x) { return x.k !== k; });
@@ -187,9 +247,11 @@ const genres = FAMILIES.filter((f) => counts.get(f));
   // start
   var em = null; try { em = localStorage.getItem('slkt-email'); } catch (e) {}
   if (em) $('gate-email').value = em;
-  function start() { $('gate').hidden = true; $('deck-wrap').hidden = false; build(); }
+  function start(tap) { if (tap) started = true; $('gate').hidden = true; $('deck-wrap').hidden = false; build(); }
   if (st.email) start();
-  $('gate-form').addEventListener('submit', function (e) { e.preventDefault(); st.email = $('gate-email').value.trim(); save(); start(); });
+  $('gate-form').addEventListener('submit', function (e) { e.preventDefault(); st.email = $('gate-email').value.trim(); save(); start(true); });
+  $('deck').addEventListener('pointerdown', function () { if (!started) { started = true; setTimeout(playNow, 0); } });
+  $('grace-undo').addEventListener('click', undo);
 
   document.querySelectorAll('[data-type]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -199,6 +261,7 @@ const genres = FAMILIES.filter((f) => counts.get(f));
   });
   $('genre').addEventListener('change', function (e) { f.genre = e.target.value; if (!$('deck-wrap').hidden) build(); });
   $('order').addEventListener('change', function (e) { f.order = e.target.value; if (!$('deck-wrap').hidden) build(); });
+  ['whose', 'when', 'pv'].forEach(function (id) { $(id).addEventListener('change', function (e) { f[id] = e.target.value; if (!$('deck-wrap').hidden) build(); }); });
   $('b-skip').addEventListener('click', function () { decide('skip'); });
   $('b-follow').addEventListener('click', function () { decide('follow'); });
   $('b-back').addEventListener('click', undo);
@@ -217,9 +280,15 @@ const genres = FAMILIES.filter((f) => counts.get(f));
 </script>
 
 <style is:global>
-  .sw { max-width: 460px; margin: 0 auto; padding: 16px 16px 40px; }
+  .sw { max-width: 460px; margin: 0 auto; padding: 16px 16px 110px; }
   .sw .top { display: grid; gap: 12px; margin-bottom: 16px; }
-  .sw .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sw .filters { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; }
+  .sw .fdrop summary { cursor: pointer; list-style: none; font-size: 12px; color: var(--muted); border: 1px solid var(--line-strong); padding: 10px 12px; min-height: 44px; display: flex; gap: 10px; align-items: center; }
+  .sw .fdrop summary::-webkit-details-marker { display: none; }
+  .sw .fdrop summary .pixel { color: var(--text-strong); font-size: 11px; flex: none; }
+  .sw .fdrop summary::after { content: '▾'; margin-left: auto; color: var(--rose); }
+  .sw .fdrop[open] summary::after { content: '▴'; }
+  .sw #fsum { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sw .seg { display: flex; }
   .sw .seg button { font-size: 11px; padding: 0 12px; min-height: 44px; background: var(--chip-bg); color: var(--text); border: 1px solid var(--line-strong); cursor: pointer; }
   .sw .seg button + button { border-left: 0; }
@@ -258,5 +327,9 @@ const genres = FAMILIES.filter((f) => counts.get(f));
   .sw .act.back svg { width: 20px; height: 20px; }
   .sw .act.fol { background: #EAD2CF; color: #4B1013; border-color: #EAD2CF; }
   .sw .act:disabled { opacity: 0.35; cursor: default; }
+  .sw .grace { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #000; color: #EAD2CF; padding: 10px 14px; font: 14px var(--mono); margin-top: 8px; }
+  .sw .grace[hidden] { display: none; }
+  .sw .grace button { font-size: 12px; background: #EAD2CF; color: #4B1013; border: 0; min-height: 36px; padding: 0 14px; cursor: pointer; }
+  .sw .grace i { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #8E2A30; transform-origin: left; }
   .sw .done-list { columns: 2; padding-left: 18px; font-size: 16px; line-height: 1.6; }
 </style>
