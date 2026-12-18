@@ -1,11 +1,8 @@
 ---
-// The Index: everyone on the site, A–Z, with this week's spotlights pinned at the top. Lives at /directory/.
+// The Index: everyone on the site, A–Z. Lives at /directory/.
 import Base from '../layouts/Base.astro';
 import Signup from '../components/Signup.astro';
 import AZ from '../components/AZ.astro';
-import SpotlightRow from '../components/SpotlightRow.astro';
-import { spotlights } from '../lib/spotlights';
-const now = (await spotlights()).filter((s) => s.current);
 ---
 <Base title="Index · Selekt Collection" ogImage="directory" current="directory">
   <header class="wrap head">
@@ -16,7 +13,6 @@ const now = (await spotlights()).filter((s) => s.current);
     </div>
     <div class="form"><Signup id="dir-email" newsletter heading="THE SLKT LETTER" options={["[SLKT] Picks, every Monday", 'Alerts for everyone I follow', 'New spotlights and features']} optionKeys={['weekly', 'alerts', 'features']} /></div>
   </header>
-  {now.length > 0 && <div class="wrap pinned"><SpotlightRow items={now} heading="IN LA THIS WEEK · SPOTLIGHTS" compact /></div>}
   <div class="bar" style="margin-top: 32px"></div>
   <AZ types={['artist', 'label', 'promoter', 'venue']} />
 </Base>
@@ -27,5 +23,4 @@ const now = (await spotlights()).filter((s) => s.current);
   .intro p { margin: 0; font-size: 18px; line-height: 1.5; max-width: 560px; }
   .form { flex: 0 1 420px; }
   h1 { margin: 0; font-size: clamp(56px, 8vw, 96px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.88; color: var(--text-strong); }
-  .pinned { padding-top: 32px; }
 </style>
