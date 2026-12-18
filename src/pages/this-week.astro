@@ -2,10 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Signup from '../components/Signup.astro';
 import EventCard from '../components/EventCard.astro';
-import SpotlightRow from '../components/SpotlightRow.astro';
 import OnAir from '../components/OnAir.astro';
 import { onAirDates } from '../lib/onair';
-import { spotlights } from '../lib/spotlights';
 import { picks, byDay, longDay, dotDate, rangeLabel, range } from '../lib/week';
 import { weeks, type LaEv } from '../lib/la';
 const events = weeks[0].events as LaEv[];
@@ -16,7 +14,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const evDays = new Map(byDay(events));
 // Radio broadcasts sit under the day they air, so add their dates even when no LA show falls on them.
 const days = [...new Set([...evDays.keys(), ...onAirDates])].sort().map((d) => [d, evDays.get(d) ?? []] as const);
-const spots = (await spotlights()).filter((s) => s.current);
 ---
 <Base title="This week in LA · Selekt Collection" ogImage="this-week" current="week">
   <div class="layout">
@@ -39,7 +36,6 @@ const spots = (await spotlights()).filter((s) => s.current);
       <div class="eyebrow">LOS ANGELES · {rangeLabel()}</div>
       <h1>This week in LA</h1>
       <div class="bar" style="margin: 14px 0 32px"></div>
-      {spots.length > 0 && <div style="margin-bottom: 36px"><SpotlightRow items={spots} heading="SPOTLIGHTS THIS WEEK" note="Every artist and label on this week’s lineups: who they are, the show, where to listen." compact /></div>}
       {days.map(([date, list]) => (
         <section class="day" data-day>
           <div class="day-head"><span class="dow">{longDay(date)}</span><span class="mono muted">{dotDate(date)}</span></div>
