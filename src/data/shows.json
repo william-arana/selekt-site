@@ -1,4 +1,498 @@
 {
+"2hot2play": {
+"deezer": "https://www.deezer.com/artist/267997392",
+"match": "verified",
+"top": [
+{
+"id": 3476863881,
+"title": "20mm",
+"link": "https://www.deezer.com/track/3476863881",
+"album": "20mm",
+"cover": "https://cdn-images.dzcdn.net/images/cover/bc34c805001218de7d9286a5b07dd3f8/250x250-000000-80-0-0.jpg",
+"with": [
+"Glen West"
+],
+"play": true
+},
+{
+"id": 3175681731,
+"title": "Keep The Balance",
+"link": "https://www.deezer.com/track/3175681731",
+"album": "Keep The Balance",
+"cover": "https://cdn-images.dzcdn.net/images/cover/54228107dbaf7ea0b875a134f9c7b25d/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 4039234211,
+"title": "Give It To Me",
+"link": "https://www.deezer.com/track/4039234211",
+"album": "Give It To Me",
+"cover": "https://cdn-images.dzcdn.net/images/cover/f38ca0093791cd28c0ec8b009dbd4320/250x250-000000-80-0-0.jpg",
+"with": [
+"Paul Meier"
+],
+"play": true
+},
+{
+"id": 3721662612,
+"title": "Back2U",
+"link": "https://www.deezer.com/track/3721662612",
+"album": "Back2U",
+"cover": "https://cdn-images.dzcdn.net/images/cover/c2f7f7070a560316b87a81539b1c16ad/250x250-000000-80-0-0.jpg",
+"with": [
+"Kim Swim"
+],
+"play": true
+},
+{
+"id": 2980199791,
+"title": "Fucked Up",
+"link": "https://www.deezer.com/track/2980199791",
+"album": "Various Artists, Vol. 2",
+"cover": "https://cdn-images.dzcdn.net/images/cover/f3853dcae747c0ada99552ead00ccc24/250x250-000000-80-0-0.jpg",
+"with": [
+"Armin Hermann",
+"Polyamor Berlin"
+],
+"play": true
+}
+]
+},
+"before-dawn": {
+"deezer": "https://www.deezer.com/artist/5253942",
+"match": "verified",
+"top": [
+{
+"id": 3461102981,
+"title": "With Me",
+"link": "https://www.deezer.com/track/3461102981",
+"album": "Reborn EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/7dd1a5152a8e522a622a45734c418ae8/250x250-000000-80-0-0.jpg",
+"with": [
+"SampliFire",
+"SLANDER"
+],
+"play": true
+},
+{
+"id": 3461102971,
+"title": "Reborn",
+"link": "https://www.deezer.com/track/3461102971",
+"album": "Reborn EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/7dd1a5152a8e522a622a45734c418ae8/250x250-000000-80-0-0.jpg",
+"with": [
+"SLANDER"
+],
+"play": true
+}
+]
+},
+"charles-d": {
+"deezer": "https://www.deezer.com/artist/50012412",
+"match": "verified",
+"top": [
+{
+"id": 4079638371,
+"title": "Good Life",
+"link": "https://www.deezer.com/track/4079638371",
+"album": "Good Life",
+"cover": "https://cdn-images.dzcdn.net/images/cover/48ff084d61b770b4baa3dce63964ecb6/250x250-000000-80-0-0.jpg",
+"with": [
+"TMPR (USA)",
+"Inner City",
+"Kevin Saunderson"
+],
+"play": true
+},
+{
+"id": 4361888531,
+"title": "Make It Rain",
+"link": "https://www.deezer.com/track/4361888531",
+"album": "Make It Rain",
+"cover": "https://cdn-images.dzcdn.net/images/cover/41324eba062db60d9f5bdda2a1f97bcf/250x250-000000-80-0-0.jpg",
+"with": [
+"TMPR (USA)",
+"Sander Kleinenberg"
+],
+"play": true
+},
+{
+"id": 1141567582,
+"title": "You",
+"link": "https://www.deezer.com/track/1141567582",
+"album": "You",
+"cover": "https://cdn-images.dzcdn.net/images/cover/04c6159dfcda37beb1339251670036ad/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 3355231431,
+"title": "VIBE",
+"link": "https://www.deezer.com/track/3355231431",
+"album": "VIBE",
+"cover": "https://cdn-images.dzcdn.net/images/cover/6c358ec5fc873b2a9bcdfaaf49703fc9/250x250-000000-80-0-0.jpg",
+"with": [
+"TMPR (USA)"
+],
+"play": true
+},
+{
+"id": 1495352312,
+"title": "Twenty Twenty (feat. MANSHN)",
+"link": "https://www.deezer.com/track/1495352312",
+"album": "Twenty Twenty (feat. MANSHN)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/3e4eb4e9f304724eb2955a419a98f0eb/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+}
+],
+"releases": [
+{
+"title": "Turn It Up",
+"date": "2026-12-11",
+"label": "KONKRTE",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/22baf920709b9566bfb6b2c430fd77e8/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Charles%20D%20Turn%20It%20Up",
+"beatport": "https://www.beatport.com/search?q=Charles%20D%20Turn%20It%20Up",
+"deezer": "https://www.deezer.com/album/1160346421"
+},
+"match": "verified"
+},
+{
+"title": "Make It Rain",
+"date": "2026-11-20",
+"label": "Armada Electronic Elements",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/41324eba062db60d9f5bdda2a1f97bcf/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Charles%20D%20Make%20It%20Rain",
+"beatport": "https://www.beatport.com/search?q=Charles%20D%20Make%20It%20Rain",
+"deezer": "https://www.deezer.com/album/1127098021"
+},
+"match": "verified"
+},
+{
+"title": "Silver Bath (Charles D Remix)",
+"date": "2026-10-23",
+"label": "Black Hole Recordings",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/0fe733c507fd8de23c0b4b7587b7197f/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Charles%20D%20Silver%20Bath%20%28Charles%20D%20Remix%29",
+"beatport": "https://www.beatport.com/search?q=Charles%20D%20Silver%20Bath%20%28Charles%20D%20Remix%29",
+"deezer": "https://www.deezer.com/album/1109417432"
+},
+"match": "verified"
+},
+{
+"title": "Outer Space",
+"date": "2026-10-02",
+"label": "Interstellar",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/eef4ed97acbd87c6d0a411b7670d1a83/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Charles%20D%20Outer%20Space",
+"beatport": "https://www.beatport.com/search?q=Charles%20D%20Outer%20Space",
+"deezer": "https://www.deezer.com/album/1065577531"
+},
+"match": "verified"
+},
+{
+"title": "Freak Your Mind",
+"date": "2026-08-21",
+"label": "Truesoul",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/fae0d2880711c21005d049bae8f2783b/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Charles%20D%20Freak%20Your%20Mind",
+"beatport": "https://www.beatport.com/search?q=Charles%20D%20Freak%20Your%20Mind",
+"deezer": "https://www.deezer.com/album/1047853022"
+},
+"match": "verified"
+}
+]
+},
+"will-clarke": {
+"deezer": "https://www.deezer.com/artist/1441256",
+"match": "verified",
+"top": [
+{
+"id": 1230241032,
+"title": "Run Run (feat. AR/CO)",
+"link": "https://www.deezer.com/track/1230241032",
+"album": "Run Run (feat. AR/CO)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/7785523a30bf060d17f7c8f6790cb369/250x250-000000-80-0-0.jpg",
+"with": [
+"Jaded",
+"AR/CO"
+],
+"play": true
+},
+{
+"id": 2914662291,
+"title": "Memories",
+"link": "https://www.deezer.com/track/2914662291",
+"album": "Memories",
+"cover": "https://cdn-images.dzcdn.net/images/cover/be1dd6b80f133e99b1eeba87bc912465/250x250-000000-80-0-0.jpg",
+"with": [
+"Georgia Meek"
+],
+"play": true
+},
+{
+"id": 3736870452,
+"title": "WHAT?!",
+"link": "https://www.deezer.com/track/3736870452",
+"album": "WHAT?!",
+"cover": "https://cdn-images.dzcdn.net/images/cover/09cb3067c538f353c72316b6b3dde51a/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 2968188381,
+"title": "Pray",
+"link": "https://www.deezer.com/track/2968188381",
+"album": "Pray",
+"cover": "https://cdn-images.dzcdn.net/images/cover/98bbd7da0010c3044b2d4abb00c739ab/250x250-000000-80-0-0.jpg",
+"with": [
+"Blythe"
+],
+"play": false
+},
+{
+"id": 2206794277,
+"title": "Rock With Me",
+"link": "https://www.deezer.com/track/2206794277",
+"album": "Rock with Me",
+"cover": "https://cdn-images.dzcdn.net/images/cover/9c8493a4bcda6b63bcd182f5347082a7/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+}
+]
+},
+"brandon": {
+"deezer": "https://www.deezer.com/artist/189797377",
+"match": "verified",
+"top": [
+{
+"id": 4039673081,
+"title": "My Body Talks",
+"link": "https://www.deezer.com/track/4039673081",
+"album": "My Body Talks",
+"cover": "https://cdn-images.dzcdn.net/images/cover/c993e66c262b37d05be7cb775aabf789/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 1443997372,
+"title": "Shades On",
+"link": "https://www.deezer.com/track/1443997372",
+"album": "Shades On",
+"cover": "https://cdn-images.dzcdn.net/images/cover/05f41b188ac99253caef4f5b64c79871/250x250-000000-80-0-0.jpg",
+"with": [
+"Kxne"
+],
+"play": false
+},
+{
+"id": 3976309301,
+"title": "Guess I Never Know",
+"link": "https://www.deezer.com/track/3976309301",
+"album": "Guess I Never Know",
+"cover": "https://cdn-images.dzcdn.net/images/cover/e1ed1f39bee5c7fb46ebf0d476990852/250x250-000000-80-0-0.jpg",
+"with": [
+"Kxne"
+],
+"play": true
+},
+{
+"id": 4418416481,
+"title": "Pull Up & Bounce (Don Diablo Edit)",
+"link": "https://www.deezer.com/track/4418416481",
+"album": "Pull Up & Bounce (Don Diablo Edit)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/b0d6dd47d0d08f13009b5bbd0fd14afe/250x250-000000-80-0-0.jpg",
+"with": [
+"Don Diablo"
+],
+"play": true
+},
+{
+"id": 3728729872,
+"title": "Peace Of Mind (Keep Talking)",
+"link": "https://www.deezer.com/track/3728729872",
+"album": "Peace Of Mind (Keep Talking)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/7cbbee61487097016d3c0e63e5691737/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+}
+]
+},
+"j-worra": {
+"deezer": "https://www.deezer.com/artist/7499596",
+"match": "verified",
+"top": [
+{
+"id": 1529002352,
+"title": "Check Out",
+"link": "https://www.deezer.com/track/1529002352",
+"album": "Check Out",
+"cover": "https://cdn-images.dzcdn.net/images/cover/9c7978ca3bcfacb9ef078a63028e03b0/250x250-000000-80-0-0.jpg",
+"with": [
+"Leo Stannard"
+],
+"play": true
+},
+{
+"id": 1407914952,
+"title": "Chunk Funk",
+"link": "https://www.deezer.com/track/1407914952",
+"album": "Chunk Funk",
+"cover": "https://cdn-images.dzcdn.net/images/cover/95307f327c7d7a0d3305d92ae06c1b03/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 3263160171,
+"title": "Can't Get Enough",
+"link": "https://www.deezer.com/track/3263160171",
+"album": "Can't Get Enough",
+"cover": "https://cdn-images.dzcdn.net/images/cover/252cdab2d57c0eee9a2407aa9a39eb3d/250x250-000000-80-0-0.jpg",
+"with": [
+"Hayley May"
+],
+"play": true
+},
+{
+"id": 1843658967,
+"title": "Loveless",
+"link": "https://www.deezer.com/track/1843658967",
+"album": "Loveless",
+"cover": "https://cdn-images.dzcdn.net/images/cover/13b6dbbf8a91f6fad72ffab9e7eeaacc/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 1344274662,
+"title": "some ppl fall",
+"link": "https://www.deezer.com/track/1344274662",
+"album": "some ppl fall",
+"cover": "https://cdn-images.dzcdn.net/images/cover/e1ceea93088d6dbc2c27145f386cc4f5/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+}
+]
+},
+"kaysin": {
+"deezer": "https://www.deezer.com/artist/58239752",
+"match": "verified",
+"top": [
+{
+"id": 2950421911,
+"title": "Work Tomorrow",
+"link": "https://www.deezer.com/track/2950421911",
+"album": "Work Tomorrow",
+"cover": "https://cdn-images.dzcdn.net/images/cover/d15fdac0805c3c2a914564b0a940185c/250x250-000000-80-0-0.jpg",
+"with": [
+"Dark Heart",
+"David LeSal"
+],
+"play": true
+},
+{
+"id": 2336789455,
+"title": "What You Need",
+"link": "https://www.deezer.com/track/2336789455",
+"album": "What You Need",
+"cover": "https://cdn-images.dzcdn.net/images/cover/25abc32243692213cbee5b54054c4126/250x250-000000-80-0-0.jpg",
+"with": [
+"Niko The Kid",
+"Tristan Henry"
+],
+"play": false
+},
+{
+"id": 3756712182,
+"title": "Lift Your Hands",
+"link": "https://www.deezer.com/track/3756712182",
+"album": "Lift Your Hands",
+"cover": "https://cdn-images.dzcdn.net/images/cover/721f152b3a222db00327a9d1cc324dd3/250x250-000000-80-0-0.jpg",
+"with": [
+"3Beat"
+],
+"play": true
+}
+],
+"releases": [
+{
+"title": "Lift Your Hands",
+"date": "2026-01-30",
+"label": "South Of Saturn",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/721f152b3a222db00327a9d1cc324dd3/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Kaysin%20Lift%20Your%20Hands",
+"beatport": "https://www.beatport.com/search?q=Kaysin%20Lift%20Your%20Hands",
+"deezer": "https://www.deezer.com/album/891193402"
+},
+"match": "verified"
+},
+{
+"title": "Glitter And Gold",
+"date": "2025-09-05",
+"label": "Repopulate Mars",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/19e7c790714167f5211fa6609b03ff1a/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Kaysin%20Glitter%20And%20Gold",
+"beatport": "https://www.beatport.com/search?q=Kaysin%20Glitter%20And%20Gold",
+"deezer": "https://www.deezer.com/album/809051781"
+},
+"match": "verified"
+},
+{
+"title": "Work Tomorrow",
+"date": "2024-09-06",
+"label": "Myth of NYX",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/d15fdac0805c3c2a914564b0a940185c/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Kaysin%20Work%20Tomorrow",
+"beatport": "https://www.beatport.com/search?q=Kaysin%20Work%20Tomorrow",
+"deezer": "https://www.deezer.com/album/630372871"
+},
+"match": "verified"
+},
+{
+"title": "Sweetest Lines",
+"date": "2024-06-28",
+"label": "Repopulate Mars",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/acbd3e4b5a9a32921de848fd14489462/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Kaysin%20Sweetest%20Lines",
+"beatport": "https://www.beatport.com/search?q=Kaysin%20Sweetest%20Lines",
+"deezer": "https://www.deezer.com/album/597266802"
+},
+"match": "verified"
+},
+{
+"title": "Wildstyle",
+"date": "2024-03-29",
+"label": "Terminal Underground",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/01e6c7d4a56a83896c0a4225d66c67a8/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Kaysin%20Wildstyle",
+"beatport": "https://www.beatport.com/search?q=Kaysin%20Wildstyle",
+"deezer": "https://www.deezer.com/album/553190682"
+},
+"match": "verified"
+}
+]
+},
 "tommy-phillips": {
 "deezer": "https://www.deezer.com/artist/957415",
 "match": "verified",

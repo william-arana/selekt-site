@@ -1,267 +1,58 @@
 {
- "from": "2026-12-14",
- "to": "2026-12-20",
- "listings_read": 90,
+ "from": "2026-12-21",
+ "to": "2026-12-27",
+ "listings_read": 39,
  "events": [
   {
-   "date": "2026-12-18",
-   "time": "10pm-2:30am",
-   "title": "Tommy Phillips, Cam Stockman, Trainer Red",
-   "venue": "Sound Nightclub",
-   "city": "Los Angeles",
-   "tags": "house",
-   "price": "sold out, waitlist on DICE ($39.89) | 21+",
-   "orgs": "",
-   "url": "https://dice.fm/event/ryowlv-tommy-phillips-cam-stockman-18th-dec-sound-nightclub-los-angeles-tickets",
+   "date": "2026-12-25",
+   "time": "9pm-2am",
+   "title": "2Hot2Play",
+   "venue": "The Circle OC",
+   "city": "Huntington Beach",
+   "tags": "hard dance, hard techno, hard groove",
+   "price": "$17 b4 11 / $12-34",
+   "orgs": "Trinity",
+   "url": "https://posh.vip/e/trinity-presents-2hot2play-la-debut",
    "on_list": [
     {
-     "name": "Tommy Phillips",
-     "slug": "tommy-phillips",
+     "name": "2HOT2PLAY",
+     "slug": "2hot2play",
      "type": "artist"
     }
    ],
    "check": [],
    "pick": false,
-   "venue_slug": "sound-nightclub",
+   "venue_slug": "the-circle-oc",
    "lineup": [
     {
-     "name": "Tommy Phillips",
-     "slug": "tommy-phillips",
-     "type": "artist"
-    },
-    {
-     "name": "Cam Stockman",
-     "slug": "cam-stockman",
+     "name": "2HOT2PLAY",
+     "slug": "2hot2play",
      "type": "artist",
-     "la": true
-    },
-    {
-     "name": "Trainer Red",
-     "slug": "trainer-red",
-     "type": "artist",
-     "la": true
-    }
-   ],
-   "promoters": []
-  },
-  {
-   "date": "2026-12-18",
-   "time": "10pm-3am",
-   "title": "TMPLE, Possibly Sunny",
-   "venue": "The Spotlight",
-   "city": "Los Angeles",
-   "tags": "house",
-   "price": "$24.93 | 21+",
-   "orgs": "",
-   "url": "https://dice.fm/event/ok2y2g-tmple-18th-dec-the-spotlight-los-angeles-tickets",
-   "on_list": [
-    {
-     "name": "TMPLE",
-     "slug": "tmple",
-     "type": "artist"
-    }
-   ],
-   "check": [
-    "TMPLE"
-   ],
-   "pick": false,
-   "venue_slug": "the-spotlight",
-   "lineup": [
-    {
-     "name": "TMPLE",
-     "slug": "tmple",
-     "type": "artist"
-    },
-    {
-     "name": "Possibly Sunny",
-     "slug": "possibly-sunny",
-     "type": "artist",
-     "la": true
-    }
-   ],
-   "promoters": []
-  },
-  {
-   "date": "2026-12-18",
-   "time": "10pm-3am",
-   "title": "Taylor Torrence, Nina J, Drakk, Vangar",
-   "venue": "Exchange LA",
-   "city": "Los Angeles",
-   "tags": "tech trance, techno",
-   "price": "free w/rsvp b4 11pm / $15 | 21+",
-   "orgs": "",
-   "url": "https://www.ticketweb.com/event/taylor-torrence-exchange-la-tickets/15068993",
-   "on_list": [
-    {
-     "name": "Nina J",
-     "slug": "nina-j",
-     "type": "artist"
-    }
-   ],
-   "check": [],
-   "pick": false,
-   "venue_slug": "exchange-la",
-   "lineup": [
-    {
-     "name": "Nina J",
-     "slug": "nina-j",
-     "type": "artist"
-    },
-    {
-     "name": "Taylor Torrence",
-     "slug": "taylor-torrence",
-     "type": "artist",
-     "la": true
-    },
-    {
-     "name": "Drakk",
-     "slug": "drakk",
-     "type": "artist",
-     "la": true
-    },
-    {
-     "name": "Vangar",
-     "slug": "vangar",
-     "type": "artist",
-     "la": true
-    }
-   ],
-   "promoters": []
-  },
-  {
-   "date": "2026-12-18",
-   "time": "11pm-5am",
-   "title": "999999999, Jia, & Trovarsi",
-   "venue": "TBA",
-   "city": "Los Angeles",
-   "tags": "techno",
-   "price": "$50-70 | 21+",
-   "orgs": "6AM Group, Synthetik Minds, Work",
-   "url": "https://ra.co/events/2586892",
-   "on_list": [
-    {
-     "name": "999999999",
-     "slug": "999999999",
-     "type": "artist"
-    },
-    {
-     "name": "Jia",
-     "slug": "jia",
-     "type": "artist"
-    }
-   ],
-   "check": [],
-   "pick": false,
-   "venue_slug": "",
-   "lineup": [
-    {
-     "name": "999999999",
-     "slug": "999999999",
-     "type": "artist"
-    },
-    {
-     "name": "Jia",
-     "slug": "jia",
-     "type": "artist"
-    },
-    {
-     "name": "Trovarsi",
-     "slug": "trovarsi",
-     "type": "artist",
-     "la": true
+     "as": "2Hot2Play"
     }
    ],
    "promoters": [
     {
-     "name": "6AM Group",
-     "slug": "6am-group",
-     "type": "promoter"
-    },
-    {
-     "name": "Synthetik Minds",
-     "slug": "synthetik-minds",
-     "type": "promoter"
-    },
-    {
-     "name": "Work",
-     "slug": "work",
+     "name": "Trinity",
+     "slug": "trinity",
      "type": "promoter"
     }
    ]
   },
   {
-   "date": "2026-12-19",
-   "time": "10pm-2:30am",
-   "title": "Locky, X & Ivy",
-   "venue": "Sound Nightclub",
-   "city": "Los Angeles",
-   "tags": "house",
-   "price": "$30.60 | 21+",
-   "orgs": "",
-   "url": "https://dice.fm/event/6ae0dc713b359700011efe71",
-   "on_list": [],
-   "check": [],
-   "pick": true,
-   "venue_slug": "sound-nightclub",
-   "lineup": [
-    {
-     "name": "Locky",
-     "slug": "locky",
-     "type": "artist",
-     "la": true
-    },
-    {
-     "name": "X & Ivy",
-     "slug": "xandivy",
-     "type": "artist",
-     "la": true
-    }
-   ],
-   "promoters": []
-  },
-  {
-   "date": "2026-12-19",
-   "time": "10pm-2am",
-   "title": "Fish56octagon",
-   "venue": "Avalon Hollywood",
-   "city": "Los Angeles",
-   "tags": "tech trance, eurodance, techno",
-   "price": "$17.30+ | 21+",
-   "orgs": "",
-   "url": "https://www.tixr.com/groups/avalonhollywood/events/fish56octagon-210979",
-   "on_list": [
-    {
-     "name": "Fish56octagon",
-     "slug": "fish56octagon",
-     "type": "artist"
-    }
-   ],
-   "check": [],
-   "pick": true,
-   "venue_slug": "avalon-hollywood",
-   "lineup": [
-    {
-     "name": "Fish56octagon",
-     "slug": "fish56octagon",
-     "type": "artist"
-    }
-   ],
-   "promoters": []
-  },
-  {
-   "date": "2026-12-19",
-   "time": "10pm-3am",
-   "title": "Nora En Pure",
+   "date": "2026-12-26",
+   "time": "10pm",
+   "title": "Slander Presents Before Dawn w/ Charles D",
    "venue": "Reframe Studios Indoors",
    "city": "Los Angeles",
-   "tags": "progressive house",
-   "price": "$68+ | 21+",
+   "tags": "techno, hard techno, big room techno",
+   "price": "$74+ | 21+",
    "orgs": "Framework",
-   "url": "https://dice.fm/event/xegxka-nora-en-pure-19th-dec-reframe-studios-indoors-los-angeles-tickets",
+   "url": "https://dice.fm/event/ekgvdy-slander-presents-before-dawn-26th-dec-reframe-studios-indoors-los-angeles-tickets",
    "on_list": [
     {
-     "name": "Nora En Pure",
-     "slug": "nora-en-pure",
+     "name": "Before Dawn",
+     "slug": "before-dawn",
      "type": "artist"
     }
    ],
@@ -270,9 +61,15 @@
    "venue_slug": "reframe-studios",
    "lineup": [
     {
-     "name": "Nora En Pure",
-     "slug": "nora-en-pure",
+     "name": "Before Dawn",
+     "slug": "before-dawn",
      "type": "artist"
+    },
+    {
+     "name": "Charles D",
+     "slug": "charles-d",
+     "type": "artist",
+     "la": true
     }
    ],
    "promoters": [
@@ -284,243 +81,50 @@
    ]
   },
   {
-   "date": "2026-12-19",
-   "time": "10pm-3am",
-   "title": "Welker, Leisan",
-   "venue": "The Spotlight",
+   "date": "2026-12-26",
+   "time": "10pm-2am",
+   "title": "Night Trip Holiday Party: J.Worra, Will Clarke, Brandon, Kaysin",
+   "venue": "Academy Nightclub",
    "city": "Los Angeles",
-   "tags": "tech house, progressive house, indie dance",
-   "price": "$24.93 | 21+",
+   "tags": "tech house, big room techno",
+   "price": "$23+ | 21+",
    "orgs": "",
-   "url": "https://dice.fm/event/pyxxqp-welker-19th-dec-the-spotlight-los-angeles-tickets",
+   "url": "https://www.tixr.com/groups/academy/events/night-trip-holiday-party-j-worra-will-clarke-brandon-kaysin-214255",
    "on_list": [
     {
-     "name": "Leisan",
-     "slug": "leisan",
+     "name": "Will Clarke",
+     "slug": "will-clarke",
      "type": "artist"
     },
     {
-     "name": "Welker",
-     "slug": "welker",
+     "name": "J. Worra",
+     "slug": "j-worra",
      "type": "artist"
     }
    ],
    "check": [],
    "pick": true,
-   "venue_slug": "the-spotlight",
+   "venue_slug": "academy-nightclub",
    "lineup": [
     {
-     "name": "Leisan",
-     "slug": "leisan",
+     "name": "Will Clarke",
+     "slug": "will-clarke",
      "type": "artist"
     },
     {
-     "name": "Welker",
-     "slug": "welker",
-     "type": "artist"
+     "name": "J. Worra",
+     "slug": "j-worra",
+     "type": "artist",
+     "as": "J.Worra"
+    },
+    {
+     "name": "Kaysin",
+     "slug": "kaysin",
+     "type": "artist",
+     "la": true
     }
    ],
    "promoters": []
-  },
-  {
-   "date": "2026-12-19",
-   "time": "10pm-5am",
-   "title": "Winter Wonderland w/ Ede, Hard To Tell, Adam Tower, Hadar Nadir, Maorizio B2B Ketrin Tokyo",
-   "venue": "TBA",
-   "city": "Los Angeles",
-   "tags": "progressive house, melodic techno",
-   "price": "$17 b4 12 / $23-80 | 21+",
-   "orgs": "Koncept",
-   "url": "https://dice.fm/event/aab3nd-winter-wonderland-w-ede-innervisions-hard-to-tell-innervisions-19th-dec-venue-tba-los-angeles-los-angeles-tickets?dice_source=ee15ecdb&eventref=fb_oea",
-   "on_list": [
-    {
-     "name": "EDE",
-     "slug": "ede",
-     "type": "artist"
-    }
-   ],
-   "check": [
-    "EDE"
-   ],
-   "pick": true,
-   "venue_slug": "",
-   "lineup": [
-    {
-     "name": "EDE",
-     "slug": "ede",
-     "type": "artist",
-     "as": "Ede"
-    },
-    {
-     "name": "Hard To Tell",
-     "slug": "hard-to-tell",
-     "type": "artist",
-     "la": true
-    },
-    {
-     "name": "Adam Tower",
-     "slug": "adam-tower",
-     "type": "artist",
-     "la": true
-    },
-    {
-     "name": "Hadar Nadir",
-     "slug": "hadar-nadir",
-     "type": "artist",
-     "la": true
-    },
-    {
-     "name": "Maorizio",
-     "slug": "maorizio",
-     "type": "artist",
-     "la": true
-    },
-    {
-     "name": "Ketrin Tokyo",
-     "slug": "ketrin-tokyo",
-     "type": "artist",
-     "la": true
-    }
-   ],
-   "promoters": [
-    {
-     "name": "Koncept",
-     "slug": "koncept",
-     "type": "promoter"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-19",
-   "time": "11pm-6am",
-   "title": "999999999, Annika Wolfe, Kaiser, Sleepy Cat (Live)",
-   "venue": "TBA",
-   "city": "Los Angeles",
-   "tags": "techno, hard techno, trance, electro, house, EBM",
-   "price": "sold out, resale on RA | 21+",
-   "orgs": "6AM Group, Synthetik Minds, Work",
-   "url": "https://ra.co/events/2556546",
-   "on_list": [
-    {
-     "name": "999999999",
-     "slug": "999999999",
-     "type": "artist"
-    }
-   ],
-   "check": [],
-   "pick": true,
-   "venue_slug": "",
-   "lineup": [
-    {
-     "name": "999999999",
-     "slug": "999999999",
-     "type": "artist"
-    },
-    {
-     "name": "Annika Wolfe",
-     "slug": "annika-wolfe",
-     "type": "artist",
-     "la": true
-    },
-    {
-     "name": "Kaiser",
-     "slug": "kaiser",
-     "type": "artist",
-     "la": true
-    },
-    {
-     "name": "Sleepy Cat",
-     "slug": "sleepy-cat",
-     "type": "artist",
-     "la": true
-    }
-   ],
-   "promoters": [
-    {
-     "name": "6AM Group",
-     "slug": "6am-group",
-     "type": "promoter"
-    },
-    {
-     "name": "Synthetik Minds",
-     "slug": "synthetik-minds",
-     "type": "promoter"
-    },
-    {
-     "name": "Work",
-     "slug": "work",
-     "type": "promoter"
-    }
-   ],
-   "source": {
-    "label": "Resident Advisor",
-    "url": "https://ra.co/events/2556546"
-   }
-  },
-  {
-   "date": "2026-12-20",
-   "time": "6am-12pm",
-   "title": "Afterhours University 105: 999999999, NEKTER, & Scan D",
-   "venue": "TBA",
-   "city": "Los Angeles",
-   "tags": "techno",
-   "price": "$35-45 | 21+",
-   "orgs": "6AM Group, Synthetik Minds, Work",
-   "url": "https://ra.co/events/2610057",
-   "on_list": [
-    {
-     "name": "999999999",
-     "slug": "999999999",
-     "type": "artist"
-    },
-    {
-     "name": "NEKTER",
-     "slug": "nekter",
-     "type": "artist"
-    }
-   ],
-   "check": [],
-   "pick": false,
-   "venue_slug": "",
-   "lineup": [
-    {
-     "name": "999999999",
-     "slug": "999999999",
-     "type": "artist"
-    },
-    {
-     "name": "NEKTER",
-     "slug": "nekter",
-     "type": "artist"
-    },
-    {
-     "name": "Scan D",
-     "slug": "scan-d",
-     "type": "artist",
-     "la": true
-    }
-   ],
-   "promoters": [
-    {
-     "name": "6AM Group",
-     "slug": "6am-group",
-     "type": "promoter"
-    },
-    {
-     "name": "Synthetik Minds",
-     "slug": "synthetik-minds",
-     "type": "promoter"
-    },
-    {
-     "name": "Work",
-     "slug": "work",
-     "type": "promoter"
-    }
-   ],
-   "source": {
-    "label": "Resident Advisor",
-    "url": "https://ra.co/events/2610057"
-   }
   }
  ]
 }

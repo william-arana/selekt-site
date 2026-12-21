@@ -87,6 +87,14 @@
   "trainer-red": {
    "name": "Trainer Red",
    "first": "2026-12-18"
+  },
+  "charles-d": {
+   "name": "Charles D",
+   "first": "2026-12-26"
+  },
+  "kaysin": {
+   "name": "Kaysin",
+   "first": "2026-12-26"
   }
  },
  "promoters": {
@@ -297,6 +305,10 @@
   "exchange-la": {
    "name": "Exchange LA",
    "first": "2026-12-18"
+  },
+  "the-circle-oc": {
+   "name": "The Circle OC",
+   "first": "2026-12-25"
   }
  },
  "ignore": [
@@ -321,6 +333,9 @@
   ],
   "label:anjunadeep": [
    "Anjunadeep Inspired"
+  ],
+  "artist:brandon": [
+   "Night Trip Holiday Party"
   ]
  },
  "add_orgs": [

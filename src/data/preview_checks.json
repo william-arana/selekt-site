@@ -1,4 +1,17 @@
 {
+"1141567582": {
+"after": 0,
+"bass": 29.5,
+"by": "Charles D (USA)",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 0.0,
+"kick": 0.8,
+"title": "You",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "121830374": {
 "after": 0,
 "bass": 29.5,
@@ -8,6 +21,19 @@
 "gap": 0.0,
 "kick": 0.48,
 "title": "Oblivion",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"1230241032": {
+"after": 0,
+"bass": 25.5,
+"by": "Will Clarke, Jaded, AR/CO",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 3.0,
+"kick": 0.4,
+"title": "Run Run (feat. AR/CO)",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -51,6 +77,19 @@
 "version": 1,
 "why": "no steady kick"
 },
+"1344274662": {
+"after": 0,
+"bass": 29.5,
+"by": "J. Worra",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 0.0,
+"kick": 0.67,
+"title": "some ppl fall",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "1388127912": {
 "after": 0,
 "bass": 29.5,
@@ -64,6 +103,19 @@
 "version": 1,
 "why": "no steady kick"
 },
+"1407914952": {
+"after": 0,
+"bass": 29.5,
+"by": "J. Worra",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 0.0,
+"kick": 0.34,
+"title": "Chunk Funk",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "1418401462": {
 "after": 0,
 "bass": 30.0,
@@ -76,6 +128,19 @@
 "v": "pass",
 "version": 1,
 "why": ""
+},
+"1443997372": {
+"after": 0,
+"bass": 28.5,
+"by": "BRANDON, Kxne",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 1.5,
+"kick": 0.09,
+"title": "Shades On",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
 },
 "1459156122": {
 "after": 0,
@@ -103,6 +168,19 @@
 "version": 1,
 "why": "no steady kick"
 },
+"1495352312": {
+"after": 0,
+"bass": 21.5,
+"by": "Charles D (USA)",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 4.0,
+"kick": 0.76,
+"title": "Twenty Twenty (feat. MANSHN)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "1516034612": {
 "after": 0,
 "bass": 10.5,
@@ -115,6 +193,19 @@
 "v": "fail",
 "version": 1,
 "why": "bass for only 10.5s; no steady kick; 19s with no bass"
+},
+"1529002352": {
+"after": 0,
+"bass": 29.5,
+"by": "J. Worra, Leo Stannard",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 0.0,
+"kick": 0.5,
+"title": "Check Out",
+"v": "pass",
+"version": 1,
+"why": ""
 },
 "1532191352": {
 "after": 0,
@@ -180,6 +271,19 @@
 "v": "fail",
 "version": 1,
 "why": "no steady kick"
+},
+"1843658967": {
+"after": 0,
+"bass": 27.5,
+"by": "J. Worra",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 1.5,
+"kick": 0.41,
+"title": "Loveless",
+"v": "pass",
+"version": 1,
+"why": ""
 },
 "1847765717": {
 "after": 0,
@@ -272,6 +376,19 @@
 "version": 1,
 "why": ""
 },
+"2206794277": {
+"after": 0,
+"bass": 4.0,
+"by": "Will Clarke",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 22.0,
+"kick": 0.76,
+"title": "Rock With Me",
+"v": "fail",
+"version": 1,
+"why": "bass for only 4s; 22s with no bass"
+},
 "2208606237": {
 "after": 0,
 "bass": 7.5,
@@ -323,6 +440,19 @@
 "v": "pass",
 "version": 1,
 "why": ""
+},
+"2336789455": {
+"after": 0,
+"bass": 1.5,
+"by": "Kaysin, Niko The Kid, Tristan Henry",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 28.0,
+"kick": 0.22,
+"title": "What You Need",
+"v": "fail",
+"version": 1,
+"why": "bass for only 1.5s; no steady kick; 28s with no bass"
 },
 "2393352885": {
 "after": 0,
@@ -441,6 +571,19 @@
 "version": 1,
 "why": ""
 },
+"2914662291": {
+"after": 0,
+"bass": 28.5,
+"by": "Will Clarke, Georgia Meek",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 0.5,
+"kick": 0.52,
+"title": "Memories",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "2926769521": {
 "after": 0,
 "bass": 29.5,
@@ -467,6 +610,32 @@
 "version": 1,
 "why": "no steady kick"
 },
+"2950421911": {
+"after": 46,
+"bass": 14.5,
+"by": "Kaysin, Dark Heart, David LeSal",
+"checked": "2026-12-21",
+"drop": 16.0,
+"gap": 12.5,
+"kick": 0.47,
+"title": "Work Tomorrow",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"2968188381": {
+"after": 0,
+"bass": 30.0,
+"by": "Will Clarke, Blythe",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 0.0,
+"kick": 0.19,
+"title": "Pray",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
 "2973335671": {
 "after": 0,
 "bass": 28.0,
@@ -480,6 +649,19 @@
 "version": 1,
 "why": "no steady kick"
 },
+"2980199791": {
+"after": 0,
+"bass": 27.5,
+"by": "2HOT2PLAY, Armin Hermann, Polyamor Berlin",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 2.0,
+"kick": 0.88,
+"title": "Fucked Up",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "3000215451": {
 "after": 0,
 "bass": 29.5,
@@ -489,6 +671,19 @@
 "gap": 0.0,
 "kick": 0.26,
 "title": "The Answer",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3175681731": {
+"after": 0,
+"bass": 25.5,
+"by": "2HOT2PLAY",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 3.0,
+"kick": 0.94,
+"title": "Keep The Balance",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -584,6 +779,19 @@
 "version": 1,
 "why": "bass for only 4s; no steady kick; 18.5s with no bass"
 },
+"3263160171": {
+"after": 0,
+"bass": 27.5,
+"by": "J. Worra, Hayley May",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 1.5,
+"kick": 0.25,
+"title": "Can't Get Enough",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "3263310431": {
 "after": 0,
 "bass": 20.5,
@@ -606,6 +814,19 @@
 "gap": 2.5,
 "kick": 0.38,
 "title": "Like That",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3355231431": {
+"after": 0,
+"bass": 29.5,
+"by": "Charles D (USA), TMPR (USA)",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 0.0,
+"kick": 0.66,
+"title": "VIBE",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -727,6 +948,45 @@
 "version": 1,
 "why": ""
 },
+"3461102971": {
+"after": 0,
+"bass": 28.0,
+"by": "Before Dawn, SLANDER",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 1.5,
+"kick": 0.45,
+"title": "Reborn",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3461102981": {
+"after": 0,
+"bass": 29.5,
+"by": "Before Dawn, SampliFire, SLANDER",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 0.0,
+"kick": 0.67,
+"title": "With Me",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3476863881": {
+"after": 0,
+"bass": 28.5,
+"by": "2HOT2PLAY, Glen West",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 0.5,
+"kick": 0.84,
+"title": "20mm",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "3477561401": {
 "after": 0,
 "bass": 29.5,
@@ -840,6 +1100,58 @@
 "gap": 1.0,
 "kick": 0.68,
 "title": "Ice In My Eyes",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3721662612": {
+"after": 0,
+"bass": 27.5,
+"by": "2HOT2PLAY, Kim Swim",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 0.5,
+"kick": 0.43,
+"title": "Back2U",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3728729872": {
+"after": 0,
+"bass": 29.0,
+"by": "BRANDON",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 0.5,
+"kick": 0.48,
+"title": "Peace Of Mind (Keep Talking)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3736870452": {
+"after": 51,
+"bass": 15.0,
+"by": "Will Clarke",
+"checked": "2026-12-21",
+"drop": 14.5,
+"gap": 14.5,
+"kick": 0.37,
+"title": "WHAT?!",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3756712182": {
+"after": 45,
+"bass": 22.5,
+"by": "Kaysin, 3Beat",
+"checked": "2026-12-21",
+"drop": 16.5,
+"gap": 6.5,
+"kick": 0.46,
+"title": "Lift Your Hands",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -1013,6 +1325,19 @@
 "version": 1,
 "why": "bass for only 15s; 14.5s with no bass"
 },
+"3976309301": {
+"after": 0,
+"bass": 27.0,
+"by": "BRANDON, Kxne",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 1.5,
+"kick": 0.28,
+"title": "Guess I Never Know",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "3977357831": {
 "after": 50,
 "bass": 15.0,
@@ -1104,6 +1429,32 @@
 "version": 1,
 "why": "no steady kick"
 },
+"4039234211": {
+"after": 0,
+"bass": 29.0,
+"by": "2HOT2PLAY, Paul Meier",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 0.5,
+"kick": 0.25,
+"title": "Give It To Me",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"4039673081": {
+"after": 0,
+"bass": 19.5,
+"by": "BRANDON",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 5.0,
+"kick": 0.28,
+"title": "My Body Talks",
+"v": "fail",
+"version": 1,
+"why": "bass for only 19.5s"
+},
 "4059402601": {
 "after": 0,
 "bass": 1.5,
@@ -1126,6 +1477,19 @@
 "gap": 0.0,
 "kick": 0.34,
 "title": "Black Cat",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"4079638371": {
+"after": 0,
+"bass": 28.5,
+"by": "Charles D (USA), TMPR (USA), Inner City",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 0.5,
+"kick": 0.47,
+"title": "Good Life",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -1429,6 +1793,19 @@
 "version": 1,
 "why": ""
 },
+"4361888531": {
+"after": 0,
+"bass": 30.0,
+"by": "Charles D (USA), TMPR (USA), Sander Kleinenberg",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 0.0,
+"kick": 0.28,
+"title": "Make It Rain",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "4362493631": {
 "after": 0,
 "bass": 28.5,
@@ -1555,6 +1932,19 @@
 "gap": 1.5,
 "kick": 0.37,
 "title": "Psychedelic",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"4418416481": {
+"after": 0,
+"bass": 27.0,
+"by": "BRANDON, Don Diablo",
+"checked": "2026-12-21",
+"drop": null,
+"gap": 1.5,
+"kick": 0.28,
+"title": "Pull Up & Bounce (Don Diablo Edit)",
 "v": "pass",
 "version": 1,
 "why": ""

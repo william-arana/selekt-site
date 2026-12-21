@@ -1,0 +1,130 @@
+{
+ "from": "2026-12-21",
+ "to": "2026-12-27",
+ "listings_read": 39,
+ "events": [
+  {
+   "date": "2026-12-25",
+   "time": "9pm-2am",
+   "title": "2Hot2Play",
+   "venue": "The Circle OC",
+   "city": "Huntington Beach",
+   "tags": "hard dance, hard techno, hard groove",
+   "price": "$17 b4 11 / $12-34",
+   "orgs": "Trinity",
+   "url": "https://posh.vip/e/trinity-presents-2hot2play-la-debut",
+   "on_list": [
+    {
+     "name": "2HOT2PLAY",
+     "slug": "2hot2play",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "the-circle-oc",
+   "lineup": [
+    {
+     "name": "2HOT2PLAY",
+     "slug": "2hot2play",
+     "type": "artist",
+     "as": "2Hot2Play"
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Trinity",
+     "slug": "trinity",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "time": "10pm",
+   "title": "Slander Presents Before Dawn w/ Charles D",
+   "venue": "Reframe Studios Indoors",
+   "city": "Los Angeles",
+   "tags": "techno, hard techno, big room techno",
+   "price": "$74+ | 21+",
+   "orgs": "Framework",
+   "url": "https://dice.fm/event/ekgvdy-slander-presents-before-dawn-26th-dec-reframe-studios-indoors-los-angeles-tickets",
+   "on_list": [
+    {
+     "name": "Before Dawn",
+     "slug": "before-dawn",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "reframe-studios",
+   "lineup": [
+    {
+     "name": "Before Dawn",
+     "slug": "before-dawn",
+     "type": "artist"
+    },
+    {
+     "name": "Charles D",
+     "slug": "charles-d",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Framework",
+     "slug": "framework",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "time": "10pm-2am",
+   "title": "Night Trip Holiday Party: J.Worra, Will Clarke, Brandon, Kaysin",
+   "venue": "Academy Nightclub",
+   "city": "Los Angeles",
+   "tags": "tech house, big room techno",
+   "price": "$23+ | 21+",
+   "orgs": "",
+   "url": "https://www.tixr.com/groups/academy/events/night-trip-holiday-party-j-worra-will-clarke-brandon-kaysin-214255",
+   "on_list": [
+    {
+     "name": "Will Clarke",
+     "slug": "will-clarke",
+     "type": "artist"
+    },
+    {
+     "name": "J. Worra",
+     "slug": "j-worra",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": true,
+   "venue_slug": "academy-nightclub",
+   "lineup": [
+    {
+     "name": "Will Clarke",
+     "slug": "will-clarke",
+     "type": "artist"
+    },
+    {
+     "name": "J. Worra",
+     "slug": "j-worra",
+     "type": "artist",
+     "as": "J.Worra"
+    },
+    {
+     "name": "Kaysin",
+     "slug": "kaysin",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": []
+  }
+ ]
+}
