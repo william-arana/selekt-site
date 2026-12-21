@@ -49,7 +49,30 @@ textarea{position:fixed;left:-9999px}
 
 <h2>4. Shopping list</h2>
 <p class="hint">Featured on the site this week, not in your library yet.</p>
-<pre id="shop">Not built this week yet. This sheet was made without access to your library, so it can't tell what you already own.</pre>
+<pre id="shop">TO BUY: featured on the site this week, not in your library yet
+
+2HOT2PLAY
+  [ ] Give It To Me  (with Paul Meier)
+  [ ] Back2U  (with Kim Swim)
+  [ ] Fucked Up  (with Armin Hermann, Polyamor Berlin)
+  [ ] You &amp; Me  (Single, 2much, 2026-10-16) latest release
+
+Before Dawn
+  [ ] Reborn EP: Remixes  (EP, Arcane Music, 2025-09-05) latest release
+
+Will Clarke
+  [ ] Run Run (feat. AR/CO)  (with Jaded, AR/CO)
+  [ ] Memories  (with Georgia Meek)  (you have another version)
+  [ ] WHAT?!
+  [ ] Pray  (with Blythe)  (you have another version)
+  [ ] Lost In Music  (Single, Époque, 2026-12-03) latest release
+
+J. Worra
+  [ ] Check Out  (with Leo Stannard)
+  [ ] Chunk Funk
+  [ ] Loveless
+  [ ] some ppl fall
+  [ ] Adored  (Single, dialogxe, 2026-07-01) latest release</pre>
 <button class="copy" id="copyshop" type="button">Copy list</button>
 
 <h2>5. To do on the site</h2>
@@ -70,7 +93,7 @@ textarea{position:fixed;left:-9999px}
 <div class="foot"><span id="sum"></span><button id="picks" type="button">Copy my picks</button></div>
 <audio id="au"></audio><textarea id="ta"></textarea>
 <script>
-const D = {"week": "2026-12-21", "deezer": [{"key": "3476863881", "title": "20mm", "by": "2HOT2PLAY, Glen West"}, {"key": "3175681731", "title": "Keep The Balance", "by": "2HOT2PLAY"}, {"key": "4039234211", "title": "Give It To Me", "by": "2HOT2PLAY, Paul Meier"}, {"key": "3721662612", "title": "Back2U", "by": "2HOT2PLAY, Kim Swim"}, {"key": "2980199791", "title": "Fucked Up", "by": "2HOT2PLAY, Armin Hermann, Polyamor Berlin"}, {"key": "3461102981", "title": "With Me", "by": "Before Dawn, SampliFire, SLANDER"}, {"key": "3461102971", "title": "Reborn", "by": "Before Dawn, SLANDER"}, {"key": "4079638371", "title": "Good Life", "by": "Charles D (USA), TMPR (USA), Inner City"}, {"key": "4361888531", "title": "Make It Rain", "by": "Charles D (USA), TMPR (USA), Sander Kleinenberg"}, {"key": "1141567582", "title": "You", "by": "Charles D (USA)"}, {"key": "3355231431", "title": "VIBE", "by": "Charles D (USA), TMPR (USA)"}, {"key": "1495352312", "title": "Twenty Twenty (feat. MANSHN)", "by": "Charles D (USA)"}, {"key": "1230241032", "title": "Run Run (feat. AR/CO)", "by": "Will Clarke, Jaded, AR/CO"}, {"key": "2914662291", "title": "Memories", "by": "Will Clarke, Georgia Meek"}, {"key": "3736870452", "title": "WHAT?!", "by": "Will Clarke"}, {"key": "3976309301", "title": "Guess I Never Know", "by": "BRANDON, Kxne"}, {"key": "4418416481", "title": "Pull Up & Bounce (Don Diablo Edit)", "by": "BRANDON, Don Diablo"}, {"key": "3728729872", "title": "Peace Of Mind (Keep Talking)", "by": "BRANDON"}, {"key": "1529002352", "title": "Check Out", "by": "J. Worra, Leo Stannard"}, {"key": "1407914952", "title": "Chunk Funk", "by": "J. Worra"}, {"key": "3263160171", "title": "Can't Get Enough", "by": "J. Worra, Hayley May"}, {"key": "1843658967", "title": "Loveless", "by": "J. Worra"}, {"key": "1344274662", "title": "some ppl fall", "by": "J. Worra"}, {"key": "2950421911", "title": "Work Tomorrow", "by": "Kaysin, Dark Heart, David LeSal"}, {"key": "3756712182", "title": "Lift Your Hands", "by": "Kaysin, 3Beat"}], "apple": [], "todo": ["Newsletter: get a PO box or other mailing address and add it as the MAILING_ADDRESS secret on GitHub (required on marketing email)", "Sleepy Cat: find a working SoundCloud link (the one on Resident Advisor is dead)", "Transition feature: find out who runs it (not on their site, Bandcamp or RA: ask the label or check their press kit)", "Transition feature: write the SLKT take (two or three lines in your voice)", "Transition feature: add a press photo from their press kit, with the photographer credit", "12.26 Slander Presents Before Dawn w/ Charles D: find the closing time"]};
+const D = {"week": "2026-12-21", "deezer": [], "apple": [{"key": "4039673081", "kind": "artist", "group": "Brandon", "slug": "brandon", "title": "My Body Talks", "artist": "Brandon", "by": "Brandon", "seconds": 159, "deezer": "https://www.deezer.com/track/4039673081", "apple": {"name": "BRANDON - My Body Talks", "url": "https://music.apple.com/us/album/my-body-talks/6772341594?i=6772341595&uo=4", "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5d/f9/3d/5df93de0-505e-0268-3895-1fc08788d35e/mzaf_6150366621075258651.plus.aac.p.m4a", "sure": true}}], "todo": ["Newsletter: get a PO box or other mailing address and add it as the MAILING_ADDRESS secret on GitHub (required on marketing email)", "Sleepy Cat: find a working SoundCloud link (the one on Resident Advisor is dead)", "Transition feature: find out who runs it (not on their site, Bandcamp or RA: ask the label or check their press kit)", "Transition feature: write the SLKT take (two or three lines in your voice)", "Transition feature: add a press photo from their press kit, with the photographer credit", "12.26 Slander Presents Before Dawn w/ Charles D: find the closing time"]};
 const KEY = 'slkt-review-' + D.week;
 let st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} sum(); };
