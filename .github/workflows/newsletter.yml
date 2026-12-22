@@ -1,6 +1,7 @@
 name: Send SLKT Weekly
 
-# Sends the newest week's email through Resend (a broadcast to the signup list) once Will merges the Monday "This week in LA" PR.
+# Sends the newest week's email through Resend (a broadcast to the signup list) when a new week file lands on main,
+# whatever the merge is called. Later edits to that week never send it again.
 # Links are the real addresses (scripts/newsletter.py), so nothing redirects through Google.
 # Run it by hand from the Actions tab to send (or re-send) a week; the week id is optional.
 on:
@@ -27,15 +28,27 @@ on:
 
 jobs:
   send:
-    # On a push, only the merged Monday PR sends; later edits to the week don't send it again.
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'This week in LA')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # On a push, send only if it added the newest week's file. Edits to a week that's already there don't count.
+      - name: Is this a new week?
+        id: new
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          NEWEST=$(ls src/data/weeks/*.json | sort | tail -1)
+          ADDED=$(git diff --name-only --no-renames --diff-filter=A "$BEFORE" "$GITHUB_SHA" -- src/data/weeks)
+          if echo "$ADDED" | grep -qxF "$NEWEST"; then echo "New week: $NEWEST"; echo "go=1" >> "$GITHUB_OUTPUT"; else echo "No new week in this push, so nothing is sent."; fi
       - uses: actions/setup-python@v5
+        if: steps.new.outputs.go
         with:
           python-version: '3.12'
       - name: Send the issue
+        if: steps.new.outputs.go
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_SEGMENT_ID: ${{ secrets.RESEND_SEGMENT_ID }}  # set = broadcast to everyone signed up; unset = test send to SENDER_EMAIL
