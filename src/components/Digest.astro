@@ -29,7 +29,7 @@ const cols = [['artist', 'Artists'], ['label', 'Labels'], ['promoter', 'Promoter
   <div class="eyebrow">LOS ANGELES · EVERY MONDAY</div>
   <h1>SLKT Weekly</h1>
   <div class="issue mono">{issueLine(w)}</div>
-  <p class="mono muted">{w.listings_read} listings read on <a href="https://19hz.info/eventlisting_LosAngeles.php">19hz.info</a> · {w.events.length} with artists or labels we follow · {picks.length} SLKT picks</p>
+  <p class="mono muted">{w.listings_read} listings read on <a href="https://19hz.info/eventlisting_LosAngeles.php">19hz.info</a> · {w.events.length} with artists or labels we follow · {picks.length} SLKT {picks.length === 1 ? "pick" : "picks"}</p>
 </header>
 <div class="bar" style="margin: 14px 0 28px"></div>
 </>}

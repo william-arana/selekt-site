@@ -128,7 +128,7 @@ def build(wid, unsub=True):
            f'<div style="font-size:44px;font-weight:900;letter-spacing:-.03em;color:#1A1A1A;line-height:1;margin-top:6px">SLKT Weekly</div>'
            f'<div style="font:bold 14px monospace;color:#1A1A1A;margin-top:10px">Issue {no} · {e_(dates(w))}, {year}</div>'
            f'<div style="font:12px monospace;color:#7A6664;margin-top:10px">{w["listings_read"]} listings read on '
-           f'{a("https://19hz.info/eventlisting_LosAngeles.php", "19hz.info", "color:#7A6664")} · {len(w["events"])} with artists or labels we follow · {len(picks)} SLKT picks</div>'
+           f'{a("https://19hz.info/eventlisting_LosAngeles.php", "19hz.info", "color:#7A6664")} · {len(w["events"])} with artists or labels we follow · {len(picks)} SLKT pick{"" if len(picks) == 1 else "s"}</div>'
            f'</td></tr>']
     if picks:
         out.append(f'<tr><td style="padding:16px 28px">{head("[SLKT] PICKS")}{tbl}{"".join(card(e, True) for e in picks)}</table></td></tr>')
@@ -160,7 +160,7 @@ def build(wid, unsub=True):
     body = wrap_page(''.join(out), '#F4ECEA', 'light', subject)
 
     text = [f'SLKT Weekly — Issue {no} · {dates(w)}, {year}',
-            f'{w["listings_read"]} listings read on 19hz.info · {len(w["events"])} with artists or labels we follow · {len(picks)} SLKT picks', '']
+            f'{w["listings_read"]} listings read on 19hz.info · {len(w["events"])} with artists or labels we follow · {len(picks)} SLKT pick{"" if len(picks) == 1 else "s"}', '']
     if picks:
         text.append('[SLKT] PICKS')
         for ev in picks:
