@@ -54,6 +54,11 @@
      "name": "Before Dawn",
      "slug": "before-dawn",
      "type": "artist"
+    },
+    {
+     "name": "Charles D (USA)",
+     "slug": "charles-d-usa",
+     "type": "artist"
     }
    ],
    "check": [],
@@ -66,10 +71,10 @@
      "type": "artist"
     },
     {
-     "name": "Charles D",
-     "slug": "charles-d",
+     "name": "Charles D (USA)",
+     "slug": "charles-d-usa",
      "type": "artist",
-     "la": true
+     "as": "Charles D"
     }
    ],
    "promoters": [
@@ -100,6 +105,11 @@
      "name": "J. Worra",
      "slug": "j-worra",
      "type": "artist"
+    },
+    {
+     "name": "Brandon",
+     "slug": "brandon",
+     "type": "artist"
     }
    ],
    "check": [],
@@ -116,6 +126,11 @@
      "slug": "j-worra",
      "type": "artist",
      "as": "J.Worra"
+    },
+    {
+     "name": "Brandon",
+     "slug": "brandon",
+     "type": "artist"
     },
     {
      "name": "Kaysin",
