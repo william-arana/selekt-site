@@ -91,6 +91,38 @@
   "kaysin": {
    "name": "Kaysin",
    "first": "2026-12-26"
+  },
+  "eli": {
+   "name": "Eli",
+   "first": "2027-01-01"
+  },
+  "fur": {
+   "name": "Fur",
+   "first": "2027-01-01"
+  },
+  "xii-afterdark": {
+   "name": "XII Afterdark",
+   "first": "2027-01-01"
+  },
+  "korex": {
+   "name": "Korex",
+   "first": "2027-01-01"
+  },
+  "geezus": {
+   "name": "GEEZUS",
+   "first": "2027-01-01"
+  },
+  "okithewizard": {
+   "name": "OkiTheWizard",
+   "first": "2027-01-01"
+  },
+  "badman-ladi": {
+   "name": "Badman Ladi",
+   "first": "2027-01-01"
+  },
+  "voltique": {
+   "name": "Voltique",
+   "first": "2027-01-02"
   }
  },
  "promoters": {
@@ -220,6 +252,14 @@
    "first": "2026-12-08",
    "watch": true,
    "instagram": "https://www.instagram.com/fngrscrssd/"
+  },
+  "muy-muy-limited": {
+   "name": "Muy Muy Limited",
+   "first": "2026-12-31"
+  },
+  "reverb-productions": {
+   "name": "Reverb Productions",
+   "first": "2027-01-02"
   }
  },
  "venues": {
@@ -305,6 +345,18 @@
   "the-circle-oc": {
    "name": "The Circle OC",
    "first": "2026-12-25"
+  },
+  "time-nightclub": {
+   "name": "Time Nightclub",
+   "first": "2027-01-01"
+  },
+  "the-airliner": {
+   "name": "The Airliner",
+   "first": "2027-01-01"
+  },
+  "east-end-studios": {
+   "name": "East End Studios",
+   "first": "2027-01-02"
   }
  },
  "ignore": [
