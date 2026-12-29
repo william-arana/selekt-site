@@ -1,4 +1,30 @@
 {
+"1022722942": {
+"after": 0,
+"bass": 29.5,
+"by": "Sam Wolfe",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.48,
+"title": "Full Moon",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"104847438": {
+"after": 0,
+"bass": 29.5,
+"by": "Duke Dumont",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.05,
+"title": "Ocean Drive",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
 "1141567582": {
 "after": 0,
 "bass": 29.5,
@@ -64,6 +90,19 @@
 "version": 1,
 "why": ""
 },
+"1247597782": {
+"after": 0,
+"bass": 27.5,
+"by": "Duke Dumont, A*M*E",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 1.5,
+"kick": 0.15,
+"title": "Need U (100%) (Radio Edit)",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
 "126299251": {
 "after": 0,
 "bass": 28.5,
@@ -86,6 +125,19 @@
 "gap": 0.0,
 "kick": 0.67,
 "title": "some ppl fall",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"1360304732": {
+"after": 0,
+"bass": 30.0,
+"by": "Sam Wolfe, JD Farrell",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.3,
+"title": "Reservoir",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -246,6 +298,45 @@
 "version": 1,
 "why": "no steady kick"
 },
+"1629872862": {
+"after": 0,
+"bass": 29.5,
+"by": "Eli & Fur",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.54,
+"title": "You're so High",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"1633318132": {
+"after": 0,
+"bass": 29.5,
+"by": "Glass Animals, Oliver Heldens",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.42,
+"title": "Heat Waves (Oliver Heldens Remix)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"1755222517": {
+"after": 0,
+"bass": 30.0,
+"by": "Maddix",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.39,
+"title": "Technology",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "1764045757": {
 "after": 0,
 "bass": 27.5,
@@ -298,6 +389,19 @@
 "version": 1,
 "why": ""
 },
+"1852552877": {
+"after": 0,
+"bass": 26.0,
+"by": "Wax Motif",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 3.5,
+"kick": 0.12,
+"title": "Bump Bump Bump (Bom Bom)",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
 "1906779497": {
 "after": 34,
 "bass": 13.5,
@@ -310,6 +414,19 @@
 "v": "fail",
 "version": 1,
 "why": "drop at 10.5s but only 34% of the clip after it; bass for only 13.5s; no steady kick; 7s with no bass"
+},
+"1922695087": {
+"after": 52,
+"bass": 16.5,
+"by": "Maddix",
+"checked": "2026-12-29",
+"drop": 14.5,
+"gap": 13.5,
+"kick": 0.48,
+"title": "Heute Nacht",
+"v": "pass",
+"version": 1,
+"why": ""
 },
 "1924309097": {
 "after": 0,
@@ -467,6 +584,19 @@
 "version": 1,
 "why": ""
 },
+"2593950722": {
+"after": 0,
+"bass": 28.5,
+"by": "Oliver Heldens, Ian Asher, Sergio Mendes",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 1.0,
+"kick": 0.57,
+"title": "Mas Que Nada",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "2626287662": {
 "after": 0,
 "bass": 27.5,
@@ -506,6 +636,19 @@
 "version": 1,
 "why": ""
 },
+"2734540051": {
+"after": 76,
+"bass": 22.5,
+"by": "SIDEPIECE, Disco Lines",
+"checked": "2026-12-29",
+"drop": 7.0,
+"gap": 7.0,
+"kick": 0.38,
+"title": "Give It To Me Good",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "2737380111": {
 "after": 0,
 "bass": 29.5,
@@ -518,6 +661,19 @@
 "v": "pass",
 "version": 1,
 "why": ""
+},
+"2761481841": {
+"after": 0,
+"bass": 1.5,
+"by": "Oliver Heldens, Charles B, Dana Vicci",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 28.0,
+"kick": 0.27,
+"title": "Mozart's Final Rave (Lacrimosa)",
+"v": "fail",
+"version": 1,
+"why": "bass for only 1.5s; 28s with no bass"
 },
 "2813232302": {
 "after": 0,
@@ -544,6 +700,19 @@
 "v": "pass",
 "version": 1,
 "why": ""
+},
+"2836794402": {
+"after": 0,
+"bass": 25.0,
+"by": "Green Velvet, Marco Lys, Walter Phillips",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 3.5,
+"kick": 0.2,
+"title": "Kiss From A Rose",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
 },
 "2876598862": {
 "after": 0,
@@ -909,6 +1078,19 @@
 "version": 1,
 "why": "bass for only 18.5s; 6s with no bass"
 },
+"3427585621": {
+"after": 0,
+"bass": 29.5,
+"by": "ChaseWest, Hayley May",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.15,
+"title": "Playing With Fire",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
 "3442154541": {
 "after": 0,
 "bass": 28.5,
@@ -944,6 +1126,19 @@
 "gap": 0.0,
 "kick": 0.82,
 "title": "Bay of Skaill",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3448826521": {
+"after": 0,
+"bass": 29.5,
+"by": "ChaseWest, Mandragora",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.7,
+"title": "Botega Vendeta",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -1000,6 +1195,45 @@
 "version": 1,
 "why": "no steady kick"
 },
+"3516778111": {
+"after": 0,
+"bass": 29.5,
+"by": "Eli & Fur",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.28,
+"title": "Skyway",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3528211391": {
+"after": 0,
+"bass": 25.5,
+"by": "Eli & Fur",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 1.0,
+"kick": 0.2,
+"title": "It Feels Different Now",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
+"3539524761": {
+"after": 0,
+"bass": 29.5,
+"by": "SIDEPIECE",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.26,
+"title": "Cry For You (2025)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "3552361181": {
 "after": 0,
 "bass": 29.5,
@@ -1009,6 +1243,19 @@
 "gap": 0.0,
 "kick": 0.29,
 "title": "Get Close",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3562164811": {
+"after": 0,
+"bass": 29.5,
+"by": "fur, Nad, Lucho Marc",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.26,
+"title": "INFINITO",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -1025,6 +1272,19 @@
 "v": "fail",
 "version": 1,
 "why": "no steady kick"
+},
+"3584267331": {
+"after": 0,
+"bass": 27.5,
+"by": "SIDEPIECE, Westend",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 1.5,
+"kick": 0.43,
+"title": "Take Your Places",
+"v": "pass",
+"version": 1,
+"why": ""
 },
 "3587545701": {
 "after": 0,
@@ -1090,6 +1350,32 @@
 "v": "pass",
 "version": 1,
 "why": ""
+},
+"3649963682": {
+"after": 0,
+"bass": 27.5,
+"by": "Sam Wolfe",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 2.0,
+"kick": 0.68,
+"title": "The Party",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3694827502": {
+"after": 0,
+"bass": 29.5,
+"by": "Wax Motif",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.18,
+"title": "Touch It",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
 },
 "3699129662": {
 "after": 0,
@@ -1260,6 +1546,45 @@
 "version": 1,
 "why": ""
 },
+"3911763601": {
+"after": 0,
+"bass": 27.5,
+"by": "Green Velvet, Harvard Bass, Alok",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 2.0,
+"kick": 0.28,
+"title": "Lazer Beams (Alok Edit)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3920514501": {
+"after": 0,
+"bass": 23.5,
+"by": "Maddix",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 5.5,
+"kick": 0.16,
+"title": "Favela",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
+"3923697121": {
+"after": 73,
+"bass": 21.5,
+"by": "ChaseWest",
+"checked": "2026-12-29",
+"drop": 6.5,
+"gap": 6.5,
+"kick": 0.42,
+"title": "Little Stranger",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "3924354061": {
 "after": 0,
 "bass": 29.5,
@@ -1269,6 +1594,19 @@
 "gap": 0.0,
 "kick": 0.52,
 "title": "Desert Rose (Bedouin Remix)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3937757221": {
+"after": 61,
+"bass": 22.5,
+"by": "Sam Wolfe",
+"checked": "2026-12-29",
+"drop": 11.5,
+"gap": 5.0,
+"kick": 0.24,
+"title": "In My Heart",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -1351,6 +1689,19 @@
 "version": 1,
 "why": ""
 },
+"3978073801": {
+"after": 0,
+"bass": 29.5,
+"by": "Green Velvet, MEDUZA, GENESI",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.72,
+"title": "La La Land",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "3986263911": {
 "after": 0,
 "bass": 29.0,
@@ -1373,6 +1724,19 @@
 "gap": 7.0,
 "kick": 0.33,
 "title": "Tussy",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"3996765121": {
+"after": 0,
+"bass": 29.5,
+"by": "Wax Motif, ZHU, Camden Cox",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.59,
+"title": "Sun Goes Down (feat. Camden Cox)",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -1403,6 +1767,19 @@
 "version": 1,
 "why": "no steady kick"
 },
+"4031574741": {
+"after": 0,
+"bass": 29.0,
+"by": "Eli & Fur",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 1.0,
+"kick": 0.72,
+"title": "Further",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "4033312631": {
 "after": 0,
 "bass": 29.5,
@@ -1429,6 +1806,19 @@
 "version": 1,
 "why": "no steady kick"
 },
+"4038786711": {
+"after": 29,
+"bass": 8.5,
+"by": "Maddix",
+"checked": "2026-12-29",
+"drop": 21.0,
+"gap": 21.0,
+"kick": 0.92,
+"title": "Acid For Breakfast",
+"v": "fail",
+"version": 1,
+"why": "drop at 21s but only 29% of the clip after it; bass for only 8.5s; 21s with no bass"
+},
 "4039234211": {
 "after": 0,
 "bass": 29.0,
@@ -1454,6 +1844,19 @@
 "v": "fail",
 "version": 1,
 "why": "bass for only 19.5s"
+},
+"4058034531": {
+"after": 49,
+"bass": 15.0,
+"by": "SIDEPIECE, 95 South",
+"checked": "2026-12-29",
+"drop": 15.0,
+"gap": 14.0,
+"kick": 0.25,
+"title": "Can I Ride",
+"v": "pass",
+"version": 1,
+"why": ""
 },
 "4059402601": {
 "after": 0,
@@ -1493,6 +1896,19 @@
 "v": "pass",
 "version": 1,
 "why": ""
+},
+"4080386671": {
+"after": 0,
+"bass": 29.5,
+"by": "Duke Dumont",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.21,
+"title": "Ain't No Game",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
 },
 "4091657521": {
 "after": 0,
@@ -1650,6 +2066,19 @@
 "version": 1,
 "why": "no steady kick"
 },
+"4221563952": {
+"after": 0,
+"bass": 25.0,
+"by": "Maddix, Bassjackers",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 3.0,
+"kick": 0.35,
+"title": "Rave Therapy",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "4225912982": {
 "after": 0,
 "bass": 26.5,
@@ -1702,6 +2131,58 @@
 "version": 1,
 "why": "no steady kick"
 },
+"4276107512": {
+"after": 0,
+"bass": 25.5,
+"by": "SIDEPIECE, OMNOM, Taylr Renee",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 3.5,
+"kick": 0.26,
+"title": "When We're Dancing",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"4276529962": {
+"after": 0,
+"bass": 27.5,
+"by": "Sam Wolfe",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 2.0,
+"kick": 0.55,
+"title": "Control Delete",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"4286464772": {
+"after": 0,
+"bass": 29.5,
+"by": "ChaseWest, Dan Molinari",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.15,
+"title": "BEATBOX ROCKER",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
+"4293754712": {
+"after": 0,
+"bass": 30.0,
+"by": "Markus Schulz",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.64,
+"title": "Second Tomorrow",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "4295962382": {
 "after": 0,
 "bass": 6.5,
@@ -1727,6 +2208,19 @@
 "v": "pass",
 "version": 1,
 "why": ""
+},
+"4309076552": {
+"after": 0,
+"bass": 0.0,
+"by": "Markus Schulz, Dakota",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 29.5,
+"kick": 0.17,
+"title": "Edge of Morning (Mixed)",
+"v": "fail",
+"version": 1,
+"why": "bass for only 0s; no steady kick; 29.5s with no bass"
 },
 "4323331962": {
 "after": 0,
@@ -1910,6 +2404,19 @@
 "version": 1,
 "why": "no steady kick"
 },
+"4404211881": {
+"after": 47,
+"bass": 14.0,
+"by": "fur, phyllzx",
+"checked": "2026-12-29",
+"drop": 14.5,
+"gap": 14.5,
+"kick": 0.54,
+"title": "GLITTER*",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "4405311741": {
 "after": 0,
 "bass": 26.5,
@@ -1922,6 +2429,19 @@
 "v": "fail",
 "version": 1,
 "why": "no steady kick"
+},
+"4407971071": {
+"after": 59,
+"bass": 18.5,
+"by": "ChaseWest, Will Sass, Benni Ola",
+"checked": "2026-12-29",
+"drop": 11.5,
+"gap": 9.0,
+"kick": 0.5,
+"title": "Money Dance (feat. UNIIQU3)",
+"v": "pass",
+"version": 1,
+"why": ""
 },
 "4417574931": {
 "after": 0,
@@ -1945,6 +2465,19 @@
 "gap": 1.5,
 "kick": 0.28,
 "title": "Pull Up & Bounce (Don Diablo Edit)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"4426747681": {
+"after": 0,
+"bass": 22.0,
+"by": "Wax Motif, VOLAC",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 3.0,
+"kick": 0.38,
+"title": "No Deep",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -1975,6 +2508,32 @@
 "version": 1,
 "why": ""
 },
+"4491945181": {
+"after": 44,
+"bass": 13.0,
+"by": "Markus Schulz, RYVM",
+"checked": "2026-12-29",
+"drop": 16.5,
+"gap": 16.5,
+"kick": 0.61,
+"title": "Dive (Year in Review 2026) (Mixed)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"452697792": {
+"after": 0,
+"bass": 26.0,
+"by": "Oliver Heldens",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 1.5,
+"kick": 0.27,
+"title": "Melody (Radio Edit)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
 "480077472": {
 "after": 0,
 "bass": 29.5,
@@ -2001,6 +2560,19 @@
 "version": 1,
 "why": ""
 },
+"508844682": {
+"after": 0,
+"bass": 29.5,
+"by": "Eli & Fur",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.12,
+"title": "Something Was Real",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
+},
 "510216982": {
 "after": 0,
 "bass": 29.5,
@@ -2014,6 +2586,58 @@
 "version": 1,
 "why": ""
 },
+"564594852": {
+"after": 0,
+"bass": 27.5,
+"by": "Markus Schulz, Emma Hewitt",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.5,
+"kick": 0.36,
+"title": "Safe from Harm",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"634437312": {
+"after": 0,
+"bass": 29.5,
+"by": "Duke Dumont, Shaun Ross",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.33,
+"title": "Red Light Green Light (For Club Play Only, Pt. 6)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"643578292": {
+"after": 0,
+"bass": 29.5,
+"by": "Green Velvet",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 0.0,
+"kick": 0.27,
+"title": "Leave My Body (Original Mix)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"643578302": {
+"after": 0,
+"bass": 22.5,
+"by": "Green Velvet",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 7.0,
+"kick": 0.52,
+"title": "Harmageddon (Original Mix)",
+"v": "fail",
+"version": 1,
+"why": "7s with no bass"
+},
 "64627716": {
 "after": 0,
 "bass": 27.0,
@@ -2023,6 +2647,19 @@
 "gap": 1.0,
 "kick": 0.32,
 "title": "Come with Me (Radio Mix)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"690083492": {
+"after": 0,
+"bass": 28.0,
+"by": "Wax Motif",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 1.0,
+"kick": 0.49,
+"title": "WET",
 "v": "pass",
 "version": 1,
 "why": ""
@@ -2053,6 +2690,32 @@
 "version": 1,
 "why": ""
 },
+"78974349": {
+"after": 0,
+"bass": 27.5,
+"by": "Oliver Heldens, Becky Hill",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 2.0,
+"kick": 0.45,
+"title": "Gecko (Overdrive) (Radio Edit)",
+"v": "pass",
+"version": 1,
+"why": ""
+},
+"795641962": {
+"after": 0,
+"bass": 13.0,
+"by": "Markus Schulz",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 6.0,
+"kick": 0.11,
+"title": "Sunrise Over The Bay (Mixed)",
+"v": "fail",
+"version": 1,
+"why": "bass for only 13s; no steady kick; 6s with no bass"
+},
 "80828012": {
 "after": 0,
 "bass": 29.5,
@@ -2065,6 +2728,19 @@
 "v": "pass",
 "version": 1,
 "why": ""
+},
+"81105486": {
+"after": 0,
+"bass": 23.5,
+"by": "Duke Dumont",
+"checked": "2026-12-29",
+"drop": null,
+"gap": 1.5,
+"kick": 0.17,
+"title": "Won't Look Back",
+"v": "fail",
+"version": 1,
+"why": "no steady kick"
 },
 "859553182": {
 "after": 0,

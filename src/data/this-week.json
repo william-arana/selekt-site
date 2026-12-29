@@ -1,63 +1,80 @@
 {
- "from": "2026-12-21",
- "to": "2026-12-27",
- "listings_read": 39,
+ "from": "2026-12-28",
+ "to": "2027-01-03",
+ "listings_read": 134,
  "events": [
   {
-   "date": "2026-12-25",
-   "time": "9pm-2am",
-   "title": "2Hot2Play",
-   "venue": "The Circle OC",
-   "city": "Huntington Beach",
-   "tags": "hard dance, hard techno, hard groove",
-   "price": "$17 b4 11 / $12-34",
-   "orgs": "Trinity",
-   "url": "https://posh.vip/e/trinity-presents-2hot2play-la-debut",
+   "date": "2026-12-31",
+   "time": "10pm",
+   "title": "Maddix",
+   "venue": "Exchange LA",
+   "city": "Los Angeles",
+   "tags": "big room house, tech house",
+   "price": "$50-103 | 21+",
+   "orgs": "",
+   "url": "https://www.ticketweb.com/event/id/14413184",
    "on_list": [
     {
-     "name": "2HOT2PLAY",
-     "slug": "2hot2play",
+     "name": "Maddix",
+     "slug": "maddix",
      "type": "artist"
     }
    ],
    "check": [],
-   "pick": false,
-   "venue_slug": "the-circle-oc",
+   "pick": true,
+   "venue_slug": "exchange-la",
    "lineup": [
     {
-     "name": "2HOT2PLAY",
-     "slug": "2hot2play",
-     "type": "artist",
-     "as": "2Hot2Play"
+     "name": "Maddix",
+     "slug": "maddix",
+     "type": "artist"
     }
    ],
-   "promoters": [
-    {
-     "name": "Trinity",
-     "slug": "trinity",
-     "type": "promoter"
-    }
-   ]
+   "promoters": []
   },
   {
-   "date": "2026-12-26",
+   "date": "2026-12-31",
    "time": "10pm",
-   "title": "Slander Presents Before Dawn w/ Charles D",
-   "venue": "Reframe Studios Indoors",
+   "title": "Oliver Heldens",
+   "venue": "Avalon Hollywood",
    "city": "Los Angeles",
-   "tags": "techno, hard techno, big room techno",
-   "price": "$74+ | 21+",
-   "orgs": "Framework",
-   "url": "https://dice.fm/event/ekgvdy-slander-presents-before-dawn-26th-dec-reframe-studios-indoors-los-angeles-tickets",
+   "tags": "house, future house, funky house",
+   "price": "$40+ | 21+",
+   "orgs": "",
+   "url": "https://www.ticketweb.com/event/id/14375374",
    "on_list": [
     {
-     "name": "Before Dawn",
-     "slug": "before-dawn",
+     "name": "Oliver Heldens",
+     "slug": "oliver-heldens",
      "type": "artist"
-    },
+    }
+   ],
+   "check": [],
+   "pick": true,
+   "venue_slug": "avalon-hollywood",
+   "lineup": [
     {
-     "name": "Charles D (USA)",
-     "slug": "charles-d-usa",
+     "name": "Oliver Heldens",
+     "slug": "oliver-heldens",
+     "type": "artist"
+    }
+   ],
+   "promoters": []
+  },
+  {
+   "date": "2026-12-31",
+   "time": "10pm-3am",
+   "title": "Duke Dumont",
+   "venue": "Reframe Studios Indoors",
+   "city": "Los Angeles",
+   "tags": "house",
+   "price": "$85+ | 21+",
+   "orgs": "Framework",
+   "url": "https://dice.fm/event/avky7x-duke-dumont-nye-31st-dec-reframe-studios-indoors-los-angeles-tickets",
+   "on_list": [
+    {
+     "name": "Duke Dumont",
+     "slug": "duke-dumont",
      "type": "artist"
     }
    ],
@@ -66,15 +83,9 @@
    "venue_slug": "reframe-studios",
    "lineup": [
     {
-     "name": "Before Dawn",
-     "slug": "before-dawn",
+     "name": "Duke Dumont",
+     "slug": "duke-dumont",
      "type": "artist"
-    },
-    {
-     "name": "Charles D (USA)",
-     "slug": "charles-d-usa",
-     "type": "artist",
-     "as": "Charles D"
     }
    ],
    "promoters": [
@@ -86,60 +97,374 @@
    ]
   },
   {
-   "date": "2026-12-26",
-   "time": "10pm-2am",
-   "title": "Night Trip Holiday Party: J.Worra, Will Clarke, Brandon, Kaysin",
-   "venue": "Academy Nightclub",
-   "city": "Los Angeles",
-   "tags": "tech house, big room techno",
-   "price": "$23+ | 21+",
-   "orgs": "",
-   "url": "https://www.tixr.com/groups/academy/events/night-trip-holiday-party-j-worra-will-clarke-brandon-kaysin-214255",
+   "date": "2026-12-31",
+   "time": "9pm-2:30am",
+   "title": "Horse Meat Disco",
+   "venue": "TBA",
+   "city": "DTLA/Los Angeles",
+   "tags": "nu-disco, italo disco, disco house",
+   "price": "$77.16-139.10 | 21+",
+   "orgs": "Muy Muy Limited",
+   "url": "https://www.tixr.com/groups/muymuy/events/horse-meat-disco-nye-215971",
    "on_list": [
     {
-     "name": "Will Clarke",
-     "slug": "will-clarke",
+     "name": "Horse Meat Disco",
+     "slug": "horse-meat-disco",
      "type": "artist"
-    },
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "",
+   "lineup": [
     {
-     "name": "J. Worra",
-     "slug": "j-worra",
+     "name": "Horse Meat Disco",
+     "slug": "horse-meat-disco",
      "type": "artist"
-    },
+    }
+   ],
+   "promoters": [
     {
-     "name": "Brandon",
-     "slug": "brandon",
+     "name": "Muy Muy Limited",
+     "slug": "muy-muy-limited",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "time": "10pm",
+   "title": "Wax Motif",
+   "venue": "Time Nightclub",
+   "city": "Costa Mesa",
+   "tags": "g-house, bass house, nu-disco",
+   "price": "$30+ | 21+",
+   "orgs": "",
+   "url": "https://www.ticketweb.com/event/id/14391524",
+   "on_list": [
+    {
+     "name": "Wax Motif",
+     "slug": "wax-motif",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "time-nightclub",
+   "lineup": [
+    {
+     "name": "Wax Motif",
+     "slug": "wax-motif",
+     "type": "artist"
+    }
+   ],
+   "promoters": []
+  },
+  {
+   "date": "2027-01-01",
+   "time": "10pm-2:30am",
+   "title": "Sidepiece",
+   "venue": "Sound Nightclub",
+   "city": "Los Angeles",
+   "tags": "tech house",
+   "price": "$53.26 | 21+",
+   "orgs": "",
+   "url": "https://dice.fm/event/yy232r-sidepiece-1st-jan-sound-nightclub-los-angeles-tickets",
+   "on_list": [
+    {
+     "name": "SIDEPIECE",
+     "slug": "sidepiece",
      "type": "artist"
     }
    ],
    "check": [],
    "pick": true,
-   "venue_slug": "academy-nightclub",
+   "venue_slug": "sound-nightclub",
    "lineup": [
     {
-     "name": "Will Clarke",
-     "slug": "will-clarke",
-     "type": "artist"
-    },
-    {
-     "name": "J. Worra",
-     "slug": "j-worra",
+     "name": "SIDEPIECE",
+     "slug": "sidepiece",
      "type": "artist",
-     "as": "J.Worra"
-    },
+     "as": "Sidepiece"
+    }
+   ],
+   "promoters": []
+  },
+  {
+   "date": "2027-01-01",
+   "time": "10pm-2am",
+   "title": "Chasewest",
+   "venue": "Reframe Studios Indoors",
+   "city": "Los Angeles",
+   "tags": "tech house",
+   "price": "$68+ | 21+",
+   "orgs": "Framework",
+   "url": "https://dice.fm/event/53kvgd-chasewest-1st-jan-reframe-studios-indoors-los-angeles-tickets",
+   "on_list": [
     {
-     "name": "Brandon",
-     "slug": "brandon",
+     "name": "CHASEWEST",
+     "slug": "chasewest",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "reframe-studios",
+   "lineup": [
+    {
+     "name": "CHASEWEST",
+     "slug": "chasewest",
+     "type": "artist",
+     "as": "Chasewest"
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Framework",
+     "slug": "framework",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "time": "10pm-3am",
+   "title": "Eli & Fur",
+   "venue": "Exchange LA",
+   "city": "Los Angeles",
+   "tags": "house",
+   "price": "$20-80 | 21+",
+   "orgs": "",
+   "url": "https://www.tixr.com/groups/exchangela/events/eli-fur-214446",
+   "on_list": [
+    {
+     "name": "Eli & Fur",
+     "slug": "eli-and-fur",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": true,
+   "venue_slug": "exchange-la",
+   "lineup": [
+    {
+     "name": "Eli & Fur",
+     "slug": "eli-and-fur",
      "type": "artist"
     },
     {
-     "name": "Kaysin",
-     "slug": "kaysin",
+     "name": "Eli",
+     "slug": "eli",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Fur",
+     "slug": "fur",
      "type": "artist",
      "la": true
     }
    ],
    "promoters": []
+  },
+  {
+   "date": "2027-01-01",
+   "time": "9pm-1am",
+   "title": "XII Afterdark: Korex, GEEZUS, OkiTheWizard, Badman Ladi",
+   "venue": "The Airliner",
+   "city": "Los Angeles",
+   "tags": "hip-hop, afrobeats, live PA",
+   "price": "free w/rsvp / $11.10-16.65 | 21+",
+   "orgs": "",
+   "url": "https://ra.co/events/2612384",
+   "on_list": [
+    {
+     "name": "Afterdark",
+     "slug": "afterdark",
+     "type": "label"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "the-airliner",
+   "lineup": [
+    {
+     "name": "Afterdark",
+     "slug": "afterdark",
+     "type": "label"
+    },
+    {
+     "name": "XII Afterdark",
+     "slug": "xii-afterdark",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Korex",
+     "slug": "korex",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "GEEZUS",
+     "slug": "geezus",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "OkiTheWizard",
+     "slug": "okithewizard",
+     "type": "artist",
+     "la": true
+    },
+    {
+     "name": "Badman Ladi",
+     "slug": "badman-ladi",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": []
+  },
+  {
+   "date": "2027-01-02",
+   "time": "10pm",
+   "title": "Markus Schulz",
+   "venue": "Avalon Hollywood",
+   "city": "Los Angeles",
+   "tags": "progressive house, trance",
+   "price": "$30+ | 21+",
+   "orgs": "",
+   "url": "https://www.ticketweb.com/event/id/14375394",
+   "on_list": [
+    {
+     "name": "Markus Schulz",
+     "slug": "markus-schulz",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "avalon-hollywood",
+   "lineup": [
+    {
+     "name": "Markus Schulz",
+     "slug": "markus-schulz",
+     "type": "artist"
+    }
+   ],
+   "promoters": []
+  },
+  {
+   "date": "2027-01-02",
+   "time": "10pm-2:30am",
+   "title": "Green Velvet",
+   "venue": "Reframe Studios Indoors",
+   "city": "Los Angeles",
+   "tags": "tech house",
+   "price": "$68+ | 21+",
+   "orgs": "Framework",
+   "url": "https://dice.fm/event/avk86v-green-velvet-2nd-jan-reframe-studios-indoors-los-angeles-tickets",
+   "on_list": [
+    {
+     "name": "Green Velvet",
+     "slug": "green-velvet",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": true,
+   "venue_slug": "reframe-studios",
+   "lineup": [
+    {
+     "name": "Green Velvet",
+     "slug": "green-velvet",
+     "type": "artist"
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Framework",
+     "slug": "framework",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "time": "11pm-5am",
+   "title": "Voltique: New Year - Sam Wolfe, BUCK/OFF, Laser Fox, Nic Jericho",
+   "venue": "TBA",
+   "city": "DTLA/Los Angeles",
+   "tags": "techno, tech house",
+   "price": "$34-49 | 21+",
+   "orgs": "Reverb Productions",
+   "url": "https://ra.co/events/2610259",
+   "on_list": [
+    {
+     "name": "Sam Wolfe",
+     "slug": "sam-wolfe",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "",
+   "lineup": [
+    {
+     "name": "Sam Wolfe",
+     "slug": "sam-wolfe",
+     "type": "artist"
+    },
+    {
+     "name": "Voltique",
+     "slug": "voltique",
+     "type": "artist",
+     "la": true
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Reverb Productions",
+     "slug": "reverb-productions",
+     "type": "promoter"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "time": "9pm",
+   "title": "Dixon / Maceo Plex / Mano Le Tough",
+   "venue": "East End Studios",
+   "city": "Los Angeles",
+   "tags": "tech house, deep house, techno",
+   "price": "$70+ | 21+",
+   "orgs": "Stranger Than",
+   "url": "https://dice.fm/partner/tickets/event/693nvb-dixon-maceo-plex-mano-le-tough-2nd-jan-east-end-studios-mission-campus-los-angeles-tickets",
+   "on_list": [
+    {
+     "name": "Maceo Plex",
+     "slug": "maceo-plex",
+     "type": "artist"
+    }
+   ],
+   "check": [],
+   "pick": false,
+   "venue_slug": "east-end-studios",
+   "lineup": [
+    {
+     "name": "Maceo Plex",
+     "slug": "maceo-plex",
+     "type": "artist"
+    }
+   ],
+   "promoters": [
+    {
+     "name": "Stranger Than",
+     "slug": "stranger-than",
+     "type": "promoter"
+    }
+   ]
   }
  ]
 }

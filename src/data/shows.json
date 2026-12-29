@@ -1,4 +1,695 @@
 {
+"maddix": {
+"deezer": "https://www.deezer.com/artist/518960",
+"match": "verified",
+"top": [
+{
+"id": 3920514501,
+"title": "Favela",
+"link": "https://www.deezer.com/track/3920514501",
+"album": "Favela",
+"cover": "https://cdn-images.dzcdn.net/images/cover/ea9eb3cc26f698bf2e145bcb76dd39dd/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 4038786711,
+"title": "Acid For Breakfast",
+"link": "https://www.deezer.com/track/4038786711",
+"album": "Acid For Breakfast",
+"cover": "https://cdn-images.dzcdn.net/images/cover/cd9c9d098c4bf891b4ae0d043d8434bd/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 1922695087,
+"title": "Heute Nacht",
+"link": "https://www.deezer.com/track/1922695087",
+"album": "Heute Nacht",
+"cover": "https://cdn-images.dzcdn.net/images/cover/9abc9b4aed495cfaec9738b4f969d76a/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 4221563952,
+"title": "Rave Therapy",
+"link": "https://www.deezer.com/track/4221563952",
+"album": "Rave Therapy",
+"cover": "https://cdn-images.dzcdn.net/images/cover/6b50dfc6c9d5aa06f80489837b343050/250x250-000000-80-0-0.jpg",
+"with": [
+"Bassjackers"
+],
+"play": true
+},
+{
+"id": 1755222517,
+"title": "Technology",
+"link": "https://www.deezer.com/track/1755222517",
+"album": "Technology",
+"cover": "https://cdn-images.dzcdn.net/images/cover/30af893e20eae802017538a6bb716690/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+}
+]
+},
+"oliver-heldens": {
+"deezer": "https://www.deezer.com/artist/4777520",
+"match": "verified",
+"top": [
+{
+"id": 452697792,
+"title": "Melody (Radio Edit)",
+"link": "https://www.deezer.com/track/452697792",
+"album": "Melody",
+"cover": "https://cdn-images.dzcdn.net/images/cover/3080016ac41daaf4c7de0bb0b5d07b70/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 2761481841,
+"title": "Mozart's Final Rave (Lacrimosa)",
+"link": "https://www.deezer.com/track/2761481841",
+"album": "Mozart's Final Rave (Lacrimosa)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/ab32fc07c998377534d0dd7a2e0ed88b/250x250-000000-80-0-0.jpg",
+"with": [
+"Charles B",
+"Dana Vicci"
+],
+"play": false
+},
+{
+"id": 1633318132,
+"title": "Heat Waves (Oliver Heldens Remix)",
+"link": "https://www.deezer.com/track/1633318132",
+"album": "Heat Waves (Expansion Pack)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/3d52a97863dd2f498255a45ff3c7e08c/250x250-000000-80-0-0.jpg",
+"with": [
+"Glass Animals"
+],
+"play": true
+},
+{
+"id": 78974349,
+"title": "Gecko (Overdrive) (Radio Edit)",
+"link": "https://www.deezer.com/track/78974349",
+"album": "Gecko (Overdrive) (Radio Edit)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/215ce468f012e22bc7694996e617839a/250x250-000000-80-0-0.jpg",
+"with": [
+"Becky Hill"
+],
+"play": true
+},
+{
+"id": 2593950722,
+"title": "Mas Que Nada",
+"link": "https://www.deezer.com/track/2593950722",
+"album": "Mas Que Nada",
+"cover": "https://cdn-images.dzcdn.net/images/cover/87410a8171a46c74e8ecd6ca2d131555/250x250-000000-80-0-0.jpg",
+"with": [
+"Ian Asher",
+"Sergio Mendes"
+],
+"play": true
+}
+]
+},
+"duke-dumont": {
+"deezer": "https://www.deezer.com/artist/397164",
+"match": "likely",
+"top": [
+{
+"id": 104847438,
+"title": "Ocean Drive",
+"link": "https://www.deezer.com/track/104847438",
+"album": "Ocean Drive",
+"cover": "https://cdn-images.dzcdn.net/images/cover/30132770466ebc2452d25f88e3d1d215/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 1247597782,
+"title": "Need U (100%) (Radio Edit)",
+"link": "https://www.deezer.com/track/1247597782",
+"album": "Need U (100%) (Remixes)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/29a93ce3589d1b0619140dc04eea83da/250x250-000000-80-0-0.jpg",
+"with": [
+"A*M*E"
+],
+"play": false
+},
+{
+"id": 634437312,
+"title": "Red Light Green Light (For Club Play Only, Pt. 6)",
+"link": "https://www.deezer.com/track/634437312",
+"album": "Red Light Green Light (For Club Play Only, Pt. 6)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/592db234b923d41d9840d18b25c4f0c6/250x250-000000-80-0-0.jpg",
+"with": [
+"Shaun Ross"
+],
+"play": true
+},
+{
+"id": 81105486,
+"title": "Won't Look Back",
+"link": "https://www.deezer.com/track/81105486",
+"album": "Won’t Look Back",
+"cover": "https://cdn-images.dzcdn.net/images/cover/4913f1b24bfd520f4b945342c4e21ccd/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 4080386671,
+"title": "Ain't No Game",
+"link": "https://www.deezer.com/track/4080386671",
+"album": "Ain't No Game",
+"cover": "https://cdn-images.dzcdn.net/images/cover/9cbbda944757f26e6c3612a9dcca8c34/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+}
+]
+},
+"wax-motif": {
+"deezer": "https://www.deezer.com/artist/267291",
+"match": "verified",
+"top": [
+{
+"id": 4426747681,
+"title": "No Deep",
+"link": "https://www.deezer.com/track/4426747681",
+"album": "No Deep",
+"cover": "https://cdn-images.dzcdn.net/images/cover/d5264ae1719a734424021ba69e96a55c/250x250-000000-80-0-0.jpg",
+"with": [
+"VOLAC"
+],
+"play": true
+},
+{
+"id": 3694827502,
+"title": "Touch It",
+"link": "https://www.deezer.com/track/3694827502",
+"album": "Touch It",
+"cover": "https://cdn-images.dzcdn.net/images/cover/c2b576ae5693d38a4ac582f4ce0531d8/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 690083492,
+"title": "WET",
+"link": "https://www.deezer.com/track/690083492",
+"album": "WET",
+"cover": "https://cdn-images.dzcdn.net/images/cover/76b0d7f85be89b44f8901cec86e293cd/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 1852552877,
+"title": "Bump Bump Bump (Bom Bom)",
+"link": "https://www.deezer.com/track/1852552877",
+"album": "Bump Bump Bump (Bom Bom)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/d943d4e58e39a9b31e7490aa2e21f6a7/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 3996765121,
+"title": "Sun Goes Down (feat. Camden Cox)",
+"link": "https://www.deezer.com/track/3996765121",
+"album": "Sun Goes Down (feat. Camden Cox)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/2581b1aa656f05691200a04e78c8a339/250x250-000000-80-0-0.jpg",
+"with": [
+"ZHU",
+"Camden Cox"
+],
+"play": true
+}
+]
+},
+"sidepiece": {
+"deezer": "https://www.deezer.com/artist/73458812",
+"match": "verified",
+"top": [
+{
+"id": 4058034531,
+"title": "Can I Ride",
+"link": "https://www.deezer.com/track/4058034531",
+"album": "Can I Ride",
+"cover": "https://cdn-images.dzcdn.net/images/cover/ac1a16f5802c0e1cadca687e8c1b55ac/250x250-000000-80-0-0.jpg",
+"with": [
+"95 South"
+],
+"play": true
+},
+{
+"id": 2734540051,
+"title": "Give It To Me Good",
+"link": "https://www.deezer.com/track/2734540051",
+"album": "Give It To Me Good",
+"cover": "https://cdn-images.dzcdn.net/images/cover/444f351b049f0bf3856052f4f603b648/250x250-000000-80-0-0.jpg",
+"with": [
+"Disco Lines"
+],
+"play": true
+},
+{
+"id": 4276107512,
+"title": "When We're Dancing",
+"link": "https://www.deezer.com/track/4276107512",
+"album": "When We're Dancing",
+"cover": "https://cdn-images.dzcdn.net/images/cover/539a920ebabe3fcdc1e2f2f2b28aa6d1/250x250-000000-80-0-0.jpg",
+"with": [
+"OMNOM",
+"Taylr Renee"
+],
+"play": true
+},
+{
+"id": 3539524761,
+"title": "Cry For You (2025)",
+"link": "https://www.deezer.com/track/3539524761",
+"album": "Cry For You (2025)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/728dde790080174205c27914063af439/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 3584267331,
+"title": "Take Your Places",
+"link": "https://www.deezer.com/track/3584267331",
+"album": "Take Your Places",
+"cover": "https://cdn-images.dzcdn.net/images/cover/b7ab2183364da3130e4fb939f2bd33b9/250x250-000000-80-0-0.jpg",
+"with": [
+"Westend"
+],
+"play": true
+}
+]
+},
+"chasewest": {
+"deezer": "https://www.deezer.com/artist/76896502",
+"match": "verified",
+"top": [
+{
+"id": 4407971071,
+"title": "Money Dance (feat. UNIIQU3)",
+"link": "https://www.deezer.com/track/4407971071",
+"album": "Money Dance (feat. UNIIQU3)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/9efb3e58cf0f41d0213c060093f2874a/250x250-000000-80-0-0.jpg",
+"with": [
+"Will Sass",
+"Benni Ola",
+"Uniiqu3"
+],
+"play": true
+},
+{
+"id": 3923697121,
+"title": "Little Stranger",
+"link": "https://www.deezer.com/track/3923697121",
+"album": "Little Stranger",
+"cover": "https://cdn-images.dzcdn.net/images/cover/43f1ca806f7a0dd95b941cbfb4b197d2/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 4286464772,
+"title": "BEATBOX ROCKER",
+"link": "https://www.deezer.com/track/4286464772",
+"album": "BEATBOX ROCKER",
+"cover": "https://cdn-images.dzcdn.net/images/cover/8a9e9a8f8dd6d4015d345741a2b40932/250x250-000000-80-0-0.jpg",
+"with": [
+"Dan Molinari"
+],
+"play": false
+},
+{
+"id": 3427585621,
+"title": "Playing With Fire",
+"link": "https://www.deezer.com/track/3427585621",
+"album": "PLAYING WITH FIRE",
+"cover": "https://cdn-images.dzcdn.net/images/cover/eff2b7dd165dbf6ef72c111ee2962937/250x250-000000-80-0-0.jpg",
+"with": [
+"Hayley May"
+],
+"play": false
+},
+{
+"id": 3448826521,
+"title": "Botega Vendeta",
+"link": "https://www.deezer.com/track/3448826521",
+"album": "Botega Vendeta",
+"cover": "https://cdn-images.dzcdn.net/images/cover/31630976c9c448e9c01eef6bc8622f97/250x250-000000-80-0-0.jpg",
+"with": [
+"Mandragora"
+],
+"play": true
+}
+]
+},
+"eli-and-fur": {
+"deezer": "https://www.deezer.com/artist/5372817",
+"match": "verified",
+"top": [
+{
+"id": 1629872862,
+"title": "You're so High",
+"link": "https://www.deezer.com/track/1629872862",
+"album": "Illusions",
+"cover": "https://cdn-images.dzcdn.net/images/cover/8b929a6482a23d3151a19f8b049884d4/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 4031574741,
+"title": "Further",
+"link": "https://www.deezer.com/track/4031574741",
+"album": "Dreams At Dusk Part II",
+"cover": "https://cdn-images.dzcdn.net/images/cover/97d5fdef0eb8c0d3c8f69536910bc271/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 508844682,
+"title": "Something Was Real",
+"link": "https://www.deezer.com/track/508844682",
+"album": "Something Was Real",
+"cover": "https://cdn-images.dzcdn.net/images/cover/ad7d7259b9a0bdc64cfc771d891f57ac/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 3516778111,
+"title": "Skyway",
+"link": "https://www.deezer.com/track/3516778111",
+"album": "Skyway",
+"cover": "https://cdn-images.dzcdn.net/images/cover/8d22ddde22c09460da52f6c2edea81f5/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 3528211391,
+"title": "It Feels Different Now",
+"link": "https://www.deezer.com/track/3528211391",
+"album": "It Feels Different Now",
+"cover": "https://cdn-images.dzcdn.net/images/cover/2a8bf2c7f53cefdf35ab5c63f16e2406/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+}
+]
+},
+"fur": {
+"deezer": "https://www.deezer.com/artist/339374311",
+"match": "likely",
+"top": [
+{
+"id": 3562164811,
+"title": "INFINITO",
+"link": "https://www.deezer.com/track/3562164811",
+"album": "INFINITO",
+"cover": "https://cdn-images.dzcdn.net/images/cover/7c1006347a8c92dc8e7deeb95d13b662/250x250-000000-80-0-0.jpg",
+"with": [
+"Nad",
+"Lucho Marc"
+],
+"play": true
+},
+{
+"id": 4404211881,
+"title": "GLITTER*",
+"link": "https://www.deezer.com/track/4404211881",
+"album": "GLITTER*",
+"cover": "https://cdn-images.dzcdn.net/images/cover/6cd00479529f5ae67bf0386f2cb9407f/250x250-000000-80-0-0.jpg",
+"with": [
+"phyllzx"
+],
+"play": true
+}
+],
+"releases": [
+{
+"title": "GLITTER*",
+"date": "2026-11-20",
+"label": "INDOMABLE",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/6cd00479529f5ae67bf0386f2cb9407f/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Fur%20GLITTER%2A",
+"beatport": "https://www.beatport.com/search?q=Fur%20GLITTER%2A",
+"deezer": "https://www.deezer.com/album/1143031531"
+},
+"match": "likely"
+},
+{
+"title": "INFINITO",
+"date": "2025-10-02",
+"label": "INDOMABLE",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/7c1006347a8c92dc8e7deeb95d13b662/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Fur%20INFINITO",
+"beatport": "https://www.beatport.com/search?q=Fur%20INFINITO",
+"deezer": "https://www.deezer.com/album/823645801"
+},
+"match": "likely"
+},
+{
+"title": "IRREAL",
+"date": "2025-06-19",
+"label": "INDOMABLE",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/7f1d6a6f1bc598d139288d29f436cbcc/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Fur%20IRREAL",
+"beatport": "https://www.beatport.com/search?q=Fur%20IRREAL",
+"deezer": "https://www.deezer.com/album/768519361"
+},
+"match": "likely"
+}
+]
+},
+"korex": {
+"deezer": "https://www.deezer.com/artist/5133533",
+"match": "likely",
+"top": [],
+"releases": [
+{
+"title": "HOUSE MI",
+"date": "2026-05-08",
+"label": "ABILITI",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/a4d15c94ff995adc9cfd29036de33e0f/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Korex%20HOUSE%20MI",
+"beatport": "https://www.beatport.com/search?q=Korex%20HOUSE%20MI",
+"deezer": "https://www.deezer.com/album/977018031"
+},
+"match": "likely"
+}
+]
+},
+"markus-schulz": {
+"deezer": "https://www.deezer.com/artist/6234",
+"match": "verified",
+"top": [
+{
+"id": 4309076552,
+"title": "Edge of Morning (Mixed)",
+"link": "https://www.deezer.com/track/4309076552",
+"album": "In Search Of Sunrise 22",
+"cover": "https://cdn-images.dzcdn.net/images/cover/54af9ccb585151838f9857dd64b12d5c/250x250-000000-80-0-0.jpg",
+"with": [
+"Dakota"
+],
+"play": false
+},
+{
+"id": 4491945181,
+"title": "Dive (Year in Review 2026) (Mixed)",
+"link": "https://www.deezer.com/track/4491945181",
+"album": "Year in Review 2026",
+"cover": "https://cdn-images.dzcdn.net/images/cover/4253494c2a3d0b3f04b61a28bbf42c0a/250x250-000000-80-0-0.jpg",
+"with": [
+"RYVM"
+],
+"play": true
+},
+{
+"id": 4293754712,
+"title": "Second Tomorrow",
+"link": "https://www.deezer.com/track/4293754712",
+"album": "Second Tomorrow",
+"cover": "https://cdn-images.dzcdn.net/images/cover/00246e5e6c384146b7e2b210cfa21582/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 795641962,
+"title": "Sunrise Over The Bay (Mixed)",
+"link": "https://www.deezer.com/track/795641962",
+"album": "In Search Of Sunrise 15",
+"cover": "https://cdn-images.dzcdn.net/images/cover/802410d9761470aacc2a53b7b5106f90/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+},
+{
+"id": 564594852,
+"title": "Safe from Harm",
+"link": "https://www.deezer.com/track/564594852",
+"album": "We Are the Light",
+"cover": "https://cdn-images.dzcdn.net/images/cover/5cd5d5591df0482fa55a79f24bcbd38a/250x250-000000-80-0-0.jpg",
+"with": [
+"Emma Hewitt"
+],
+"play": true
+}
+]
+},
+"green-velvet": {
+"deezer": "https://www.deezer.com/artist/9777",
+"match": "verified",
+"top": [
+{
+"id": 3978073801,
+"title": "La La Land",
+"link": "https://www.deezer.com/track/3978073801",
+"album": "La La Land",
+"cover": "https://cdn-images.dzcdn.net/images/cover/0f918d9746d0f2907cbae7b4035cd378/250x250-000000-80-0-0.jpg",
+"with": [
+"MEDUZA",
+"GENESI",
+"ESSENTIA"
+],
+"play": true
+},
+{
+"id": 3911763601,
+"title": "Lazer Beams (Alok Edit)",
+"link": "https://www.deezer.com/track/3911763601",
+"album": "Lazer Beams (Alok Edit)",
+"cover": "https://cdn-images.dzcdn.net/images/cover/989851cfcdced67fe104855ba6a7b04d/250x250-000000-80-0-0.jpg",
+"with": [
+"Harvard Bass",
+"Alok"
+],
+"play": true
+},
+{
+"id": 2836794402,
+"title": "Kiss From A Rose",
+"link": "https://www.deezer.com/track/2836794402",
+"album": "Kiss From A Rose",
+"cover": "https://cdn-images.dzcdn.net/images/cover/91799639ef17626045742560ecb55779/250x250-000000-80-0-0.jpg",
+"with": [
+"Marco Lys",
+"Walter Phillips"
+],
+"play": false
+},
+{
+"id": 643578292,
+"title": "Leave My Body (Original Mix)",
+"link": "https://www.deezer.com/track/643578292",
+"album": "Chapters of Green Velvet",
+"cover": "https://cdn-images.dzcdn.net/images/cover/4491eb8d58853965b6fe64287f414fba/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 643578302,
+"title": "Harmageddon (Original Mix)",
+"link": "https://www.deezer.com/track/643578302",
+"album": "Chapters of Green Velvet",
+"cover": "https://cdn-images.dzcdn.net/images/cover/4491eb8d58853965b6fe64287f414fba/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": false
+}
+]
+},
+"sam-wolfe": {
+"deezer": "https://www.deezer.com/artist/50979242",
+"match": "verified",
+"top": [
+{
+"id": 4276529962,
+"title": "Control Delete",
+"link": "https://www.deezer.com/track/4276529962",
+"album": "DC4 Vol. 6",
+"cover": "https://cdn-images.dzcdn.net/images/cover/54b6d04b99a7ba5178251ed41f5a57a8/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 1022722942,
+"title": "Full Moon",
+"link": "https://www.deezer.com/track/1022722942",
+"album": "Full Moon",
+"cover": "https://cdn-images.dzcdn.net/images/cover/9bf84c98e1a82dbc50c2542806543c24/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 1360304732,
+"title": "Reservoir",
+"link": "https://www.deezer.com/track/1360304732",
+"album": "Reservoir",
+"cover": "https://cdn-images.dzcdn.net/images/cover/c24b9283a1536550eb41b1b267bb8366/250x250-000000-80-0-0.jpg",
+"with": [
+"JD Farrell"
+],
+"play": true
+},
+{
+"id": 3937757221,
+"title": "In My Heart",
+"link": "https://www.deezer.com/track/3937757221",
+"album": "In My Heart",
+"cover": "https://cdn-images.dzcdn.net/images/cover/2a5b84ef8a1cb3e718c8a46273d6619b/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+},
+{
+"id": 3649963682,
+"title": "The Party",
+"link": "https://www.deezer.com/track/3649963682",
+"album": "The Party",
+"cover": "https://cdn-images.dzcdn.net/images/cover/3b2056a841624ca67a84541d7eadfb48/250x250-000000-80-0-0.jpg",
+"with": [],
+"play": true
+}
+]
+},
+"voltique": {
+"deezer": "https://www.deezer.com/artist/132199",
+"match": "verified",
+"top": [],
+"releases": [
+{
+"title": "Montagne EP",
+"date": "2010-02-25",
+"label": "Parquet Recordings",
+"type": "EP",
+"cover": "https://cdn-images.dzcdn.net/images/cover/a301cb2d7a2a2133062219e5ff0a915a/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Voltique%20Montagne%20EP",
+"beatport": "https://www.beatport.com/search?q=Voltique%20Montagne%20EP",
+"deezer": "https://www.deezer.com/album/2108881"
+},
+"match": "verified"
+},
+{
+"title": "Whoop",
+"date": "2005-12-10",
+"label": "Get Physical Music",
+"type": "Single",
+"cover": "https://cdn-images.dzcdn.net/images/cover/a538e5e7db58225913e30bed04dafb72/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/search/Voltique%20Whoop",
+"beatport": "https://www.beatport.com/search?q=Voltique%20Whoop",
+"deezer": "https://www.deezer.com/album/356798017"
+},
+"match": "verified"
+}
+]
+},
 "2hot2play": {
 "deezer": "https://www.deezer.com/artist/267997392",
 "match": "verified",
